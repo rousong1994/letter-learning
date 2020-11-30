@@ -1,5 +1,7 @@
 <template>
-  <router-view />
+  <div id="vue-admin-beautiful-pro">
+    <router-view />
+  </div>
 </template>
 
 <style lang="scss">

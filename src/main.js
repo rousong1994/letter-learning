@@ -17,6 +17,4 @@ const app = createApp(App)
 setupVab(app)
 app.use(store)
 app.use(router)
-router.isReady().then(() => {
-  app.mount('#app')
-})
+app.mount('#vue-admin-beautiful-pro')

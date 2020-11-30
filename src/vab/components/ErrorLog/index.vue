@@ -110,14 +110,12 @@
 </script>
 
 <style lang="scss" scoped>
-  :deep() {
-    .el-badge {
-      .el-button {
-        display: flex;
-        align-items: center;
-        justify-items: center;
-        height: 28px;
-      }
+  ::v-deep(.el-badge) {
+    .el-button {
+      display: flex;
+      align-items: center;
+      justify-items: center;
+      height: 28px;
     }
   }
 </style>

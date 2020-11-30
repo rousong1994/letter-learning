@@ -19,27 +19,69 @@
         <p>{{ translateTitle('清理缓存') }}</p>
       </div>
     </div>
+
+    <vab-theme-drawer
+      ref="theme-drawer"
+      @random-theme="randomTheme"
+      @reset="resetTheme"
+      @save="saveTheme"
+      @update-theme="setTheme"
+    />
   </span>
 </template>
 
 <script>
   import { translateTitle } from '@/utils/i18n'
-  import { mapGetters } from 'vuex'
+  import { mapActions, mapGetters } from 'vuex'
+  import { shuffle } from '@/utils/array'
 
   export default {
     name: 'Theme',
     computed: {
       ...mapGetters({
         theme: 'settings/theme',
+        device: 'settings/device',
       }),
+    },
+    created() {
+      this.setTheme()
     },
     methods: {
       translateTitle,
+      ...mapActions({
+        saveTheme: 'settings/saveTheme',
+        resetTheme: 'settings/resetTheme',
+      }),
       handleOpenTheme() {
-        this.$baseEventBus.$emit('theme')
+        this.$refs['theme-drawer'].drawerVisible = true
       },
-      randomTheme() {
-        this.$baseEventBus.$emit('random-theme')
+      async randomTheme() {
+        await this.resetTheme()
+        const themeNameArray = ['default', 'ocean', 'green', 'white']
+        this.theme.themeName = shuffle(themeNameArray)[0]
+        const galleryStyleArray = ['vertical', 'horizontal']
+        this.theme.galleryStyle = shuffle(galleryStyleArray)[0]
+        const tabsBarStyleArray = ['card', 'smart', 'smooth']
+        this.theme.tabsBarStyle = shuffle(tabsBarStyleArray)[0]
+        // const showTabsBarRemixIconArray = [true, false]
+        // this.theme.showTabsBarRemixIcon = shuffle(showTabsBarRemixIconArray)[0]
+        if (this.device === 'desktop') {
+          const layoutArray = [
+            'horizontal',
+            'vertical',
+            'gallery',
+            'comprehensive',
+            'common',
+          ]
+          this.theme.layout = shuffle(layoutArray)[0]
+        } else this.theme.layout = 'vertical'
+        await this.setTheme()
+        await this.saveTheme()
+      },
+      setTheme() {
+        document.getElementsByTagName(
+          'body'
+        )[0].className = `vab-theme-${this.theme.themeName}`
       },
       getCode() {
         const url =

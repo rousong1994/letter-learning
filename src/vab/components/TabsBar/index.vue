@@ -249,10 +249,8 @@
     background: $base-color-white;
     border-top: 1px solid #f6f6f6;
 
-    :deep() {
-      .fold-unfold {
-        margin-right: $base-padding;
-      }
+    ::v-deep(.fold-unfold) {
+      margin-right: $base-padding;
     }
 
     .tabs-content {
@@ -261,38 +259,35 @@
       &-card {
         height: $base-tag-item-height;
 
-        :deep() {
-          .el-tabs__nav-next,
-          .el-tabs__nav-prev {
-            height: $base-tag-item-height;
-            line-height: $base-tag-item-height;
+        ::v-deep(.el-tabs__nav-next, .el-tabs__nav-prev) {
+          height: $base-tag-item-height;
+          line-height: $base-tag-item-height;
+        }
+
+        ::v-deep(el-tabs__header) {
+          border-bottom: 0;
+
+          .el-tabs__nav {
+            border: 0;
           }
 
-          .el-tabs__header {
-            border-bottom: 0;
+          .el-tabs__item {
+            box-sizing: border-box;
+            height: $base-tag-item-height;
+            margin-right: 5px;
+            line-height: $base-tag-item-height;
+            border: 1px solid $base-border-color;
+            border-radius: $base-border-radius;
+            transition: padding 0.3s cubic-bezier(0.645, 0.045, 0.355, 1) !important;
 
-            .el-tabs__nav {
-              border: 0;
+            &.is-active {
+              color: $base-color-blue;
+              background: rgba($base-color-blue, 0.1);
+              border: 1px solid $base-color-blue;
             }
 
-            .el-tabs__item {
-              box-sizing: border-box;
-              height: $base-tag-item-height;
-              margin-right: 5px;
-              line-height: $base-tag-item-height;
-              border: 1px solid $base-border-color;
-              border-radius: $base-border-radius;
-              transition: padding 0.3s cubic-bezier(0.645, 0.045, 0.355, 1) !important;
-
-              &.is-active {
-                color: $base-color-blue;
-                background: rgba($base-color-blue, 0.1);
-                border: 1px solid $base-color-blue;
-              }
-
-              &:hover {
-                border: 1px solid $base-color-blue;
-              }
+            &:hover {
+              border: 1px solid $base-color-blue;
             }
           }
         }
@@ -300,49 +295,47 @@
 
       &-smart {
         height: $base-tag-item-height;
-        :deep() {
-          .el-tabs__nav-next,
-          .el-tabs__nav-prev {
-            height: $base-tag-item-height;
-            line-height: $base-tag-item-height;
+
+        ::v-deep(.el-tabs__nav-next, .el-tabs__nav-prev) {
+          height: $base-tag-item-height;
+          line-height: $base-tag-item-height;
+        }
+
+        ::v-deep(el-tabs__header) {
+          border-bottom: 0;
+
+          .el-tabs__nav {
+            border: 0;
           }
 
-          .el-tabs__header {
-            border-bottom: 0;
-
-            .el-tabs__nav {
-              border: 0;
-            }
-
-            .el-tabs__item {
-              height: $base-tag-item-height;
-              margin-right: 5px;
-              line-height: $base-tag-item-height;
-              border: 0;
-              transition: padding 0.3s cubic-bezier(0.645, 0.045, 0.355, 1) !important;
-              &.is-active {
-                background: rgba($base-color-blue, 0.1);
-                &:after {
-                  width: 100%;
-                  transition: $base-transition;
-                }
-              }
+          .el-tabs__item {
+            height: $base-tag-item-height;
+            margin-right: 5px;
+            line-height: $base-tag-item-height;
+            border: 0;
+            transition: padding 0.3s cubic-bezier(0.645, 0.045, 0.355, 1) !important;
+            &.is-active {
+              background: rgba($base-color-blue, 0.1);
               &:after {
-                position: absolute;
-                bottom: 0;
-                left: 0;
-                width: 0;
-                height: 2px;
-                content: '';
-                background-color: $base-color-blue;
+                width: 100%;
                 transition: $base-transition;
               }
-              &:hover {
-                background: rgba($base-color-blue, 0.1);
-                &:after {
-                  width: 100%;
-                  transition: $base-transition;
-                }
+            }
+            &:after {
+              position: absolute;
+              bottom: 0;
+              left: 0;
+              width: 0;
+              height: 2px;
+              content: '';
+              background-color: $base-color-blue;
+              transition: $base-transition;
+            }
+            &:hover {
+              background: rgba($base-color-blue, 0.1);
+              &:after {
+                width: 100%;
+                transition: $base-transition;
               }
             }
           }
@@ -352,53 +345,50 @@
       &-smooth {
         height: $base-tag-item-height + 4;
 
-        :deep() {
-          .el-tabs__nav-next,
-          .el-tabs__nav-prev {
-            height: $base-tag-item-height + 4;
-            line-height: $base-tag-item-height + 4;
+        ::v-deep(.el-tabs__nav-next, .el-tabs__nav-prev) {
+          height: $base-tag-item-height + 4;
+          line-height: $base-tag-item-height + 4;
+        }
+
+        ::v-deep(.el-tabs__header) {
+          border-bottom: 0;
+
+          .el-tabs__nav {
+            border: 0;
           }
 
-          .el-tabs__header {
-            border-bottom: 0;
+          .el-tabs__item {
+            height: $base-tag-item-height + 4;
+            padding: 0 30px 0 30px;
+            margin-top: ($base-tabs-bar-height - $base-tag-item-height - 4)/2;
+            margin-right: -15px;
+            line-height: $base-tag-item-height + 4;
+            border: 0;
+            transition: padding 0.3s cubic-bezier(0.645, 0.045, 0.355, 1) !important;
 
-            .el-tabs__nav {
-              border: 0;
-            }
-
-            .el-tabs__item {
-              height: $base-tag-item-height + 4;
+            &.is-active {
               padding: 0 30px 0 30px;
-              margin-top: ($base-tabs-bar-height - $base-tag-item-height - 4)/2;
-              margin-right: -15px;
-              line-height: $base-tag-item-height + 4;
-              border: 0;
-              transition: padding 0.3s cubic-bezier(0.645, 0.045, 0.355, 1) !important;
+              color: $base-color-blue;
+              background: rgba($base-color-blue, 0.1);
+              mask: url('~@/assets/tabs_images/vab-tab.png');
+              mask-size: 100% 100%;
 
-              &.is-active {
+              &:hover {
                 padding: 0 30px 0 30px;
                 color: $base-color-blue;
                 background: rgba($base-color-blue, 0.1);
                 mask: url('~@/assets/tabs_images/vab-tab.png');
                 mask-size: 100% 100%;
-
-                &:hover {
-                  padding: 0 30px 0 30px;
-                  color: $base-color-blue;
-                  background: rgba($base-color-blue, 0.1);
-                  mask: url('~@/assets/tabs_images/vab-tab.png');
-                  mask-size: 100% 100%;
-                }
               }
+            }
 
-              &:hover {
-                z-index: $base-z-index;
-                padding: 0 30px 0 30px;
-                color: $base-color-black;
-                background: #dee1e6;
-                mask: url('~@/assets/tabs_images/vab-tab.png');
-                mask-size: 100% 100%;
-              }
+            &:hover {
+              z-index: $base-z-index;
+              padding: 0 30px 0 30px;
+              color: $base-color-black;
+              background: #dee1e6;
+              mask: url('~@/assets/tabs_images/vab-tab.png');
+              mask-size: 100% 100%;
             }
           }
         }

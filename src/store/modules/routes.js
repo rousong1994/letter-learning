@@ -42,7 +42,7 @@ const actions = {
       const { data } = await getRouterList()
       if (!isArray(data)) ElMessage.error('路由格式返回有误')
       if (data[data.length - 1].path !== '*')
-        data.push({ path: '*', redirect: '/404', hidden: true })
+        data.push({ path: '/*', redirect: '/404', hidden: true })
       routes = convertRouter(data)
     }
     // 根据权限和rolesControl过滤路由

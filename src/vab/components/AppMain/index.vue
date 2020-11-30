@@ -1,22 +1,20 @@
 <template>
   <div v-if="routerView" class="app-main-container">
     <div style="background: #fff">
-      <transition mode="out-in" name="fade-transform">
-        <keep-alive :include="cachedRoutes" :max="keepAliveMaxNum">
-          <router-view
+      <router-view
+        :key="$route.path"
+        class="app-main-height"
+        v-slot="{ Component }"
+      >
+        <transition mode="out-in" name="fade-transform">
+          <keep-alive
             v-if="isKeepAlive"
-            :key="$route.path"
-            class="app-main-height"
+            :include="cachedRoutes"
+            :max="keepAliveMaxNum"
+            :is="Component"
           />
-        </keep-alive>
-      </transition>
-      <transition mode="out-in" name="fade-transform">
-        <router-view
-          v-if="!isKeepAlive"
-          :key="$route.path"
-          class="app-main-height"
-        />
-      </transition>
+        </transition>
+      </router-view>
       <footer class="footer-copyright">
         Copyright
         <vab-remix-icon icon="copyright-line" />

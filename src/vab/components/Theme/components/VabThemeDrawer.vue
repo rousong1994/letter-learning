@@ -1,7 +1,7 @@
 <template>
   <el-drawer
     :title="translateTitle('主题配置')"
-    v-model:visible="drawerVisible"
+    v-model="drawerVisible"
     custom-class="vab-drawer"
     direction="rtl"
     size="280px"
@@ -57,23 +57,6 @@
                 value="common"
               />
             </el-select>
-            <!--  <el-radio-group v-model="theme.layout">
-              <el-radio-button label="gallery">
-                {{ translateTitle('画廊') }}
-              </el-radio-button>
-              <el-radio-button label="comprehensive">
-                {{ translateTitle('综合') }}
-              </el-radio-button>
-              <el-radio-button label="vertical">
-                {{ translateTitle('纵向') }}
-              </el-radio-button>
-              <el-radio-button label="horizontal">
-                {{ translateTitle('横向') }}
-              </el-radio-button>
-              <el-radio-button label="common">
-                {{ translateTitle('常规') }}
-              </el-radio-button>
-            </el-radio-group> -->
           </el-form-item>
           <el-form-item :label="translateTitle('主题')">
             <el-select v-model="theme.themeName" @change="setTheme">
@@ -98,31 +81,9 @@
                 value="white"
               />
             </el-select>
-            <!-- <el-radio-group v-model="theme.themeName" @change="setTheme">
-              <el-radio-button label="default">
-                {{ translateTitle('默认') }}
-              </el-radio-button>
-              <el-radio-button label="ocean">
-                {{ translateTitle('海洋之心') }}
-              </el-radio-button>
-              <el-radio-button label="green">
-                {{ translateTitle('绿荫草场') }}
-              </el-radio-button>
-              <el-radio-button label="white">
-                {{ translateTitle('碰触纯白') }}
-              </el-radio-button>
-            </el-radio-group> -->
           </el-form-item>
           <el-form-item :label="translateTitle('标签')">
             <el-switch v-model="theme.showTabsBar" />
-            <!-- <el-radio-group v-model="theme.showTabsBar">
-              <el-radio-button :label="true">
-                {{ translateTitle('开启') }}
-              </el-radio-button>
-              <el-radio-button :label="false">
-                {{ translateTitle('关闭') }}
-              </el-radio-button>
-            </el-radio-group> -->
           </el-form-item>
           <el-form-item>
             <template #label>
@@ -141,17 +102,6 @@
               v-model="theme.showTabsBarRemixIcon"
               :disabled="!theme.showTabsBar"
             />
-            <!-- <el-radio-group
-              v-model="theme.showTabsBarRemixIcon"
-              :disabled="!theme.showTabsBar"
-            >
-              <el-radio-button :label="true">
-                {{ translateTitle('开启') }}
-              </el-radio-button>
-              <el-radio-button :label="false">
-                {{ translateTitle('关闭') }}
-              </el-radio-button>
-            </el-radio-group> -->
           </el-form-item>
           <el-form-item>
             <template #label>
@@ -186,20 +136,6 @@
                 value="smooth"
               />
             </el-select>
-            <!-- <el-radio-group
-              v-model="theme.tabsBarStyle"
-              :disabled="!theme.showTabsBar"
-            >
-              <el-radio-button label="card">
-                {{ translateTitle('卡片') }}
-              </el-radio-button>
-              <el-radio-button label="smart">
-                {{ translateTitle('灵动') }}
-              </el-radio-button>
-              <el-radio-button label="smooth">
-                {{ translateTitle('圆滑') }}
-              </el-radio-button>
-            </el-radio-group> -->
           </el-form-item>
           <el-form-item>
             <template #label>
@@ -229,17 +165,6 @@
                 value="horizontal"
               />
             </el-select>
-            <!-- <el-radio-group
-              v-model="theme.galleryStyle"
-              :disabled="theme.layout !== 'gallery'"
-            >
-              <el-radio-button label="vertical">
-                {{ translateTitle('纵向') }}
-              </el-radio-button>
-              <el-radio-button label="horizontal">
-                {{ translateTitle('横向') }}
-              </el-radio-button>
-            </el-radio-group>-->
           </el-form-item>
           <el-divider content-position="left" style="margint-top: 20px">
             <vab-remix-icon icon="settings-3-line" />
@@ -250,83 +175,24 @@
               v-model="theme.fixedHeader"
               :disabled="theme.layout === 'common'"
             />
-            <!-- <el-radio-group
-              v-model="theme.fixedHeader"
-              :disabled="theme.layout === 'common'"
-            >
-              <el-radio-button :label="true">
-                {{ translateTitle('固定') }}
-              </el-radio-button>
-              <el-radio-button :label="false">
-                {{ translateTitle('不固定') }}
-              </el-radio-button>
-            </el-radio-group> -->
           </el-form-item>
           <el-form-item :label="translateTitle('国际化')">
             <el-switch v-model="theme.showLanguage" />
-            <!-- <el-radio-group v-model="theme.showLanguage">
-              <el-radio-button :label="true">
-                {{ translateTitle('开启') }}
-              </el-radio-button>
-              <el-radio-button :label="false">
-                {{ translateTitle('关闭') }}
-              </el-radio-button>
-            </el-radio-group> -->
           </el-form-item>
           <el-form-item :label="translateTitle('进度条')">
             <el-switch v-model="theme.showProgressBar" />
-            <!-- <el-radio-group v-model="theme.showProgressBar">
-              <el-radio-button :label="true">
-                {{ translateTitle('开启') }}
-              </el-radio-button>
-              <el-radio-button :label="false">
-                {{ translateTitle('关闭') }}
-              </el-radio-button>
-            </el-radio-group> -->
           </el-form-item>
           <el-form-item :label="translateTitle('刷新')">
             <el-switch v-model="theme.showRefresh" />
-            <!-- <el-radio-group v-model="theme.showRefresh">
-              <el-radio-button :label="true">
-                {{ translateTitle('开启') }}
-              </el-radio-button>
-              <el-radio-button :label="false">
-                {{ translateTitle('关闭') }}
-              </el-radio-button>
-            </el-radio-group> -->
           </el-form-item>
           <el-form-item :label="translateTitle('搜索')">
             <el-switch v-model="theme.showSearch" />
-            <!-- <el-radio-group v-model="theme.showSearch">
-              <el-radio-button :label="true">
-                {{ translateTitle('开启') }}
-              </el-radio-button>
-              <el-radio-button :label="false">
-                {{ translateTitle('关闭') }}
-              </el-radio-button>
-            </el-radio-group> -->
           </el-form-item>
           <el-form-item :label="translateTitle('通知')">
             <el-switch v-model="theme.showNotice" />
-            <!-- <el-radio-group v-model="theme.showNotice">
-              <el-radio-button :label="true">
-                {{ translateTitle('开启') }}
-              </el-radio-button>
-              <el-radio-button :label="false">
-                {{ translateTitle('关闭') }}
-              </el-radio-button>
-            </el-radio-group> -->
           </el-form-item>
           <el-form-item :label="translateTitle('全屏')">
             <el-switch v-model="theme.showFullScreen" />
-            <!-- <el-radio-group v-model="theme.showFullScreen">
-              <el-radio-button :label="true">
-                {{ translateTitle('开启') }}
-              </el-radio-button>
-              <el-radio-button :label="false">
-                {{ translateTitle('关闭') }}
-              </el-radio-button>
-            </el-radio-group> -->
           </el-form-item>
         </el-form>
       </div>
@@ -344,8 +210,7 @@
 
 <script>
   import { translateTitle } from '@/utils/i18n'
-  import { mapActions, mapGetters } from 'vuex'
-  import { shuffle } from '@/utils/array'
+  import { mapGetters } from 'vuex'
 
   export default {
     name: 'VabThemeDrawer',
@@ -360,59 +225,17 @@
         device: 'settings/device',
       }),
     },
-    created() {
-      this.$baseEventBus.$on('theme', () => {
-        this.handleOpenTheme()
-      })
-      this.$baseEventBus.$on('random-theme', () => {
-        this.randomTheme()
-      })
-      this.setTheme()
-    },
+    emits: ['reset', 'save', 'update-theme'],
     methods: {
       translateTitle,
-      ...mapActions({
-        saveTheme: 'settings/saveTheme',
-        resetTheme: 'settings/resetTheme',
-      }),
-      handleOpenTheme() {
-        this.drawerVisible = true
-      },
       async setDefaultTheme() {
-        await this.resetTheme()
-        this.drawerVisible = false
+        this.$emit('reset')
       },
       async handleSaveTheme() {
-        await this.saveTheme()
-        this.drawerVisible = false
+        this.$emit('save')
       },
-      async randomTheme() {
-        await this.resetTheme()
-        const themeNameArray = ['default', 'ocean', 'green', 'white']
-        this.theme.themeName = shuffle(themeNameArray)[0]
-        const galleryStyleArray = ['vertical', 'horizontal']
-        this.theme.galleryStyle = shuffle(galleryStyleArray)[0]
-        const tabsBarStyleArray = ['card', 'smart', 'smooth']
-        this.theme.tabsBarStyle = shuffle(tabsBarStyleArray)[0]
-        // const showTabsBarRemixIconArray = [true, false]
-        // this.theme.showTabsBarRemixIcon = shuffle(showTabsBarRemixIconArray)[0]
-        if (this.device === 'desktop') {
-          const layoutArray = [
-            'horizontal',
-            'vertical',
-            'gallery',
-            'comprehensive',
-            'common',
-          ]
-          this.theme.layout = shuffle(layoutArray)[0]
-        } else this.theme.layout = 'vertical'
-        await this.setTheme()
-        await this.saveTheme()
-      },
-      setTheme() {
-        document.getElementsByTagName(
-          'body'
-        )[0].className = `vab-theme-${this.theme.themeName}`
+      async setTheme() {
+        this.$emit('update-theme')
       },
     },
   }
