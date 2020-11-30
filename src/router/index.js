@@ -123,7 +123,7 @@ function addRouter(routes) {
   })
 }
 
-export function resetRouter(routes) {
+export function resetRouter(routes = constantRoutes) {
   const names = getNames(routes)
   router.getRoutes().forEach((route) => {
     if (route.name && !names.includes(route.name))
