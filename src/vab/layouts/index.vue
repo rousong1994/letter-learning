@@ -75,28 +75,32 @@
 
     /* 手机端开始 */
     &.mobile {
-      ::v-deep(.el-pager, .el-pagination__jump) {
-        display: none;
-      }
+      :deep() {
+        .el-pager,
+        .el-pagination__jump {
+          display: none;
+        }
 
-      ::v-deep(.layout-container-vertical) {
-        .el-scrollbar.side-bar-container.is-collapse {
-          width: 0;
+        .layout-container-vertical {
+          .el-scrollbar.side-bar-container.is-collapse {
+            width: 0;
+          }
+
+          .vab-main {
+            width: 100%;
+            margin-left: 0;
+          }
         }
 
         .vab-main {
-          width: 100%;
-          margin-left: 0;
-        }
-      }
-
-      ::v-deep(.vab-main) {
-        .fixed-header {
-          left: 0 !important;
-          width: 100% !important;
+          .fixed-header {
+            left: 0 !important;
+            width: 100% !important;
+          }
         }
       }
     }
+
     /* 手机端结束 */
   }
 </style>

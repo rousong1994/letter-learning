@@ -59,14 +59,16 @@
   }
 </script>
 <style lang="scss" scoped>
-  ::v-deep(.el-tag) {
-    float: right;
-    height: 16px;
-    padding-right: 4px;
-    padding-left: 4px;
-    margin-top: calc((#{$base-menu-item-height} - 16px) / 2);
-    line-height: 16px;
-    border: 0;
+  :deep() {
+    .el-tag {
+      float: right;
+      height: 16px;
+      padding-right: 4px;
+      padding-left: 4px;
+      margin-top: calc((#{$base-menu-item-height} - 16px) / 2);
+      line-height: 16px;
+      border: 0;
+    }
   }
 
   .vab-dot {

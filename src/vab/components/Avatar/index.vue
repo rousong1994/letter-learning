@@ -35,7 +35,7 @@
     name: 'Avatar',
     data() {
       return {
-        active: true,
+        active: false,
       }
     },
     computed: {

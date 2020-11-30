@@ -50,18 +50,20 @@
     font-size: $base-font-size-default;
     line-height: $base-nav-bar-height;
 
-    ::v-deep(.el-breadcrumb__item) {
-      .el-breadcrumb__inner {
-        a {
-          font-weight: normal;
-          color: #515a6e;
-        }
-      }
-
-      &:last-child {
+    :deep() {
+      .el-breadcrumb__item {
         .el-breadcrumb__inner {
           a {
-            color: #999;
+            font-weight: normal;
+            color: #515a6e;
+          }
+        }
+
+        &:last-child {
+          .el-breadcrumb__inner {
+            a {
+              color: #999;
+            }
           }
         }
       }
