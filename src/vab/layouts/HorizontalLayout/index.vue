@@ -69,7 +69,7 @@
       padding-top: $base-top-bar-height !important;
     }
 
-    :deep() {
+    ::v-deep {
       .vab-main {
         width: 92% !important;
         margin: auto;

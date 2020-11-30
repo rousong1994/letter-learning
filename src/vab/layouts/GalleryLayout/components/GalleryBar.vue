@@ -153,7 +153,7 @@
     box-shadow: $base-box-shadow;
 
     &-vertical {
-      :deep() {
+      ::v-deep {
         .el-tabs + .el-menu {
           left: $base-left-menu-width-min;
           width: calc(#{$base-left-menu-width} - #{$base-left-menu-width-min});
@@ -163,7 +163,7 @@
     }
 
     &-horizontal {
-      :deep() {
+      ::v-deep {
         .logo-container-gallery {
           .logo {
             width: $base-left-menu-width-min * 1.3 !important;
@@ -214,7 +214,7 @@
       }
     }
 
-    :deep() {
+    ::v-deep {
       .el-scrollbar__wrap {
         overflow-x: hidden;
       }
@@ -282,7 +282,7 @@
     }
 
     &.is-collapse {
-      :deep() {
+      ::v-deep {
         width: 0;
       }
     }

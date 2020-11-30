@@ -59,7 +59,7 @@
   }
 </script>
 <style lang="scss" scoped>
-  :deep() {
+  ::v-deep {
     .el-tag {
       float: right;
       height: 16px;

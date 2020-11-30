@@ -100,7 +100,7 @@
         justify-content: flex-end;
         height: $base-top-bar-height;
 
-        :deep() {
+        ::v-deep {
           .el-menu {
             &.el-menu--horizontal {
               display: flex;

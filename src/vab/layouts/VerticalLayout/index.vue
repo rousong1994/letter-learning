@@ -98,7 +98,7 @@
       min-height: 100%;
       margin-left: $base-left-menu-width;
 
-      :deep() {
+      ::v-deep {
         .fixed-header {
           position: fixed;
           top: 0;
@@ -113,7 +113,7 @@
       &.is-collapse-main {
         margin-left: $base-left-menu-width-min;
 
-        :deep() {
+        ::v-deep {
           .fixed-header {
             left: $base-left-menu-width-min;
             width: calc(100% - 65px);

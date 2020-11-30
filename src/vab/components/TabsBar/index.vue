@@ -249,7 +249,7 @@
     background: $base-color-white;
     border-top: 1px solid #f6f6f6;
 
-    :deep() {
+    ::v-deep {
       .fold-unfold {
         margin-right: $base-padding;
       }
@@ -261,7 +261,7 @@
       &-card {
         height: $base-tag-item-height;
 
-        :deep() {
+        ::v-deep {
           .el-tabs__nav-next,
           .el-tabs__nav-prev {
             height: $base-tag-item-height;
@@ -300,7 +300,7 @@
 
       &-smart {
         height: $base-tag-item-height;
-        :deep() {
+        ::v-deep {
           .el-tabs__nav-next,
           .el-tabs__nav-prev {
             height: $base-tag-item-height;
@@ -352,7 +352,7 @@
       &-smooth {
         height: $base-tag-item-height + 4;
 
-        :deep() {
+        ::v-deep {
           .el-tabs__nav-next,
           .el-tabs__nav-prev {
             height: $base-tag-item-height + 4;

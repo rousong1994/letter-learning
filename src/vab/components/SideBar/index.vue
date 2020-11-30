@@ -99,7 +99,7 @@
       width: $base-left-menu-width-min;
       border-right: 0;
 
-      :deep() {
+      ::v-deep {
         .el-menu--collapse.el-menu {
           > .el-menu-item,
           > .el-submenu {
@@ -127,7 +127,7 @@
       }
     }
 
-    :deep() {
+    ::v-deep {
       .el-scrollbar__wrap {
         overflow-x: hidden;
       }

@@ -84,7 +84,7 @@
   }
 </script>
 <style lang="scss" scoped>
-  :deep() {
+  ::v-deep {
     .el-dialog {
       &__header {
         display: none;

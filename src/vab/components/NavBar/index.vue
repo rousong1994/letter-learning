@@ -117,7 +117,7 @@
       justify-items: center;
       height: $base-nav-bar-height;
 
-      :deep() {
+      ::v-deep {
         .breadcrumb-container {
           margin-left: $base-padding;
         }
@@ -154,7 +154,7 @@
       justify-content: flex-end;
       height: $base-nav-bar-height;
 
-      :deep() {
+      ::v-deep {
         [class*='ri-'] {
           margin-left: $base-padding;
           color: $base-color-gray;

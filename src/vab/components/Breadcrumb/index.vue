@@ -50,7 +50,7 @@
     font-size: $base-font-size-default;
     line-height: $base-nav-bar-height;
 
-    :deep() {
+    ::v-deep {
       .el-breadcrumb__item {
         .el-breadcrumb__inner {
           a {
