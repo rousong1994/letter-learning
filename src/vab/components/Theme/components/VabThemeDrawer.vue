@@ -2,6 +2,7 @@
   <el-drawer
     :title="translateTitle('主题配置')"
     v-model="drawerVisible"
+    append-to-body
     custom-class="vab-drawer"
     direction="rtl"
     size="280px"
@@ -256,6 +257,8 @@
     }
 
     .vab-drawer {
+      position: fixed;
+      z-index: 99999;
       .el-drawer__header {
         margin-bottom: $base-padding;
       }
@@ -292,5 +295,8 @@
         border-top: 1px solid $base-border-color;
       }
     }
+  }
+  .el-select--popper {
+    z-index: 9999 !important;
   }
 </style>
