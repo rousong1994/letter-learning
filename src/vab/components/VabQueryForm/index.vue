@@ -25,7 +25,7 @@
   }
 
   .vab-query-form {
-    ::v-deep {
+    :deep() {
       .el-form-item:first-child {
         margin: 0 0 $base-padding/2 0 !important;
       }

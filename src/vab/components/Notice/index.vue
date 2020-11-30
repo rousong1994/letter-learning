@@ -84,7 +84,7 @@
 </script>
 
 <style lang="scss" scoped>
-  ::v-deep {
+  :deep() {
     .el-tabs__active-bar {
       min-width: 28px;
     }
@@ -102,7 +102,7 @@
         align-items: center;
         padding: 10px 0 10px 0;
 
-        ::v-deep {
+        :deep() {
           .el-avatar {
             flex-shrink: 0;
             width: 50px;

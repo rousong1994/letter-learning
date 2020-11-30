@@ -75,7 +75,7 @@
 
     /* 手机端开始 */
     &.mobile {
-      ::v-deep {
+      :deep() {
         .el-pager,
         .el-pagination__jump {
           display: none;

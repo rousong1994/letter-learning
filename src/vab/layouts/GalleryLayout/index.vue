@@ -94,7 +94,7 @@
       min-height: 100%;
       margin-left: $base-left-menu-width;
 
-      ::v-deep {
+      :deep() {
         .fixed-header {
           position: fixed;
           top: 0;
@@ -112,7 +112,7 @@
         &.vab-main-horizontal {
           margin-left: $base-left-menu-width-min * 1.3;
 
-          ::v-deep {
+          :deep() {
             .fixed-header {
               left: $base-left-menu-width-min * 1.3;
               width: calc(100% - #{$base-left-menu-width-min} * 1.3);
@@ -120,7 +120,7 @@
           }
         }
 
-        ::v-deep {
+        :deep() {
           .fixed-header {
             left: $base-left-menu-width-min;
             width: calc(100% - #{$base-left-menu-width-min});

@@ -184,7 +184,7 @@
 
     top: calc((100vh - 235px) / 2);
 
-    ::v-deep {
+    :deep() {
       [class*='ri-'] {
         display: block !important;
         margin-right: auto !important;

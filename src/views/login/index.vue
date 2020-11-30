@@ -295,7 +295,7 @@
       user-select: none;
     }
 
-    ::v-deep {
+    :deep() {
       .el-form-item {
         padding-right: 0;
         margin: 20px 0;

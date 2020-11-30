@@ -110,7 +110,7 @@
 </script>
 
 <style lang="scss" scoped>
-  ::v-deep {
+  :deep() {
     .el-badge {
       .el-button {
         display: flex;

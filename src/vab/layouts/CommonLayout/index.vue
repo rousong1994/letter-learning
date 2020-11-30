@@ -82,7 +82,7 @@
   .layout-container-common {
     position: relative;
 
-    ::v-deep {
+    :deep() {
       .el-menu {
         @include container-common;
 
@@ -114,7 +114,7 @@
       padding-top: $base-top-bar-height !important;
     }
 
-    ::v-deep {
+    :deep() {
       .vab-main {
         width: 88%;
         margin: auto;
@@ -133,7 +133,7 @@
   }
 
   .layout-container-common {
-    ::v-deep {
+    :deep() {
       .top-bar-container {
         .vab-main {
           width: 100%;
@@ -174,7 +174,7 @@
       min-height: 100%;
       margin-left: $base-left-menu-width;
 
-      ::v-deep {
+      :deep() {
         .fixed-header {
           @include fix-header;
 
@@ -190,7 +190,7 @@
       &.is-collapse-main {
         margin-left: $base-left-menu-width-min;
 
-        ::v-deep {
+        :deep() {
           .fixed-header {
             left: $base-left-menu-width-min;
             width: calc(100% - 65px);
