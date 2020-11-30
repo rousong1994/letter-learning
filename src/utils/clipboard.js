@@ -2,7 +2,7 @@ import Clipboard from 'clipboard'
 import { ElMessage } from 'element-plus'
 
 function clipboardSuccess(text) {
-  Message.success(`复制${text}成功`)
+  ElMessage.success(`复制${text}成功`)
 }
 
 function clipboardError(text) {

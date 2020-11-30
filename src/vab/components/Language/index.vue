@@ -1,10 +1,12 @@
 <template>
   <el-dropdown v-if="theme.showLanguage" @command="handleCommand">
     <vab-remix-icon icon="translate" />
-    <el-dropdown-menu slot="dropdown">
-      <el-dropdown-item command="zh">中文简体</el-dropdown-item>
-      <el-dropdown-item command="en">English</el-dropdown-item>
-    </el-dropdown-menu>
+    <template #dropdown>
+      <el-dropdown-menu>
+        <el-dropdown-item command="zh">中文简体</el-dropdown-item>
+        <el-dropdown-item command="en">English</el-dropdown-item>
+      </el-dropdown-menu>
+    </template>
   </el-dropdown>
 </template>
 

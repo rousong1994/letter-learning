@@ -31,7 +31,7 @@
     methods: {
       click() {
         if (!screenfull.isEnabled) {
-          ElMessage.error('开启全屏失败')
+          this.$message.error('开启全屏失败')
           return false
         }
         screenfull.toggle()

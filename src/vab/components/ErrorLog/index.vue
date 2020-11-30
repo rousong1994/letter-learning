@@ -1,9 +1,6 @@
 <template>
   <div v-if="errorLogs.length > 0">
-    <el-badge
-      :value="errorLogs.length"
-      @click.native="dialogTableVisible = true"
-    >
+    <el-badge :value="errorLogs.length" @click="dialogTableVisible = true">
       <vab-remix-icon icon="bug-line" />
     </el-badge>
 
@@ -30,7 +27,9 @@
           <template #default="{ row }">
             <el-popover placement="top-start" trigger="hover">
               {{ row.err.stack }}
-              <el-button slot="reference">查看</el-button>
+              <template #reference>
+                <el-button>查看</el-button>
+              </template>
             </el-popover>
           </template>
         </el-table-column>
@@ -49,10 +48,12 @@
           </template>
         </el-table-column>
       </el-table>
-      <span slot="footer" class="dialog-footer">
-        <el-button @click="dialogTableVisible = false">取 消</el-button>
-        <el-button type="danger" @click="clearAll">暂不显示</el-button>
-      </span>
+      <template #footer>
+        <span class="dialog-footer">
+          <el-button @click="dialogTableVisible = false">取 消</el-button>
+          <el-button type="danger" @click="clearAll">暂不显示</el-button>
+        </span>
+      </template>
     </el-dialog>
   </div>
 </template>

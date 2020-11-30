@@ -2,7 +2,7 @@
   <span v-if="theme.showSearch">
     <vab-remix-icon icon="search-line" @click="openDialog" />
     <el-dialog v-model:visible="dialogVisible" append-to-body width="40%">
-      <el-form :model="queryForm" @submit.native.prevent>
+      <el-form :model="queryForm" @submit.prevent>
         <el-form-item label-width="0">
           <vab-remix-icon icon="search-line" />
           <el-autocomplete

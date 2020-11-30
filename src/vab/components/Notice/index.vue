@@ -1,7 +1,9 @@
 <template>
   <el-badge v-if="theme.showNotice" :value="badge">
     <el-popover placement="bottom" trigger="hover" width="300">
-      <vab-remix-icon slot="reference" icon="notification-line" />
+      <template #reference>
+        <vab-remix-icon icon="notification-line" />
+      </template>
       <el-tabs v-model="activeName" @tab-click="handleClick">
         <el-tab-pane :label="translateTitle('通知')" name="notice">
           <div class="notice-list">
@@ -70,7 +72,7 @@
       handleClearNotice() {
         this.badge = null
         this.list = []
-        ElMessage.error('清空消息成功')
+        this.$message.error('清空消息成功')
       },
       async fetchData() {
         const { data } = await getList()

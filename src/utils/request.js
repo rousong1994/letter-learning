@@ -13,7 +13,7 @@ import store from '@/store'
 import qs from 'qs'
 import router from '@/router'
 import { isArray } from '@/utils/validate'
-import { Message, Loading } from 'element-plus'
+import { ElMessage, Loading } from 'element-plus'
 
 let loadingInstance
 

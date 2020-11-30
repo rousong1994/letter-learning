@@ -17,19 +17,21 @@
         :closable="!isAffix(item)"
         :name="item.path"
       >
-        <span v-if="theme.showTabsBarRemixIcon" slot="label">
-          <vab-remix-icon
-            v-if="item.meta && item.meta.remixIcon"
-            :icon="item.meta.remixIcon"
-            :is-custom-svg="item.meta.isCustomSvgIcon"
-          />
-          <!--  如果没有图标那么取第二级的图标 -->
-          <vab-remix-icon v-else :icon="item.parentRemixIcon" />
-          {{ translateTitle(item.meta.title) }}
-        </span>
-        <span v-else slot="label">
-          {{ translateTitle(item.meta.title) }}
-        </span>
+        <template #label>
+          <span v-if="theme.showTabsBarRemixIcon">
+            <vab-remix-icon
+              v-if="item.meta && item.meta.remixIcon"
+              :icon="item.meta.remixIcon"
+              :is-custom-svg="item.meta.isCustomSvgIcon"
+            />
+            <!--  如果没有图标那么取第二级的图标 -->
+            <vab-remix-icon v-else :icon="item.parentRemixIcon" />
+            {{ translateTitle(item.meta.title) }}
+          </span>
+          <span v-else>
+            {{ translateTitle(item.meta.title) }}
+          </span>
+        </template>
       </el-tab-pane>
     </el-tabs>
 
@@ -42,24 +44,26 @@
           icon="arrow-down-s-line"
         />
       </span>
-      <el-dropdown-menu slot="dropdown" class="tabs-more">
-        <el-dropdown-item command="closeOthersTabs">
-          <vab-remix-icon icon="close-line" />
-          {{ translateTitle('关闭其他') }}
-        </el-dropdown-item>
-        <el-dropdown-item command="closeLeftTabs">
-          <vab-remix-icon icon="arrow-left-line" />
-          {{ translateTitle('关闭左侧') }}
-        </el-dropdown-item>
-        <el-dropdown-item command="closeRightTabs">
-          <vab-remix-icon icon="arrow-right-line" />
-          {{ translateTitle('关闭右侧') }}
-        </el-dropdown-item>
-        <el-dropdown-item command="closeAllTabs">
-          <vab-remix-icon icon="close-line" />
-          {{ translateTitle('关闭全部') }}
-        </el-dropdown-item>
-      </el-dropdown-menu>
+      <template #dropdown>
+        <el-dropdown-menu class="tabs-more">
+          <el-dropdown-item command="closeOthersTabs">
+            <vab-remix-icon icon="close-line" />
+            {{ translateTitle('关闭其他') }}
+          </el-dropdown-item>
+          <el-dropdown-item command="closeLeftTabs">
+            <vab-remix-icon icon="arrow-left-line" />
+            {{ translateTitle('关闭左侧') }}
+          </el-dropdown-item>
+          <el-dropdown-item command="closeRightTabs">
+            <vab-remix-icon icon="arrow-right-line" />
+            {{ translateTitle('关闭右侧') }}
+          </el-dropdown-item>
+          <el-dropdown-item command="closeAllTabs">
+            <vab-remix-icon icon="close-line" />
+            {{ translateTitle('关闭全部') }}
+          </el-dropdown-item>
+        </el-dropdown-menu>
+      </template>
     </el-dropdown>
   </div>
 </template>

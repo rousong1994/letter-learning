@@ -11,16 +11,18 @@
         />
       </div>
     </span>
-    <el-dropdown-menu slot="dropdown">
-      <el-dropdown-item command="personalCenter">
-        <vab-remix-icon icon="user-line" />
-        {{ translateTitle('个人中心') }}
-      </el-dropdown-item>
-      <el-dropdown-item command="logout">
-        <vab-remix-icon icon="logout-circle-r-line" />
-        {{ translateTitle('退出登录') }}
-      </el-dropdown-item>
-    </el-dropdown-menu>
+    <template #dropdown>
+      <el-dropdown-menu>
+        <el-dropdown-item command="personalCenter">
+          <vab-remix-icon icon="user-line" />
+          {{ translateTitle('个人中心') }}
+        </el-dropdown-item>
+        <el-dropdown-item command="logout">
+          <vab-remix-icon icon="logout-circle-r-line" />
+          {{ translateTitle('退出登录') }}
+        </el-dropdown-item>
+      </el-dropdown-menu>
+    </template>
   </el-dropdown>
 </template>
 

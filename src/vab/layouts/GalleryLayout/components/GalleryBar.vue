@@ -18,24 +18,25 @@
         :key="item.path"
         :name="item.path"
       >
-        <div
-          slot="label"
-          :class="'gallery-grid-' + theme.galleryStyle"
-          :title="translateTitle(item.meta.title)"
-          class="gallery-grid"
-        >
-          <div>
-            <vab-remix-icon
-              v-if="item.meta.remixIcon"
-              :icon="item.meta.remixIcon"
-              :is-custom-svg="item.meta.isCustomSvgIcon"
-              class="vab-remix-icon"
-            />
-            <span>
-              {{ translateTitle(item.meta.title) }}
-            </span>
+        <template #label>
+          <div
+            :class="'gallery-grid-' + theme.galleryStyle"
+            :title="translateTitle(item.meta.title)"
+            class="gallery-grid"
+          >
+            <div>
+              <vab-remix-icon
+                v-if="item.meta.remixIcon"
+                :icon="item.meta.remixIcon"
+                :is-custom-svg="item.meta.isCustomSvgIcon"
+                class="vab-remix-icon"
+              />
+              <span>
+                {{ translateTitle(item.meta.title) }}
+              </span>
+            </div>
           </div>
-        </div>
+        </template>
       </el-tab-pane>
     </el-tabs>
 

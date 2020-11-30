@@ -15,14 +15,16 @@
               :key="item.path"
               :name="item.path"
             >
-              <div slot="label">
-                <vab-remix-icon
-                  v-if="item.meta.remixIcon"
-                  :icon="item.meta.remixIcon"
-                  style="min-width: 16px"
-                />
-                {{ translateTitle(item.meta.title) }}
-              </div>
+              <template #label>
+                <div>
+                  <vab-remix-icon
+                    v-if="item.meta.remixIcon"
+                    :icon="item.meta.remixIcon"
+                    style="min-width: 16px"
+                  />
+                  {{ translateTitle(item.meta.title) }}
+                </div>
+              </template>
             </el-tab-pane>
           </el-tabs>
           <breadcrumb v-else class="hidden-xs-only" />
