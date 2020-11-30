@@ -95,7 +95,7 @@
           const firstMenu = route.matched[0].path || '/'
           if (this.firstMenu !== firstMenu) {
             this.firstMenu = firstMenu
-            this.handleTabClick({ name: firstMenu }, true)
+            this.handleTabClick({ paneName: firstMenu }, true)
           }
         },
         immediate: true,
@@ -107,15 +107,16 @@
         setPartialRoutes: 'routes/setPartialRoutes',
       }),
       handleTabClick(tab, handler) {
-        const childrenArr = this.routes.find((item) => item.path === tab.name)
-          .children
+        const childrenArr = this.routes.find(
+          (item) => item.path === tab.paneName
+        ).children
         this.setPartialRoutes(childrenArr)
         if (handler !== true && openFirstMenu) {
           this.$router.push(childrenArr[0].path)
           this.$store.dispatch('settings/openSideBar')
         }
         this.groupTitle = this.routes.find(
-          (item) => item.path === tab.name
+          (item) => item.path === tab.paneName
         ).meta.title
       },
     },

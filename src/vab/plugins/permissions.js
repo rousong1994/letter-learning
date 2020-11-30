@@ -47,13 +47,7 @@ router.beforeEach(async (to, from, next) => {
           // settings.js loginInterception为false（关闭登录拦截时）时，创建虚拟角色
           else await store.dispatch('user/setVirtualRoles')
           // 根据路由模式获取路由并根据权限过滤
-          const accessRoutes = await store.dispatch(
-            'routes/setRoutes',
-            authentication
-          )
-          accessRoutes.forEach((item) => {
-            router.addRoute(item)
-          })
+          await store.dispatch('routes/setRoutes', authentication)
           next({ ...to, replace: true })
         } catch {
           await store.dispatch('user/resetAll')

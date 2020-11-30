@@ -2,7 +2,7 @@
  * @description 路由拦截状态管理，目前两种模式：all模式与intelligence模式，其中partialRoutes是菜单暂未使用
  */
 
-import { asyncRoutes, constantRoutes } from '@/router'
+import { asyncRoutes, constantRoutes, resetRouter } from '@/router'
 import { getRouterList } from '@/api/router'
 import { convertRouter, filterRoutes } from '@/utils/routes'
 import { authentication, rolesControl } from '@/config'
@@ -49,8 +49,8 @@ const actions = {
     const finallyRoutes = filterRoutes([...constantRoutes, ...routes], control)
     // 设置菜单所需路由
     commit('setRoutes', finallyRoutes)
-
-    return filterRoutes([...routes], control)
+    // 根据可访问路由重置Vue Router
+    await resetRouter(finallyRoutes)
   },
   /**
    * @description 画廊布局、综合布局设置路由

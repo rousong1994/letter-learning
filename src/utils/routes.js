@@ -79,3 +79,17 @@ export function toLoginRoute(currentPath) {
     }
   else return { path: '/login', replace: true }
 }
+
+/**
+ * 获取路由中所有的Name
+ * @param routes 路由数组
+ * @returns {*} Name数组
+ */
+export function getNames(routes) {
+  return routes.flatMap((route) => {
+    let names = []
+    if (route.name) names.push(route.name)
+    if (route.children) names.push(...getNames(route.children))
+    return names
+  })
+}

@@ -27,6 +27,7 @@
  */
 import { createRouter, createWebHashHistory } from 'vue-router'
 import Layout from '@/vab/layouts'
+import { getNames } from '@/utils/routes'
 
 export const constantRoutes = [
   {
@@ -114,5 +115,21 @@ const router = createRouter({
   history: createWebHashHistory(),
   routes: constantRoutes,
 })
+
+function addRouter(routes) {
+  routes.forEach((route) => {
+    if (!router.hasRoute(route.name)) router.addRoute(route)
+    if (route.children) addRouter(route.children)
+  })
+}
+
+export function resetRouter(routes) {
+  const names = getNames(routes)
+  router.getRoutes().forEach((route) => {
+    if (route.name && !names.includes(route.name))
+      router.removeRoute(route.name)
+  })
+  addRouter(routes)
+}
 
 export default router
