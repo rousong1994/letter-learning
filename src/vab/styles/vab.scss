@@ -18,6 +18,11 @@
   }
 }
 
+[class*='layout-container'] {
+  transition: $base-transition;
+}
+
+
 [class*='-bar-container'],
 .layout-header {
   transition: $base-transition;
@@ -42,12 +47,10 @@ html {
     background: $base-color-background;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    transition: $base-transition;
 
     #vue-admin-beautiful-pro {
       height: 100vh;
       overflow: auto;
-      transition: $base-transition;
       @include base-scrollbar;
 
       .vab-main {
@@ -56,20 +59,19 @@ html {
         .app-main-container {
           padding: $base-padding;
           background: $base-color-background;
-          transition: $base-transition;
           @include base-scrollbar;
+          transition: $base-transition;
 
-          > div {
+
+          [class*='-container'] {
+            padding: $base-padding;
+            background: $base-color-white;
             transition: $base-transition;
-
-            > [class*='-container'] {
-              padding: $base-padding;
-              background: $base-color-white;
-            }
           }
         }
       }
     }
+
 
     * {
       box-sizing: border-box;
