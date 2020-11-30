@@ -1,5 +1,5 @@
 <template>
-  <div class="index-container"></div>
+  <div class="index-container">Index</div>
 </template>
 
 <script>
