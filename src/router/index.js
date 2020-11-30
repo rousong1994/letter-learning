@@ -104,7 +104,7 @@ export const asyncRoutes = [
     ],
   },
   {
-    path: '/:pathMatch(.*)*',
+    path: '/*',
     redirect: '/404',
     hidden: true,
   },

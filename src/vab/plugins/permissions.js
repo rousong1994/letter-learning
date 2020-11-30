@@ -51,13 +51,9 @@ router.beforeEach(async (to, from, next) => {
             'routes/setRoutes',
             authentication
           )
-          console.log(router.getRoutes())
-          console.log(accessRoutes)
           accessRoutes.forEach((item) => {
-            console.log(item)
             router.addRoute(item)
           })
-          console.log(router.getRoutes())
           next({ ...to, replace: true })
         } catch {
           await store.dispatch('user/resetAll')
