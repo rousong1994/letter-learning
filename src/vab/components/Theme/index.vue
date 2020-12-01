@@ -189,14 +189,12 @@
 
     top: calc((100vh - 235px) / 2);
 
-    :deep() {
-      [class*='ri-'] {
-        display: block !important;
-        margin-right: auto !important;
-        margin-left: auto !important;
-        color: $base-color-white !important;
-        fill: $base-color-white !important;
-      }
+    ::v-deep([class*='ri-']) {
+      display: block !important;
+      margin-right: auto !important;
+      margin-left: auto !important;
+      color: $base-color-white !important;
+      fill: $base-color-white !important;
     }
   }
 </style>

@@ -80,7 +80,7 @@ const mutations = {
   },
   changeLanguage(state, language) {
     state.language = language
-    localStorage.setItem('language', `{"language":"${language}"}`)
+    localStorage.setItem('language', `{"language":"${state.language}"}`)
   },
   saveTheme(state) {
     localStorage.setItem('theme', JSON.stringify(state.theme))

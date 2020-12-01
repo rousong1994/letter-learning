@@ -257,8 +257,6 @@
     }
 
     .vab-drawer {
-      position: fixed;
-      z-index: 99999;
       .el-drawer__header {
         margin-bottom: $base-padding;
       }
@@ -296,7 +294,8 @@
       }
     }
   }
+
   .el-select--popper {
-    z-index: 9999 !important;
+    z-index: 3000 !important;
   }
 </style>
