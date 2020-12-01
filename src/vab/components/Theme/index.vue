@@ -56,6 +56,8 @@
         this.$refs['theme-drawer'].drawerVisible = true
       },
       async randomTheme() {
+        const loading = this.$baseColorfullLoading(0)
+        // 随机换肤重置移除主题，防止代码更新影响样式
         await this.resetTheme()
         const themeNameArray = ['default', 'ocean', 'green', 'white']
         this.theme.themeName = shuffle(themeNameArray)[0]
@@ -77,6 +79,9 @@
         } else this.theme.layout = 'vertical'
         await this.setTheme()
         await this.saveTheme()
+        setTimeout(() => {
+          loading.close()
+        }, 1000)
       },
       setTheme() {
         document.getElementsByTagName(

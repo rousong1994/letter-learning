@@ -1,8 +1,10 @@
 import App from './App.vue'
-import store from './store'
-import router from './router'
 import { createApp } from 'vue'
 import { setupVab } from '@/vab'
+import { setupStore } from '@/store'
+import { setupRouter } from '@/router'
+
+const app = createApp(App)
 
 /**
  * @description 正式环境默认使用mock，正式项目记得注释后再打包
@@ -11,10 +13,14 @@ if (process.env.NODE_ENV === 'production') {
   const { mockXHR } = require('@/utils/static')
   mockXHR()
 }
-
-const app = createApp(App)
+/**
+ * @description 生产环境启用组件初始化，编译，渲染和补丁性能跟踪。仅在开发模式和支持 Performance.mark API的浏览器中工作。
+ */
+if (process.env.NODE_ENV === 'development') {
+  app.config.performance = true
+}
 
 setupVab(app)
-app.use(store)
-app.use(router)
+setupStore(app)
+setupRouter(app)
 app.mount('#vue-admin-beautiful-pro')

@@ -25,9 +25,15 @@
     dynamicNewTab: true,              动态路径新页面是否新建标签
    }
  */
-import { createRouter, createWebHashHistory } from 'vue-router'
+import {
+  createRouter,
+  createWebHistory,
+  createWebHashHistory,
+} from 'vue-router'
 import Layout from '@/vab/layouts'
 import { getNames } from '@/utils/routes'
+import { setupGuard } from '@/router/guard'
+import { routerMode } from '@/config'
 
 export const constantRoutes = [
   {
@@ -112,7 +118,7 @@ export const asyncRoutes = [
 ]
 
 const router = createRouter({
-  history: createWebHashHistory(),
+  history: routerMode ? createWebHistory() : createWebHashHistory(),
   routes: constantRoutes,
 })
 
@@ -130,6 +136,11 @@ export function resetRouter(routes = constantRoutes) {
       router.removeRoute(route.name)
   })
   addRouter(routes)
+}
+
+export function setupRouter(app) {
+  app.use(router)
+  setupGuard(router)
 }
 
 export default router

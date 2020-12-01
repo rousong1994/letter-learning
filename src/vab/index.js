@@ -29,7 +29,6 @@ export function setupVab(app) {
   // 加载插件
   const requirePlugin = require.context('@/vab/plugins', true, /\.js$/)
   requirePlugin.keys().forEach((fileName) => {
-    if (requirePlugin(fileName).setup) requirePlugin(fileName).setup(app)
-    requirePlugin(fileName)
+    requirePlugin(fileName).setup(app)
   })
 }
