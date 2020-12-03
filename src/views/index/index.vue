@@ -5,5 +5,11 @@
 <script>
   export default {
     name: 'Index',
+    data() {
+      return {}
+    },
+    created() {},
   }
 </script>
+
+<style lang="scss" scoped></style>
