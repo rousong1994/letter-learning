@@ -22,7 +22,6 @@
   transition: $base-transition;
 }
 
-
 [class*='-bar-container'],
 .layout-header {
   transition: $base-transition;
@@ -62,8 +61,7 @@ html {
           @include base-scrollbar;
           transition: $base-transition;
 
-
-          [class*='-container'] {
+          > div > [class*='-container'] {
             padding: $base-padding;
             background: $base-color-white;
             transition: $base-transition;
@@ -71,7 +69,6 @@ html {
         }
       }
     }
-
 
     * {
       box-sizing: border-box;
