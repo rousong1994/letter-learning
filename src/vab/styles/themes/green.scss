@@ -48,8 +48,7 @@
         @include container;
       }
 
-      .el-tabs__item.is-active,
-      .el-tabs__item:hover {
+      .el-tabs__item.is-active {
         background: $base-menu-background-active !important;
       }
     }
@@ -65,6 +64,17 @@
 
         color: $base-menu-background-active !important;
         background-color: rgba($base-color-blue, 0.1) !important;
+      }
+    }
+  }
+
+  .gallery-bar-container-card.el-scrollbar {
+    .el-tabs {
+      .el-tabs__item.is-active {
+        background: transparent !important;
+        .gallery-grid {
+          background: $base-color-blue !important;
+        }
       }
     }
   }

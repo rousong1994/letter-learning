@@ -12,6 +12,7 @@
       :class="{
         'vab-main-vertical': 'vertical' === theme.galleryStyle,
         'vab-main-horizontal': 'horizontal' === theme.galleryStyle,
+        'vab-main-card': 'card' === theme.galleryStyle,
         'is-collapse-main': collapse,
       }"
       class="vab-main"

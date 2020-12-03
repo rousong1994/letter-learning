@@ -4,6 +4,7 @@
       'is-collapse': collapse,
       'gallery-bar-container-vertical': 'vertical' === theme.galleryStyle,
       'gallery-bar-container-horizontal': 'horizontal' === theme.galleryStyle,
+      'gallery-bar-container-card': 'card' === theme.galleryStyle,
     }"
     class="gallery-bar-container"
   >
@@ -152,11 +153,12 @@
     background: $base-gallery-second-menu-background;
     box-shadow: $base-box-shadow;
 
-    &-vertical {
+    &-vertical,
+    &-card {
       :deep() {
         .el-tabs + .el-menu {
           left: $base-left-menu-width-min;
-          width: calc(#{$base-left-menu-width} - #{$base-left-menu-width-min});
+          width: $base-left-menu-width - $base-left-menu-width-min;
           border: 0;
         }
       }
@@ -176,10 +178,37 @@
 
         .el-tabs + .el-menu {
           left: $base-left-menu-width-min * 1.3;
-          width: calc(
-            #{$base-left-menu-width} - #{$base-left-menu-width-min} * 1.3
-          );
+          width: $base-left-menu-width - $base-left-menu-width-min * 1.3;
           border: 0;
+        }
+      }
+    }
+    &-card {
+      ::v-deep {
+        .el-tabs {
+          .el-tabs__item {
+            padding: 5px !important;
+            .gallery-grid {
+              width: $base-left-menu-width-min - 10 !important;
+              height: $base-left-menu-width-min - 10 !important;
+              border-radius: 5px;
+            }
+            &.is-active {
+              background: transparent !important;
+              .gallery-grid {
+                background: $base-color-blue;
+              }
+            }
+          }
+        }
+        .el-tabs + .el-menu {
+          left: $base-left-menu-width-min + 10;
+          width: $base-left-menu-width - $base-left-menu-width-min - 20;
+        }
+        .el-submenu .el-submenu__title,
+        .el-menu-item {
+          min-width: 180px;
+          border-radius: 5px;
         }
       }
     }
@@ -193,7 +222,8 @@
       word-break: break-all;
       white-space: nowrap;
 
-      &-vertical {
+      &-vertical,
+      &-card {
         justify-content: center;
         height: $base-left-menu-width-min;
 

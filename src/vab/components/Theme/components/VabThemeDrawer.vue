@@ -165,6 +165,11 @@
                 :label="translateTitle('横向')"
                 value="horizontal"
               />
+              <el-option
+                key="card"
+                :label="translateTitle('卡片')"
+                value="card"
+              />
             </el-select>
           </el-form-item>
           <el-divider content-position="left" style="margint-top: 20px">

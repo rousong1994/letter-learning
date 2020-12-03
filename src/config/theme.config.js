@@ -6,7 +6,7 @@ module.exports = {
   layout: 'gallery',
   // 主题名称：默认default、海洋之心ocean、绿荫草场green、碰触纯白white
   themeName: 'default',
-  // 画廊风格（仅针对画廊布局gallery时生效）：横向风格horizontal、纵向风格vertical
+  // 画廊风格（仅针对画廊布局gallery时生效）：横向风格horizontal、纵向风格vertical、卡片风格card
   galleryStyle: 'vertical',
   // 是否固定头部固定
   fixedHeader: true,

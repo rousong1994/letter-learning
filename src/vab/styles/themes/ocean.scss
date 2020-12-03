@@ -42,15 +42,10 @@ body.vab-theme-ocean {
     }
   }
 
-  .gallery-bar-container.el-scrollbar {
+  .gallery-bar-container {
     .el-tabs {
       .el-tabs__nav {
         @include container;
-      }
-
-      .el-tabs__item.is-active,
-      .el-tabs__item:hover {
-        background: $base-menu-background-active !important;
       }
     }
 
@@ -65,6 +60,15 @@ body.vab-theme-ocean {
 
         color: $base-menu-background !important;
         background-color: rgba($base-color-blue, 0.1) !important;
+      }
+    }
+    &-card {
+      .el-tabs {
+        .el-tabs__item {
+          &.is-active {
+            background: transparent !important;
+          }
+        }
       }
     }
   }
