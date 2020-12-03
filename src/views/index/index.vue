@@ -1,10 +1,9 @@
 <template>
-  <div class="index-container">Index</div>
+  <div class="index-container"></div>
 </template>
 
 <script>
   export default {
     name: 'Index',
-    components: {},
   }
 </script>
