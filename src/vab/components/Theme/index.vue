@@ -61,7 +61,7 @@
         await this.resetTheme()
         const themeNameArray = ['default', 'ocean', 'green', 'white']
         this.theme.themeName = shuffle(themeNameArray)[0]
-        const galleryStyleArray = ['vertical', 'horizontal']
+        const galleryStyleArray = ['vertical', 'horizontal', 'card']
         this.theme.galleryStyle = shuffle(galleryStyleArray)[0]
         const tabsBarStyleArray = ['card', 'smart', 'smooth']
         this.theme.tabsBarStyle = shuffle(tabsBarStyleArray)[0]
@@ -189,7 +189,7 @@
 
     top: calc((100vh - 235px) / 2);
 
-    ::v-deep([class*='ri-']) {
+    :deep([class*='ri-']) {
       display: block !important;
       margin-right: auto !important;
       margin-left: auto !important;

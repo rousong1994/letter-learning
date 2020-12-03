@@ -184,7 +184,7 @@
       }
     }
     &-card {
-      ::v-deep {
+      :deep() {
         .el-tabs {
           .el-tabs__item {
             padding: 5px !important;
