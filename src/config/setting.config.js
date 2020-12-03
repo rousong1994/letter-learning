@@ -16,8 +16,8 @@ module.exports = {
   copyright: 'chuzhixin 1204505056@qq.com',
   // 缓存路由的最大数量
   keepAliveMaxNum: 20,
-  // 路由模式，可选值为 history 或 hash
-  routerMode: 'hash',
+  // 路由模式，是否为hash模式
+  isHashRouterMode: true,
   // 不经过token校验的路由
   routesWhiteList: ['/login', '/404', '/403'],
   // 加载时显示文字

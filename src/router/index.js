@@ -33,7 +33,7 @@ import {
 import Layout from '@/vab/layouts'
 import { getNames } from '@/utils/routes'
 import { setupGuard } from '@/router/guard'
-import { routerMode } from '@/config'
+import { isHashRouterMode } from '@/config'
 
 export const constantRoutes = [
   {
@@ -111,14 +111,14 @@ export const asyncRoutes = [
     ],
   },
   {
-    path: '/*',
+    path: '/:pathMatch(.*)*',
     redirect: '/404',
     hidden: true,
   },
 ]
 
 const router = createRouter({
-  history: routerMode ? createWebHistory() : createWebHashHistory(),
+  history: isHashRouterMode ? createWebHashHistory() : createWebHistory(),
   routes: constantRoutes,
 })
 
