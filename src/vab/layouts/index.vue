@@ -75,32 +75,27 @@
 
     /* 手机端开始 */
     &.mobile {
-      :deep() {
-        .el-pager,
-        .el-pagination__jump {
-          display: none;
-        }
-
-        .layout-container-vertical {
-          .el-scrollbar.side-bar-container.is-collapse {
-            width: 0;
-          }
-
-          .vab-main {
-            width: 100%;
-            margin-left: 0;
-          }
+      ::v-deep(.layout-container-vertical) {
+        .el-scrollbar.side-bar-container.is-collapse {
+          width: 0;
         }
 
         .vab-main {
           .fixed-header {
-            left: 0 !important;
-            width: 100% !important;
+            left: 0;
+            width: 100%;
           }
+
+          width: 100%;
+          margin-left: 0;
         }
       }
-    }
 
+      /* 隐藏分页和页码跳转 */
+      ::v-deep(.el-pager, .el-pagination__jump) {
+        display: none;
+      }
+    }
     /* 手机端结束 */
   }
 </style>
