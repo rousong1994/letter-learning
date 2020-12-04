@@ -13,7 +13,7 @@ import store from '@/store'
 import qs from 'qs'
 import router from '@/router'
 import { isArray } from '@/utils/validate'
-import { ElMessage, Loading } from 'element-plus'
+import { ElMessage, ElLoading } from 'element-plus'
 
 let loadingInstance
 
@@ -103,7 +103,7 @@ instance.interceptors.request.use(
     )
       config.data = qs.stringify(config.data)
     if (debounce.some((item) => config.url.includes(item)))
-      loadingInstance = Loading.service({ fullscreen: true })
+      loadingInstance = ElLoading.service({ fullscreen: true })
     return config
   },
   (error) => {
