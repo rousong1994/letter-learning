@@ -15,10 +15,9 @@ const mutations = {
    * @returns
    */
   addVisitedRoute(state, route) {
-    let target = state.visitedRoutes.find((item) => item.path === route.path)
-    if (target) {
-      if (route !== target) Object.assign(target, route)
-    } else state.visitedRoutes.push(Object.assign({}, route))
+    const target = state.visitedRoutes.find((item) => item.path === route.path)
+    if (target && !route.meta.dynamicNewTab) Object.assign(target, route)
+    else if (!target) state.visitedRoutes.push(Object.assign({}, route))
   },
   /**
    * @description 删除当前标签页
