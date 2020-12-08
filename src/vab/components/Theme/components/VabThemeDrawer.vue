@@ -254,7 +254,7 @@
   }
 </style>
 <style lang="scss">
-  .el-drawer__wrapper {
+  .el-drawer__container {
     outline: none !important;
 
     * {
