@@ -56,16 +56,7 @@ html {
         transition: $base-transition;
 
         .app-main-container {
-          padding: $base-padding;
-          background: $base-color-background;
           @include base-scrollbar;
-          transition: $base-transition;
-
-          > div > [class*='-container'] {
-            padding: $base-padding;
-            background: $base-color-white;
-            transition: $base-transition;
-          }
         }
       }
     }

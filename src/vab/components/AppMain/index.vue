@@ -1,14 +1,13 @@
 <template>
   <div v-if="routerView" class="app-main-container">
-    <div style="background: #fff">
+    <div class="app-main-wrapper">
       <router-view v-slot="{ Component, route }">
         <transition mode="out-in" name="fade-transform">
           <keep-alive :include="cachedRoutes" :max="keepAliveMaxNum">
             <component
               v-if="isKeepAlive"
               :is="Component"
-              :key="route.path"
-              class="app-main-height"
+              :key="route.fullPath"
             />
           </keep-alive>
         </transition>
@@ -16,17 +15,16 @@
           <component
             v-if="!isKeepAlive"
             :is="Component"
-            :key="route.path"
-            class="app-main-height"
+            :key="route.fullPath"
           />
         </transition>
       </router-view>
-      <footer class="footer-copyright">
-        Copyright
-        <vab-remix-icon icon="copyright-line" />
-        {{ title }} {{ fullYear }} by {{ copyright }}
-      </footer>
     </div>
+    <footer class="footer-copyright">
+      Copyright
+      <vab-remix-icon icon="copyright-line" />
+      {{ title }} {{ fullYear }} by {{ copyright }}
+    </footer>
   </div>
 </template>
 
@@ -79,10 +77,18 @@
   .app-main-container {
     position: relative;
     width: 100%;
+    padding: $base-padding;
     overflow: hidden;
+    transition: $base-transition;
 
-    .app-main-height {
+    .app-main-wrapper {
       min-height: $base-app-main-height;
+      padding: $base-padding;
+      background: $base-color-white;
+
+      [class*='-container'] {
+        transition: $base-transition;
+      }
     }
 
     .footer-copyright {
