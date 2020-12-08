@@ -33,7 +33,7 @@ import {
 import Layout from '@/vab/layouts'
 import { getNames } from '@/utils/routes'
 import { setupGuard } from '@/router/guard'
-import { isHashRouterMode } from '@/config'
+import { publicPath, isHashRouterMode } from '@/config'
 
 export const constantRoutes = [
   {
@@ -53,6 +53,9 @@ export const constantRoutes = [
     component: () => import('@/views/404'),
     hidden: true,
   },
+]
+
+export const asyncRoutes = [
   {
     path: '/',
     name: 'Root',
@@ -75,9 +78,6 @@ export const constantRoutes = [
       },
     ],
   },
-]
-
-export const asyncRoutes = [
   {
     path: '/error',
     name: 'Error',
@@ -118,7 +118,9 @@ export const asyncRoutes = [
 ]
 
 const router = createRouter({
-  history: isHashRouterMode ? createWebHashHistory() : createWebHistory(),
+  history: isHashRouterMode
+    ? createWebHashHistory(publicPath)
+    : createWebHistory(publicPath),
   routes: constantRoutes,
 })
 
@@ -141,6 +143,7 @@ export function resetRouter(routes = constantRoutes) {
 export function setupRouter(app) {
   app.use(router)
   setupGuard(router)
+  return router
 }
 
 export default router
