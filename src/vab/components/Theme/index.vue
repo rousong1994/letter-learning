@@ -22,7 +22,6 @@
 
     <vab-theme-drawer
       ref="theme-drawer"
-      @random-theme="randomTheme"
       @reset="resetTheme"
       @save="saveTheme"
       @update-theme="setTheme"
