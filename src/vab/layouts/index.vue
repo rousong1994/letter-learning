@@ -81,7 +81,7 @@
 
     /* 手机端开始 */
     &.mobile {
-      ::v-deep(.layout-container-vertical) {
+      :deep(.layout-container-vertical) {
         .el-scrollbar.side-bar-container.is-collapse {
           width: 0;
         }
@@ -98,7 +98,7 @@
       }
 
       /* 隐藏分页和页码跳转 */
-      ::v-deep(.el-pager, .el-pagination__jump) {
+      :deep(.el-pager, .el-pagination__jump) {
         display: none;
       }
     }

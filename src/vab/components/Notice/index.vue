@@ -1,5 +1,5 @@
 <template>
-  <el-badge v-if="theme.showNotice" :value="badge">
+  <el-badge v-if="theme.showNotice" :value="badge" type="danger">
     <el-popover placement="bottom" trigger="hover" :width="300">
       <template #reference>
         <vab-remix-icon icon="notification-line" />
@@ -84,7 +84,7 @@
 </script>
 
 <style lang="scss" scoped>
-  ::v-deep(.el-tabs__active-bar) {
+  :deep(.el-tabs__active-bar) {
     min-width: 35px;
   }
 

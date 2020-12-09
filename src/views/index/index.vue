@@ -1,26 +1,63 @@
 <template>
   <div class="index-container">
-    {{ step }}
-    <el-button @click="onStep">增加</el-button>
+    <el-row :gutter="20">
+      <page-header />
+    </el-row>
   </div>
 </template>
 
 <script>
-  import { ref } from 'vue'
+  import PageHeader from './components/PageHeader'
 
   export default {
     name: 'Index',
-    setup() {
-      let step = ref(0)
-      const onStep = () => {
-        step.value += 1
-      }
-      return {
-        step,
-        onStep,
-      }
+    components: {
+      PageHeader,
     },
   }
 </script>
+<style lang="scss" scoped>
+  .index-container {
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #f5f7f8 !important;
 
-<style lang="scss" scoped></style>
+    :deep() {
+      .el-card {
+        .el-card__header {
+          position: relative;
+
+          .card-header-tag {
+            position: absolute;
+            top: 15px;
+            right: $base-padding;
+          }
+
+          > div > span {
+            display: flex;
+            align-items: center;
+
+            i {
+              margin-right: 3px;
+            }
+          }
+        }
+
+        .el-card__body {
+          .echarts {
+            width: 100%;
+            height: 127px;
+          }
+        }
+      }
+
+      .bottom {
+        padding-top: 20px;
+        margin-top: 5px;
+        color: #595959;
+        text-align: left;
+        border-top: 1px solid $base-border-color;
+      }
+    }
+  }
+</style>
