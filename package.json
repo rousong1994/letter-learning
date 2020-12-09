@@ -27,7 +27,7 @@
     "core-js": "^3.8.1",
     "dayjs": "^1.9.7",
     "echarts": "^5.0.0",
-    "element-plus": "^1.0.1-beta.5",
+    "element-plus": "^1.0.1-beta.6",
     "js-cookie": "^3.0.0-rc.1",
     "jsencrypt": "^3.0.0-rc.1",
     "lodash": "^4.17.20",
