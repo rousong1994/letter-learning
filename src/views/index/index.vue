@@ -2,17 +2,22 @@
   <div class="index-container">
     <el-row :gutter="20">
       <page-header />
+      <el-col :lg="12" :md="24" :sm="24" :xl="12" :xs="24">
+        <version-information />
+      </el-col>
     </el-row>
   </div>
 </template>
 
 <script>
   import PageHeader from './components/PageHeader'
+  import VersionInformation from './components/VersionInformation'
 
   export default {
     name: 'Index',
     components: {
       PageHeader,
+      VersionInformation,
     },
   }
 </script>
