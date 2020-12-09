@@ -91,10 +91,11 @@
     transition: $base-transition;
 
     .app-main-wrapper {
-      min-height: $base-app-main-height;
       background: $base-color-white;
 
       [class*='-container'] {
+        min-height: $base-app-main-height;
+        padding: $base-padding;
         transition: $base-transition;
       }
     }
