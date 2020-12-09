@@ -1,11 +1,14 @@
 <template>
-  <div v-if="routerView" class="app-main-container">
+  <div v-if="state.isRouterView" class="app-main-container">
     <div class="app-main-wrapper">
       <router-view v-slot="{ Component, route }">
         <transition mode="out-in" name="fade-transform">
-          <keep-alive :include="cachedRoutes" :max="keepAliveMaxNum">
+          <keep-alive
+            :include="state.cachedRoutes"
+            :max="state.keepAliveMaxNum"
+          >
             <component
-              v-if="isKeepAlive"
+              v-if="state.isKeepAlive"
               :is="Component"
               :key="route.fullPath"
             />
@@ -13,7 +16,7 @@
         </transition>
         <transition mode="out-in" name="fade-transform">
           <component
-            v-if="!isKeepAlive"
+            v-if="!state.isKeepAlive"
             :is="Component"
             :key="route.fullPath"
           />
@@ -23,52 +26,58 @@
     <footer class="footer-copyright">
       Copyright
       <vab-remix-icon icon="copyright-line" />
-      {{ title }} {{ fullYear }} by {{ copyright }}
+      {{ state.title }} {{ state.fullYear }} by {{ state.copyright }}
     </footer>
   </div>
 </template>
 
 <script>
-  import { mapGetters } from 'vuex'
+  import { useStore } from 'vuex'
+  import { computed, nextTick, getCurrentInstance, reactive } from 'vue'
   import { copyright, keepAliveMaxNum, title } from '@/config'
+  import { useRoute } from 'vue-router'
 
   export default {
     name: 'AppMain',
-    data() {
-      return {
-        show: false,
-        fullYear: new Date().getFullYear(),
-        copyright,
+    setup() {
+      const store = useStore()
+      const route = useRoute()
+      const { ctx } = getCurrentInstance()
+
+      const state = reactive({
         title,
+        copyright,
+        fullYear: new Date().getFullYear(),
         routerView: true,
+        isRouterView: computed(() => {
+          return state.routerView
+        }),
+        isKeepAlive: computed(() => {
+          return !route.meta.noKeepAlive
+        }),
+        cachedRoutes: computed(() => {
+          return [
+            ...new Set(
+              store.getters['tabsBar/visitedRoutes']
+                .filter((item) => !item.meta.noKeepAlive)
+                .flatMap((item) => item.matched)
+            ),
+          ]
+        }),
         keepAliveMaxNum,
+      })
+
+      ctx.$sub('reload-router-view', () => {
+        state.routerView = false
+        nextTick(() => {
+          state.routerView = true
+        })
+      })
+
+      return {
+        theme: computed(() => store.getters['settings/theme']),
+        state,
       }
-    },
-    computed: {
-      ...mapGetters({
-        visitedRoutes: 'tabsBar/visitedRoutes',
-      }),
-      isKeepAlive() {
-        return !this.$route.meta.noKeepAlive
-      },
-      cachedRoutes() {
-        return [
-          ...new Set(
-            this.visitedRoutes
-              .filter((item) => !item.meta.noKeepAlive)
-              .flatMap((item) => item.matched)
-          ),
-        ]
-      },
-    },
-    created() {
-      // 重载所有路由
-      // this.$baseEventBus.$on('reload-router-view', () => {
-      //   this.routerView = false
-      //   this.$nextTick(() => {
-      //     this.routerView = true
-      //   })
-      // })
     },
   }
 </script>
@@ -83,7 +92,6 @@
 
     .app-main-wrapper {
       min-height: $base-app-main-height;
-      padding: $base-padding;
       background: $base-color-white;
 
       [class*='-container'] {

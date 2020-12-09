@@ -214,34 +214,89 @@
 </template>
 
 <script>
+  import { ref, computed, getCurrentInstance } from 'vue'
+  import { useStore } from 'vuex'
   import { translateTitle } from '@/utils/i18n'
-  import { mapGetters } from 'vuex'
+  import { shuffle } from '@/utils/array'
 
   export default {
     name: 'VabThemeDrawer',
-    data() {
-      return {
-        drawerVisible: false,
+    setup() {
+      const store = useStore()
+      const { ctx } = getCurrentInstance()
+      const theme = computed(() => store.getters['settings/theme'])
+      const device = computed(() => store.getters['settings/device'])
+      const saveTheme = () => store.dispatch('settings/saveTheme')
+      const resetTheme = () => store.dispatch('settings/resetTheme')
+
+      const drawerVisible = ref(false)
+
+      const handleOpenTheme = () => {
+        drawerVisible.value = true
       }
-    },
-    computed: {
-      ...mapGetters({
-        theme: 'settings/theme',
-        device: 'settings/device',
-      }),
-    },
-    emits: ['reset', 'save', 'update-theme'],
-    methods: {
-      translateTitle,
-      async setDefaultTheme() {
-        this.$emit('reset')
-      },
-      async handleSaveTheme() {
-        this.$emit('save')
-      },
-      async setTheme() {
-        this.$emit('update-theme')
-      },
+
+      const setDefaultTheme = async () => {
+        await resetTheme()
+        drawerVisible.value = false
+      }
+
+      const handleSaveTheme = async () => {
+        await saveTheme()
+        drawerVisible.value = false
+      }
+
+      const randomTheme = async () => {
+        const loading = ctx.$baseColorfullLoading(0)
+        // 随机换肤重置移除主题，防止代码更新影响样式
+        await resetTheme()
+        const themeNameArray = ['default', 'ocean', 'green', 'white']
+        theme.value.themeName = shuffle(themeNameArray)[0]
+        const galleryStyleArray = ['vertical', 'horizontal', 'card']
+        theme.value.galleryStyle = shuffle(galleryStyleArray)[0]
+        const tabsBarStyleArray = ['card', 'smart', 'smooth']
+        theme.value.tabsBarStyle = shuffle(tabsBarStyleArray)[0]
+        // const showTabsBarRemixIconArray = [true, false]
+        // theme.value.showTabsBarRemixIcon = shuffle(showTabsBarRemixIconArray)[0]
+        if (device.value === 'desktop') {
+          const layoutArray = [
+            'horizontal',
+            'vertical',
+            'gallery',
+            'comprehensive',
+            'common',
+          ]
+          theme.value.layout = shuffle(layoutArray)[0]
+        } else theme.value.layout = 'vertical'
+        await setTheme()
+        await saveTheme()
+        setTimeout(() => {
+          loading.close()
+        }, 1000)
+      }
+
+      const setTheme = () => {
+        document.getElementsByTagName(
+          'body'
+        )[0].className = `vab-theme-${theme.value.themeName}`
+      }
+      setTheme()
+      ctx.$sub('theme', () => {
+        handleOpenTheme()
+      })
+      ctx.$sub('random-theme', () => {
+        randomTheme()
+      })
+
+      return {
+        translateTitle,
+        theme,
+        device,
+        drawerVisible,
+        handleOpenTheme,
+        setDefaultTheme,
+        handleSaveTheme,
+        randomTheme,
+      }
     },
   }
 </script>

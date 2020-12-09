@@ -27,7 +27,8 @@
 </template>
 
 <script>
-  import { mapGetters } from 'vuex'
+  import { useStore } from 'vuex'
+  import { computed } from 'vue'
 
   export default {
     name: 'Gallery',
@@ -51,10 +52,11 @@
         },
       },
     },
-    computed: {
-      ...mapGetters({
-        theme: 'settings/theme',
-      }),
+    setup() {
+      const store = useStore()
+      return {
+        theme: computed(() => store.getters['settings/theme']),
+      }
     },
   }
 </script>

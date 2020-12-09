@@ -1,6 +1,6 @@
 <template>
   <el-badge v-if="theme.showNotice" :value="badge">
-    <el-popover placement="bottom" trigger="hover" width="300">
+    <el-popover placement="bottom" trigger="hover" :width="300">
       <template #reference>
         <vab-remix-icon icon="notification-line" />
       </template>
@@ -31,10 +31,10 @@
         </el-tab-pane>
       </el-tabs>
       <div class="notice-clear" @click="handleClearNotice">
-        <el-link type="primary">
+        <span>
           <vab-remix-icon icon="close-circle-line" />
           {{ translateTitle('清空消息') }}
-        </el-link>
+        </span>
       </div>
     </el-popover>
   </el-badge>
@@ -72,7 +72,7 @@
       handleClearNotice() {
         this.badge = null
         this.list = []
-        this.$message.error('清空消息成功')
+        this.$message.success('清空消息成功')
       },
       async fetchData() {
         const { data } = await getList()
@@ -84,10 +84,8 @@
 </script>
 
 <style lang="scss" scoped>
-  :deep() {
-    .el-tabs__active-bar {
-      min-width: 28px;
-    }
+  ::v-deep(.el-tabs__active-bar) {
+    min-width: 35px;
   }
 
   .notice-list {

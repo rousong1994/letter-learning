@@ -1,14 +1,25 @@
 <template>
-  <div class="index-container"></div>
+  <div class="index-container">
+    {{ step }}
+    <el-button @click="onStep">增加</el-button>
+  </div>
 </template>
 
 <script>
+  import { ref } from 'vue'
+
   export default {
     name: 'Index',
-    data() {
-      return {}
+    setup() {
+      let step = ref(0)
+      const onStep = () => {
+        step.value += 1
+      }
+      return {
+        step,
+        onStep,
+      }
     },
-    created() {},
   }
 </script>
 

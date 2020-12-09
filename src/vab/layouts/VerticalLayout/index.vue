@@ -24,7 +24,7 @@
 </template>
 
 <script>
-  import { mapActions } from 'vuex'
+  import { useStore } from 'vuex'
 
   export default {
     name: 'Vertical',
@@ -54,10 +54,11 @@
         },
       },
     },
-    methods: {
-      ...mapActions({
-        handleFoldSideBar: 'settings/foldSideBar',
-      }),
+    setup() {
+      const store = useStore()
+      return {
+        handleFoldSideBar: () => store.dispatch('settings/foldSideBar'),
+      }
     },
   }
 </script>

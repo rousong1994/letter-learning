@@ -19,78 +19,32 @@
         <p>{{ translateTitle('清理缓存') }}</p>
       </div>
     </div>
-
-    <vab-theme-drawer
-      ref="theme-drawer"
-      @reset="resetTheme"
-      @save="saveTheme"
-      @update-theme="setTheme"
-    />
   </span>
 </template>
 
 <script>
+  import { computed, getCurrentInstance } from 'vue'
+  import { useStore } from 'vuex'
+  import { useRoute } from 'vue-router'
   import { translateTitle } from '@/utils/i18n'
-  import { mapActions, mapGetters } from 'vuex'
-  import { shuffle } from '@/utils/array'
 
   export default {
     name: 'Theme',
-    computed: {
-      ...mapGetters({
-        theme: 'settings/theme',
-        device: 'settings/device',
-      }),
-    },
-    created() {
-      this.setTheme()
-    },
-    methods: {
-      translateTitle,
-      ...mapActions({
-        saveTheme: 'settings/saveTheme',
-        resetTheme: 'settings/resetTheme',
-      }),
-      handleOpenTheme() {
-        this.$refs['theme-drawer'].drawerVisible = true
-      },
-      async randomTheme() {
-        const loading = this.$baseColorfullLoading(0)
-        // 随机换肤重置移除主题，防止代码更新影响样式
-        await this.resetTheme()
-        const themeNameArray = ['default', 'ocean', 'green', 'white']
-        this.theme.themeName = shuffle(themeNameArray)[0]
-        const galleryStyleArray = ['vertical', 'horizontal', 'card']
-        this.theme.galleryStyle = shuffle(galleryStyleArray)[0]
-        const tabsBarStyleArray = ['card', 'smart', 'smooth']
-        this.theme.tabsBarStyle = shuffle(tabsBarStyleArray)[0]
-        // const showTabsBarRemixIconArray = [true, false]
-        // this.theme.showTabsBarRemixIcon = shuffle(showTabsBarRemixIconArray)[0]
-        if (this.device === 'desktop') {
-          const layoutArray = [
-            'horizontal',
-            'vertical',
-            'gallery',
-            'comprehensive',
-            'common',
-          ]
-          this.theme.layout = shuffle(layoutArray)[0]
-        } else this.theme.layout = 'vertical'
-        await this.setTheme()
-        await this.saveTheme()
-        setTimeout(() => {
-          loading.close()
-        }, 1000)
-      },
-      setTheme() {
-        document.getElementsByTagName(
-          'body'
-        )[0].className = `vab-theme-${this.theme.themeName}`
-      },
-      getCode() {
+    setup() {
+      const store = useStore()
+      const route = useRoute()
+      const { ctx } = getCurrentInstance()
+
+      const handleOpenTheme = () => {
+        ctx.$pub('theme')
+      }
+      const randomTheme = () => {
+        ctx.$pub('random-theme')
+      }
+      const getCode = () => {
         const url =
           'https://github.com/vue-admin-beautiful/vue-admin-beautiful-pro/blob/master/src/views'
-        let path = this.$route.path + '/index.vue'
+        let path = route.path + '/index.vue'
         if (path === '/vab/icon/remixIcon/index.vue') {
           path = '/vab/icon/remixIcon.vue'
         }
@@ -140,11 +94,21 @@
           path = '/vab/excel/exportMergeHeaderExcel.vue'
         }
         window.open(url + path)
-      },
-      removeLocalStorage() {
+      }
+      const removeLocalStorage = () => {
         localStorage.clear()
         location.reload()
-      },
+      }
+
+      return {
+        translateTitle,
+        theme: computed(() => store.getters['settings/theme']),
+        device: computed(() => store.getters['settings/device']),
+        handleOpenTheme,
+        randomTheme,
+        getCode,
+        removeLocalStorage,
+      }
     },
   }
 </script>

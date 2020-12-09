@@ -20,13 +20,16 @@ function getLanguage() {
   return store.getters['settings/language'] || 'zh'
 }
 
-const i18n = createI18n({
-  locale: getLanguage(),
-  messages,
-})
+let i18n
 
 export function setupI18n(app) {
+  i18n = createI18n({
+    locale: getLanguage(),
+    messages,
+  })
   app.use(i18n)
 }
 
-export default i18n
+export function getI18n() {
+  return i18n
+}

@@ -6,19 +6,23 @@
   />
 </template>
 <script>
-  import { mapGetters } from 'vuex'
+  import { computed, getCurrentInstance } from 'vue'
+  import { useStore } from 'vuex'
 
   export default {
     name: 'Refresh',
-    computed: {
-      ...mapGetters({
-        theme: 'settings/theme',
-      }),
-    },
-    methods: {
-      async refreshRoute() {
-        this.$baseEventBus.$emit('reload-router-view')
-      },
+    setup() {
+      const store = useStore()
+      const { ctx } = getCurrentInstance()
+
+      const refreshRoute = () => {
+        ctx.$pub('reload-router-view')
+      }
+
+      return {
+        theme: computed(() => store.getters['settings/theme']),
+        refreshRoute,
+      }
     },
   }
 </script>
