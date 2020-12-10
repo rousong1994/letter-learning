@@ -5,12 +5,11 @@
     :popper-append-to-body="false"
   >
     <template v-slot:title>
-      <vab-remix-icon
-        v-if="itemOrMenu.meta && itemOrMenu.meta.remixIcon"
-        :icon="itemOrMenu.meta.remixIcon"
+      <vab-icon
+        v-if="itemOrMenu.meta && itemOrMenu.meta.icon"
+        :icon="itemOrMenu.meta.icon"
         :is-custom-svg="itemOrMenu.meta.isCustomSvgIcon"
         :title="translateTitle(itemOrMenu.meta.title)"
-        class="vab-remix-icon"
       />
       <span :title="translateTitle(itemOrMenu.meta.title)">
         {{ translateTitle(itemOrMenu.meta.title) }}

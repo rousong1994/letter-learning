@@ -1,6 +1,6 @@
 <template>
   <div v-if="state.isRouterView" class="app-main-container">
-    <div class="app-main-wrapper">
+    <div class="app-main-content">
       <router-view v-slot="{ Component, route }">
         <transition mode="out-in" name="fade-transform">
           <keep-alive
@@ -23,9 +23,9 @@
         </transition>
       </router-view>
     </div>
-    <footer class="footer-copyright">
+    <footer class="app-main-footer">
       Copyright
-      <vab-remix-icon icon="copyright-line" />
+      <vab-icon icon="copyright-line" />
       {{ state.title }} {{ state.fullYear }} by {{ state.copyright }}
     </footer>
   </div>
@@ -84,13 +84,13 @@
 
 <style lang="scss" scoped>
   .app-main-container {
-    position: relative;
     width: 100%;
+    min-height: $base-app-main-height;
     padding: $base-padding;
     overflow: hidden;
     transition: $base-transition;
 
-    .app-main-wrapper {
+    .app-main-content {
       background: $base-color-white;
 
       [class*='-container'] {
@@ -100,7 +100,7 @@
       }
     }
 
-    .footer-copyright {
+    .app-main-footer {
       display: flex;
       align-items: center;
       justify-content: center;

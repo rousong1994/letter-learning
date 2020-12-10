@@ -1,7 +1,7 @@
 <template>
   <div v-if="errorLogs.length > 0">
     <el-badge :value="errorLogs.length" @click="dialogTableVisible = true">
-      <vab-remix-icon icon="bug-line" />
+      <vab-icon icon="bug-line" />
     </el-badge>
 
     <el-dialog

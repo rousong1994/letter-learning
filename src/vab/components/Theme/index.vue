@@ -1,21 +1,21 @@
 <template>
   <span v-if="theme.showTheme">
-    <vab-remix-icon icon="brush-2-line" @click="handleOpenTheme" />
+    <vab-icon icon="brush-2-line" @click="handleOpenTheme" />
     <div class="theme-setting">
       <div @click="handleOpenTheme">
-        <vab-remix-icon icon="brush-2-line" />
+        <vab-icon icon="brush-2-line" />
         <p>{{ translateTitle('主题配置') }}</p>
       </div>
       <div @click="randomTheme">
-        <vab-remix-icon icon="apps-line" />
+        <vab-icon icon="apps-line" />
         <p>{{ translateTitle('随机换肤') }}</p>
       </div>
       <div @click="getCode">
-        <vab-remix-icon icon="file-copy-line" />
+        <vab-icon icon="file-copy-line" />
         <p>{{ translateTitle('拷贝源码') }}</p>
       </div>
       <div @click="removeLocalStorage">
-        <vab-remix-icon icon="delete-bin-4-line" />
+        <vab-icon icon="delete-bin-4-line" />
         <p>{{ translateTitle('清理缓存') }}</p>
       </div>
     </div>

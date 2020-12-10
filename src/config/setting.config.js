@@ -2,7 +2,7 @@
  * @description 导出通用配置
  */
 module.exports = {
-  // 标题，此项修改后需要重启项目 （包括初次加载雪花屏的标题 页面的标题 浏览器的标题）
+  // 标题，此项修改后需要重启项目 (包括初次加载雪花屏的标题 页面的标题 浏览器的标题)
   title: 'vue-admin-beautiful-pro',
   // 标题分隔符
   titleSeparator: ' - ',
@@ -30,7 +30,8 @@ module.exports = {
   storage: 'localStorage',
   // token失效回退到登录页时是否记录本次的路由
   recordRoute: true,
-  // 是否开启logo，不显示时设置false，显示时请填写remixIcon图标名称，只支持设置remixIcon下的图标，如果需要自定义请去logo组件修改源码
+  // 是否开启logo，不显示时设置false，显示时请填写remixIcon图标名称
+  // 如果需要自定义请去logo组件切换注释代码，自定义图标需拷贝至src/icon对应路径下
   logo: 'vuejs-fill',
   // 语言类型zh、en
   i18n: 'zh',
@@ -42,11 +43,11 @@ module.exports = {
   loginInterception: true,
   // 是否开启登录RSA加密
   loginRSA: false,
-  // intelligence（前端导出路由）和all（后端导出路由）两种方式
+  // intelligence(前端导出路由)和all(后端导出路由)两种方式
   authentication: 'intelligence',
   // 是否支持游客模式，支持情况下，访问白名单，可查看所有asyncRoutes
   supportVisit: false,
-  // 是否开启roles字段进行角色权限控制（如果是all模式后端完全处理角色并进行json组装，可设置false不处理路由中的roles字段）
+  // 是否开启roles字段进行角色权限控制(如果是all模式后端完全处理角色并进行json组装，可设置false不处理路由中的roles字段)
   rolesControl: true,
   // vertical gallery comprehensive common布局时是否只保持一个子菜单的展开
   uniqueOpened: false,

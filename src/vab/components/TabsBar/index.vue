@@ -18,14 +18,14 @@
         :name="item.path"
       >
         <template #label>
-          <span v-if="theme.showTabsBarRemixIcon">
-            <vab-remix-icon
-              v-if="item.meta && item.meta.remixIcon"
-              :icon="item.meta.remixIcon"
+          <span v-if="theme.showTabsBarIcon">
+            <vab-icon
+              v-if="item.meta && item.meta.icon"
+              :icon="item.meta.icon"
               :is-custom-svg="item.meta.isCustomSvgIcon"
             />
             <!--  如果没有图标那么取第二级的图标 -->
-            <vab-remix-icon v-else :icon="item.parentRemixIcon" />
+            <vab-icon v-else :icon="item.parentIcon" />
             {{ translateTitle(item.meta.title) }}
           </span>
           <span v-else>
@@ -38,7 +38,7 @@
     <el-dropdown @command="handleCommand" @visible-change="handleVisibleChange">
       <span class="more">
         {{ translateTitle('更多') }}
-        <vab-remix-icon
+        <vab-icon
           :class="{ 'vab-dropdown-active': active }"
           class="vab-dropdown"
           icon="arrow-down-s-line"
@@ -47,19 +47,19 @@
       <template #dropdown>
         <el-dropdown-menu class="tabs-more">
           <el-dropdown-item command="closeOthersTabs">
-            <vab-remix-icon icon="close-line" />
+            <vab-icon icon="close-line" />
             {{ translateTitle('关闭其他') }}
           </el-dropdown-item>
           <el-dropdown-item command="closeLeftTabs">
-            <vab-remix-icon icon="arrow-left-line" />
+            <vab-icon icon="arrow-left-line" />
             {{ translateTitle('关闭左侧') }}
           </el-dropdown-item>
           <el-dropdown-item command="closeRightTabs">
-            <vab-remix-icon icon="arrow-right-line" />
+            <vab-icon icon="arrow-right-line" />
             {{ translateTitle('关闭右侧') }}
           </el-dropdown-item>
           <el-dropdown-item command="closeAllTabs">
-            <vab-remix-icon icon="close-line" />
+            <vab-icon icon="close-line" />
             {{ translateTitle('关闭全部') }}
           </el-dropdown-item>
         </el-dropdown-menu>
@@ -138,9 +138,9 @@
        * @returns {Promise<void>}
        */
       async addTabs(tag, init = false) {
-        let parentRemixIcon = ''
+        let parentIcon = ''
         if (tag.matched && tag.matched.length > 1)
-          parentRemixIcon = tag.matched[1].meta.remixIcon
+          parentIcon = tag.matched[1].meta.icon
         if (tag.name && tag.meta && tag.meta.tabHidden !== true) {
           const path = handleActivePath(tag, true)
           await this.addVisitedRoute({
@@ -151,7 +151,7 @@
             matched: init
               ? [tag.name]
               : tag.matched.map((item) => item.components.default.name),
-            parentRemixIcon,
+            parentIcon,
             meta: { ...tag.meta },
           })
           this.tabActive = path

@@ -2,7 +2,7 @@
   <el-card class="version-information" shadow="hover">
     <template #header>
       <span>
-        <vab-remix-icon icon="information-line" />
+        <vab-icon icon="information-line" />
         信息
       </span>
       <el-tag class="card-header-tag">部署时间:{{ updateTime }}</el-tag>

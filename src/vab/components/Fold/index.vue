@@ -1,5 +1,5 @@
 <template>
-  <vab-remix-icon
+  <vab-icon
     :icon="collapse ? 'menu-unfold-line' : 'menu-fold-line'"
     class="fold-unfold"
     @click="toggleCollapse"

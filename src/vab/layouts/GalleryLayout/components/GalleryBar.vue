@@ -26,9 +26,9 @@
             class="gallery-grid"
           >
             <div>
-              <vab-remix-icon
-                v-if="item.meta.remixIcon"
-                :icon="item.meta.remixIcon"
+              <vab-icon
+                v-if="item.meta.icon"
+                :icon="item.meta.icon"
                 :is-custom-svg="item.meta.isCustomSvgIcon"
                 class="vab-remix-icon"
               />
@@ -146,6 +146,7 @@
     top: 0;
     bottom: 0;
     left: 0;
+    z-index: $base-z-index;
     width: $base-left-menu-width;
     height: 100vh;
     overflow: hidden;

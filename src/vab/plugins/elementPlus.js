@@ -7,6 +7,5 @@ export function setup(app) {
   app.use(ElementPlus, {
     i18n: (key, value) => getI18n().t(key, value),
     size: 'small',
-    zIndex: 1000,
   })
 }

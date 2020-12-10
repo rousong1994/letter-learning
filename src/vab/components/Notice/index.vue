@@ -2,7 +2,7 @@
   <el-badge v-if="theme.showNotice" :value="badge" type="danger">
     <el-popover placement="bottom" trigger="hover" :width="300">
       <template #reference>
-        <vab-remix-icon icon="notification-line" />
+        <vab-icon icon="notification-line" />
       </template>
       <el-tabs v-model="activeName" @tab-click="handleClick">
         <el-tab-pane :label="translateTitle('通知')" name="notice">
@@ -32,7 +32,7 @@
       </el-tabs>
       <div class="notice-clear" @click="handleClearNotice">
         <span>
-          <vab-remix-icon icon="close-circle-line" />
+          <vab-icon icon="close-circle-line" />
           {{ translateTitle('清空消息') }}
         </span>
       </div>

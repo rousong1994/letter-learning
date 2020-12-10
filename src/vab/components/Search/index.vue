@@ -1,10 +1,10 @@
 <template>
   <span v-if="theme.showSearch">
-    <vab-remix-icon icon="search-line" @click="openDialog" />
+    <vab-icon icon="search-line" @click="openDialog" />
     <el-dialog v-model="state.dialogVisible" width="40%">
       <el-form :model="state.queryForm" @submit.prevent>
         <el-form-item label-width="0">
-          <vab-remix-icon icon="search-line" />
+          <vab-icon icon="search-line" />
           <el-autocomplete
             v-model="state.queryForm.searchWord"
             v-focus

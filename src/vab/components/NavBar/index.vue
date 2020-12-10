@@ -16,14 +16,12 @@
               :name="item.path"
             >
               <template #label>
-                <div>
-                  <vab-remix-icon
-                    v-if="item.meta.remixIcon"
-                    :icon="item.meta.remixIcon"
-                    style="min-width: 16px"
-                  />
-                  {{ translateTitle(item.meta.title) }}
-                </div>
+                <vab-icon
+                  v-if="item.meta.icon"
+                  :icon="item.meta.icon"
+                  style="min-width: 16px"
+                />
+                {{ translateTitle(item.meta.title) }}
               </template>
             </el-tab-pane>
           </el-tabs>

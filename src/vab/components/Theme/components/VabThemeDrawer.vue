@@ -10,7 +10,7 @@
       <div class="el-drawer__body">
         <el-form ref="form" :model="theme" label-position="left">
           <el-divider content-position="left">
-            <vab-remix-icon icon="settings-3-line" />
+            <vab-icon icon="settings-3-line" />
             {{ translateTitle('常用设置') }}
           </el-divider>
           <el-form-item>
@@ -26,7 +26,7 @@
                   effect="dark"
                   placement="top"
                 >
-                  <vab-remix-icon icon="question-line" />
+                  <vab-icon icon="question-line" />
                 </el-tooltip>
               </label>
             </template>
@@ -94,12 +94,12 @@
                   effect="dark"
                   placement="top"
                 >
-                  <vab-remix-icon icon="question-line" />
+                  <vab-icon icon="question-line" />
                 </el-tooltip>
               </label>
             </template>
             <el-switch
-              v-model="theme.showTabsBarRemixIcon"
+              v-model="theme.showTabsBarIcon"
               :disabled="!theme.showTabsBar"
             />
           </el-form-item>
@@ -112,7 +112,7 @@
                   effect="dark"
                   placement="top"
                 >
-                  <vab-remix-icon icon="question-line" />
+                  <vab-icon icon="question-line" />
                 </el-tooltip>
               </label>
             </template>
@@ -146,7 +146,7 @@
                   effect="dark"
                   placement="top"
                 >
-                  <vab-remix-icon icon="question-line" />
+                  <vab-icon icon="question-line" />
                 </el-tooltip>
               </label>
             </template>
@@ -172,7 +172,7 @@
             </el-select>
           </el-form-item>
           <el-divider content-position="left" style="margint-top: 20px">
-            <vab-remix-icon icon="settings-3-line" />
+            <vab-icon icon="settings-3-line" />
             {{ translateTitle('其它设置') }}
           </el-divider>
           <el-form-item :label="translateTitle('头部固定')">
@@ -255,8 +255,8 @@
         theme.value.galleryStyle = shuffle(galleryStyleArray)[0]
         const tabsBarStyleArray = ['card', 'smart', 'smooth']
         theme.value.tabsBarStyle = shuffle(tabsBarStyleArray)[0]
-        // const showTabsBarRemixIconArray = [true, false]
-        // theme.value.showTabsBarRemixIcon = shuffle(showTabsBarRemixIconArray)[0]
+        // const showTabsBarIconArray = [true, false]
+        // theme.value.showTabsBarIcon = shuffle(showTabsBarIconArray)[0]
         if (device.value === 'desktop') {
           const layoutArray = [
             'horizontal',

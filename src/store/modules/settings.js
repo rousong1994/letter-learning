@@ -15,7 +15,7 @@ import {
   showRefresh,
   showSearch,
   showTabsBar,
-  showTabsBarRemixIcon,
+  showTabsBarIcon,
   showTheme,
   tabsBarStyle,
   themeName,
@@ -30,7 +30,7 @@ const defaultTheme = {
   showProgressBar,
   showTabsBar,
   tabsBarStyle,
-  showTabsBarRemixIcon,
+  showTabsBarIcon,
   showLanguage,
   showRefresh,
   showSearch,
@@ -80,7 +80,7 @@ const mutations = {
   },
   changeLanguage(state, language) {
     state.language = language
-    localStorage.setItem('language', `{"language":"${state.language}"}`)
+    localStorage.setItem('language', `{"language":"${language}"}`)
   },
   saveTheme(state) {
     localStorage.setItem('theme', JSON.stringify(state.theme))

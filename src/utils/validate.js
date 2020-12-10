@@ -192,7 +192,7 @@ export function isNum(value) {
 }
 
 /**
- * @description 判断经度 -180.0～+180.0（整数部分为0～180，必须输入1到5位小数）
+ * @description 判断经度 -180.0～+180.0(整数部分为0～180，必须输入1到5位小数)
  * @param value
  * @returns {boolean}
  */
@@ -202,7 +202,7 @@ export function isLongitude(value) {
 }
 
 /**
- * @description 判断纬度 -90.0～+90.0（整数部分为0～90，必须输入1到5位小数）
+ * @description 判断纬度 -90.0～+90.0(整数部分为0～90，必须输入1到5位小数)
  * @param value
  * @returns {boolean}
  */
