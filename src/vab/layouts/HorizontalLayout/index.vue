@@ -55,35 +55,21 @@
 
 <style lang="scss" scoped>
   .layout-container-horizontal {
-    position: relative;
-    .layout-header {
-      box-shadow: $base-box-shadow;
-    }
-    &.fixed {
-      padding-top: calc(
-        #{$base-top-bar-height} + #{$base-tabs-bar-height}
-      ) !important;
-    }
-
-    &.fixed.no-tabs-bar {
-      padding-top: $base-top-bar-height !important;
-    }
-
     :deep() {
       .vab-main {
         width: 92% !important;
         margin: auto;
       }
+    }
 
-      .tag-bar-horizontal {
-        background: $base-color-white;
-        box-shadow: $base-box-shadow;
-      }
+    .tag-bar-horizontal {
+      background: $base-color-white;
+      box-shadow: $base-box-shadow;
+    }
 
-      .nav-bar-container {
-        .fold-unfold {
-          display: none;
-        }
+    .nav-bar-container {
+      .fold-unfold {
+        display: none;
       }
     }
   }

@@ -62,108 +62,23 @@
 </script>
 
 <style lang="scss" scoped>
-  @mixin container-common {
-    background: #20222a !important;
-  }
-
-  .layout-header {
-    box-shadow: $base-box-shadow;
-  }
-
   .layout-container-common {
-    position: relative;
+    .vab-main {
+      .fixed-header {
+        left: $base-left-menu-width;
+        width: $base-right-content-width;
+      }
+    }
 
     :deep() {
-      .el-menu {
-        @include container-common;
-
-        .el-submenu__title {
-          @include container-common;
-        }
-
-        .el-menu-item {
-          @include container-common;
-        }
-      }
-
-      .side-bar-container {
-        @include container-common;
-      }
-
       .tabs-content {
         width: calc(100% - 80px) !important;
       }
-    }
 
-    &.fixed {
-      padding-top: $base-top-bar-height + $base-tabs-bar-height !important;
-    }
-
-    &.fixed.no-tabs-bar {
-      padding-top: $base-top-bar-height !important;
-    }
-
-    :deep() {
-      .vab-main {
-        width: 88%;
-        margin: auto;
-      }
-
-      .nav-bar-container {
-        .fold-unfold {
-          display: none;
-        }
-      }
-    }
-  }
-
-  .layout-container-common {
-    :deep() {
       .top-bar-container {
         .vab-main {
           width: 100%;
           margin: auto $base-padding;
-        }
-      }
-    }
-  }
-
-  .layout-container-common {
-    position: relative;
-
-    &.fixed {
-      padding-top: $base-nav-bar-height + $base-tabs-bar-height;
-    }
-
-    &.fixed.no-tabs-bar {
-      padding-top: $base-nav-bar-height;
-    }
-
-    .vab-main {
-      position: relative;
-      width: auto;
-      min-height: 100%;
-      margin-left: $base-left-menu-width;
-
-      :deep() {
-        .fixed-header {
-          left: $base-left-menu-width;
-          width: $base-right-content-width;
-        }
-
-        .app-main-container {
-          border-radius: $base-border-radius;
-        }
-      }
-
-      &.is-collapse-main {
-        margin-left: $base-left-menu-width-min;
-
-        ::v-deep {
-          .fixed-header {
-            left: $base-left-menu-width-min;
-            width: calc(100% - 65px);
-          }
         }
       }
     }

@@ -255,8 +255,8 @@
         theme.value.galleryStyle = shuffle(galleryStyleArray)[0]
         const tabsBarStyleArray = ['card', 'smart', 'smooth']
         theme.value.tabsBarStyle = shuffle(tabsBarStyleArray)[0]
-        // const showTabsBarIconArray = [true, false]
-        // theme.value.showTabsBarIcon = shuffle(showTabsBarIconArray)[0]
+        const showTabsBarIconArray = [true, false]
+        theme.value.showTabsBarIcon = shuffle(showTabsBarIconArray)[0]
         if (device.value === 'desktop') {
           const layoutArray = [
             'horizontal',

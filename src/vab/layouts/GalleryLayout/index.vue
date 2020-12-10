@@ -62,52 +62,21 @@
 </script>
 
 <style lang="scss" scoped>
-  .layout-header {
-    box-shadow: $base-box-shadow;
-  }
-
   .layout-container-gallery {
-    position: relative;
-
-    &.fixed {
-      padding-top: $base-nav-bar-height + $base-tabs-bar-height;
-    }
-
-    &.fixed.no-tabs-bar {
-      padding-top: $base-nav-bar-height;
-    }
-
     .vab-main {
-      position: relative;
-      width: auto;
-      min-height: 100%;
-      margin-left: $base-left-menu-width;
-
-      :deep() {
-        .fixed-header {
-          left: $base-left-menu-width;
-          width: $base-right-content-width;
-        }
+      .fixed-header {
+        left: $base-left-menu-width;
+        width: $base-right-content-width;
       }
 
       &.is-collapse-main {
-        margin-left: $base-left-menu-width-min;
-
         &.vab-main-horizontal {
           margin-left: $base-left-menu-width-min * 1.3;
-
           :deep() {
             .fixed-header {
               left: $base-left-menu-width-min * 1.3;
               width: calc(100% - #{$base-left-menu-width-min} * 1.3);
             }
-          }
-        }
-
-        ::v-deep {
-          .fixed-header {
-            left: $base-left-menu-width-min;
-            width: calc(100% - #{$base-left-menu-width-min});
           }
         }
       }

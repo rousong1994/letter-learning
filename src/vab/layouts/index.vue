@@ -78,7 +78,26 @@
     position: relative;
     width: 100%;
     height: 100%;
-    ::v-deep {
+
+    [class*='layout-container-'] {
+      position: relative;
+
+      :deep() {
+        .layout-header {
+          box-shadow: $base-box-shadow;
+        }
+      }
+
+      &.fixed {
+        padding-top: $base-nav-bar-height + $base-tabs-bar-height;
+      }
+
+      &.fixed.no-tabs-bar {
+        padding-top: $base-nav-bar-height;
+      }
+    }
+
+    :deep() {
       .fixed-header {
         position: fixed;
         top: 0;
@@ -87,6 +106,21 @@
         z-index: $base-z-index;
         width: 100%;
         overflow: hidden;
+      }
+
+      .vab-main {
+        position: relative;
+        width: auto;
+        min-height: 100%;
+        margin-left: $base-left-menu-width;
+
+        &.is-collapse-main {
+          margin-left: $base-left-menu-width-min;
+          .fixed-header {
+            left: $base-left-menu-width-min;
+            width: calc(100% - #{$base-left-menu-width-min});
+          }
+        }
       }
     }
 
