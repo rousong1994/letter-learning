@@ -70,7 +70,7 @@
     position: relative;
 
     &.fixed {
-      padding-top: calc(#{$base-nav-bar-height} + #{$base-tabs-bar-height});
+      padding-top: $base-nav-bar-height + $base-tabs-bar-height;
     }
 
     &.fixed.no-tabs-bar {

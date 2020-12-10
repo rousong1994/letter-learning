@@ -105,9 +105,7 @@
     }
 
     &.fixed {
-      padding-top: calc(
-        #{$base-top-bar-height} + #{$base-tabs-bar-height}
-      ) !important;
+      padding-top: $base-top-bar-height + $base-tabs-bar-height !important;
     }
 
     &.fixed.no-tabs-bar {
@@ -147,7 +145,7 @@
     position: relative;
 
     &.fixed {
-      padding-top: calc(#{$base-nav-bar-height} + #{$base-tabs-bar-height});
+      padding-top: $base-nav-bar-height + $base-tabs-bar-height;
     }
 
     &.fixed.no-tabs-bar {
