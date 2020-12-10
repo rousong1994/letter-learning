@@ -64,7 +64,7 @@
       height: 16px;
       padding-right: 4px;
       padding-left: 4px;
-      margin-top: calc((#{$base-menu-item-height} - 16px) / 2);
+      margin-top: ($base-menu-item-height - 16) / 2;
       line-height: 16px;
       border: 0;
     }
@@ -72,6 +72,6 @@
 
   .vab-dot {
     float: right;
-    margin-top: calc((#{$base-menu-item-height} - 6px) / 2 + 1px);
+    margin-top: ($base-menu-item-height - 6) / 2 + 1;
   }
 </style>

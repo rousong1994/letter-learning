@@ -92,7 +92,7 @@
 
     .title {
       @include title;
-      max-width: calc(#{$base-left-menu-width} - 60px);
+      max-width: $base-left-menu-width - 60;
     }
   }
 
