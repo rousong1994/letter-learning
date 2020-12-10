@@ -78,6 +78,17 @@
     position: relative;
     width: 100%;
     height: 100%;
+    ::v-deep {
+      .fixed-header {
+        position: fixed;
+        top: 0;
+        right: 0;
+        left: 0;
+        z-index: $base-z-index;
+        width: 100%;
+        overflow: hidden;
+      }
+    }
 
     /* 手机端开始 */
     &.mobile {

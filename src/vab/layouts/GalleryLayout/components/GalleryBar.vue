@@ -145,7 +145,6 @@
     top: 0;
     bottom: 0;
     left: 0;
-    z-index: $base-z-index + 30;
     width: $base-left-menu-width;
     height: 100vh;
     overflow: hidden;

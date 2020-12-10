@@ -65,15 +65,6 @@
   @mixin container-common {
     background: #20222a !important;
   }
-  @mixin fix-header {
-    position: fixed;
-    top: 0;
-    right: 0;
-    left: 0;
-    z-index: $base-z-index;
-    width: 100%;
-    overflow: hidden;
-  }
 
   .layout-header {
     box-shadow: $base-box-shadow;
@@ -118,10 +109,6 @@
         margin: auto;
       }
 
-      .fixed-header {
-        @include fix-header;
-      }
-
       .nav-bar-container {
         .fold-unfold {
           display: none;
@@ -160,8 +147,6 @@
 
       :deep() {
         .fixed-header {
-          @include fix-header;
-
           left: $base-left-menu-width;
           width: $base-right-content-width;
         }

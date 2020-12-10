@@ -10,7 +10,7 @@
     <side-bar />
     <div
       v-if="device === 'mobile' && !collapse"
-      class="mask"
+      class="v-modal"
       @click="handleFoldSideBar"
     ></div>
     <div :class="collapse ? 'is-collapse-main' : ''" class="vab-main">
@@ -71,18 +71,6 @@
   .layout-container-vertical {
     position: relative;
 
-    .mask {
-      position: fixed;
-      top: 0;
-      right: 0;
-      bottom: 0;
-      left: 0;
-      z-index: $base-z-index + 20;
-      overflow: hidden;
-      background: #000;
-      opacity: 0.5;
-    }
-
     &.fixed {
       padding-top: $base-nav-bar-height + $base-tabs-bar-height;
     }
@@ -99,13 +87,8 @@
 
       :deep() {
         .fixed-header {
-          position: fixed;
-          top: 0;
-          right: 0;
           left: $base-left-menu-width;
-          z-index: $base-z-index;
           width: $base-right-content-width;
-          overflow: hidden;
         }
       }
 

@@ -392,7 +392,6 @@
               }
 
               &:hover {
-                z-index: $base-z-index;
                 padding: 0 30px 0 30px;
                 color: $base-color-black;
                 background: #dee1e6;

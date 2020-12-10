@@ -117,7 +117,6 @@
   @mixin right-bar {
     position: fixed;
     right: 0;
-    z-index: $base-z-index + 30;
     width: 60px;
     min-height: 60px;
     text-align: center;
