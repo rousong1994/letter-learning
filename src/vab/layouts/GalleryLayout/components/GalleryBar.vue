@@ -30,7 +30,6 @@
                 v-if="item.meta.icon"
                 :icon="item.meta.icon"
                 :is-custom-svg="item.meta.isCustomSvgIcon"
-                class="vab-remix-icon"
               />
               <span>
                 {{ translateTitle(item.meta.title) }}

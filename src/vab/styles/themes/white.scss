@@ -33,7 +33,7 @@ body.vab-theme-white {
   .logo-container-common {
     @include container;
 
-    .remix-icon,
+    .vab-icon,
     .title {
       @include container;
     }
@@ -42,7 +42,7 @@ body.vab-theme-white {
   .logo-container-vertical {
     @include container;
 
-    .remix-icon,
+    .vab-icon,
     .title {
       @include container;
     }
@@ -51,7 +51,7 @@ body.vab-theme-white {
   .logo-container-comprehensive {
     @include container;
 
-    .remix-icon,
+    .vab-icon,
     .title {
       @include container;
     }
@@ -65,7 +65,7 @@ body.vab-theme-white {
     }
 
     .logo,
-    .remix-icon {
+    .vab-icon {
       @include container-gallery;
     }
   }
