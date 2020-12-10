@@ -103,7 +103,7 @@
         top: 0;
         right: 0;
         left: 0;
-        z-index: $base-z-index;
+        z-index: $base-z-index - 1;
         width: 100%;
         overflow: hidden;
       }

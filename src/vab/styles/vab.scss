@@ -184,7 +184,7 @@ html {
 
     /* v-modal遮罩 */
     .v-modal {
-      z-index: $base-z-index + 1;
+      z-index: $base-z-index;
       background-color: rgba(0, 0, 0, 0.5);
       opacity: 0.6;
       backdrop-filter: blur(10px);

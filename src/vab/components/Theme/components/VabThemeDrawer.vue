@@ -3,6 +3,7 @@
     :title="translateTitle('主题配置')"
     v-model="drawerVisible"
     custom-class="vab-drawer"
+    append-to-body
     direction="rtl"
     size="280px"
   >
