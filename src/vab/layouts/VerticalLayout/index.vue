@@ -7,12 +7,12 @@
     }"
     class="layout-container-vertical"
   >
+    <side-bar />
     <div
       v-if="device === 'mobile' && !collapse"
       class="mask"
       @click="handleFoldSideBar"
     ></div>
-    <side-bar />
     <div :class="collapse ? 'is-collapse-main' : ''" class="vab-main">
       <div :class="fixedHeader ? 'fixed-header' : ''" class="layout-header">
         <nav-bar />
@@ -77,9 +77,7 @@
       right: 0;
       bottom: 0;
       left: 0;
-      z-index: $base-z-index + 4;
-      width: 100%;
-      height: 100vh;
+      z-index: $base-z-index + 20;
       overflow: hidden;
       background: #000;
       opacity: 0.5;
@@ -105,7 +103,7 @@
           top: 0;
           right: 0;
           left: $base-left-menu-width;
-          z-index: $base-z-index;
+          z-index: $base-z-index + 10;
           width: $base-right-content-width;
           overflow: hidden;
         }

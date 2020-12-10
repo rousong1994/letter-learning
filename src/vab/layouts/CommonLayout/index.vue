@@ -70,7 +70,7 @@
     top: 0;
     right: 0;
     left: 0;
-    z-index: $base-z-index + 4;
+    z-index: $base-z-index + 10;
     width: 100%;
     overflow: hidden;
   }
@@ -145,20 +145,6 @@
 
   .layout-container-common {
     position: relative;
-
-    .mask {
-      position: fixed;
-      top: 0;
-      right: 0;
-      bottom: 0;
-      left: 0;
-      z-index: $base-z-index;
-      width: 100%;
-      height: 100vh;
-      overflow: hidden;
-      background: #000;
-      opacity: 0.5;
-    }
 
     &.fixed {
       padding-top: calc(#{$base-nav-bar-height} + #{$base-tabs-bar-height});

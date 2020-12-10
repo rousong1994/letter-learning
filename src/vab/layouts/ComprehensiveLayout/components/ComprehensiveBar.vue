@@ -16,11 +16,9 @@
       menu-trigger="click"
       mode="vertical"
     >
-      <vab-menu
-        v-for="route in partialRoutes"
-        :key="route.path"
-        :item="route"
-      />
+      <template v-for="route in partialRoutes">
+        <vab-menu :key="route.path" :item="route" />
+      </template>
     </el-menu>
   </el-scrollbar>
 </template>
@@ -74,7 +72,7 @@
     top: 0;
     bottom: 0;
     left: 0;
-    z-index: $base-z-index;
+    z-index: $base-z-index + 10;
     width: $base-left-menu-width;
     height: 100vh;
     overflow: hidden;

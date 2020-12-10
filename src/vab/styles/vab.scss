@@ -175,8 +175,27 @@ html {
       }
     }
 
-    /* v-modal遮罩 */
+
+    .el-dialog__wrapper {
+      z-index: $base-z-index + 50 !important;
+    }
+
+
+    .el-drawer__wrapper {
+      z-index: $base-z-index + 50 !important;
+      outline: none !important;
+      * {
+        outline: none !important;
+      }
+    }
+
+    .el-popper {
+      z-index: $base-z-index + 50 !important;
+    }
+
+      /* v-modal遮罩 */
     .v-modal {
+      z-index: $base-z-index + 30 !important;
       background-color: rgba(0, 0, 0, 0.5);
       opacity: 0.6;
       backdrop-filter: blur(10px);
