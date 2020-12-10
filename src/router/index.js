@@ -6,7 +6,7 @@
  * menuHidden: true                   常规/横向/纵向模式中，隐藏根布局，仅适用于第一层路由
  * meta: {
     title: 'title'                    菜单、面包屑、标签页显示的名称
-    roles: ['admin','...']            当config/settings.js中rolesControl配置开启时，用于控制角色
+    roles: ['admin','...']            当config/setting.config.js中rolesControl配置开启时，用于控制角色
     roles: {
       role: ['admin'],                role: ['admin']
       ability: ['READ','WRITE'],      ability: ['READ','WRITE'],
