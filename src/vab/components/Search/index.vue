@@ -4,14 +4,15 @@
     <el-dialog v-model="state.dialogVisible" width="40%">
       <el-form :model="state.queryForm" @submit.prevent>
         <el-form-item label-width="0">
-          <vab-icon icon="search-line" />
           <el-autocomplete
             v-model="state.queryForm.searchWord"
             v-focus
             :fetch-suggestions="querySearchAsync"
             select-when-unmatched
             @select="handleSelect"
-          ></el-autocomplete>
+          >
+            <template #prefix><vab-icon icon="search-line" /></template>
+          </el-autocomplete>
         </el-form-item>
       </el-form>
     </el-dialog>
@@ -111,7 +112,7 @@
       i {
         position: absolute;
         top: 14px;
-        z-index: $base-z-index;
+        left: $base-padding/1.5;
       }
 
       .el-autocomplete {
