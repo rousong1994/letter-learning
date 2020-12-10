@@ -30,8 +30,8 @@ module.exports = {
   storage: 'localStorage',
   // token失效回退到登录页时是否记录本次的路由
   recordRoute: true,
-  // 是否开启logo，不显示时设置false，显示时请填写remixIcon图标名称
-  // 如果需要自定义请去logo组件切换注释代码，自定义图标需拷贝至src/icon对应路径下
+  // 是否开启logo，不显示时设置false，请填写src/icon路径下的图标名称
+  // 如需使用内置RemixIcon图标，请自行去logo组件切换注释代码(内置svg雪碧图较大，对性能有一定影响)
   logo: 'vuejs-fill',
   // 语言类型zh、en
   i18n: 'zh',

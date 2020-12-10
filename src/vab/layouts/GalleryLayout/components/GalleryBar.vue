@@ -293,10 +293,6 @@
           }
         }
 
-        .vab-remix-icon {
-          font-size: $base-font-size-default + 2;
-        }
-
         .el-menu-item,
         .el-submenu__title {
           height: $base-menu-item-height;

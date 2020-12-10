@@ -85,7 +85,6 @@
 <style lang="scss" scoped>
   .app-main-container {
     width: 100%;
-    min-height: $base-app-main-height;
     padding: $base-padding;
     overflow: hidden;
     transition: $base-transition;

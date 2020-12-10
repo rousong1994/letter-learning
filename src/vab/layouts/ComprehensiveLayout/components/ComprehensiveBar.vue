@@ -116,10 +116,6 @@
 
       .el-menu {
         border: 0;
-
-        .vab-remix-icon {
-          font-size: $base-font-size-default + 2;
-        }
       }
 
       .el-menu-item,

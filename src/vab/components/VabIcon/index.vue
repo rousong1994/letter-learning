@@ -71,7 +71,7 @@
 
   [class*='ri'] {
     display: inline-block;
-    font-size: 16px;
+    font-size: $base-font-size-default + 2;
     text-align: center;
     vertical-align: -3.5px;
   }
