@@ -3,7 +3,7 @@
     :class="{ 'is-collapse': collapse, 'side-bar-common': layout === 'common' }"
     class="side-bar-container"
   >
-    <logo v-if="layout === 'vertical'" />
+    <logo v-if="layout === 'vertical' || layout === 'comprehensive'" />
     <el-menu
       :active-text-color="variables['menu-color-active']"
       :background-color="variables['menu-background']"
@@ -48,11 +48,16 @@
       ...mapGetters({
         collapse: 'settings/collapse',
         routes: 'routes/routes',
+        partialRoutes: 'routes/partialRoutes',
       }),
       handleRoutes() {
-        return this.routes.flatMap((route) =>
-          route.menuHidden === true && route.children ? route.children : route
-        )
+        return this.layout === 'comprehensive'
+          ? this.partialRoutes
+          : this.routes.flatMap((route) =>
+              route.menuHidden === true && route.children
+                ? route.children
+                : route
+            )
       },
     },
     watch: {

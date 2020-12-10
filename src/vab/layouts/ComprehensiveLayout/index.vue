@@ -7,7 +7,7 @@
     }"
     class="layout-container-comprehensive"
   >
-    <comprehensive-bar />
+    <side-bar layout="comprehensive" />
     <div :class="collapse ? 'is-collapse-main' : ''" class="vab-main">
       <div :class="fixedHeader ? 'fixed-header' : ''" class="layout-header">
         <nav-bar layout="comprehensive" />
