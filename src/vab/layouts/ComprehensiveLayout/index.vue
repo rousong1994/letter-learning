@@ -78,7 +78,7 @@
           top: 0;
           right: 0;
           left: $base-left-menu-width;
-          z-index: $base-z-index + 10;
+          z-index: $base-z-index;
           width: $base-right-content-width;
           overflow: hidden;
         }

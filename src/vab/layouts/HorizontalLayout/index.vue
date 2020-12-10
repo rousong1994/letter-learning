@@ -80,7 +80,7 @@
         top: 0;
         right: 0;
         left: 0;
-        z-index: $base-z-index + 10;
+        z-index: $base-z-index;
         width: 100%;
         overflow: hidden;
       }
