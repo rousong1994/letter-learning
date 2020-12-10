@@ -75,16 +75,6 @@
         margin: auto;
       }
 
-      .fixed-header {
-        position: fixed;
-        top: 0;
-        right: 0;
-        left: 0;
-        z-index: $base-z-index;
-        width: 100%;
-        overflow: hidden;
-      }
-
       .tag-bar-horizontal {
         background: $base-color-white;
         box-shadow: $base-box-shadow;

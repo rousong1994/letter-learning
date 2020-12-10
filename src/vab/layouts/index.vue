@@ -79,6 +79,33 @@
     width: 100%;
     height: 100%;
 
+    ::v-deep {
+      .vab-main {
+        position: relative;
+        width: auto;
+        min-height: 100%;
+        margin-left: $base-left-menu-width;
+
+        .fixed-header {
+          position: fixed;
+          top: 0;
+          right: 0;
+          left: 0;
+          z-index: $base-z-index;
+          width: 100%;
+          overflow: hidden;
+        }
+
+        &.is-collapse-main {
+          margin-left: $base-left-menu-width-min;
+          .fixed-header {
+            left: $base-left-menu-width-min;
+            width: calc(100% - #{$base-left-menu-width-min});
+          }
+        }
+      }
+    }
+
     /* 手机端开始 */
     &.mobile {
       :deep(.layout-container-vertical) {

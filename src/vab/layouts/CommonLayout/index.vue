@@ -65,15 +65,6 @@
   @mixin container-common {
     background: #20222a !important;
   }
-  @mixin fix-header {
-    position: fixed;
-    top: 0;
-    right: 0;
-    left: 0;
-    z-index: $base-z-index;
-    width: 100%;
-    overflow: hidden;
-  }
 
   .layout-header {
     box-shadow: $base-box-shadow;
@@ -115,15 +106,6 @@
     }
 
     :deep() {
-      .vab-main {
-        width: 88%;
-        margin: auto;
-      }
-
-      .fixed-header {
-        @include fix-header;
-      }
-
       .nav-bar-container {
         .fold-unfold {
           display: none;
@@ -154,34 +136,14 @@
       padding-top: $base-nav-bar-height;
     }
 
-    .vab-main {
-      position: relative;
-      width: auto;
-      min-height: 100%;
-      margin-left: $base-left-menu-width;
-
-      :deep() {
-        .fixed-header {
-          @include fix-header;
-
-          left: $base-left-menu-width;
-          width: $base-right-content-width;
-        }
-
-        .app-main-container {
-          border-radius: $base-border-radius;
-        }
+    :deep() {
+      .fixed-header {
+        left: $base-left-menu-width;
+        width: $base-right-content-width;
       }
 
-      &.is-collapse-main {
-        margin-left: $base-left-menu-width-min;
-
-        :deep() {
-          .fixed-header {
-            left: $base-left-menu-width-min;
-            width: calc(100% - 65px);
-          }
-        }
+      .app-main-container {
+        border-radius: $base-border-radius;
       }
     }
   }

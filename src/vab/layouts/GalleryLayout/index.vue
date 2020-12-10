@@ -77,42 +77,20 @@
       padding-top: $base-nav-bar-height;
     }
 
-    .vab-main {
-      position: relative;
-      width: auto;
-      min-height: 100%;
-      margin-left: $base-left-menu-width;
-
-      :deep() {
-        .fixed-header {
-          position: fixed;
-          top: 0;
-          right: 0;
-          left: $base-left-menu-width;
-          z-index: $base-z-index;
-          width: $base-right-content-width;
-          overflow: hidden;
-        }
+    :deep() {
+      .fixed-header {
+        left: $base-left-menu-width;
+        width: $base-right-content-width;
       }
+    }
 
-      &.is-collapse-main {
-        margin-left: $base-left-menu-width-min;
-
-        &.vab-main-horizontal {
-          margin-left: $base-left-menu-width-min * 1.3;
-
-          :deep() {
-            .fixed-header {
-              left: $base-left-menu-width-min * 1.3;
-              width: calc(100% - #{$base-left-menu-width-min} * 1.3);
-            }
-          }
-        }
-
-        :deep() {
+    &.is-collapse-main {
+      &.vab-main-horizontal {
+        margin-left: $base-left-menu-width-min * 1.3;
+        ::v-deep {
           .fixed-header {
-            left: $base-left-menu-width-min;
-            width: calc(100% - #{$base-left-menu-width-min});
+            left: $base-left-menu-width-min * 1.3;
+            width: calc(100% - #{$base-left-menu-width-min} * 1.3);
           }
         }
       }
