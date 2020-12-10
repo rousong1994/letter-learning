@@ -4,7 +4,7 @@
     <use :xlink:href="'#vab-icon-' + icon" />
   </svg>
   <!-- 内置svg雪碧图较大，对性能要求苛刻的用户请勿使用isDefaultSvg属性 -->
-  <svg v-else-if="isDefaultSvg" class="vab-icon ri-*">
+  <svg v-else-if="isDefaultSvg" class="vab-icon">
     <use :xlink:href="remixIconPath + '#ri-' + icon"></use>
   </svg>
   <i v-else :class="'ri-' + icon" aria-hidden="true"></i>
@@ -62,8 +62,10 @@
   }
 
   .vab-icon {
-    width: 16px;
-    height: 16px;
+    display: inline-block;
+    width: $base-font-size-default + 2;
+    height: $base-font-size-default + 2;
+    margin: 0 auto;
     overflow: hidden;
     vertical-align: middle;
     fill: currentColor;

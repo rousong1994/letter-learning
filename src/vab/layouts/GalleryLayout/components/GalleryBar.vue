@@ -227,7 +227,14 @@
         height: $base-left-menu-width-min;
 
         > div {
-          svg,
+          svg {
+            position: relative;
+            top: 8px;
+            display: block;
+            width: $base-font-size-default + 4;
+            height: $base-font-size-default + 4;
+          }
+
           [class*='ri-'] {
             display: block;
             height: 20px;
