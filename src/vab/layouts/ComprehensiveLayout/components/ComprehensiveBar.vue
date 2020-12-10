@@ -90,6 +90,9 @@
           > .el-menu-item,
           > .el-submenu {
             text-align: center;
+            .el-tag {
+              display: none;
+            }
           }
         }
 
