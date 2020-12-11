@@ -240,12 +240,12 @@ html {
 
     /*  .el-page-header */
     .el-page-header {
-      margin: 0 0 $base-padding 0;
+      margin: 0 0 $base-margin 0;
     }
 
     /* el-alert */
     .el-alert {
-      margin: 0 0 $base-padding 0;
+      margin: 0 0 $base-margin 0;
 
       &--success.is-light {
         color: #67c23a;
@@ -322,7 +322,7 @@ html {
 
     /* el-divider间隔线 */
     .el-divider--horizontal {
-      margin: 8px 0 $base-padding + 8px 0;
+      margin: 8px 0 $base-margin + 8px 0;
 
       .el-divider__text {
         display: -webkit-box;
@@ -388,7 +388,7 @@ html {
 
     /* el-pagination分页 */
     .el-pagination {
-      margin: $base-padding 0 0 0;
+      margin: $base-margin 0 0 0;
       font-weight: normal;
       color: $base-color-black;
       text-align: center;
@@ -408,7 +408,7 @@ html {
     }
     /* el-card卡片 */
     .el-card {
-      margin-bottom: $base-padding;
+      margin-bottom: $base-margin;
 
       &__body {
         padding: $base-padding;

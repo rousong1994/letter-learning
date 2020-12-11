@@ -191,7 +191,7 @@
           }
 
           [class*='ri-'] {
-            margin-left: $base-padding;
+            margin-left: $base-margin;
             color: rgba($base-color-white, 0.9);
             cursor: pointer;
           }

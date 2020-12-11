@@ -78,7 +78,7 @@
       .top-bar-container {
         .vab-main {
           width: 100%;
-          margin: auto $base-padding;
+          margin: auto $base-margin;
         }
       }
     }

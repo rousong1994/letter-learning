@@ -35,7 +35,7 @@
           .card-header-tag {
             position: absolute;
             top: 15px;
-            right: $base-padding;
+            right: $base-margin;
           }
 
           > div > span {

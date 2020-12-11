@@ -311,7 +311,7 @@
 <style lang="scss">
   .vab-drawer {
     .el-drawer__header {
-      margin-bottom: $base-padding;
+      margin-bottom: $base-margin;
     }
 
     .el-drawer__body {

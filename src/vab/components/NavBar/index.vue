@@ -118,11 +118,11 @@
 
       :deep() {
         .breadcrumb-container {
-          margin-left: $base-padding;
+          margin-left: $base-margin;
         }
 
         .el-tabs {
-          margin-left: $base-padding;
+          margin-left: $base-margin;
 
           .el-tabs__header {
             margin: 0;
@@ -155,7 +155,7 @@
 
       :deep() {
         [class*='ri-'] {
-          margin-left: $base-padding;
+          margin-left: $base-margin;
           color: $base-color-gray;
           cursor: pointer;
         }

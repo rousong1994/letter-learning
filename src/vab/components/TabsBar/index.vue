@@ -249,7 +249,7 @@
 
     :deep() {
       .fold-unfold {
-        margin-right: $base-padding;
+        margin-right: $base-margin;
       }
     }
 
