@@ -192,6 +192,9 @@ html {
     /* el-loading-mask遮罩 */
     .el-loading-mask {
       z-index: $base-z-index - 1 !important;
+      &.is-fullscreen {
+        z-index: $base-z-index + 1 !important;
+      }
     }
 
     /* el-scrollbar滚动条 */
