@@ -37,8 +37,8 @@ export function setupGuard(router) {
       if (hasToken) {
         const hasAccess =
           store.getters['acl/admin'] ||
-          store.getters['acl/role'].length ||
-          store.getters['acl/ability'].length
+          store.getters['acl/role'] ||
+          store.getters['acl/ability']
         if (hasAccess) {
           next()
         } else {
