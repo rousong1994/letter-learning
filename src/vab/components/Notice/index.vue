@@ -1,9 +1,7 @@
 <template>
-  <el-badge v-if="theme.showNotice" :value="badge" type="danger">
-    <el-popover placement="bottom" trigger="hover" :width="300">
-      <template #reference>
-        <vab-icon icon="notification-line" />
-      </template>
+  <el-badge v-if="theme.showNotice" :value="badge">
+    <el-popover placement="bottom" trigger="hover" width="300">
+      <template #reference><vab-icon icon="notification-line" /></template>
       <el-tabs v-model="activeName" @tab-click="handleClick">
         <el-tab-pane :label="translateTitle('通知')" name="notice">
           <div class="notice-list">
@@ -31,10 +29,10 @@
         </el-tab-pane>
       </el-tabs>
       <div class="notice-clear" @click="handleClearNotice">
-        <span>
+        <el-link type="primary">
           <vab-icon icon="close-circle-line" />
           {{ translateTitle('清空消息') }}
-        </span>
+        </el-link>
       </div>
     </el-popover>
   </el-badge>
@@ -72,7 +70,7 @@
       handleClearNotice() {
         this.badge = null
         this.list = []
-        this.$message.success('清空消息成功')
+        this.$baseMessage('清空消息成功', 'success')
       },
       async fetchData() {
         const { data } = await getList()
@@ -84,8 +82,10 @@
 </script>
 
 <style lang="scss" scoped>
-  :deep(.el-tabs__active-bar) {
-    min-width: 35px;
+  :deep() {
+    .el-tabs__active-bar {
+      min-width: 28px;
+    }
   }
 
   .notice-list {

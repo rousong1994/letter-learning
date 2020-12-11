@@ -24,9 +24,7 @@
               tabindex="1"
               type="text"
             >
-              <template #prefix>
-                <vab-icon icon="user-line" />
-              </template>
+              <template #prefix><vab-icon icon="user-line" /></template>
             </el-input>
           </el-form-item>
           <el-form-item prop="password">
@@ -37,7 +35,7 @@
               :placeholder="translateTitle('请输入密码')"
               :type="passwordType"
               tabindex="2"
-              @keyup.enter="handleLogin"
+              @keyup.enter.native="handleLogin"
             >
               <template #prefix>
                 <vab-icon icon="lock-line" />

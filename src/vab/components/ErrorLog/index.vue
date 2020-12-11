@@ -27,9 +27,7 @@
           <template #default="{ row }">
             <el-popover placement="top-start" trigger="hover">
               {{ row.err.stack }}
-              <template #reference>
-                <el-button>查看</el-button>
-              </template>
+              <template #reference><el-button>查看</el-button></template>
             </el-popover>
           </template>
         </el-table-column>
@@ -49,10 +47,8 @@
         </el-table-column>
       </el-table>
       <template #footer>
-        <span class="dialog-footer">
-          <el-button @click="dialogTableVisible = false">取 消</el-button>
-          <el-button type="danger" @click="clearAll">暂不显示</el-button>
-        </span>
+        <el-button @click="dialogTableVisible = false">取 消</el-button>
+        <el-button type="danger" @click="clearAll">暂不显示</el-button>
       </template>
     </el-dialog>
   </div>

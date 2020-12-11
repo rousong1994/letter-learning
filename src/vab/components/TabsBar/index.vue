@@ -17,20 +17,18 @@
         :closable="!isAffix(item)"
         :name="item.path"
       >
-        <template #label>
-          <span v-if="theme.showTabsBarIcon">
-            <vab-icon
-              v-if="item.meta && item.meta.icon"
-              :icon="item.meta.icon"
-              :is-custom-svg="item.meta.isCustomSvgIcon"
-            />
-            <!--  如果没有图标那么取第二级的图标 -->
-            <vab-icon v-else :icon="item.parentIcon" />
-            {{ translateTitle(item.meta.title) }}
-          </span>
-          <span v-else>
-            {{ translateTitle(item.meta.title) }}
-          </span>
+        <template v-if="theme.showTabsBarIcon" #label>
+          <vab-icon
+            v-if="item.meta && item.meta.icon"
+            :icon="item.meta.icon"
+            :is-custom-svg="item.meta.isCustomSvgIcon"
+          />
+          <!--  如果没有图标那么取第二级的图标 -->
+          <vab-icon v-else :icon="item.parentIcon" />
+          {{ translateTitle(item.meta.title) }}
+        </template>
+        <template v-else #label>
+          {{ translateTitle(item.meta.title) }}
         </template>
       </el-tab-pane>
     </el-tabs>

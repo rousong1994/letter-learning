@@ -4,7 +4,7 @@
     :index="itemOrMenu.path"
     :popper-append-to-body="false"
   >
-    <template v-slot:title>
+    <template #title>
       <vab-icon
         v-if="itemOrMenu.meta && itemOrMenu.meta.icon"
         :icon="itemOrMenu.meta.icon"
