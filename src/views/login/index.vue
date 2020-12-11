@@ -64,9 +64,9 @@
           >
             {{ translateTitle('登录') }}
           </el-button>
-          <!--<router-link to="/register">-->
-          <!--  <div style="margin-top: 20px">{{ translateTitle('注册') }}</div>-->
-          <!--</router-link>-->
+          <router-link to="/register">
+            <div style="margin-top: 20px">{{ translateTitle('注册') }}</div>
+          </router-link>
         </el-form>
       </el-col>
       <el-col :lg="1" :md="1" :sm="24" :xl="1" :xs="24">
@@ -149,12 +149,6 @@
         },
         immediate: true,
       },
-    },
-    created() {
-      document.body.style.overflow = 'hidden'
-    },
-    beforeUnmount() {
-      document.body.style.overflow = 'auto'
     },
     mounted() {
       this.form.username = 'admin'
