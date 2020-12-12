@@ -28,6 +28,7 @@
 <script>
   import { translateTitle } from '@/utils/i18n'
   import { isExternal } from '@/utils/validate'
+  import { mapActions, mapGetters } from 'vuex'
 
   export default {
     name: 'MenuItem',
@@ -39,8 +40,16 @@
         },
       },
     },
+    computed: {
+      ...mapGetters({
+        device: 'settings/device',
+      }),
+    },
     methods: {
       translateTitle,
+      ...mapActions({
+        foldSideBar: 'settings/foldSideBar',
+      }),
       handleLink() {
         const routePath = this.itemOrMenu.path
         const target = this.itemOrMenu.meta.target
@@ -50,8 +59,10 @@
             window.open(routePath.href)
         } else {
           if (isExternal(routePath)) window.location.href = routePath
-          else if (this.$route.fullPath !== routePath)
+          else if (this.$route.fullPath !== routePath) {
+            if (this.device === 'mobile') this.foldSideBar()
             this.$router.push(routePath)
+          }
         }
       },
     },
