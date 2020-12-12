@@ -20,7 +20,7 @@
     min-height: $base-input-height;
     margin: 0 0 $base-margin/2 0;
     > .el-button {
-      margin: 0 10px $base-margin/2 0px !important;
+      margin: 0 10px $base-margin/2 0 !important;
     }
   }
 
@@ -31,7 +31,10 @@
       }
 
       .el-form-item + .el-form-item {
-        margin: 0 0 $base-margin/2 10px !important;
+        margin: 0 0 $base-margin/2 0 !important;
+        .el-button {
+          margin: 0 0 0 10px !important;
+        }
       }
 
       .top-panel {
@@ -49,7 +52,6 @@
 
       .right-panel {
         @include panel;
-
         justify-content: flex-end;
       }
     }
