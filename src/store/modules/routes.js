@@ -10,23 +10,16 @@ import { isArray } from '@/utils/validate'
 import { ElMessage } from 'element-plus'
 
 const state = () => ({
-  firstMenu: '/',
+  menu: { first: 'Root' },
   routes: [],
 })
 const getters = {
+  menu: (state) => state.menu,
   routes: (state) => state.routes,
   partialRoutes: (state) =>
-    state.routes.find((item) => item.path === state.firstMenu).children,
+    state.routes.find((item) => item.name === state.menu.first).children,
 }
 const mutations = {
-  /**
-   * 设置一级菜单路径
-   * @param state
-   * @param firstMenu
-   */
-  setFirstMenu(state, firstMenu) {
-    state.firstMenu = firstMenu
-  },
   /**
    * @description 多模式设置路由
    * @param {*} state
@@ -53,9 +46,6 @@ const mutations = {
   },
 }
 const actions = {
-  setFirstMenu({ commit }, firstMenu) {
-    commit('setFirstMenu', firstMenu)
-  },
   /**
    * @description 多模式设置路由
    * @param {*} { commit }

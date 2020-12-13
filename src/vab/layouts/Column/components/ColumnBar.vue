@@ -10,14 +10,14 @@
   >
     <logo />
     <el-tabs
-      v-model="firstMenu"
+      v-model="menu.first"
       tab-position="left"
       @tab-click="handleTabClick"
     >
       <el-tab-pane
         v-for="item in handleRoutes"
-        :key="item.path"
-        :name="item.path"
+        :key="item.name"
+        :name="item.name"
       >
         <template #label>
           <div
@@ -50,11 +50,9 @@
       <el-divider>
         {{ translateTitle(groupTitle) }}
       </el-divider>
-      <vab-menu
-        v-for="route in partialRoutes"
-        :key="route.path"
-        :item="route"
-      />
+      <template v-for="route in partialRoutes">
+        <vab-menu :key="route.path" :item="route" />
+      </template>
     </el-menu>
   </el-scrollbar>
 </template>
@@ -70,7 +68,6 @@
     data() {
       return {
         activeMenu: '',
-        firstMenu: '',
         groupTitle: '',
         defaultOpeneds,
         uniqueOpened,
@@ -81,6 +78,7 @@
       ...mapGetters({
         collapse: 'settings/collapse',
         partialRoutes: 'routes/partialRoutes',
+        menu: 'routes/menu',
         routes: 'routes/routes',
         theme: 'settings/theme',
       }),
@@ -92,10 +90,10 @@
       $route: {
         handler(route) {
           this.activeMenu = handleActivePath(route)
-          const firstMenu = route.matched[0].path || '/'
-          if (this.firstMenu !== firstMenu) {
-            this.firstMenu = firstMenu
-            this.handleTabClick({ paneName: firstMenu }, true)
+          const firstMenu = route.matched[0].name || 'Root'
+          if (this.menu.first !== firstMenu) {
+            this.menu.first = firstMenu
+            this.handleTabClick(true)
           }
         },
         immediate: true,
@@ -103,17 +101,13 @@
     },
     methods: {
       translateTitle,
-      ...mapActions({
-        setFirstMenu: 'routes/setFirstMenu',
-      }),
-      handleTabClick(tab, handler) {
-        this.setFirstMenu(tab.paneName)
+      handleTabClick(handler) {
         if (handler !== true && openFirstMenu) {
           this.$router.push(this.partialRoutes[0].path)
           this.$store.dispatch('settings/openSideBar')
         }
         this.groupTitle = this.routes.find(
-          (item) => item.path === tab.paneName
+          (item) => item.name === this.menu.first
         ).meta.title
       },
     },

@@ -6,14 +6,14 @@
           <fold />
           <el-tabs
             v-if="layout === 'comprehensive'"
-            v-model="firstMenu"
+            v-model="menu.first"
             tab-position="top"
             @tab-click="handleTabClick"
           >
             <el-tab-pane
               v-for="item in handleRoutes"
-              :key="item.path"
-              :name="item.path"
+              :key="item.name"
+              :name="item.name"
             >
               <template #label>
                 <vab-icon
@@ -65,6 +65,7 @@
     },
     computed: {
       ...mapGetters({
+        menu: 'routes/menu',
         routes: 'routes/routes',
         partialRoutes: 'routes/partialRoutes',
       }),
@@ -75,10 +76,10 @@
     watch: {
       $route: {
         handler(route) {
-          const firstMenu = route.matched[0].path || '/'
-          if (this.firstMenu !== firstMenu) {
-            this.firstMenu = firstMenu
-            this.handleTabClick({ name: firstMenu }, true)
+          const firstMenu = route.matched[0].name || 'Root'
+          if (this.menu.first !== firstMenu) {
+            this.menu.first = firstMenu
+            this.handleTabClick(true)
           }
         },
         immediate: true,
@@ -86,11 +87,7 @@
     },
     methods: {
       translateTitle,
-      ...mapActions({
-        setFirstMenu: 'routes/setFirstMenu',
-      }),
-      handleTabClick(tab, handler) {
-        this.setFirstMenu(tab.name)
+      handleTabClick(handler) {
         if (handler !== true && openFirstMenu)
           this.$router.push(this.partialRoutes[0].path)
       },
