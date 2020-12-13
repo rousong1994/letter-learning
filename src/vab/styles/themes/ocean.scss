@@ -36,13 +36,13 @@ body.vab-theme-ocean {
     @include container;
   }
 
-  .logo-container-gallery {
+  .logo-container-column {
     .logo {
       @include container;
     }
   }
 
-  .gallery-bar-container {
+  .column-bar-container {
     .el-tabs {
       .el-tabs__nav {
         @include container;

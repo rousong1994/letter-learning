@@ -14,12 +14,12 @@ $base-color-gray: rgba(0, 0, 0, 0.65);
 $base-color-background: #f6f8f9;
 //默认层级
 $base-z-index: 1999;
-//画廊最左侧菜单背景色
-$base-gallery-first-menu-background: linear-gradient(to right, #282c34, #000);
-//画廊菜单背景色
-$base-gallery-second-menu-background: #fff;
-//画廊菜单选中背景色
-$base-gallery-second-menu-background-active: rgba(#1890ff, 0.1);
+//分栏最左侧菜单背景色
+$base-column-first-menu-background: linear-gradient(to right, #282c34, #000);
+//分栏菜单背景色
+$base-column-second-menu-background: #fff;
+//分栏菜单选中背景色
+$base-column-second-menu-background-active: rgba(#1890ff, 0.1);
 //横向、纵向菜单背景色
 $base-menu-background: #282c34;
 //菜单文字颜色
@@ -52,7 +52,7 @@ $base-padding: 20px;
 $base-box-shadow: 0 1px 4px rgba(0, 21, 41, 0.08);
 //横向top-bar、logo、一级菜单的高度
 $base-top-bar-height: 60px;
-//纵向、综合、画廊logo的高度
+//纵向、综合、分栏logo的高度
 $base-logo-height: 65px;
 //顶部nav-bar的高度
 $base-nav-bar-height: 60px;
@@ -88,6 +88,6 @@ $base-transition-time: 0.3s;
   menu-color-active: $base-menu-color-active;
   // 菜单背景色变量导出
   menu-background: $base-menu-background;
-  // 画廊菜单背景色变量导出
-  gallery-second-menu-background: $base-gallery-second-menu-background;
+  // 分栏菜单背景色变量导出
+  column-second-menu-background: $base-column-second-menu-background;
 }

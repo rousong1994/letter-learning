@@ -36,13 +36,13 @@
     @include container;
   }
 
-  .logo-container-gallery {
+  .logo-container-column {
     .logo {
       @include container;
     }
   }
 
-  .gallery-bar-container.el-scrollbar {
+  .column-bar-container.el-scrollbar {
     .el-tabs {
       .el-tabs__nav {
         @include container;
@@ -68,11 +68,11 @@
     }
   }
 
-  .gallery-bar-container-card.el-scrollbar {
+  .column-bar-container-card.el-scrollbar {
     .el-tabs {
       .el-tabs__item.is-active {
         background: transparent !important;
-        .gallery-grid {
+        .column-grid {
           background: $base-color-blue !important;
         }
       }

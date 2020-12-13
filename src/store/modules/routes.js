@@ -27,7 +27,7 @@ const mutations = {
     state.routes = routes
   },
   /**
-   * @description 画廊布局、综合布局设置路由
+   * @description 分栏布局、综合布局设置路由
    * @param {*} state
    * @param {*} routes
    */
@@ -80,7 +80,7 @@ const actions = {
     await resetRouter(finallyRoutes)
   },
   /**
-   * @description 画廊布局、综合布局设置路由
+   * @description 分栏布局、综合布局设置路由
    * @param {*} { commit }
    * @param accessedRoutes
    */

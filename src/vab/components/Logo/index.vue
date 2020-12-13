@@ -75,7 +75,7 @@
   }
 
   .logo-container-vertical,
-  .logo-container-gallery,
+  .logo-container-column,
   .logo-container-comprehensive {
     @include container;
 
@@ -96,8 +96,8 @@
     }
   }
 
-  .logo-container-gallery {
-    background: $base-gallery-second-menu-background !important;
+  .logo-container-column {
+    background: $base-column-second-menu-background !important;
 
     .logo {
       position: fixed;
@@ -106,7 +106,7 @@
       width: $base-left-menu-width-min;
       height: $base-logo-height;
       margin: 0;
-      background: $base-gallery-first-menu-background;
+      background: $base-column-first-menu-background;
     }
 
     .title {
@@ -114,7 +114,7 @@
       padding-left: 15px;
       margin-left: $base-left-menu-width-min;
       color: $base-color-black !important;
-      background: $base-gallery-second-menu-background !important;
+      background: $base-column-second-menu-background !important;
       @include title;
     }
   }

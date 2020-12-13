@@ -4,7 +4,7 @@
 import { isJson } from '@/utils/validate'
 import {
   fixedHeader,
-  galleryStyle,
+  columnStyle,
   i18n,
   layout,
   logo,
@@ -25,7 +25,7 @@ import {
 const defaultTheme = {
   layout,
   themeName,
-  galleryStyle,
+  columnStyle,
   fixedHeader,
   showProgressBar,
   showTabsBar,

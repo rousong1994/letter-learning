@@ -2,11 +2,11 @@
   <el-scrollbar
     :class="{
       'is-collapse': collapse,
-      'gallery-bar-container-vertical': 'vertical' === theme.galleryStyle,
-      'gallery-bar-container-horizontal': 'horizontal' === theme.galleryStyle,
-      'gallery-bar-container-card': 'card' === theme.galleryStyle,
+      'column-bar-container-vertical': 'vertical' === theme.columnStyle,
+      'column-bar-container-horizontal': 'horizontal' === theme.columnStyle,
+      'column-bar-container-card': 'card' === theme.columnStyle,
     }"
-    class="gallery-bar-container"
+    class="column-bar-container"
   >
     <logo />
     <el-tabs
@@ -21,9 +21,9 @@
       >
         <template #label>
           <div
-            :class="'gallery-grid-' + theme.galleryStyle"
+            :class="'column-grid-' + theme.columnStyle"
             :title="translateTitle(item.meta.title)"
-            class="gallery-grid"
+            class="column-grid"
           >
             <div>
               <vab-icon
@@ -41,7 +41,7 @@
     </el-tabs>
 
     <el-menu
-      :background-color="variables['gallery-second-menu-background']"
+      :background-color="variables['column-second-menu-background']"
       :default-active="activeMenu"
       :default-openeds="defaultOpeneds"
       :unique-opened="uniqueOpened"
@@ -66,7 +66,7 @@
   import { handleActivePath } from '@/utils/routes'
 
   export default {
-    name: 'GalleryBar',
+    name: 'ColumnBar',
     data() {
       return {
         activeMenu: '',
@@ -126,7 +126,7 @@
   @mixin active {
     &:hover {
       color: $base-color-blue;
-      background-color: $base-gallery-second-menu-background-active !important;
+      background-color: $base-column-second-menu-background-active !important;
 
       i,
       svg {
@@ -136,11 +136,11 @@
 
     &.is-active {
       color: $base-color-blue;
-      background-color: $base-gallery-second-menu-background-active !important;
+      background-color: $base-column-second-menu-background-active !important;
     }
   }
 
-  .gallery-bar-container {
+  .column-bar-container {
     position: fixed;
     top: 0;
     bottom: 0;
@@ -148,7 +148,7 @@
     width: $base-left-menu-width;
     height: 100vh;
     overflow: hidden;
-    background: $base-gallery-second-menu-background;
+    background: $base-column-second-menu-background;
     box-shadow: $base-box-shadow;
 
     &-vertical,
@@ -164,7 +164,7 @@
 
     &-horizontal {
       :deep() {
-        .logo-container-gallery {
+        .logo-container-column {
           .logo {
             width: $base-left-menu-width-min * 1.3 !important;
           }
@@ -186,14 +186,14 @@
         .el-tabs {
           .el-tabs__item {
             padding: 5px !important;
-            .gallery-grid {
+            .column-grid {
               width: $base-left-menu-width-min - 10 !important;
               height: $base-left-menu-width-min - 10 !important;
               border-radius: 5px;
             }
             &.is-active {
               background: transparent !important;
-              .gallery-grid {
+              .column-grid {
                 background: $base-color-blue;
               }
             }
@@ -211,7 +211,7 @@
       }
     }
 
-    .gallery-grid {
+    .column-grid {
       display: flex;
       align-items: center;
       width: $base-left-menu-width-min;
@@ -267,7 +267,7 @@
 
         .el-tabs__nav {
           height: calc(100vh - #{$base-logo-height});
-          background: $base-gallery-first-menu-background;
+          background: $base-column-first-menu-background;
         }
 
         .el-tabs__item {

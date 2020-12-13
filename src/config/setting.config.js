@@ -49,13 +49,13 @@ module.exports = {
   supportVisit: false,
   // 是否开启roles字段进行角色权限控制(如果是all模式后端完全处理角色并进行json组装，可设置false不处理路由中的roles字段)
   rolesControl: true,
-  // vertical gallery comprehensive common布局时是否只保持一个子菜单的展开
+  // vertical column comprehensive common布局时是否只保持一个子菜单的展开
   uniqueOpened: false,
-  // vertical gallery comprehensive common布局时默认展开的菜单path，使用逗号隔开建议只展开一个
+  // vertical column comprehensive common布局时默认展开的菜单path，使用逗号隔开建议只展开一个
   defaultOpeneds: ['/vab'],
   // 需要加loading层的请求，防止重复提交
   debounce: ['doEdit'],
-  // 画廊布局和综合布局时，是否点击一级菜单默认开启第一个二级菜单
+  // 分栏布局和综合布局时，是否点击一级菜单默认开启第一个二级菜单
   openFirstMenu: true,
   // 代码生成机生成在view下的文件夹名称
   templateFolder: 'project',

@@ -1,18 +1,18 @@
 <template>
-  <!--画廊布局 -->
+  <!--分栏布局 -->
   <div
     :class="{
       fixed: fixedHeader,
       'no-tabs-bar': !showTabsBar,
     }"
-    class="layout-container-gallery"
+    class="layout-container-column"
   >
-    <gallery-bar />
+    <column-bar />
     <div
       :class="{
-        'vab-main-vertical': 'vertical' === theme.galleryStyle,
-        'vab-main-horizontal': 'horizontal' === theme.galleryStyle,
-        'vab-main-card': 'card' === theme.galleryStyle,
+        'vab-main-vertical': 'vertical' === theme.columnStyle,
+        'vab-main-horizontal': 'horizontal' === theme.columnStyle,
+        'vab-main-card': 'card' === theme.columnStyle,
         'is-collapse-main': collapse,
       }"
       class="vab-main"
@@ -31,7 +31,7 @@
   import { computed } from 'vue'
 
   export default {
-    name: 'Gallery',
+    name: 'Column',
     props: {
       collapse: {
         type: Boolean,
@@ -62,7 +62,7 @@
 </script>
 
 <style lang="scss" scoped>
-  .layout-container-gallery {
+  .layout-container-column {
     .vab-main {
       .fixed-header {
         left: $base-left-menu-width;

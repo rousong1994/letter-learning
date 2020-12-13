@@ -33,9 +33,9 @@
             </template>
             <el-select v-model="theme.layout" :disabled="device === 'mobile'">
               <el-option
-                key="gallery"
-                :label="translateTitle('画廊')"
-                value="gallery"
+                key="column"
+                :label="translateTitle('分栏')"
+                value="column"
               />
               <el-option
                 key="comprehensive"
@@ -141,9 +141,9 @@
           <el-form-item>
             <template #label>
               <label class="el-form-item__label">
-                {{ translateTitle('画廊风格') }}
+                {{ translateTitle('分栏风格') }}
                 <el-tooltip
-                  :content="translateTitle('画廊布局时生效')"
+                  :content="translateTitle('分栏布局时生效')"
                   effect="dark"
                   placement="top"
                 >
@@ -152,8 +152,8 @@
               </label>
             </template>
             <el-select
-              v-model="theme.galleryStyle"
-              :disabled="theme.layout !== 'gallery'"
+              v-model="theme.columnStyle"
+              :disabled="theme.layout !== 'column'"
             >
               <el-option
                 key="vertical"
@@ -252,8 +252,8 @@
         await resetTheme()
         const themeNameArray = ['default', 'ocean', 'green', 'white']
         theme.value.themeName = shuffle(themeNameArray)[0]
-        const galleryStyleArray = ['vertical', 'horizontal', 'card']
-        theme.value.galleryStyle = shuffle(galleryStyleArray)[0]
+        const columnStyleArray = ['vertical', 'horizontal', 'card']
+        theme.value.columnStyle = shuffle(columnStyleArray)[0]
         const tabsBarStyleArray = ['card', 'smart', 'smooth']
         theme.value.tabsBarStyle = shuffle(tabsBarStyleArray)[0]
         const showTabsBarIconArray = [true, false]
@@ -262,7 +262,7 @@
           const layoutArray = [
             'horizontal',
             'vertical',
-            'gallery',
+            'column',
             'comprehensive',
             'common',
           ]
