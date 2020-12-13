@@ -1,24 +1,7 @@
 <template>
   <span v-if="theme.showTheme">
     <vab-icon icon="brush-2-line" @click="handleOpenTheme" />
-    <div class="theme-setting">
-      <div @click="handleOpenTheme">
-        <vab-icon icon="brush-2-line" />
-        <p>{{ translateTitle('主题配置') }}</p>
-      </div>
-      <div @click="randomTheme">
-        <vab-icon icon="apps-line" />
-        <p>{{ translateTitle('随机换肤') }}</p>
-      </div>
-      <div @click="getCode">
-        <vab-icon icon="file-copy-line" />
-        <p>{{ translateTitle('拷贝源码') }}</p>
-      </div>
-      <div @click="removeLocalStorage">
-        <vab-icon icon="delete-bin-4-line" />
-        <p>{{ translateTitle('清理缓存') }}</p>
-      </div>
-    </div>
+    <vab-theme-setting />
   </span>
 </template>
 
@@ -112,51 +95,3 @@
     },
   }
 </script>
-
-<style lang="scss" scoped>
-  @mixin right-bar {
-    position: fixed;
-    right: 0;
-    width: 60px;
-    min-height: 60px;
-    text-align: center;
-    cursor: pointer;
-    background: $base-color-blue;
-    border-radius: $base-border-radius;
-
-    > div {
-      padding-top: 10px;
-      border-bottom: 0 !important;
-
-      &:hover {
-        opacity: 0.9;
-      }
-
-      & + div {
-        border-top: 1px solid $base-color-white;
-      }
-
-      p {
-        padding: 0;
-        margin: 0;
-        font-size: $base-font-size-small;
-        line-height: 30px;
-        color: $base-color-white;
-      }
-    }
-  }
-
-  .theme-setting {
-    @include right-bar;
-
-    top: calc((100vh - 235px) / 2);
-
-    :deep([class*='ri-']) {
-      display: block !important;
-      margin-right: auto !important;
-      margin-left: auto !important;
-      color: $base-color-white !important;
-      fill: $base-color-white !important;
-    }
-  }
-</style>

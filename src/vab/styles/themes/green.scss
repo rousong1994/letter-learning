@@ -216,8 +216,10 @@
     }
   }
 
-  .theme-setting {
-    background: $base-color-blue !important;
+  .vab-theme-setting {
+    > div {
+      background: $base-color-blue !important;
+    }
   }
 
   #nprogress {
