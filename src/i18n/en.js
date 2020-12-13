@@ -29,6 +29,7 @@ export default {
     头像裁剪: 'Head Cropper',
     数字自增长: 'Count',
     动态标题: 'Dynamic title',
+    动态徽章: 'Dynamic badge',
     动态路径参数: 'Dynamic segment',
     拖拽: 'Drag',
     弹窗拖拽: 'Dialog drag',

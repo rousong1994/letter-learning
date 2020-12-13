@@ -80,14 +80,19 @@ const mutations = {
   /**
    * @description 修改标题
    * @param {*} state
-   * @param title 新标题
+   * @param options
    */
-  changeRouteTitle(state, title) {
-    state.visitedRoutes = state.visitedRoutes.map((item) => {
-      if (item.meta.title === title.defaultTitle)
-        item.meta.title = title.currentTitle
-      return item
-    })
+  changeRouteTitle(state, options) {
+    function handleVisitedRoutes(visitedRoutes) {
+      return visitedRoutes.map((item) => {
+        if (item.meta.title === options.defaultTitle)
+          item.meta.title = options.currentTitle
+        if (item.children && item.children.length)
+          item.children = handleVisitedRoutes(item.children)
+        return item
+      })
+    }
+    state.visitedRoutes = handleVisitedRoutes(state.visitedRoutes)
   },
 }
 const actions = {
@@ -141,10 +146,10 @@ const actions = {
   /**
    * @description 修改标题
    * @param {*} { commit }
-   * @param title
+   * @param options
    */
-  changeRouteTitle({ commit }, title = {}) {
-    commit('changeRouteTitle', title)
+  changeRouteTitle({ commit }, options = {}) {
+    commit('changeRouteTitle', options)
   },
 }
 export default { state, getters, mutations, actions }

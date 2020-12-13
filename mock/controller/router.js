@@ -19,7 +19,7 @@
                                       如果为true，将svg分局类型拷贝到icon/remixIcon或src/colorfulIcon下
     noKeepAlive: true                 当前路由是否不缓存(默认值：false)
     affix: true                       当前路由是否固定标签页
-    badge: 'New'                      badge小标签(只支持子级)
+    badge: 'New'                      徽章(只支持子级)
     dot: true                         dot小圆点(只支持子级)
     tabHidden: true                   当前路由是否不显示标签页
     activeMenu: '',                   高亮指定菜单

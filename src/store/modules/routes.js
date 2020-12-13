@@ -18,16 +18,43 @@ const getters = {
   partialRoutes: (state) => state.partialRoutes,
 }
 const mutations = {
+  /**
+   * @description 多模式设置路由
+   * @param {*} state
+   * @param {*} routes
+   */
   setRoutes(state, routes) {
     state.routes = routes
   },
+  /**
+   * @description 画廊布局、综合布局设置路由
+   * @param {*} state
+   * @param {*} routes
+   */
   setPartialRoutes(state, routes) {
     state.partialRoutes = routes
+  },
+  /**
+   * @description 修改徽章
+   * @param {*} state
+   * @param options
+   */
+  changeRouteBadge(state, options) {
+    function handleRoutes(routes) {
+      return routes.map((item) => {
+        if (item.name === options.name) item.meta.badge = options.badge
+        if (item.children && item.children.length)
+          item.children = handleRoutes(item.children)
+        return item
+      })
+    }
+    state.routes = handleRoutes(state.routes)
+    state.partialRoutes = handleRoutes(state.partialRoutes)
   },
 }
 const actions = {
   /**
-   * @description 多模式设置路由(默认前端路由,未使用模式可删除相应代码即可)
+   * @description 多模式设置路由
    * @param {*} { commit }
    * @param mode
    * @returns
@@ -55,10 +82,18 @@ const actions = {
   /**
    * @description 画廊布局、综合布局设置路由
    * @param {*} { commit }
-   * @param accessedRoutes 画廊布局、综合布局设置路由
+   * @param accessedRoutes
    */
   setPartialRoutes({ commit }, accessedRoutes) {
     commit('setPartialRoutes', accessedRoutes)
+  },
+  /**
+   * @description 修改徽章
+   * @param {*} { commit }
+   * @param options
+   */
+  changeRouteBadge({ commit }, options = {}) {
+    commit('changeRouteBadge', options)
   },
 }
 export default { state, getters, mutations, actions }
