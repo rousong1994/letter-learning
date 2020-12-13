@@ -35,7 +35,7 @@
               :placeholder="translateTitle('请输入密码')"
               :type="passwordType"
               tabindex="2"
-              @keyup.enter.native="handleLogin"
+              @keyup.enter="handleLogin"
             >
               <template #prefix>
                 <vab-icon icon="lock-line" />

@@ -109,11 +109,10 @@
     .el-form-item__content {
       position: relative;
 
-        i {
-          position: absolute;
-          top: 14px;
-          left: $base-margin/1.5;
-        }
+      i {
+        position: absolute;
+        top: 14px;
+      }
 
       .el-autocomplete {
         width: 100%;
