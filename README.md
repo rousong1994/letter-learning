@@ -19,14 +19,20 @@
 
 ## 🌱 版本
 
+`template`和`seed`分支2.2版本后停止维护，推荐下载`release/xxx`版本
+
+`master`分支更新频率较快，较为激进，不推荐直接使用
+
+对于感兴趣的提交(commit)，可使用精选(Cherry-Pick)复制到自己的项目中
+
 | 分支名                                                                                                   | 是否精简 commit | 是否精简功能 | 是否支持 i18n | 更新时间 |                                                                                                  维护人                                                                                                   |
 | -------------------------------------------------------------------------------------------------------- | :-------------: | :----------: | :-----------: | :------: | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
-| [master](https://github.com/vue-admin-beautiful/vue-admin-beautiful-pro/)                                |       ❌        |      ❌      |       ✔       |   即时   | <a href="https://github.com/chuzhixin" target="_blank"><img style="border-radius:999px" src="https://avatars3.githubusercontent.com/u/26647258?s=50&u=753921fb23f418996dffd6196e89729fcb2329ed&v=4"/></a> |
-| [template](https://github.com/vue-admin-beautiful/vue-admin-beautiful-pro/tree/template)                 |       ❌        |      ✔       |       ✔       |  1-2 天  |  <a href="https://github.com/fwfmiao" target="_blank"><img style="border-radius:999px" src="https://avatars3.githubusercontent.com/u/29328241?s=50&u=bb0977b405ccf1a101ce4e18e4fb8d958854ca60&v=4"/></a>  |
-| [seed](https://github.com/vue-admin-beautiful/vue-admin-beautiful-pro/tree/seed)                         |       ❌        |      ✔       |      ❌       |  1-2 天  |  <a href="https://github.com/fwfmiao" target="_blank"><img style="border-radius:999px" src="https://avatars3.githubusercontent.com/u/29328241?s=50&u=bb0977b405ccf1a101ce4e18e4fb8d958854ca60&v=4"/></a>  |
 | [release/main](https://github.com/vue-admin-beautiful/vue-admin-beautiful-pro/tree/release/main)         |        ✔        |      ❌      |       ✔       | 10-30 天 |  <a href="https://github.com/fwfmiao" target="_blank"><img style="border-radius:999px" src="https://avatars3.githubusercontent.com/u/29328241?s=50&u=bb0977b405ccf1a101ce4e18e4fb8d958854ca60&v=4"/></a>  |
 | [release/template](https://github.com/vue-admin-beautiful/vue-admin-beautiful-pro/tree/release/template) |        ✔        |      ✔       |       ✔       | 10-30 天 |  <a href="https://github.com/fwfmiao" target="_blank"><img style="border-radius:999px" src="https://avatars3.githubusercontent.com/u/29328241?s=50&u=bb0977b405ccf1a101ce4e18e4fb8d958854ca60&v=4"/></a>  |
 | [release/seed](https://github.com/vue-admin-beautiful/vue-admin-beautiful-pro/tree/release/seed)         |        ✔        |      ✔       |      ❌       | 10-30 天 |  <a href="https://github.com/fwfmiao" target="_blank"><img style="border-radius:999px" src="https://avatars3.githubusercontent.com/u/29328241?s=50&u=bb0977b405ccf1a101ce4e18e4fb8d958854ca60&v=4"/></a>  |
+| [master](https://github.com/vue-admin-beautiful/vue-admin-beautiful-pro/)                                |       ❌        |      ❌      |       ✔       |   即时   | <a href="https://github.com/chuzhixin" target="_blank"><img style="border-radius:999px" src="https://avatars3.githubusercontent.com/u/26647258?s=50&u=753921fb23f418996dffd6196e89729fcb2329ed&v=4"/></a> |
+| [template](https://github.com/vue-admin-beautiful/vue-admin-beautiful-pro/tree/template)                 |       ❌        |      ✔       |       ✔       |  1-2 天  |  <a href="https://github.com/fwfmiao" target="_blank"><img style="border-radius:999px" src="https://avatars3.githubusercontent.com/u/29328241?s=50&u=bb0977b405ccf1a101ce4e18e4fb8d958854ca60&v=4"/></a>  |
+| [seed](https://github.com/vue-admin-beautiful/vue-admin-beautiful-pro/tree/seed)                         |       ❌        |      ✔       |      ❌       |  1-2 天  |  <a href="https://github.com/fwfmiao" target="_blank"><img style="border-radius:999px" src="https://avatars3.githubusercontent.com/u/29328241?s=50&u=bb0977b405ccf1a101ce4e18e4fb8d958854ca60&v=4"/></a>  |
 
 ### 常规版(master)使用
 
