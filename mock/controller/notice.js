@@ -2,7 +2,8 @@ const data = [
   {
     email: '@email',
     image: 'https://i.gtimg.cn/club/item/face/img/2/15922_100.gif',
-    notice: '官方QQ群1：972435319、官方QQ群2：1139183756',
+    notice:
+      '官方QQ群1：972435319、官方QQ群2：1139183756，购买PRO请在演示地址首页付款人民币699元，完成付款后联系QQ 1204505056 即可',
   },
   {
     email: '@email',
