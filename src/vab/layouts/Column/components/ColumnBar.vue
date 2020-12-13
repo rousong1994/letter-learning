@@ -104,15 +104,12 @@
     methods: {
       translateTitle,
       ...mapActions({
-        setPartialRoutes: 'routes/setPartialRoutes',
+        setFirstMenu: 'routes/setFirstMenu',
       }),
       handleTabClick(tab, handler) {
-        const childrenArr = this.routes.find(
-          (item) => item.path === tab.paneName
-        ).children
-        this.setPartialRoutes(childrenArr)
+        this.setFirstMenu(tab.paneName)
         if (handler !== true && openFirstMenu) {
-          this.$router.push(childrenArr[0].path)
+          this.$router.push(this.partialRoutes[0].path)
           this.$store.dispatch('settings/openSideBar')
         }
         this.groupTitle = this.routes.find(

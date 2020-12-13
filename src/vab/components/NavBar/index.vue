@@ -66,6 +66,7 @@
     computed: {
       ...mapGetters({
         routes: 'routes/routes',
+        partialRoutes: 'routes/partialRoutes',
       }),
       handleRoutes() {
         return this.routes.filter((item) => item.hidden !== true && item.meta)
@@ -86,14 +87,12 @@
     methods: {
       translateTitle,
       ...mapActions({
-        setPartialRoutes: 'routes/setPartialRoutes',
+        setFirstMenu: 'routes/setFirstMenu',
       }),
-      handleTabClick(tab, mounted) {
-        const childrenArr = this.routes.find((item) => item.path === tab.name)
-          .children
-        this.setPartialRoutes(childrenArr)
-        if (mounted !== true && openFirstMenu)
-          this.$router.push(childrenArr[0].path)
+      handleTabClick(tab, handler) {
+        this.setFirstMenu(tab.name)
+        if (handler !== true && openFirstMenu)
+          this.$router.push(this.partialRoutes[0].path)
       },
     },
   }

@@ -10,14 +10,24 @@ import { isArray } from '@/utils/validate'
 import { ElMessage } from 'element-plus'
 
 const state = () => ({
+  firstMenu: '/',
   routes: [],
   partialRoutes: [],
 })
 const getters = {
   routes: (state) => state.routes,
-  partialRoutes: (state) => state.partialRoutes,
+  partialRoutes: (state) =>
+    state.routes.find((item) => item.path === state.firstMenu).children,
 }
 const mutations = {
+  /**
+   * 设置一级菜单路径
+   * @param state
+   * @param firstMenu
+   */
+  setFirstMenu(state, firstMenu) {
+    state.firstMenu = firstMenu
+  },
   /**
    * @description 多模式设置路由
    * @param {*} state
@@ -27,32 +37,27 @@ const mutations = {
     state.routes = routes
   },
   /**
-   * @description 分栏布局、综合布局设置路由
-   * @param {*} state
-   * @param {*} routes
-   */
-  setPartialRoutes(state, routes) {
-    state.partialRoutes = routes
-  },
-  /**
-   * @description 修改徽章
+   * @description 修改Meta
    * @param {*} state
    * @param options
    */
-  changeRouteBadge(state, options) {
+  changeRouteMeta(state, options) {
     function handleRoutes(routes) {
-      return routes.map((item) => {
-        if (item.name === options.name) item.meta.badge = options.badge
-        if (item.children && item.children.length)
-          item.children = handleRoutes(item.children)
-        return item
+      return routes.map((route) => {
+        if (route.name === options.name) Object.assign(route.meta, options.meta)
+        // if (route.name === options.name) route.meta.badge = options.meta.badge
+        if (route.children && route.children.length)
+          route.children = handleRoutes(route.children)
+        return route
       })
     }
     state.routes = handleRoutes(state.routes)
-    state.partialRoutes = handleRoutes(state.partialRoutes)
   },
 }
 const actions = {
+  setFirstMenu({ commit }, firstMenu) {
+    commit('setFirstMenu', firstMenu)
+  },
   /**
    * @description 多模式设置路由
    * @param {*} { commit }
@@ -80,20 +85,12 @@ const actions = {
     await resetRouter(finallyRoutes)
   },
   /**
-   * @description 分栏布局、综合布局设置路由
-   * @param {*} { commit }
-   * @param accessedRoutes
-   */
-  setPartialRoutes({ commit }, accessedRoutes) {
-    commit('setPartialRoutes', accessedRoutes)
-  },
-  /**
-   * @description 修改徽章
+   * @description 修改Route Meta
    * @param {*} { commit }
    * @param options
    */
-  changeRouteBadge({ commit }, options = {}) {
-    commit('changeRouteBadge', options)
+  changeRouteMeta({ commit }, options = {}) {
+    commit('changeRouteMeta', options)
   },
 }
 export default { state, getters, mutations, actions }
