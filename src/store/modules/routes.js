@@ -12,7 +12,6 @@ import { ElMessage } from 'element-plus'
 const state = () => ({
   firstMenu: '/',
   routes: [],
-  partialRoutes: [],
 })
 const getters = {
   routes: (state) => state.routes,
@@ -45,7 +44,6 @@ const mutations = {
     function handleRoutes(routes) {
       return routes.map((route) => {
         if (route.name === options.name) Object.assign(route.meta, options.meta)
-        // if (route.name === options.name) route.meta.badge = options.meta.badge
         if (route.children && route.children.length)
           route.children = handleRoutes(route.children)
         return route

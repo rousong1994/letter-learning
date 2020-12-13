@@ -1,11 +1,11 @@
 <template>
   <div class="dynamic-meta-container">
-    <h3>动态Title</h3>
-    <el-button @click="handleMeta('DynamicMeta', { title: 'Vab-menu' })">
-      菜单Title变更为 Vab-menu
+    <h3>动态标题</h3>
+    <el-button @click="handleMeta('DynamicMeta', { title: 'vab-demo' })">
+      标题变更为 vab-demo
     </el-button>
     <el-button @click="handleMeta('DynamicMeta', { title: '动态Meta' })">
-      菜单Title还原为默认标题
+      还原为默认标题
     </el-button>
     <h3>动态徽章</h3>
     <el-button @click="handleBadge('DynamicMeta')">徽章+ 1</el-button>
@@ -45,6 +45,7 @@
     methods: {
       ...mapActions({
         changeRouteMeta: 'routes/changeRouteMeta',
+        changeTabsMeta: 'tabsBar/changeTabsMeta',
       }),
       handleBadge(name) {
         let badge = this.badge + 1
@@ -63,10 +64,12 @@
       },
       handleMeta(name, meta) {
         this.changeRouteMeta({ name, meta })
+        this.changeTabsMeta({ name, meta })
       },
       handleIcon(item) {
         this.icon = item
         this.changeRouteMeta({ name: 'DynamicMeta', meta: { icon: item } })
+        this.changeTabsMeta({ name: 'DynamicMeta', meta: { icon: item } })
       },
     },
   }

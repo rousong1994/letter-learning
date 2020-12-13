@@ -28,7 +28,6 @@ export default {
     手机预览: 'Mobile Preview',
     头像裁剪: 'Head Cropper',
     数字自增长: 'Count',
-    动态标题: 'Dynamic title',
     动态Meta: 'Dynamic Meta',
     动态路径参数: 'Dynamic segment',
     拖拽: 'Drag',
