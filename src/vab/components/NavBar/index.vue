@@ -47,7 +47,7 @@
 
 <script>
   import { translateTitle } from '@/utils/i18n'
-  import { mapActions, mapGetters } from 'vuex'
+  import { mapGetters } from 'vuex'
   import { openFirstMenu } from '@/config'
 
   export default {

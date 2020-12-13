@@ -51,7 +51,7 @@
         {{ translateTitle(groupTitle) }}
       </el-divider>
       <template v-for="route in partialRoutes">
-        <vab-menu :key="route.path" :item="route" />
+        <vab-menu v-if="!route.hidden" :key="route.path" :item="route" />
       </template>
     </el-menu>
   </el-scrollbar>
@@ -59,7 +59,7 @@
 <script>
   import { translateTitle } from '@/utils/i18n'
   import variables from '@/vab/styles/variables/variables.scss'
-  import { mapActions, mapGetters } from 'vuex'
+  import { mapGetters } from 'vuex'
   import { defaultOpeneds, openFirstMenu, uniqueOpened } from '@/config'
   import { handleActivePath } from '@/utils/routes'
 
