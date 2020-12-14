@@ -5,7 +5,7 @@
       fixed: fixedHeader,
       'no-tabs-bar': !showTabsBar,
     }"
-    class="layout-container-vertical"
+    class="vab-layout-vertical"
   >
     <side-bar />
     <div
@@ -14,7 +14,7 @@
       @click="handleFoldSideBar"
     ></div>
     <div :class="collapse ? 'is-collapse-main' : ''" class="vab-main">
-      <div :class="fixedHeader ? 'fixed-header' : ''" class="layout-header">
+      <div :class="fixedHeader ? 'fixed-header' : ''" class="vab-layout-header">
         <nav-bar />
         <tabs-bar v-show="showTabsBar" />
       </div>
@@ -64,7 +64,7 @@
 </script>
 
 <style lang="scss" scoped>
-  .layout-container-vertical {
+  .vab-layout-vertical {
     .fixed-header {
       left: $base-left-menu-width;
       width: $base-right-content-width;

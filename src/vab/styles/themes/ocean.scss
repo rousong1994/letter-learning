@@ -70,7 +70,7 @@ body.vab-theme-ocean {
     }
   }
 
-  .layout-container-horizontal {
+  .vab-layout-horizontal {
     .top-bar-container {
       background: $base-color-blue !important;
     }
@@ -97,9 +97,9 @@ body.vab-theme-ocean {
     }
   }
 
-  .layout-container-vertical,
-  .layout-container-comprehensive,
-  .layout-container-common {
+  .vab-layout-vertical,
+  .vab-layout-comprehensive,
+  .vab-layout-common {
     .side-bar-container,
     .comprehensive-bar-container {
       @include container;

@@ -5,9 +5,9 @@
       fixed: fixedHeader,
       'no-tabs-bar': !showTabsBar,
     }"
-    class="layout-container-horizontal"
+    class="vab-layout-horizontal"
   >
-    <div :class="fixedHeader ? 'fixed-header' : ''" class="layout-header">
+    <div :class="fixedHeader ? 'fixed-header' : ''" class="vab-layout-header">
       <top-bar />
       <div v-show="showTabsBar" :class="{ 'tag-bar-horizontal': showTabsBar }">
         <div class="vab-main">
@@ -54,7 +54,7 @@
 </script>
 
 <style lang="scss" scoped>
-  .layout-container-horizontal {
+  .vab-layout-horizontal {
     :deep() {
       .vab-main {
         width: 92% !important;

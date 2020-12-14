@@ -110,10 +110,10 @@ body.vab-theme-white {
     }
   }
 
-  .layout-container-vertical,
-  .layout-container-horizontal,
-  .layout-container-comprehensive,
-  .layout-container-common {
+  .vab-layout-vertical,
+  .vab-layout-horizontal,
+  .vab-layout-comprehensive,
+  .vab-layout-common {
     .el-menu {
       @include container;
 

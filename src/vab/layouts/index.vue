@@ -79,12 +79,13 @@
     width: 100%;
     height: 100%;
 
-    [class*='layout-container-'] {
+    [class*='vab-layout-'] {
       position: relative;
 
       :deep() {
-        .layout-header {
+        .vab-layout-header {
           box-shadow: $base-box-shadow;
+          transition: $base-transition;
         }
       }
 
@@ -127,25 +128,28 @@
 
     /* 手机端开始 */
     &.mobile {
-      :deep(.layout-container-vertical) {
-        .el-scrollbar.side-bar-container.is-collapse {
-          width: 0;
-        }
-
-        .vab-main {
-          .fixed-header {
-            left: 0;
-            width: 100%;
+      :deep() {
+        .vab-layout-vertical {
+          .el-scrollbar.side-bar-container.is-collapse {
+            width: 0;
           }
 
-          width: 100%;
-          margin-left: 0;
-        }
-      }
+          .vab-main {
+            .fixed-header {
+              left: 0;
+              width: 100%;
+            }
 
-      /* 隐藏分页和页码跳转 */
-      :deep(.el-pager, .el-pagination__jump) {
-        display: none;
+            width: 100%;
+            margin-left: 0;
+          }
+        }
+
+        /* 隐藏分页和页码跳转 */
+        .el-pager,
+        .el-pagination__jump {
+          display: none;
+        }
       }
     }
 

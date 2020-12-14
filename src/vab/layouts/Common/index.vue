@@ -5,9 +5,9 @@
       fixed: fixedHeader,
       'no-tabs-bar': !showTabsBar,
     }"
-    class="layout-container-common"
+    class="vab-layout-common"
   >
-    <div :class="fixedHeader ? 'fixed-header' : ''" class="layout-header">
+    <div :class="fixedHeader ? 'fixed-header' : ''" class="vab-layout-header">
       <top-bar layout="common" />
       <div>
         <side-bar layout="common" />
@@ -62,7 +62,7 @@
 </script>
 
 <style lang="scss" scoped>
-  .layout-container-common {
+  .vab-layout-common {
     .vab-main {
       .fixed-header {
         left: $base-left-menu-width;

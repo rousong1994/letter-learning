@@ -18,14 +18,9 @@
   }
 }
 
-[class*='layout-container'] {
+.vab-layout-header,
+[class*='-bar-container'] {
   transition: $base-transition;
-}
-
-[class*='-bar-container'],
-.layout-header {
-  transition: $base-transition;
-
   * {
     transition: $base-transition;
   }

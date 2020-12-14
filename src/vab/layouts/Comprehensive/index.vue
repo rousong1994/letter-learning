@@ -5,11 +5,11 @@
       fixed: fixedHeader,
       'no-tabs-bar': !showTabsBar,
     }"
-    class="layout-container-comprehensive"
+    class="vab-layout-comprehensive"
   >
     <side-bar layout="comprehensive" />
     <div :class="collapse ? 'is-collapse-main' : ''" class="vab-main">
-      <div :class="fixedHeader ? 'fixed-header' : ''" class="layout-header">
+      <div :class="fixedHeader ? 'fixed-header' : ''" class="vab-layout-header">
         <nav-bar layout="comprehensive" />
         <tabs-bar v-show="showTabsBar" />
       </div>
@@ -51,7 +51,7 @@
 </script>
 
 <style lang="scss" scoped>
-  .layout-container-comprehensive {
+  .vab-layout-comprehensive {
     .fixed-header {
       left: $base-left-menu-width;
       width: $base-right-content-width;

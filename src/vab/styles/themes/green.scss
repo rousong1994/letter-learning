@@ -80,9 +80,9 @@
     }
   }
 
-  .layout-container-vertical,
-  .layout-container-horizontal,
-  .layout-container-comprehensive {
+  .vab-layout-vertical,
+  .vab-layout-horizontal,
+  .vab-layout-comprehensive {
     .el-menu {
       @include container;
 
@@ -105,7 +105,7 @@
     }
   }
 
-  .layout-container-common {
+  .vab-layout-common {
     .el-menu {
       @include container-common;
 

@@ -5,7 +5,7 @@
       fixed: fixedHeader,
       'no-tabs-bar': !showTabsBar,
     }"
-    class="layout-container-column"
+    class="vab-layout-column"
   >
     <column-bar />
     <div
@@ -17,7 +17,7 @@
       }"
       class="vab-main"
     >
-      <div :class="fixedHeader ? 'fixed-header' : ''" class="layout-header">
+      <div :class="fixedHeader ? 'fixed-header' : ''" class="vab-layout-header">
         <nav-bar />
         <tabs-bar v-show="showTabsBar" />
       </div>
@@ -62,7 +62,7 @@
 </script>
 
 <style lang="scss" scoped>
-  .layout-container-column {
+  .vab-layout-column {
     .vab-main {
       .fixed-header {
         left: $base-left-menu-width;
