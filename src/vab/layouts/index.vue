@@ -85,7 +85,6 @@
       :deep() {
         .vab-layout-header {
           box-shadow: $base-box-shadow;
-          transition: $base-transition;
         }
       }
 
