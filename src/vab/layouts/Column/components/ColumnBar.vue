@@ -90,7 +90,7 @@
       $route: {
         handler(route) {
           this.activeMenu = handleActivePath(route)
-          const firstMenu = route.matched[0].name || 'Root'
+          const firstMenu = route.matched[0].name
           if (this.menu.first !== firstMenu) {
             this.menu.first = firstMenu
             this.handleTabClick(true)

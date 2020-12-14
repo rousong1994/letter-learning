@@ -10,7 +10,7 @@ import { isArray } from '@/utils/validate'
 import { ElMessage } from 'element-plus'
 
 const state = () => ({
-  menu: { first: 'Root' },
+  menu: { first: '' },
   routes: [],
 })
 const getters = {
