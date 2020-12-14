@@ -10,9 +10,7 @@
     <column-bar />
     <div
       :class="{
-        'vab-main-vertical': 'vertical' === theme.columnStyle,
-        'vab-main-horizontal': 'horizontal' === theme.columnStyle,
-        'vab-main-card': 'card' === theme.columnStyle,
+        ['vab-main-container-' + theme.columnStyle]: true,
         'is-collapse-main': collapse,
       }"
       class="vab-main"

@@ -2,9 +2,7 @@
   <el-scrollbar
     :class="{
       'is-collapse': collapse,
-      'column-bar-container-vertical': 'vertical' === theme.columnStyle,
-      'column-bar-container-horizontal': 'horizontal' === theme.columnStyle,
-      'column-bar-container-card': 'card' === theme.columnStyle,
+      ['column-bar-container-' + theme.columnStyle]: true,
     }"
     class="column-bar-container"
   >
