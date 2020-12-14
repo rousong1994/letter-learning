@@ -11,10 +11,6 @@ body.vab-theme-ocean {
     background: linear-gradient(to right, #006cff, #399efd) !important;
   }
 
-  @mixin container-common {
-    background: linear-gradient(to right, #1e9fff, #399efd) !important;
-  }
-
   @mixin active {
     &:hover {
       color: $base-color-white;
@@ -102,7 +98,8 @@ body.vab-theme-ocean {
   }
 
   .layout-container-vertical,
-  .layout-container-comprehensive {
+  .layout-container-comprehensive,
+  .layout-container-common {
     .side-bar-container,
     .comprehensive-bar-container {
       @include container;
@@ -120,28 +117,6 @@ body.vab-theme-ocean {
             background-color: $base-menu-background-active !important;
           }
         }
-      }
-    }
-  }
-
-  .layout-container-common {
-    .el-menu {
-      @include container-common;
-
-      .el-submenu__title {
-        @include container-common;
-      }
-
-      .el-menu-item {
-        @include container-common;
-      }
-    }
-
-    .side-bar-container {
-      @include container-common;
-
-      .el-menu-item {
-        @include active;
       }
     }
   }
