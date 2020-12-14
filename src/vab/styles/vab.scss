@@ -21,6 +21,9 @@
 .vab-layout-header,
 [class*='-bar-container'] {
   transition: $base-transition;
+  * {
+    transition: $base-transition;
+  }
 }
 
 html {
