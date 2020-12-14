@@ -15,7 +15,12 @@
       }"
       class="vab-main"
     >
-      <div :class="fixedHeader ? 'fixed-header' : ''" class="vab-layout-header">
+      <div
+        :class="{
+          'fixed-header': fixedHeader,
+        }"
+        class="vab-layout-header"
+      >
         <nav-bar />
         <tabs-bar v-show="showTabsBar" />
       </div>

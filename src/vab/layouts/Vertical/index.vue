@@ -13,8 +13,18 @@
       class="v-modal"
       @click="handleFoldSideBar"
     ></div>
-    <div :class="collapse ? 'is-collapse-main' : ''" class="vab-main">
-      <div :class="fixedHeader ? 'fixed-header' : ''" class="vab-layout-header">
+    <div
+      :class="{
+        'is-collapse-main': collapse,
+      }"
+      class="vab-main"
+    >
+      <div
+        :class="{
+          'fixed-header': fixedHeader,
+        }"
+        class="vab-layout-header"
+      >
         <nav-bar />
         <tabs-bar v-show="showTabsBar" />
       </div>

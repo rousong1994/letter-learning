@@ -7,9 +7,19 @@
     }"
     class="vab-layout-horizontal"
   >
-    <div :class="fixedHeader ? 'fixed-header' : ''" class="vab-layout-header">
+    <div
+      :class="{
+        'fixed-header': fixedHeader,
+      }"
+      class="vab-layout-header"
+    >
       <top-bar />
-      <div v-show="showTabsBar" :class="{ 'tag-bar-horizontal': showTabsBar }">
+      <div
+        v-show="showTabsBar"
+        :class="{
+          'tag-bar-horizontal': showTabsBar,
+        }"
+      >
         <div class="vab-main">
           <tabs-bar />
         </div>

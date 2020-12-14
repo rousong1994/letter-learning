@@ -7,13 +7,20 @@
     }"
     class="vab-layout-common"
   >
-    <div :class="fixedHeader ? 'fixed-header' : ''" class="vab-layout-header">
+    <div
+      :class="{
+        'fixed-header': fixedHeader,
+      }"
+      class="vab-layout-header"
+    >
       <top-bar layout="common" />
       <div>
         <side-bar layout="common" />
         <div
           v-show="showTabsBar"
-          :class="collapse ? 'is-collapse-main' : ''"
+          :class="{
+            'is-collapse-main': collapse,
+          }"
           class="vab-main"
         >
           <tabs-bar layout="common" />
@@ -21,7 +28,9 @@
       </div>
     </div>
     <div
-      :class="collapse ? 'is-collapse-main' : ''"
+      :class="{
+        'is-collapse-main': collapse,
+      }"
       class="vab-main main-padding"
     >
       <app-main />
