@@ -7,7 +7,13 @@
   <svg v-else-if="isDefaultSvg" class="vab-icon">
     <use :xlink:href="remixIconPath + '#ri-' + icon"></use>
   </svg>
-  <i v-else :class="'ri-' + icon" aria-hidden="true"></i>
+  <i
+    v-else
+    :class="{
+      ['ri-' + icon]: true,
+    }"
+    aria-hidden="true"
+  ></i>
 </template>
 
 <script>

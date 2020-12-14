@@ -17,23 +17,26 @@
         :key="item.name"
         :name="item.name"
       >
-        <div
-          slot="label"
-          :class="'column-grid-' + theme.columnStyle"
-          :title="translateTitle(item.meta.title)"
-          class="column-grid"
-        >
-          <div>
-            <vab-icon
-              v-if="item.meta.icon"
-              :icon="item.meta.icon"
-              :is-custom-svg="item.meta.isCustomSvgIcon"
-            />
-            <span>
-              {{ translateTitle(item.meta.title) }}
-            </span>
+        <template slot="label">
+          <div
+            :class="{
+              ['column-grid-' + theme.columnStyle]: true,
+            }"
+            :title="translateTitle(item.meta.title)"
+            class="column-grid"
+          >
+            <div>
+              <vab-icon
+                v-if="item.meta.icon"
+                :icon="item.meta.icon"
+                :is-custom-svg="item.meta.isCustomSvgIcon"
+              />
+              <span>
+                {{ translateTitle(item.meta.title) }}
+              </span>
+            </div>
           </div>
-        </div>
+        </template>
       </el-tab-pane>
     </el-tabs>
 
