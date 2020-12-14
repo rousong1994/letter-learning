@@ -33,7 +33,7 @@ const mutations = {
    * @param {*} state
    * @param options
    */
-  changeRouteMeta(state, options) {
+  changeMenuMeta(state, options) {
     function handleRoutes(routes) {
       return routes.map((route) => {
         if (route.name === options.name) Object.assign(route.meta, options.meta)
@@ -77,8 +77,8 @@ const actions = {
    * @param {*} { commit }
    * @param options
    */
-  changeRouteMeta({ commit }, options = {}) {
-    commit('changeRouteMeta', options)
+  changeMenuMeta({ commit }, options = {}) {
+    commit('changeMenuMeta', options)
   },
 }
 export default { state, getters, mutations, actions }
