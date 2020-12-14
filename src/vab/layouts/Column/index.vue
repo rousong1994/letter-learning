@@ -10,7 +10,7 @@
     <column-bar />
     <div
       :class="{
-        ['vab-main-container-' + theme.columnStyle]: true,
+        ['vab-main-' + theme.columnStyle]: true,
         'is-collapse-main': collapse,
       }"
       class="vab-main"
