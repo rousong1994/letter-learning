@@ -17,24 +17,23 @@
         :key="item.name"
         :name="item.name"
       >
-        <template #label>
-          <div
-            :class="'column-grid-' + theme.columnStyle"
-            :title="translateTitle(item.meta.title)"
-            class="column-grid"
-          >
-            <div>
-              <vab-icon
-                v-if="item.meta.icon"
-                :icon="item.meta.icon"
-                :is-custom-svg="item.meta.isCustomSvgIcon"
-              />
-              <span>
-                {{ translateTitle(item.meta.title) }}
-              </span>
-            </div>
+        <div
+          slot="label"
+          :class="'column-grid-' + theme.columnStyle"
+          :title="translateTitle(item.meta.title)"
+          class="column-grid"
+        >
+          <div>
+            <vab-icon
+              v-if="item.meta.icon"
+              :icon="item.meta.icon"
+              :is-custom-svg="item.meta.isCustomSvgIcon"
+            />
+            <span>
+              {{ translateTitle(item.meta.title) }}
+            </span>
           </div>
-        </template>
+        </div>
       </el-tab-pane>
     </el-tabs>
 
@@ -139,7 +138,11 @@
     overflow: hidden;
     background: $base-column-second-menu-background;
     box-shadow: $base-box-shadow;
-
+    ::v-deep {
+      * {
+        transition: $base-transition;
+      }
+    }
     &-vertical,
     &-card {
       :deep() {
@@ -251,7 +254,6 @@
 
       .el-tabs {
         position: fixed;
-
         .el-tabs__header.is-left {
           margin-right: 0 !important;
 
