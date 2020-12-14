@@ -218,7 +218,7 @@
   import { ref, computed, getCurrentInstance } from 'vue'
   import { useStore } from 'vuex'
   import { translateTitle } from '@/utils/i18n'
-  import { shuffle } from '@/utils/array'
+  import { shuffle } from '@/utils'
 
   export default {
     name: 'VabThemeDrawer',
