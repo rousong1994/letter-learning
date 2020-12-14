@@ -116,6 +116,7 @@
 
         &.is-collapse-main {
           margin-left: $base-left-menu-width-min;
+
           .fixed-header {
             left: $base-left-menu-width-min;
             width: calc(100% - #{$base-left-menu-width-min});
@@ -147,6 +148,7 @@
         display: none;
       }
     }
+
     /* 手机端结束 */
   }
 </style>

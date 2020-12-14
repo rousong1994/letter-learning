@@ -172,28 +172,34 @@
         }
       }
     }
+
     &-card {
       :deep() {
         .el-tabs {
           .el-tabs__item {
             padding: 5px !important;
+
             .column-grid {
               width: $base-left-menu-width-min - 10 !important;
               height: $base-left-menu-width-min - 10 !important;
               border-radius: 5px;
             }
+
             &.is-active {
               background: transparent !important;
+
               .column-grid {
                 background: $base-color-blue;
               }
             }
           }
         }
+
         .el-tabs + .el-menu {
           left: $base-left-menu-width-min + 10;
           width: $base-left-menu-width - $base-left-menu-width-min - 20;
         }
+
         .el-submenu .el-submenu__title,
         .el-menu-item {
           min-width: 180px;

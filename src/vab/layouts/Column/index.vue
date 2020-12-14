@@ -72,6 +72,7 @@
       &.is-collapse-main {
         &.vab-main-horizontal {
           margin-left: $base-left-menu-width-min * 1.3;
+
           :deep() {
             .fixed-header {
               left: $base-left-menu-width-min * 1.3;

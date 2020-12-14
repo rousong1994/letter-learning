@@ -177,6 +177,7 @@ html {
 
     .el-drawer__wrapper {
       outline: none !important;
+
       * {
         outline: none !important;
       }
@@ -189,9 +190,11 @@ html {
       opacity: 0.6;
       backdrop-filter: blur(10px);
     }
+
     /* el-loading-mask遮罩 */
     .el-loading-mask {
       z-index: $base-z-index - 1 !important;
+
       &.is-fullscreen {
         z-index: $base-z-index + 1 !important;
       }
