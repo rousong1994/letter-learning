@@ -1,5 +1,10 @@
 <template>
-  <div :class="'logo-container-' + theme.layout">
+  <div
+    :class="{
+      ['logo-container-' + theme.layout]: true,
+    }"
+    class="logo-container"
+  >
     <router-link to="/">
       <span class="logo">
         <!-- 使用内置svg示例 -->
@@ -57,65 +62,66 @@
     white-space: nowrap;
     vertical-align: middle;
   }
+  .logo-container {
+    &-horizontal,
+    &-common {
+      @include container;
 
-  .logo-container-horizontal,
-  .logo-container-common {
-    @include container;
+      .logo {
+        svg,
+        img {
+          @include logo;
+        }
+      }
 
-    .logo {
-      svg,
-      img {
-        @include logo;
+      .title {
+        @include title;
       }
     }
 
-    .title {
-      @include title;
-    }
-  }
+    &-vertical,
+    &-column,
+    &-comprehensive {
+      @include container;
 
-  .logo-container-vertical,
-  .logo-container-column,
-  .logo-container-comprehensive {
-    @include container;
-
-    height: $base-logo-height;
-    line-height: $base-logo-height;
-    text-align: center;
-
-    .logo {
-      svg,
-      img {
-        @include logo;
-      }
-    }
-
-    .title {
-      @include title;
-      max-width: $base-left-menu-width - 60;
-    }
-  }
-
-  .logo-container-column {
-    background: $base-column-second-menu-background !important;
-
-    .logo {
-      position: fixed;
-      top: 0;
-      display: block;
-      width: $base-left-menu-width-min;
       height: $base-logo-height;
-      margin: 0;
-      background: $base-column-first-menu-background;
+      line-height: $base-logo-height;
+      text-align: center;
+
+      .logo {
+        svg,
+        img {
+          @include logo;
+        }
+      }
+
+      .title {
+        @include title;
+        max-width: $base-left-menu-width - 60;
+      }
     }
 
-    .title {
-      padding-right: 15px;
-      padding-left: 15px;
-      margin-left: $base-left-menu-width-min;
-      color: $base-color-black !important;
+    &-column {
       background: $base-column-second-menu-background !important;
-      @include title;
+
+      .logo {
+        position: fixed;
+        top: 0;
+        display: block;
+        width: $base-left-menu-width-min;
+        height: $base-logo-height;
+        margin: 0;
+        background: $base-column-first-menu-background;
+      }
+
+      .title {
+        padding-right: 15px;
+        padding-left: 15px;
+        margin-left: $base-left-menu-width-min;
+        color: $base-color-black !important;
+        background: $base-column-second-menu-background !important;
+        @include title;
+      }
     }
   }
 </style>
