@@ -10,7 +10,7 @@
     <el-scrollbar>
       <table class="table">
         <tr>
-          <td>vue(将跟进vue3.0)</td>
+          <td>vue</td>
           <td>{{ dependencies['vue'] }}</td>
           <td>@vue/cli</td>
           <td>{{ devDependencies['@vue/cli-service'] }}</td>

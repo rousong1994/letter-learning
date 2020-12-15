@@ -164,7 +164,8 @@ html {
     /* el-button按钮 */
     span + span,
     a + a,
-    span + a {
+    span + a,
+    .el-button + a {
       .el-button {
         margin-left: 10px;
       }

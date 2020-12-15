@@ -47,6 +47,16 @@ const data = [
           affix: true,
         },
       },
+      {
+        path: 'workbench',
+        name: 'Workbench',
+        component: '@/views/index/workbench',
+        meta: {
+          title: '工作台',
+          icon: 'settings-6-line',
+          dot: true,
+        },
+      },
     ],
   },
 ]
