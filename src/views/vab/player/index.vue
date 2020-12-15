@@ -1,0 +1,121 @@
+<template>
+  <div class="player-container">
+    <el-alert
+      :closable="false"
+      show-icon
+      title="m3u8、flv演示环境暂不支持，请在正式环境查看效果"
+      type="success"
+    />
+    <el-row :gutter="20">
+      <el-col :lg="12" :md="24" :sm="24" :xl="12" :xs="24">
+        <el-card shadow="hover">
+          <template #header>常见视频格式播放(可配置弹幕)</template>
+          <vab-player-mp4
+            :config="mp4Config"
+            @player="$vabPlayerMp4 = $event"
+          />
+          <el-form :inline="true" :model="form" style="margin-top: 20px">
+            <el-form-item label="弹幕">
+              <el-input v-model="form.danmu" placeholder="弹幕" />
+            </el-form-item>
+            <el-form-item>
+              <el-button @click="onSubmit">发射弹幕</el-button>
+            </el-form-item>
+          </el-form>
+        </el-card>
+      </el-col>
+      <el-col :lg="12" :md="24" :sm="24" :xl="12" :xs="24">
+        <el-card shadow="hover">
+          <template #header>Hls推流，不暴露视频地址(可配置弹幕)</template>
+          <vab-player-hls
+            :config="hlsConfig"
+            @player="$vabPlayerHls = $event"
+          />
+        </el-card>
+      </el-col>
+    </el-row>
+  </div>
+</template>
+
+<script>
+  import { VabPlayerHls, VabPlayerMp4 } from '@/extra/vabPlayer.js'
+  import { uuid } from '@/utils'
+
+  export default {
+    name: 'Player',
+    components: {
+      VabPlayerMp4,
+      VabPlayerHls,
+    },
+    data() {
+      return {
+        form: {
+          danmu: 'vue-admin-beautiful-pro是世界上最好用的vue-admin框架。。。',
+        },
+        mp4Config: {
+          id: 'mse1',
+          url: 'https://cdn.jsdelivr.net/gh/chuzhixin/videos@master/video.mp4',
+          volume: 0,
+          autoplay: true,
+          screenShot: false,
+          pip: false,
+          danmu: {
+            comments: [
+              {
+                duration: 15000,
+                id: uuid(),
+                start: 3000,
+                txt:
+                  'vue-admin-beautiful-pro是世界上最好用的vue-admin框架。。。',
+                mode: 'scroll',
+                style: {
+                  color: '#fff',
+                  fontSize: '14px',
+                  border: 'solid 1px #ff9500',
+                  borderRadius: '2px',
+                  padding: '2px 11px',
+                  backgroundColor: '#ff9500',
+                },
+              },
+            ],
+            area: {
+              start: 0,
+              end: 1,
+            },
+          },
+        },
+        $vabPlayerMp4: null,
+        hlsConfig: {
+          id: 'mse2',
+          url: 'https://cdn.jsdelivr.net/gh/chuzhixin/videos@master/video.m3u8',
+          volume: 0,
+          autoplay: false,
+          pip: false,
+          screenShot: false,
+        },
+        $vabPlayerHls: null,
+      }
+    },
+    methods: {
+      onSubmit() {
+        this.$vabPlayerMp4.danmu.sendComment({
+          duration: 15000,
+          id: uuid(),
+          start: this.$vabPlayerMp4.cumulateTime * 1100,
+          txt: this.form.danmu,
+          mode: 'scroll',
+          style: {
+            marginTop: '20px',
+            color: '#fff',
+            fontSize: '14px',
+            border: 'solid 1px #ff9500',
+            borderRadius: '2px',
+            padding: '2px 11px',
+            backgroundColor: '#ff9500',
+            zIndex: '9999',
+          },
+        })
+      },
+    },
+  }
+</script>

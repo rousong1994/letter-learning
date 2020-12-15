@@ -271,7 +271,7 @@
         text-align: center;
       }
 
-      ::v-deep {
+      :deep() {
         .el-card {
           &__header,
           &__body {

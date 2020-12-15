@@ -1,25 +1,27 @@
 <template>
   <div v-if="state.isRouterView" class="app-main-container">
     <div class="app-main-content">
-      <router-view v-slot="{ Component, route }">
+      <router-view
+        v-if="state.isKeepAlive"
+        v-slot="{ Component }"
+        :key="$route.fullPath"
+      >
         <transition mode="out-in" name="fade-transform">
           <keep-alive
             :include="state.cachedRoutes"
             :max="state.keepAliveMaxNum"
           >
-            <component
-              v-if="state.isKeepAlive"
-              :is="Component"
-              :key="route.fullPath"
-            />
+            <component :is="Component" />
           </keep-alive>
         </transition>
+      </router-view>
+      <router-view
+        v-if="!state.isKeepAlive"
+        v-slot="{ Component }"
+        :key="$route.fullPath"
+      >
         <transition mode="out-in" name="fade-transform">
-          <component
-            v-if="!state.isKeepAlive"
-            :is="Component"
-            :key="route.fullPath"
-          />
+          <component :is="Component" />
         </transition>
       </router-view>
     </div>

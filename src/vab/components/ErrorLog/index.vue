@@ -1,6 +1,10 @@
 <template>
   <div v-if="errorLogs.length > 0">
-    <el-badge :value="errorLogs.length" @click="dialogTableVisible = true">
+    <el-badge
+      :value="errorLogs.length"
+      @click="dialogTableVisible = true"
+      type="danger"
+    >
       <vab-icon icon="bug-line" />
     </el-badge>
 
