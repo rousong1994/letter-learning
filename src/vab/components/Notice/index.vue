@@ -1,5 +1,5 @@
 <template>
-  <el-badge v-if="theme.showNotice" :value="badge">
+  <el-badge v-if="theme.showNotice" :value="badge" type="danger">
     <el-popover placement="bottom" trigger="hover" width="300">
       <template #reference><vab-icon icon="notification-line" /></template>
       <el-tabs v-model="activeName" @tab-click="handleClick">
