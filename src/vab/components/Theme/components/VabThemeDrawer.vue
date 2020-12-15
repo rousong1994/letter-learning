@@ -297,6 +297,7 @@
         setDefaultTheme,
         handleSaveTheme,
         randomTheme,
+        setTheme,
       }
     },
   }
