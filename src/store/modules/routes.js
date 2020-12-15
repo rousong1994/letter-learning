@@ -10,14 +10,12 @@ import { isArray } from '@/utils/validate'
 import { ElMessage } from 'element-plus'
 
 const state = () => ({
-  menu: { first: '' },
+  menu: { first: null },
   routes: [],
 })
 const getters = {
   menu: (state) => state.menu,
   routes: (state) => state.routes,
-  partialRoutes: (state) =>
-    state.routes.find((item) => item.name === state.menu.first).children,
 }
 const mutations = {
   /**

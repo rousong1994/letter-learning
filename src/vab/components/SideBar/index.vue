@@ -47,17 +47,22 @@
     computed: {
       ...mapGetters({
         collapse: 'settings/collapse',
+        menu: 'routes/menu',
         routes: 'routes/routes',
-        partialRoutes: 'routes/partialRoutes',
       }),
       handleRoutes() {
         return this.layout === 'comprehensive'
-          ? this.partialRoutes
+          ? this.handlePartialRoutes
           : this.routes.flatMap((route) =>
               route.menuHidden === true && route.children
                 ? route.children
                 : route
             )
+      },
+      handlePartialRoutes() {
+        return this.menu.first
+          ? this.routes.find((item) => item.name === this.menu.first).children
+          : []
       },
     },
     watch: {

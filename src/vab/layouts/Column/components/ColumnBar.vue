@@ -50,7 +50,7 @@
       <el-divider>
         {{ translateTitle(handleGroupTitle) }}
       </el-divider>
-      <template v-for="route in partialRoutes">
+      <template v-for="route in handlePartialRoutes">
         <vab-menu v-if="!route.hidden" :key="route.path" :item="route" />
       </template>
     </el-menu>
@@ -77,13 +77,17 @@
     computed: {
       ...mapGetters({
         collapse: 'settings/collapse',
-        partialRoutes: 'routes/partialRoutes',
         menu: 'routes/menu',
         routes: 'routes/routes',
         theme: 'settings/theme',
       }),
       handleRoutes() {
         return this.routes.filter((item) => item.hidden !== true && item.meta)
+      },
+      handlePartialRoutes() {
+        return this.menu.first
+          ? this.routes.find((item) => item.name === this.menu.first).children
+          : []
       },
       handleGroupTitle() {
         return this.routes.find((item) => item.name === this.menu.first).meta
@@ -107,7 +111,7 @@
       translateTitle,
       handleTabClick(handler) {
         if (handler !== true && openFirstMenu) {
-          this.$router.push(this.partialRoutes[0].path)
+          this.$router.push(this.handlePartialRoutes[0].path)
           this.$store.dispatch('settings/openSideBar')
         }
       },

@@ -67,10 +67,14 @@
       ...mapGetters({
         menu: 'routes/menu',
         routes: 'routes/routes',
-        partialRoutes: 'routes/partialRoutes',
       }),
       handleRoutes() {
         return this.routes.filter((item) => item.hidden !== true && item.meta)
+      },
+      handlePartialRoutes() {
+        return this.menu.first
+          ? this.routes.find((item) => item.name === this.menu.first).children
+          : []
       },
     },
     watch: {
@@ -89,7 +93,7 @@
       translateTitle,
       handleTabClick(handler) {
         if (handler !== true && openFirstMenu)
-          this.$router.push(this.partialRoutes[0].path)
+          this.$router.push(this.handlePartialRoutes[0].path)
       },
     },
   }
