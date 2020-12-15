@@ -17,7 +17,7 @@
         :key="item.name"
         :name="item.name"
       >
-        <template slot="label">
+        <template v-slot:label>
           <div
             :class="{
               ['column-grid-' + theme.columnStyle]: true,
@@ -48,7 +48,7 @@
       mode="vertical"
     >
       <el-divider>
-        {{ translateTitle(groupTitle) }}
+        {{ translateTitle(handleGroupTitle) }}
       </el-divider>
       <template v-for="route in partialRoutes">
         <vab-menu v-if="!route.hidden" :key="route.path" :item="route" />
@@ -85,6 +85,10 @@
       handleRoutes() {
         return this.routes.filter((item) => item.hidden !== true && item.meta)
       },
+      handleGroupTitle() {
+        return this.routes.find((item) => item.name === this.menu.first).meta
+          .title
+      },
     },
     watch: {
       $route: {
@@ -106,9 +110,6 @@
           this.$router.push(this.partialRoutes[0].path)
           this.$store.dispatch('settings/openSideBar')
         }
-        this.groupTitle = this.routes.find(
-          (item) => item.name === this.menu.first
-        ).meta.title
       },
     },
   }
@@ -141,7 +142,7 @@
     overflow: hidden;
     background: $base-column-second-menu-background;
     box-shadow: $base-box-shadow;
-    ::v-deep {
+    :deep() {
       * {
         transition: $base-transition;
       }

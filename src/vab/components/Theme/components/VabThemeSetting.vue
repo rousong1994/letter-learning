@@ -140,7 +140,7 @@
       }
     }
 
-    ::v-deep {
+    :deep() {
       [class*='ri-'] {
         margin-left: auto !important;
         color: $base-color-white !important;
