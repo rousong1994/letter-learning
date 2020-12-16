@@ -38,7 +38,7 @@
 </template>
 
 <script>
-  import { VabPlayerHls, VabPlayerMp4 } from '@/extra/vabPlayer.js'
+  import { VabPlayerHls, VabPlayerMp4 } from '@/extra/VabPlayer.js'
   import { uuid } from '@/utils'
 
   export default {

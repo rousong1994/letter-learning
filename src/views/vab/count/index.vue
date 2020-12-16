@@ -37,7 +37,7 @@
 </template>
 
 <script>
-  import VabCount from '@/extra/vabCount'
+  import VabCount from '@/extra/VabCount'
 
   export default {
     name: 'Count',

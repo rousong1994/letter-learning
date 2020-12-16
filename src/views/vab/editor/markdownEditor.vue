@@ -23,7 +23,7 @@
 </template>
 
 <script>
-  import VabMarkdownEditor from '@/extra/vabMarkdownEditor'
+  import VabMarkdownEditor from '@/extra/VabMarkdownEditor'
 
   export default {
     name: 'MarkdownEditor',

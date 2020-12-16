@@ -29,7 +29,7 @@
     VabContextmenu,
     VabContextmenuItem,
     VabContextmenuSubmenu,
-  } from '@/extra/vabContextmenu'
+  } from '@/extra/VabContextmenu'
 
   export default {
     name: 'Contextmenu',

@@ -88,7 +88,7 @@
 </template>
 
 <script>
-  import VabMagnifier from '@/extra/vabMagnifier'
+  import VabMagnifier from '@/extra/VabMagnifier'
   import { getList } from '@/api/table'
 
   export default {

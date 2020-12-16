@@ -29,15 +29,23 @@
       <h1 class="news-title">{{ form.title }}</h1>
       <div class="news-content" v-html="form.content"></div>
     </el-dialog>
+    <vab-upload
+      ref="vabUpload"
+      :limit="50"
+      :size="2"
+      name="file"
+      url="/upload"
+    />
   </div>
 </template>
 
 <script>
-  import vabQuill from '@/extra/vabQuill'
+  import vabQuill from '@/extra/VabQuill'
+  import VabUpload from '@/extra/VabUpload'
 
   export default {
     name: 'RichTextEditor',
-    components: { vabQuill },
+    components: { vabQuill, VabUpload },
     data() {
       return {
         borderColor: '#dcdfe6',
@@ -75,21 +83,39 @@
           bounds: document.body,
           debug: 'warn',
           modules: {
-            toolbar: [
-              ['bold', 'italic', 'underline', 'strike'],
-              [{ header: [1, 2, 3, 4, 5, 6, false] }],
-              [{ size: ['small', false, 'large', 'huge'] }],
-              [{ color: [] }, { background: [] }],
-              ['blockquote', 'code-block'],
-              [{ list: 'ordered' }, { list: 'bullet' }],
-              [{ script: 'sub' }, { script: 'super' }],
-              [{ indent: '-1' }, { indent: '+1' }],
-              [{ align: [] }],
-              [{ direction: 'rtl' }],
-              [{ font: [] }],
-              ['clean'],
-              ['link', 'image'],
-            ],
+            toolbar: {
+              container: [
+                ['bold', 'italic', 'underline', 'strike'],
+                [{ header: [1, 2, 3, 4, 5, 6, false] }],
+                [{ size: ['small', false, 'large', 'huge'] }],
+                [{ color: [] }, { background: [] }],
+                ['blockquote', 'code-block'],
+                [{ list: 'ordered' }, { list: 'bullet' }],
+                [{ script: 'sub' }, { script: 'super' }],
+                [{ indent: '-1' }, { indent: '+1' }],
+                [{ align: [] }],
+                [{ direction: 'rtl' }],
+                [{ font: [] }],
+                ['clean'],
+                ['link', 'image', 'vab-upload-image'],
+              ],
+              handlers: {
+                'vab-upload-image': () => {
+                  this.$baseConfirm(
+                    '演示环境未使用真实文件服务器，故图片上传回显不会生效，开发时请修改为正式文件服务器地址',
+                    '开发注意事项！！！',
+                    () => {
+                      this.$refs['vabUpload'].handleShow()
+                    },
+                    () => {
+                      this.handleAddImg()
+                    },
+                    '模拟打开文件上传',
+                    '模拟添加一张文件服务器图片'
+                  )
+                },
+              },
+            },
           },
           placeholder: '内容...',
           readOnly: false,
@@ -155,6 +181,30 @@
       :deep() {
         .el-form-item__content {
           line-height: normal;
+        }
+      }
+    }
+    @font-face {
+      font-family: 'remixicon';
+      src: url('~remixicon/fonts/remixicon.eot?t=1590207869815'); /* IE9*/
+      src: url('~remixicon/fonts/remixicon.eot?t=1590207869815#iefix')
+          format('embedded-opentype'),
+        url('~remixicon/fonts/remixicon.woff2?t=1590207869815') format('woff2'),
+        url('~remixicon/fonts/remixicon.woff?t=1590207869815') format('woff'),
+        url('~remixicon/fonts/remixicon.ttf?t=1590207869815') format('truetype'),
+        url('~remixicon/fonts/remixicon.svg?t=1590207869815#remixicon')
+          format('svg');
+      font-display: swap;
+    }
+    ::v-deep {
+      .vab-quill {
+        .ql-vab-upload-image {
+          font-family: 'remixicon' !important;
+          font-size: 16px;
+          font-weight: 580;
+          &:before {
+            content: '\ee46';
+          }
         }
       }
     }

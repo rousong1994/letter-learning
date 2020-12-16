@@ -109,11 +109,13 @@ export function setup(app) {
     content,
     title,
     callback1,
-    callback2
+    callback2,
+    confirmButtonText,
+    cancelButtonText
   ) => {
     ElMessageBox.confirm(content, title || '温馨提示', {
-      confirmButtonText: '确定',
-      cancelButtonText: '取消',
+      confirmButtonText: confirmButtonText || '确定',
+      cancelButtonText: cancelButtonText || '取消',
       closeOnClickModal: false,
       type: 'warning',
       lockScroll: false,

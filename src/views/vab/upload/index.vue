@@ -12,10 +12,8 @@
       :size="2"
       name="file"
       url="/upload"
-    ></vab-upload>
-    <el-button type="primary" @click="handleShow({ key: 'value' })">
-      模拟上传
-    </el-button>
+    />
+    <el-button type="primary" @click="handleShow()">模拟上传</el-button>
   </div>
 </template>
 
@@ -31,8 +29,8 @@
       return {}
     },
     methods: {
-      handleShow(data) {
-        this.$refs['vabUpload'].handleShow(data)
+      handleShow() {
+        this.$refs['vabUpload'].handleShow()
       },
     },
   }
