@@ -21,6 +21,8 @@
         <el-button type="primary" @click="handleAddImg">
           模拟在富文本编辑器添加上传到文件服务器的图片url
         </el-button>
+      </el-form-item>
+      <el-form-item>
         <el-button type="primary" @click="handlePreview">预览效果</el-button>
         <el-button type="primary" @click="handleSave">保存</el-button>
       </el-form-item>
@@ -40,12 +42,12 @@
 </template>
 
 <script>
-  import vabQuill from '@/extra/VabQuill'
+  import VabQuill from '@/extra/VabQuill'
   import VabUpload from '@/extra/VabUpload'
 
   export default {
     name: 'RichTextEditor',
-    components: { vabQuill, VabUpload },
+    components: { VabQuill, VabUpload },
     data() {
       return {
         borderColor: '#dcdfe6',
@@ -150,7 +152,7 @@
       },
       handleAddImg() {
         this.form.content +=
-          '<img src="https://gitee.com/chu1204505056/image/raw/master/ewm.png">'
+          '<img src="https://gitee.com/chu1204505056/image/raw/master/ewm.png" />'
       },
     },
   }

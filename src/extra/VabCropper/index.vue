@@ -41,12 +41,12 @@
 
 <script>
   import 'vab-cropper/dist/vab-cropper.css'
-  import vabCropperBeta from 'vab-cropper'
+  import VabCropperBeta from 'vab-cropper'
   import { mapActions } from 'vuex'
 
   export default {
     name: 'VabCropper',
-    components: { vabCropperBeta },
+    components: { VabCropperBeta },
     data() {
       return {
         dialogVisible: false,

@@ -28,13 +28,13 @@
 </template>
 <script>
   import { getIconList } from '@/api/remixIcon'
-  import vabDraggable from 'vuedraggable'
+  import VabDraggable from 'vuedraggable'
   import { shuffle } from '@/utils'
 
   export default {
     name: 'CardDrag',
     components: {
-      vabDraggable,
+      VabDraggable,
     },
     data() {
       return {
