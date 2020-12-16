@@ -161,7 +161,7 @@
 
 <script>
   import { mapGetters } from 'vuex'
-  import VabCropper from '@/components/VabCropper'
+  import VabCropper from '@/extra/VabCropper'
 
   export default {
     name: 'PersonalCenter',

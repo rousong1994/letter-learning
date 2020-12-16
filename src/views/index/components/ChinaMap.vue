@@ -20,7 +20,7 @@
 </template>
 <script>
   import axios from 'axios'
-  import VabChart from '@/extra/vabChart'
+  import VabChart from '@/extra/VabChart'
   import _ from 'lodash'
 
   export default {

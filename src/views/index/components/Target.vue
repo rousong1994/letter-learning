@@ -33,7 +33,7 @@
   </div>
 </template>
 <script>
-  import VabChart from '@/extra/vabChart'
+  import VabChart from '@/extra/VabChart'
 
   export default {
     components: {

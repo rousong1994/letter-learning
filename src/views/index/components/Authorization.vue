@@ -30,7 +30,7 @@
   </el-card>
 </template>
 <script>
-  import VabChart from '@/extra/vabChart'
+  import VabChart from '@/extra/VabChart'
   import VabCount from '@/extra/vabCount'
   import _ from 'lodash'
 

@@ -69,7 +69,7 @@
 </template>
 
 <script>
-  import VabIconSelector from '@/components/VabIconSelector'
+  import VabIconSelector from '@/extra/VabIconSelector'
   import { doEdit } from '@/api/menuManagement'
 
   export default {

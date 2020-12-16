@@ -20,7 +20,7 @@
 </template>
 
 <script>
-  import VabUpload from '@/components/VabUpload'
+  import VabUpload from '@/extra/VabUpload'
 
   export default {
     name: 'Upload',

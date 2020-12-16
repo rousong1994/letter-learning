@@ -50,7 +50,7 @@ import 'echarts/lib/component/aria'
 import * as echarts from 'echarts'
 import 'zrender/lib/svg/svg'
 import VabChart from 'vue-echarts'
-import theme from './echarts/theme/vab-echarts-theme.json'
+import theme from './theme/vab-echarts-theme.json'
 
 VabChart.registerTheme('vab-echarts-theme', theme)
 VabChart.graphic = echarts.graphic

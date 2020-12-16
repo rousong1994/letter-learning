@@ -55,7 +55,7 @@
 <script>
   import { mapActions } from 'vuex'
   import getPageTitle from '@/utils/pageTitle'
-  import VabIconSelector from '@/components/VabIconSelector'
+  import VabIconSelector from '@/extra/VabIconSelector'
 
   export default {
     name: 'DynamicMeta',

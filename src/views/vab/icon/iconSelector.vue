@@ -20,7 +20,7 @@
 </template>
 
 <script>
-  import VabIconSelector from '@/components/VabIconSelector'
+  import VabIconSelector from '@/extra/VabIconSelector'
 
   export default {
     name: 'IconSelector',

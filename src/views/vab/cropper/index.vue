@@ -6,7 +6,7 @@
 </template>
 
 <script>
-  import VabCropper from '@/components/VabCropper'
+  import VabCropper from '@/extra/VabCropper'
 
   export default {
     name: 'Cropper',
