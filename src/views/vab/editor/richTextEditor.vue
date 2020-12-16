@@ -18,7 +18,10 @@
         ></vab-quill>
       </el-form-item>
       <el-form-item>
-        <el-button type="primary" @click="handleSee">预览效果</el-button>
+        <el-button type="primary" @click="handleAddImg">
+          模拟在富文本编辑器添加上传到文件服务器的图片url
+        </el-button>
+        <el-button type="primary" @click="handlePreview">预览效果</el-button>
         <el-button type="primary" @click="handleSave">保存</el-button>
       </el-form-item>
     </el-form>
@@ -94,7 +97,7 @@
       }
     },
     methods: {
-      handleSee() {
+      handlePreview() {
         this.$refs['form'].validate((valid) => {
           this.$refs.form.validateField('content', () => {})
           if (valid) {
@@ -118,6 +121,10 @@
             return false
           }
         })
+      },
+      handleAddImg() {
+        this.form.content +=
+          '<img src="https://gitee.com/chu1204505056/image/raw/master/ewm.png">'
       },
     },
   }
