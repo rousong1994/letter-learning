@@ -21,7 +21,7 @@
           <vab-icon
             v-if="item.meta && item.meta.icon"
             :icon="item.meta.icon"
-            :is-custom-svg="item.meta.isCustomSvgIcon"
+            :is-custom-svg="item.meta.isCustomSvg"
           />
           <!--  如果没有图标那么取第二级的图标 -->
           <vab-icon v-else :icon="item.parentIcon" />

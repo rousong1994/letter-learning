@@ -48,8 +48,8 @@
       <el-form-item label="始终显示当前节点" prop="alwaysShow">
         <el-switch v-model="form.alwaysShow"></el-switch>
       </el-form-item>
-      <el-form-item label="自定义svg图标" prop="isCustomSvgIcon">
-        <el-switch v-model="form.meta.isCustomSvgIcon"></el-switch>
+      <el-form-item label="自定义svg图标" prop="isCustomSvg">
+        <el-switch v-model="form.meta.isCustomSvg"></el-switch>
       </el-form-item>
       <el-form-item label="固定" prop="affix">
         <el-switch v-model="form.meta.affix"></el-switch>

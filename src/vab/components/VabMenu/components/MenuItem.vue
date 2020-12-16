@@ -3,7 +3,7 @@
     <vab-icon
       v-if="itemOrMenu.meta && itemOrMenu.meta.icon"
       :icon="itemOrMenu.meta.icon"
-      :is-custom-svg="itemOrMenu.meta.isCustomSvgIcon"
+      :is-custom-svg="itemOrMenu.meta.isCustomSvg"
       :title="translateTitle(itemOrMenu.meta.title)"
     />
     <span :title="translateTitle(itemOrMenu.meta.title)">

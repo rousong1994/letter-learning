@@ -15,8 +15,8 @@
                                       except: 不拥有数组内任一角色，返回True(取反)
     }
     icon: ''                          图标
-    isCustomSvgIcon: false,           是否是自定义svg图标，默认值：false，
-                                      如果为true，将svg分局类型拷贝到icon/remixIcon或src/colorfulIcon下
+    isCustomSvg: false,               是否是自定义svg图标，默认值：false，
+                                      如果为true，将svg拷贝到icon文件夹下
     noKeepAlive: true                 当前路由是否不缓存(默认值：false)
     affix: true                       当前路由是否固定标签页
     badge: 'New'                      徽章(只支持子级)

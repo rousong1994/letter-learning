@@ -196,13 +196,13 @@
           </el-table-column>
           <el-table-column
             align="center"
-            label="isCustomSvgIcon"
+            label="isCustomSvg"
             show-overflow-tooltip
             width="140"
           >
             <template #default="{ row }">
               <span v-if="row.meta">
-                {{ row.meta.isCustomSvgIcon || false }}
+                {{ row.meta.isCustomSvg || false }}
               </span>
             </template>
           </el-table-column>
