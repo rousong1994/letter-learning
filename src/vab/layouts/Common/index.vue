@@ -81,7 +81,9 @@
 
     :deep() {
       .tabs-content {
-        width: calc(100% - 80px) !important;
+        width: calc(
+          100% - 44px - #{$base-font-size-default} - #{$base-padding} - 2px
+        ) !important;
       }
 
       .top-bar-container {

@@ -254,7 +254,7 @@
     }
 
     .tabs-content {
-      width: calc(100% - 70px);
+      width: calc(100% - 44px);
 
       &-card {
         height: $base-tag-item-height;
