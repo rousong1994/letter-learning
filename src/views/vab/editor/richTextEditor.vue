@@ -198,7 +198,7 @@
           format('svg');
       font-display: swap;
     }
-    ::v-deep {
+    :deep() {
       .vab-quill {
         .ql-vab-upload-image {
           font-family: 'remixicon' !important;
