@@ -30,7 +30,7 @@
     "core-js": "^3.8.1",
     "dayjs": "^1.9.7",
     "echarts": "^5.0.0",
-    "element-plus": "^1.0.1-beta.9",
+    "element-plus": "^1.0.1-beta.10",
     "file-saver": "^2.0.5",
     "js-cookie": "^3.0.0-rc.1",
     "jsencrypt": "^3.0.0-rc.1",
