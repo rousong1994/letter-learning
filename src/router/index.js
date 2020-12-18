@@ -38,6 +38,22 @@ import { publicPath, isHashRouterMode } from '@/config'
 
 export const constantRoutes = [
   {
+    path: '/redirect',
+    component: Layout,
+    hidden: true,
+    meta: {
+      title: '首页',
+      icon: 'home-2-line',
+      affix: true,
+    },
+    children: [
+      {
+        path: '/redirect/:path(.*)',
+        component: () => import('@/views/redirect/index'),
+      },
+    ],
+  },
+  {
     path: '/login',
     component: () => import('@/views/login'),
     hidden: true,

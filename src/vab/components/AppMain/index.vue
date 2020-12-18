@@ -1,30 +1,6 @@
 <template>
-  <div v-if="state.isRouterView" class="app-main-container">
-    <div class="app-main-content">
-      <router-view
-        v-if="state.isKeepAlive"
-        v-slot="{ Component }"
-        :key="$route.fullPath"
-      >
-        <transition mode="out-in" name="fade-transform">
-          <keep-alive
-            :include="state.cachedRoutes"
-            :max="state.keepAliveMaxNum"
-          >
-            <component :is="Component" />
-          </keep-alive>
-        </transition>
-      </router-view>
-      <router-view
-        v-if="!state.isKeepAlive"
-        v-slot="{ Component }"
-        :key="$route.fullPath"
-      >
-        <transition mode="out-in" name="fade-transform">
-          <component :is="Component" />
-        </transition>
-      </router-view>
-    </div>
+  <div class="app-main-container">
+    <vab-keep-alive />
     <footer class="app-main-footer">
       Copyright
       <vab-icon icon="copyright-line" />
@@ -35,44 +11,58 @@
 
 <script>
   import { useStore } from 'vuex'
-  import { computed, nextTick, getCurrentInstance, reactive } from 'vue'
+  import { watch, computed, nextTick, getCurrentInstance, reactive } from 'vue'
   import { copyright, keepAliveMaxNum, title } from '@/config'
-  import { useRoute } from 'vue-router'
+  import { useRoute, useRouter } from 'vue-router'
 
   export default {
     name: 'AppMain',
     setup() {
       const store = useStore()
       const route = useRoute()
+      const router = useRouter()
       const { ctx } = getCurrentInstance()
+      const menu = computed(() => store.getters['routes/menu'])
+      const visitedRoutes = computed(
+        () => store.getters['tabsBar/visitedRoutes']
+      )
+      const setCachedRoutes = () => store.dispatch('routes/setCachedRoutes')
+
+      watch(
+        () => route,
+        () => {
+          setCachedRoutes([
+            ...new Set(
+              visitedRoutes.value
+                .filter(
+                  (item) =>
+                    !item.meta.noKeepAlive &&
+                    item.path !== this.menu.refreshRoutePath
+                )
+                .flatMap((item) => item.matched)
+            ),
+          ])
+        }
+      )
 
       const state = reactive({
         title,
         copyright,
         fullYear: new Date().getFullYear(),
-        routerView: true,
-        isRouterView: computed(() => {
-          return state.routerView
-        }),
-        isKeepAlive: computed(() => {
-          return !route.meta.noKeepAlive
-        }),
-        cachedRoutes: computed(() => {
-          return [
-            ...new Set(
-              store.getters['tabsBar/visitedRoutes']
-                .filter((item) => !item.meta.noKeepAlive)
-                .flatMap((item) => item.matched)
-            ),
-          ]
-        }),
+        refreshRoutePath: '',
         keepAliveMaxNum,
       })
 
-      ctx.$sub('reload-router-view', () => {
-        state.routerView = false
+      ctx.$sub('reload-router-view', (path) => {
+        menu.value.refreshRoutePath = path
         nextTick(() => {
-          state.routerView = true
+          router
+            .replace({
+              path: '/redirect' + path,
+            })
+            .then(() => {
+              menu.value.refreshRoutePath = ''
+            })
         })
       })
 
@@ -90,16 +80,6 @@
     padding: $base-padding;
     overflow: hidden;
     transition: $base-transition;
-
-    .app-main-content {
-      background: $base-color-white;
-
-      [class*='-container'] {
-        min-height: $base-app-main-height;
-        padding: $base-padding;
-        transition: $base-transition;
-      }
-    }
 
     .app-main-footer {
       display: flex;

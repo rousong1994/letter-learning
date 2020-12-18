@@ -10,12 +10,14 @@ import { isArray } from '@/utils/validate'
 import { ElMessage } from 'element-plus'
 
 const state = () => ({
-  menu: { first: null },
+  menu: { first: null, refreshRoutePath: '' },
   routes: [],
+  cachedRoutes: [],
 })
 const getters = {
   menu: (state) => state.menu,
   routes: (state) => state.routes,
+  cachedRoutes: (state) => state.cachedRoutes,
 }
 const mutations = {
   /**
@@ -25,6 +27,14 @@ const mutations = {
    */
   setRoutes(state, routes) {
     state.routes = routes
+  },
+  /**
+   * @description 设置缓存Name数组
+   * @param {*} state
+   * @param {*} routes
+   */
+  setCachedRoutes(state, routes) {
+    state.cachedRoutes = routes
   },
   /**
    * @description 修改Meta
@@ -69,6 +79,14 @@ const actions = {
     commit('setRoutes', finallyRoutes)
     // 根据可访问路由重置Vue Router
     await resetRouter(finallyRoutes)
+  },
+  /**
+   * @description 设置缓存Name数组
+   * @param {*} { commit }
+   * @param {*} routes
+   */
+  setCachedRoutes({ commit }, routes) {
+    commit('setCachedRoutes', routes)
   },
   /**
    * @description 修改Route Meta
