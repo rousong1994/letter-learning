@@ -1,23 +1,16 @@
 <template>
   <div class="contextmenu-container">
-    <Vab-contextmenu ref="contextmenu" :theme="theme">
-      <Vab-contextmenu-item>
-        <vab-icon icon="24-hours-fill" />
-        菜单1
-      </Vab-contextmenu-item>
-      <Vab-contextmenu-item divider></Vab-contextmenu-item>
-      <Vab-contextmenu-item>
-        <vab-icon icon="4k-line" />
-        菜单2
-      </Vab-contextmenu-item>
-      <Vab-contextmenu-item divider></Vab-contextmenu-item>
-      <Vab-contextmenu-submenu title="子菜单">
-        <Vab-contextmenu-item>
-          <vab-icon icon="a-b" />
-          菜单4
-        </Vab-contextmenu-item>
-      </Vab-contextmenu-submenu>
-    </Vab-contextmenu>
+    <vab-contextmenu ref="contextmenu">
+      <vab-contextmenu-item
+        v-for="(item, index) in list"
+        :key="index"
+        :disabled="item.disabled"
+        @click="handleMessage(item.title)"
+      >
+        <vab-icon :icon="item.icon" />
+        {{ item.title }}
+      </vab-contextmenu-item>
+    </vab-contextmenu>
 
     <el-button v-contextmenu:contextmenu>右键点击此按钮</el-button>
   </div>
@@ -28,7 +21,6 @@
     directive,
     VabContextmenu,
     VabContextmenuItem,
-    VabContextmenuSubmenu,
   } from '@/extra/VabContextmenu'
 
   export default {
@@ -39,26 +31,38 @@
     components: {
       VabContextmenu,
       VabContextmenuItem,
-      VabContextmenuSubmenu,
-    },
-    props: {
-      theme: {
-        type: String,
-        default: 'default',
-      },
     },
     data() {
-      return {}
+      return {
+        list: [
+          {
+            icon: '24-hours-fill',
+            title: '右键菜单-1',
+          },
+          {
+            icon: '4k-line',
+            title: '右键菜单-2',
+          },
+          {
+            icon: 'a-b',
+            title: '右键菜单-3',
+          },
+          {
+            icon: 'account-box-line',
+            title: '右键菜单-4',
+          },
+          {
+            icon: 'account-circle-line',
+            title: '右键菜单-5',
+            disabled: true,
+          },
+        ],
+      }
+    },
+    methods: {
+      handleMessage(title) {
+        this.$baseMessage(`您点击了${title}`, 'success')
+      },
     },
   }
 </script>
-<style lang="scss" scoped>
-  :deep() {
-    .vab-contextmenu-item {
-      padding: 10px 14px;
-      line-height: 1;
-      color: #333;
-      border: 0;
-    }
-  }
-</style>

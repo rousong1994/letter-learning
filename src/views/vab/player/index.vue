@@ -1,5 +1,5 @@
 <template>
-  <div class="player-container">
+  <div v-if="show" class="player-container">
     <el-alert
       :closable="false"
       show-icon
@@ -49,6 +49,7 @@
     },
     data() {
       return {
+        show: false,
         form: {
           danmu: 'vue-admin-beautiful-pro是世界上最好用的vue-admin框架。。。',
         },
@@ -95,6 +96,12 @@
         },
         $vabPlayerHls: null,
       }
+    },
+    created() {
+      this.show = false
+      this.$nextTick(() => {
+        this.show = true
+      })
     },
     methods: {
       onSubmit() {

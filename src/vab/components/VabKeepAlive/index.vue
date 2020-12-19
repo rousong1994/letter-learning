@@ -36,7 +36,6 @@
     },
     computed: {
       ...mapGetters({
-        menu: 'routes/menu',
         cachedRoutes: 'routes/cachedRoutes',
       }),
       isKeepAlive() {
@@ -45,17 +44,3 @@
     },
   }
 </script>
-
-<style lang="scss" scoped>
-  .vab-keep-alive {
-    background: $base-color-white;
-
-    :deep() {
-      > [class*='-container'] {
-        min-height: $base-app-main-height;
-        padding: $base-padding;
-        transition: $base-transition;
-      }
-    }
-  }
-</style>

@@ -52,7 +52,7 @@
 }
 
 /*节点的最外层容器*/
-.vab-node-container {
+.vab-node-content {
   position: absolute;
   display: flex;
   width: 170px;
@@ -62,7 +62,7 @@
   border-radius: 2px;
 }
 
-.vab-node-container:hover {
+.vab-node-content:hover {
   /* 设置移动样式*/
   cursor: move;
   background-color: #f0f7ff;

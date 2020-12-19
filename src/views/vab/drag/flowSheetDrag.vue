@@ -1,7 +1,7 @@
 <template>
   <div class="flowSheet-drag-container">
     <el-scrollbar>
-      <panel></panel>
+      <panel />
     </el-scrollbar>
   </div>
 </template>

@@ -137,7 +137,7 @@
 <style lang="scss" scoped>
   .card-container {
     padding: 0 0 $base-padding 0 !important;
-    background: $base-color-background;
+    background: $base-color-background !important;
 
     .page-header {
       display: flex;

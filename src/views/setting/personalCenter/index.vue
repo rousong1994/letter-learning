@@ -196,7 +196,7 @@
   $base: '.personal-center';
   #{$base}-container {
     padding: 0 !important;
-    background: $base-color-background;
+    background: $base-color-background !important;
 
     #{$base}-user-info {
       text-align: center;

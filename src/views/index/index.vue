@@ -24,12 +24,12 @@
 
 <script>
   import PageHeader from './components/PageHeader'
-  import Access from '@/views/index/components/Access'
+  import Access from './components/Access'
   import Authorization from './components/Authorization'
-  import VersionInformation from './components/VersionInformation'
-  import IconList from './components/IconList'
   import ChinaMap from './components/ChinaMap'
   import MyProject from './components/MyProject'
+  import VersionInformation from './components/VersionInformation'
+  import IconList from './components/IconList'
 
   export default {
     name: 'Index',
@@ -37,9 +37,9 @@
       PageHeader,
       Access,
       Authorization,
+      ChinaMap,
       VersionInformation,
       IconList,
-      ChinaMap,
       MyProject,
     },
   }
@@ -47,10 +47,15 @@
 <style lang="scss" scoped>
   .index-container {
     padding: 0 !important;
-    margin: 0 !important;
-    background: #f5f7f8 !important;
+    background: $base-color-background !important;
 
     :deep() {
+      .access,
+      .authorization,
+      .version-information {
+        min-height: 268px;
+      }
+
       .el-card {
         .el-card__header {
           position: relative;

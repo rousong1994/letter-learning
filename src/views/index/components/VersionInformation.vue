@@ -61,6 +61,26 @@
                 <el-button type="primary">开源版技术支持</el-button>
               </template>
             </el-popover>
+            <el-popover trigger="hover" width="550">
+              <div style="padding: 15px 15px 5px 15px">
+                <el-alert
+                  :closable="false"
+                  title="我们没有资格踩在巨人的肩膀上，我们更乐意成为巨人的垫脚石，当然我们也幻想自己有一天可以成长为巨人，vue-admin-beautiful-pro使用了以下宽泛协议开源软件及依赖库，排名不分先后，希望可以帮助到买或者不买我们框架的每一个人："
+                  type="info"
+                />
+                <el-tag
+                  v-for="item in list"
+                  :key="item"
+                  type="success"
+                  class="dependencies-tag"
+                >
+                  {{ item }}
+                </el-tag>
+              </div>
+              <template #reference>
+                <el-button type="warning">鸣谢</el-button>
+              </template>
+            </el-popover>
             <a
               href="https://github.com/chuzhixin/vue-admin-beautiful/"
               target="_blank"
@@ -80,8 +100,43 @@
     data() {
       return {
         updateTime: process.env.VUE_APP_UPDATE_TIME,
-        dependencies: dependencies,
-        devDependencies: devDependencies,
+        dependencies,
+        devDependencies,
+        list: [
+          'babel',
+          'webpack',
+          'prettier',
+          'sass',
+          'eslint',
+          'stylelint',
+          'vue',
+          'vuex',
+          'vue-router',
+          'dayjs',
+          'element-ui',
+          'element-plus',
+          'xlsx',
+          'vuedraggable',
+          'remix-icon',
+          'screenfull',
+          'mockjs',
+          'lodash',
+          'cropper',
+          'xgplayer',
+          'echarts',
+          'nprogress',
+          'qs',
+          'axios',
+          'i18n',
+          'quill',
+          'plop',
+          'simplemde',
+          'jsplumb',
+          'clipboard',
+          'file-saver',
+          'js-cookie',
+          'jsencrypt',
+        ],
       }
     },
   }
@@ -111,5 +166,10 @@
         }
       }
     }
+  }
+</style>
+<style lang="scss">
+  .dependencies-tag {
+    margin: 0 10px 10px 0 !important;
   }
 </style>

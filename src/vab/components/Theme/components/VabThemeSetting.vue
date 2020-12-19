@@ -37,58 +37,72 @@
         ctx.$pub('random-theme')
       }
       const getCode = () => {
-        const url =
-          'https://github.com/vue-admin-beautiful/vue-admin-beautiful-pro/blob/master/src/views'
-        let path = route.path + '/index.vue'
-        if (path === '/vab/icon/remixIcon/index.vue') {
-          path = '/vab/icon/remixIcon.vue'
-        }
-        if (path === '/vab/icon/colorfulIcon/index.vue') {
-          path = '/vab/icon/colorfulIcon.vue'
-        }
-        if (path === '/vab/icon/iconSelector/index.vue') {
-          path = '/vab/icon/iconSelector.vue'
-        }
-        if (path === '/vab/table/comprehensiveTable/index.vue') {
-          path = '/vab/table/comprehensiveTable.vue'
-        }
-        if (path === '/vab/table/inlineEditTable/index.vue') {
-          path = '/vab/table/inlineEditTable.vue'
-        }
-        if (path === '/vab/table/customTable/index.vue') {
-          path = '/vab/table/customTable.vue'
-        }
-        if (path === '/vab/drag/dialogDrag/index.vue') {
-          path = '/vab/drag/dialogDrag.vue'
-        }
-        if (path === '/vab/drag/cardDrag/index.vue') {
-          path = '/vab/drag/cardDrag.vue'
-        }
-        if (path === '/vab/form/comprehensiveForm/index.vue') {
-          path = '/vab/form/comprehensiveForm.vue'
-        }
-        if (path === '/vab/form/stepForm/index.vue') {
-          path = '/vab/form/stepForm.vue'
-        }
-        if (path === '/vab/editor/richTextEditor/index.vue') {
-          path = '/vab/editor/richTextEditor.vue'
-        }
-        if (path === '/vab/editor/markdownEditor/index.vue') {
-          path = '/vab/editor/markdownEditor.vue'
-        }
-        if (path === '/vab/menu1/menu1-1/menu1-1-1/menu1-1-1-1/index.vue') {
-          path = '/vab/nested/menu1/menu1-1/menu1-1-1/menu1-1-1-1/index.vue'
-        }
-        if (path === '/vab/excel/exportExcel/index.vue') {
-          path = '/vab/excel/exportExcel.vue'
-        }
-        if (path === '/vab/excel/exportSelectedExcel/index.vue') {
-          path = '/vab/excel/exportSelectedExcel.vue'
-        }
-        if (path === '/vab/excel/exportMergeHeaderExcel/index.vue') {
-          path = '/vab/excel/exportMergeHeaderExcel.vue'
-        }
-        window.open(url + path)
+        this.$prompt(
+          '请输入秘钥（秘钥请在源码中查看，跳转后需登录购买时绑定的github账号）',
+          '温馨提示',
+          {
+            confirmButtonText: '确定',
+            cancelButtonText: '取消',
+          }
+        ).then(({ value }) => {
+          if (value !== 'vabp') {
+            // 留给没有购买VueAdminBeautifulPro框架的人的赠言：既然你已经找到这里了，那说明你的能力很出众，也应该很喜欢这个框架吧，但是不绑定github账号依旧看不到源码的，所以加我qq买一个吧
+            this.$baseMessage('秘钥不正确！', 'error')
+            return false
+          }
+          const url =
+            'https://github.com/vue-admin-beautiful/vue-admin-beautiful-pro/blob/master/src/views'
+          let path = route.path + '/index.vue'
+          if (path === '/vab/icon/icon/index.vue') {
+            path = '/vab/icon/icon.vue'
+          }
+          if (path === '/vab/icon/colorfulIcon/index.vue') {
+            path = '/vab/icon/colorfulIcon.vue'
+          }
+          if (path === '/vab/icon/iconSelector/index.vue') {
+            path = '/vab/icon/iconSelector.vue'
+          }
+          if (path === '/vab/table/comprehensiveTable/index.vue') {
+            path = '/vab/table/comprehensiveTable.vue'
+          }
+          if (path === '/vab/table/inlineEditTable/index.vue') {
+            path = '/vab/table/inlineEditTable.vue'
+          }
+          if (path === '/vab/table/customTable/index.vue') {
+            path = '/vab/table/customTable.vue'
+          }
+          if (path === '/vab/drag/dialogDrag/index.vue') {
+            path = '/vab/drag/dialogDrag.vue'
+          }
+          if (path === '/vab/drag/cardDrag/index.vue') {
+            path = '/vab/drag/cardDrag.vue'
+          }
+          if (path === '/vab/form/comprehensiveForm/index.vue') {
+            path = '/vab/form/comprehensiveForm.vue'
+          }
+          if (path === '/vab/form/stepForm/index.vue') {
+            path = '/vab/form/stepForm.vue'
+          }
+          if (path === '/vab/editor/richTextEditor/index.vue') {
+            path = '/vab/editor/richTextEditor.vue'
+          }
+          if (path === '/vab/editor/markdownEditor/index.vue') {
+            path = '/vab/editor/markdownEditor.vue'
+          }
+          if (path === '/vab/menu1/menu1-1/menu1-1-1/menu1-1-1-1/index.vue') {
+            path = '/vab/nested/menu1/menu1-1/menu1-1-1/menu1-1-1-1/index.vue'
+          }
+          if (path === '/vab/excel/exportExcel/index.vue') {
+            path = '/vab/excel/exportExcel.vue'
+          }
+          if (path === '/vab/excel/exportSelectedExcel/index.vue') {
+            path = '/vab/excel/exportSelectedExcel.vue'
+          }
+          if (path === '/vab/excel/exportMergeHeaderExcel/index.vue') {
+            path = '/vab/excel/exportMergeHeaderExcel.vue'
+          }
+          window.open(url + path)
+        })
       }
       const removeLocalStorage = () => {
         localStorage.clear()

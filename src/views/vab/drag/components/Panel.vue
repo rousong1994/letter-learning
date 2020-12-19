@@ -17,14 +17,14 @@
         </div>
       </el-col>
     </el-row>
-    <div style="display: flex; height: calc(100vh - 300px); overflow: hidden">
-      <node-menu ref="nodeMenu" @add-node="addNode"></node-menu>
+    <div style="display: flex; height: calc(100vh - 300px)">
+      <node-menu ref="nodeMenu" @add-node="addNode" />
 
       <div
         id="efContainer"
         ref="efContainer"
         v-flowDrag
-        class="container"
+        class="content"
         style="overflow: hidden"
       >
         <template v-for="node in data.nodeList" :key="node.id">
@@ -368,7 +368,7 @@
          * 这里可以进行业务判断、是否能够添加该节点
          */
         this.data.nodeList.push(node)
-        this.$nextTick(function () {
+        this.$nextTick(() => {
           this.jsPlumb.makeSource(nodeId, this.jsplumbSourceOptions)
           this.jsPlumb.makeTarget(nodeId, this.jsplumbTargetOptions)
           this.jsPlumb.draggable(nodeId, {
@@ -400,7 +400,7 @@
               // 伪删除，将节点隐藏，否则会导致位置错位
               return node.id !== nodeId
             })
-            this.$nextTick(function () {
+            this.$nextTick(() => {
               this.jsPlumb.removeAllEndpoints(nodeId)
             })
           })

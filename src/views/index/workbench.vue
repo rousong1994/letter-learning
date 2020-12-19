@@ -26,6 +26,6 @@
 <style lang="scss" scoped>
   .workbench-container {
     padding: 0 !important;
-    background: $base-color-background;
+    background: $base-color-background !important;
   }
 </style>

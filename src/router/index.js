@@ -387,6 +387,7 @@ export const asyncRoutes = [
             component: () => import('@/views/vab/drag/flowSheetDrag'),
             meta: {
               title: '流程图拖拽',
+              noKeepAlive: true,
             },
           },
         ],

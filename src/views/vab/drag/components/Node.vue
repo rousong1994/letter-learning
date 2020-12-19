@@ -1,8 +1,8 @@
 <template>
   <div
     ref="node"
-    :class="nodeContainerClass"
-    :style="nodeContainerStyle"
+    :class="nodeContentClass"
+    :style="nodeContentStyle"
     @click="clickNode"
     @mouseup="changeNodeSite"
   >
@@ -54,9 +54,9 @@
       return {}
     },
     computed: {
-      nodeContainerClass() {
+      nodeContentClass() {
         return {
-          'vab-node-container': true,
+          'vab-node-content': true,
           'vab-node-active':
             this.activeElement.type === 'node'
               ? this.activeElement.nodeId === this.node.id
@@ -64,7 +64,7 @@
         }
       },
       // 节点容器样式
-      nodeContainerStyle() {
+      nodeContentStyle() {
         return {
           top: this.node.top,
           left: this.node.left,
