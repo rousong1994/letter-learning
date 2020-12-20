@@ -48,7 +48,7 @@ export const constantRoutes = [
     },
     children: [
       {
-        path: '/redirect/:path(.*)',
+        path: '',
         component: () => import('@/views/redirect/index'),
       },
     ],

@@ -6,25 +6,70 @@
   />
 </template>
 <script>
-  import { computed, getCurrentInstance } from 'vue'
-  import { useStore } from 'vuex'
-  import { useRoute } from 'vue-router'
+  import { mapActions, mapGetters } from 'vuex'
 
   export default {
     name: 'Refresh',
-    setup() {
-      const store = useStore()
-      const route = useRoute()
-      const { ctx } = getCurrentInstance()
-
-      const refreshRoute = () => {
-        ctx.$pub('reload-router-view', route.path)
-      }
-
+    data() {
       return {
-        theme: computed(() => store.getters['settings/theme']),
-        refreshRoute,
+        thirdRouteName: '',
       }
+    },
+    computed: {
+      ...mapGetters({
+        theme: 'settings/theme',
+        visitedRoutes: 'tabsBar/visitedRoutes',
+      }),
+    },
+    watch: {
+      visitedRoutes: {
+        handler() {
+          this.handleCachedRoutes()
+        },
+      },
+    },
+    methods: {
+      ...mapActions({
+        setCachedRoutes: 'routes/setCachedRoutes',
+      }),
+      async refreshRoute() {
+        const route = this.$route
+        this.thirdRouteName = route.path
+        const secondRouteName =
+          route.matched[
+            route.matched.length >= 2 ? route.matched.length - 2 : 0
+          ].name
+        let secondRoute = this.visitedRoutes.find((item) => {
+          return (
+            item.name !== route.name &&
+            item.matched[
+              item.matched.length >= 2 ? item.matched.length - 2 : 0
+            ] === secondRouteName
+          )
+        })
+        if (!secondRoute) secondRoute = { path: '/redirect' }
+        this.handleCachedRoutes()
+        this.$nextTick(() => {
+          this.$router.replace(secondRoute).then(() => {
+            this.thirdRouteName = ''
+            this.$router.replace(route).then(() => {
+              this.handleCachedRoutes()
+            })
+          })
+        })
+      },
+      handleCachedRoutes() {
+        this.setCachedRoutes([
+          ...new Set(
+            this.visitedRoutes
+              .filter(
+                (item) =>
+                  !item.meta.noKeepAlive && item.path !== this.thirdRouteName
+              )
+              .flatMap((item) => item.matched)
+          ),
+        ])
+      },
     },
   }
 </script>
