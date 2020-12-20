@@ -1,6 +1,8 @@
 <template>
   <div class="app-main-container">
-    <vab-keep-alive />
+    <transition mode="out-in" name="fade-transform">
+      <vab-keep-alive />
+    </transition>
     <vab-footer />
   </div>
 </template>
@@ -17,41 +19,30 @@
     },
     computed: {
       ...mapGetters({
-        menu: 'routes/menu',
         visitedRoutes: 'tabsBar/visitedRoutes',
       }),
     },
     watch: {
-      $route: {
+      visitedRoutes: {
         handler() {
-          this.$nextTick(() => {
-            this.setCachedRoutes([
-              ...new Set(
-                this.visitedRoutes
-                  .filter(
-                    (item) =>
-                      !item.meta.noKeepAlive &&
-                      item.path !== this.menu.refreshRoutePath
-                  )
-                  .flatMap((item) => item.matched)
-              ),
-            ])
-          })
+          this.handleCachedRoutes()
         },
-        immediate: true,
       },
     },
     created() {
       // 重载当前路由
       this.$baseEventBus.$on('reload-router-view', (route) => {
-        this.menu.refreshRoutePath = route.path
+        this.refreshRoutePath = route.path
+        this.handleCachedRoutes()
+
         this.$nextTick(() => {
           this.$router
             .replace({
               path: '/redirect' + route.path,
             })
             .then(() => {
-              this.menu.refreshRoutePath = ''
+              this.refreshRoutePath = ''
+              this.handleCachedRoutes()
             })
         })
       })
@@ -60,6 +51,18 @@
       ...mapActions({
         setCachedRoutes: 'routes/setCachedRoutes',
       }),
+      handleCachedRoutes() {
+        this.setCachedRoutes([
+          ...new Set(
+            this.visitedRoutes
+              .filter(
+                (item) =>
+                  !item.meta.noKeepAlive && item.path !== this.refreshRoutePath
+              )
+              .flatMap((item) => item.matched)
+          ),
+        ])
+      },
     },
   }
 </script>
