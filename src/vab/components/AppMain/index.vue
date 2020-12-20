@@ -14,7 +14,8 @@
     name: 'AppMain',
     data() {
       return {
-        refreshRoutePath: '', //被刷新的路由
+        secendRoutePath: '',
+        thirdRoutePath: '',
       }
     },
     computed: {
@@ -30,9 +31,10 @@
       },
     },
     created() {
-      // 重载当前路由
+      // 重载二级路由，注意此操作会刷新二级下的所有路由数据，vue3.0后将可能得到解决
       this.$baseEventBus.$on('reload-router-view', (route) => {
-        this.refreshRoutePath = route.path
+        this.secendRoutePath = route.matched[1].path
+        this.thirdRoutePath = route.path
         this.handleCachedRoutes()
 
         this.$nextTick(() => {
@@ -41,7 +43,8 @@
               path: '/redirect' + route.path,
             })
             .then(() => {
-              this.refreshRoutePath = ''
+              this.secendRoutePath = ''
+              this.thirdRoutePath = ''
               this.handleCachedRoutes()
             })
         })
@@ -57,7 +60,9 @@
             this.visitedRoutes
               .filter(
                 (item) =>
-                  !item.meta.noKeepAlive && item.path !== this.refreshRoutePath
+                  !item.meta.noKeepAlive &&
+                  item.path !== this.secendRoutePath &&
+                  item.path !== this.thirdRoutePath
               )
               .flatMap((item) => item.matched)
           ),
