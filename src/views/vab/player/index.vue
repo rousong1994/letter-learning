@@ -56,8 +56,9 @@
         mp4Config: {
           id: 'mse1',
           url: 'https://cdn.jsdelivr.net/gh/chuzhixin/videos@master/video.mp4',
-          volume: 0,
+          volume: 0.6,
           autoplay: true,
+          fluid: true,
           screenShot: false,
           pip: false,
           danmu: {
@@ -89,8 +90,9 @@
         hlsConfig: {
           id: 'mse2',
           url: 'https://cdn.jsdelivr.net/gh/chuzhixin/videos@master/video.m3u8',
-          volume: 0,
+          volume: 0.6,
           autoplay: false,
+          fluid: true,
           pip: false,
           screenShot: false,
         },
