@@ -77,9 +77,16 @@
         }
 
         .el-card__body {
+          position: relative;
+
           .echarts {
             width: 100%;
             height: 127px;
+          }
+          .card-footer-tag {
+            position: absolute;
+            right: $base-margin;
+            bottom: 15px;
           }
         }
       }

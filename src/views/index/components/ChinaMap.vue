@@ -1,10 +1,8 @@
 <template>
   <el-card shadow="hover">
     <template #header>
-      <span>
-        <vab-icon icon="road-map-line" />
-        中国地图
-      </span>
+      <vab-icon icon="road-map-line" />
+      中国地图
       <el-tag class="card-header-tag" type="warning">
         我爱你中国，亲爱的母亲
       </el-tag>

@@ -2,10 +2,8 @@
   <div class="target">
     <el-card class="target-card1" shadow="hover">
       <template #header>
-        <span>
-          <vab-icon icon="body-scan-line" />
-          小目标
-        </span>
+        <vab-icon icon="body-scan-line" />
+        小目标
       </template>
       <vab-chart
         :init-options="initOptions"

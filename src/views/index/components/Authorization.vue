@@ -1,10 +1,8 @@
 <template>
   <el-card class="authorization" shadow="hover">
     <template #header>
-      <span>
-        <vab-icon icon="bar-chart-2-line" />
-        授权数
-      </span>
+      <vab-icon icon="bar-chart-2-line" />
+      授权数
       <el-tag class="card-header-tag" type="warning">周</el-tag>
     </template>
     <vab-chart
@@ -25,6 +23,7 @@
           :start-val="countConfig.startVal"
           :suffix="countConfig.suffix"
         />
+        <el-tag class="card-footer-tag" type="success">倒计时 {{ n }}s</el-tag>
       </span>
     </div>
   </el-card>
@@ -33,6 +32,7 @@
   import VabChart from '@/extra/VabChart'
   import VabCount from '@/extra/VabCount'
   import _ from 'lodash'
+  import { shuffle } from '@/utils'
 
   export default {
     components: {
@@ -41,6 +41,8 @@
     },
     data() {
       return {
+        timer: null,
+        n: 10,
         countConfig: {
           startVal: 0,
           endVal: _.random(1000, 20000),
@@ -69,7 +71,6 @@
           xAxis: [
             {
               type: 'category',
-              /*boundaryGap: false,*/
               data: ['0时', '4时', '8时', '12时', '16时', '20时', '24时'],
               axisTick: {
                 alignWithLabel: true,
@@ -104,6 +105,23 @@
           ],
         },
       }
+    },
+    beforeDestroy() {
+      this.timer1 = null
+      this.timer = null
+      clearInterval(this.timer)
+    },
+    mounted() {
+      this.timer = setInterval(() => {
+        if (this.n > 0) {
+          this.n--
+        } else {
+          this.options.series[0].type = shuffle(
+            _.pull(['line', 'bar', 'scatter'], [this.options.series[0].type])
+          )[0]
+          this.n = 10
+        }
+      }, 1000)
     },
   }
 </script>

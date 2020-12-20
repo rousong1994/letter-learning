@@ -2,10 +2,8 @@
   <div class="order">
     <el-card class="order-card1" shadow="hover">
       <template #header>
-        <span>
-          <vab-icon icon="shopping-bag-2-line" />
-          商品
-        </span>
+        <vab-icon icon="shopping-bag-2-line" />
+        商品
       </template>
       <el-row class="order-card1-content">
         <el-col :span="8">

@@ -1,10 +1,8 @@
 <template>
   <el-card class="access" shadow="hover">
     <template #header>
-      <span>
-        <vab-icon icon="line-chart-line" />
-        访问量
-      </span>
+      <vab-icon icon="line-chart-line" />
+      访问量
       <el-tag class="card-header-tag" type="success">日</el-tag>
     </template>
     <vab-chart
@@ -41,7 +39,7 @@
     },
     data() {
       return {
-        timer: 0,
+        timer: null,
         countConfig: {
           startVal: 0,
           endVal: _.random(20000, 60000),

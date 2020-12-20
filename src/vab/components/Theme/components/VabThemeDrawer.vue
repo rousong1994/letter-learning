@@ -251,13 +251,21 @@
         // 随机换肤重置移除主题，防止代码更新影响样式
         await resetTheme()
         const themeNameArray = ['default', 'ocean', 'green', 'white']
-        theme.value.themeName = shuffle(themeNameArray)[0]
+        this.theme.value.themeName = shuffle(
+          _.pull(themeNameArray, [this.theme.themeName])
+        )[0]
         const columnStyleArray = ['vertical', 'horizontal', 'card']
-        theme.value.columnStyle = shuffle(columnStyleArray)[0]
+        theme.value.columnStyle = shuffle(
+          _.pull(columnStyleArray, [this.theme.columnStyle])
+        )[0]
         const tabsBarStyleArray = ['card', 'smart', 'smooth']
-        theme.value.tabsBarStyle = shuffle(tabsBarStyleArray)[0]
+        theme.value.tabsBarStyle = shuffle(
+          _.pull(tabsBarStyleArray, [this.theme.tabsBarStyle])
+        )[0]
         const showTabsBarIconArray = [true, false]
-        theme.value.showTabsBarIcon = shuffle(showTabsBarIconArray)[0]
+        theme.value.showTabsBarIcon = shuffle(
+          _.pull(showTabsBarIconArray, [this.theme.showTabsBarIcon])
+        )[0]
         if (device.value === 'desktop') {
           const layoutArray = [
             'horizontal',
@@ -266,7 +274,9 @@
             'comprehensive',
             'common',
           ]
-          theme.value.layout = shuffle(layoutArray)[0]
+          theme.value.layout = shuffle(
+            _.pull(layoutArray, [this.theme.layout])
+          )[0]
         } else theme.value.layout = 'vertical'
         await setTheme()
         await saveTheme()

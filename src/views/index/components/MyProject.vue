@@ -1,10 +1,8 @@
 <template>
   <el-card shadow="hover">
     <template #header>
-      <span>
-        <vab-icon icon="github-line" />
-        我的开源项目
-      </span>
+      <vab-icon icon="github-line" />
+      我的开源项目
       <el-tag class="card-header-tag">爱我别走</el-tag>
     </template>
     <el-row :gutter="20">

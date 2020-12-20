@@ -1,10 +1,8 @@
 <template>
   <el-card class="version-information" shadow="hover">
     <template #header>
-      <span>
-        <vab-icon icon="information-line" />
-        信息
-      </span>
+      <vab-icon icon="information-line" />
+      信息
       <el-tag class="card-header-tag">部署时间:{{ updateTime }}</el-tag>
     </template>
     <el-scrollbar>
