@@ -111,6 +111,7 @@
         align-items: center;
         justify-content: center;
         min-height: 60px;
+        max-height: 60px;
         padding: $base-padding/1.4;
         cursor: pointer;
 
@@ -122,6 +123,7 @@
           cursor: pointer;
           transition: $base-transition;
         }
+
         &::after {
           position: absolute;
           bottom: -30px;
@@ -134,10 +136,12 @@
           background-color: $base-color-blue;
           transition: $base-transition;
         }
+
         &:hover {
           i {
             margin-top: -($base-margin / 1.2);
           }
+
           &::after {
             bottom: 0;
           }
