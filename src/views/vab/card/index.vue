@@ -6,32 +6,21 @@
           ref="form"
           :inline="true"
           :model="queryForm"
-          label-width="80px"
+          label-width="60px"
           @submit.prevent
         >
-          <el-form-item label="活动区域">
+          <el-form-item label="区域">
             <el-select v-model="queryForm.area" placeholder="请选择活动区域">
               <el-option label="区域一" value="shanghai"></el-option>
               <el-option label="区域二" value="beijing"></el-option>
             </el-select>
           </el-form-item>
-          <el-form-item label="活动时间">
+          <el-form-item label="时间">
             <el-date-picker
               v-model="queryForm.datetime"
               placeholder="选择日期时间"
               type="datetime"
             ></el-date-picker>
-          </el-form-item>
-          <el-form-item label="所属城市">
-            <el-checkbox-group v-model="queryForm.checkboxGroup">
-              <el-checkbox-button
-                v-for="city in cities"
-                :key="city"
-                :label="city"
-              >
-                {{ city }}
-              </el-checkbox-button>
-            </el-checkbox-group>
           </el-form-item>
           <el-form-item label="名称">
             <el-input v-model="queryForm.title" placeholder="名称" />
@@ -97,7 +86,6 @@
     data() {
       return {
         queryForm: {
-          checkboxGroup: ['上海'],
           pageNo: 1,
           pageSize: 20,
           title: '',
@@ -106,7 +94,6 @@
         listLoading: true,
         layout: 'total, sizes, prev, pager, next, jumper',
         total: 0,
-        cities: ['上海', '北京', '广州'],
       }
     },
     created() {
