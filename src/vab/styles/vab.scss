@@ -168,15 +168,6 @@ html {
       }
     }
 
-    /* el-avatar头像r */
-    .el-avatar {
-      img {
-        &:hover {
-          transform: scale(1.05);
-        }
-      }
-    }
-
     /* el-button按钮 */
     span + span,
     a + a,

@@ -4,9 +4,13 @@
       <el-avatar :src="avatar" class="page-header-avatar"></el-avatar>
       <div class="page-header-tip">
         <p class="page-header-tip-title">
-          {{ handleTips }}
+          {{ handleTips() }}
         </p>
         <p class="page-header-tip-description">{{ description }}</p>
+      </div>
+      <div class="page-header-avatar-list">
+        <vab-avatar-list :avatar-list="avatatList" />
+        <p>participants</p>
       </div>
     </el-card>
   </el-col>
@@ -15,8 +19,10 @@
   import { useStore } from 'vuex'
   import { getList } from '@/api/description'
   import { ref, computed } from 'vue'
+  import VabAvatarList from '@/extra/VabAvatarList'
 
   export default {
+    components: { VabAvatarList },
     setup() {
       const store = useStore()
       const avatar = computed(() => store.getters['user/avatar'])
@@ -48,6 +54,20 @@
         username,
         handleTips,
         description,
+        avatarList: [
+          {
+            avatar: 'https://i.gtimg.cn/club/item/face/img/2/15922_100.gif',
+            username: 'good luck',
+          },
+          {
+            avatar: 'https://avatars.githubusercontent.com/u/29328241?s=50',
+            username: 'fwfmiao',
+          },
+          {
+            avatar: 'https://i.gtimg.cn/club/item/face/img/3/15643_100.gif',
+            username: '嘻嘻',
+          },
+        ],
       }
     },
   }
@@ -57,20 +77,22 @@
     :deep() {
       .el-card__body {
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
       }
     }
 
     &-avatar {
-      width: 64px;
-      height: 64px;
-      margin-right: 16px;
+      width: 60px;
+      height: 60px;
+      margin-right: 20px;
       border-radius: 50%;
     }
 
     &-tip {
-      width: calc(100% - 80px);
-      vertical-align: middle;
+      flex: auto;
+      width: calc(100% - 200px);
+      min-width: 300px;
 
       &-title {
         margin-bottom: 12px;
@@ -82,6 +104,17 @@
       &-description {
         font-size: $base-font-size-default;
         color: #808695;
+      }
+    }
+
+    &-avatar-list {
+      flex: 1;
+      min-width: 100px;
+      margin-left: 20px;
+      text-align: right;
+      p {
+        margin-right: 9px;
+        line-height: 0px;
       }
     }
   }
