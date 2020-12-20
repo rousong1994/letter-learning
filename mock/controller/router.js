@@ -498,6 +498,16 @@ const data = [
         },
       },
       {
+        path: 'iframe',
+        name: 'Iframe',
+        component: () => import('@/views/vab/iframe'),
+        meta: {
+          title: 'Iframe',
+          roles: ['admin'],
+          icon: 'window-line',
+        },
+      },
+      {
         path: 'excel',
         name: 'Excel',
         component: '@/views/vab/excel',
