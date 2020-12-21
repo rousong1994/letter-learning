@@ -24,7 +24,7 @@
 </script>
 <style lang="scss" scoped>
   .vab-avatar-list {
-    ::v-deep {
+    :deep() {
       .el-avatar {
         display: inline-block;
         margin-left: -15px;
