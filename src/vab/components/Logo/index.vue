@@ -62,6 +62,7 @@
     white-space: nowrap;
     vertical-align: middle;
   }
+
   .logo-container {
     &-horizontal,
     &-common {

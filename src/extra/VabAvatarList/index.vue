@@ -3,8 +3,8 @@
     <el-tooltip
       v-for="(item, index) in avatarList"
       :key="index"
-      effect="dark"
       :content="item.username"
+      effect="dark"
       placement="top-start"
     >
       <el-avatar :src="item.avatar" />

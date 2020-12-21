@@ -31,7 +31,9 @@
           <template #default="{ row }">
             <el-popover placement="top-start" trigger="hover">
               {{ row.err.stack }}
-              <template #reference><el-button>查看</el-button></template>
+              <template #reference>
+                <el-button>查看</el-button>
+              </template>
             </el-popover>
           </template>
         </el-table-column>

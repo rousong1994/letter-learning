@@ -2,8 +2,8 @@
   <el-drawer
     :title="translateTitle('主题配置')"
     v-model="drawerVisible"
-    custom-class="vab-drawer"
     append-to-body
+    custom-class="vab-drawer"
     direction="rtl"
     size="280px"
   >

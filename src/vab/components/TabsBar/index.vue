@@ -298,6 +298,7 @@
 
       &-smart {
         height: $base-tag-item-height;
+
         :deep() {
           .el-tabs__nav-next,
           .el-tabs__nav-prev {
@@ -318,13 +319,16 @@
               line-height: $base-tag-item-height;
               border: 0;
               transition: padding 0.3s cubic-bezier(0.645, 0.045, 0.355, 1) !important;
+
               &.is-active {
                 background: rgba($base-color-blue, 0.1);
+
                 &:after {
                   width: 100%;
                   transition: $base-transition;
                 }
               }
+
               &:after {
                 position: absolute;
                 bottom: 0;
@@ -335,8 +339,10 @@
                 background-color: $base-color-blue;
                 transition: $base-transition;
               }
+
               &:hover {
                 background: rgba($base-color-blue, 0.1);
+
                 &:after {
                   width: 100%;
                   transition: $base-transition;

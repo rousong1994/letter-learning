@@ -3,8 +3,8 @@
  */
 import { isJson } from '@/utils/validate'
 import {
-  fixedHeader,
   columnStyle,
+  fixedHeader,
   i18n,
   layout,
   logo,

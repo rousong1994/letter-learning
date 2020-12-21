@@ -17,7 +17,7 @@
         :key="item.name"
         :name="item.name"
       >
-        <template v-slot:label>
+        <template #label>
           <div
             :class="{
               ['column-grid-' + theme.columnStyle]: true,
@@ -146,11 +146,13 @@
     overflow: hidden;
     background: $base-column-second-menu-background;
     box-shadow: $base-box-shadow;
+
     :deep() {
       * {
         transition: $base-transition;
       }
     }
+
     &-vertical,
     &-card {
       :deep() {
@@ -262,6 +264,7 @@
 
       .el-tabs {
         position: fixed;
+
         .el-tabs__header.is-left {
           margin-right: 0 !important;
 

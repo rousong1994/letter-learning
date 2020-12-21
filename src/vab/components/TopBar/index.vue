@@ -94,6 +94,7 @@
 
     .vab-main {
       padding: 0 $base-padding 0 $base-padding;
+
       .right-panel {
         display: flex;
         align-items: center;
@@ -108,11 +109,13 @@
             float: right;
             margin-top: ($base-top-bar-height - 11) / 2 !important;
           }
+
           > .el-menu--horizontal.el-menu > .el-menu-item {
             .el-tag {
               margin-top: $base-top-bar-height / 2 - 7.5 !important;
               margin-left: 5px;
             }
+
             .vab-dot {
               float: right;
               margin-top: ($base-top-bar-height - 6) / 2 + 1;
@@ -124,6 +127,7 @@
               }
             }
           }
+
           .el-menu {
             &.el-menu--horizontal {
               display: flex;
@@ -143,10 +147,12 @@
               > .el-submenu {
                 height: $base-top-bar-height;
                 line-height: $base-top-bar-height;
+
                 .el-submenu__icon-arrow {
                   float: right;
                   margin-top: ($base-menu-item-height - 16) / 2;
                 }
+
                 > .el-submenu__title {
                   height: $base-top-bar-height;
                   line-height: $base-top-bar-height;
