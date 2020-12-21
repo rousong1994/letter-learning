@@ -15,12 +15,18 @@ export function setup(app) {
 
   const token = store.getters['user/token']
 
-  /* 全局token */
+  /**
+   * @description 全局token
+   */
   app.config.globalProperties.$baseToken = () => {
     return token || getToken()
   }
 
-  /* 全局加载层 */
+  /**
+   * @description 全局加载层
+   * @param {*} index
+   * @param {*} text
+   */
   app.config.globalProperties.$baseLoading = (index, text) => {
     let loading
     if (!index) {
@@ -40,7 +46,11 @@ export function setup(app) {
     return loading
   }
 
-  /* 全局多彩加载层 */
+  /**
+   * @description 全局多彩加载层
+   * @param {*} index
+   * @param {*} text
+   */
   app.config.globalProperties.$baseColorfullLoading = (index, text) => {
     let loading
     if (!index) {
@@ -75,11 +85,18 @@ export function setup(app) {
     return loading
   }
 
-  /* 全局Message */
+  /**
+   * @description 全局Message
+   * @param {*} message
+   * @param {*} type
+   * @param {*} dangerouslyUseHTMLString
+   * @param {*} customClass
+   */
   app.config.globalProperties.$baseMessage = (
     message,
     type,
-    dangerouslyUseHTMLString
+    dangerouslyUseHTMLString,
+    customClass
   ) => {
     ElMessage({
       showClose: true,
@@ -87,10 +104,17 @@ export function setup(app) {
       type: type,
       dangerouslyUseHTMLString,
       duration: messageDuration,
+      customClass,
     })
   }
 
-  /* 全局Alert */
+  /**
+   * @description 全局Alert
+   * @author chuzhixin 1204505056@qq.com
+   * @param {*} content
+   * @param {*} title
+   * @param {function} callback
+   */
   app.config.globalProperties.$baseAlert = (content, title, callback) => {
     ElMessageBox.alert(content, title || '温馨提示', {
       confirmButtonText: '确定',
@@ -104,7 +128,15 @@ export function setup(app) {
     }).then(() => {})
   }
 
-  /* 全局Confirm */
+  /**
+   * @description 全局Confirm
+   * @param {*} content
+   * @param {*} title
+   * @param {*} callback1
+   * @param {*} callback2
+   * @param {*} confirmButtonText
+   * @param {*} cancelButtonText
+   */
   app.config.globalProperties.$baseConfirm = (
     content,
     title,
@@ -132,7 +164,13 @@ export function setup(app) {
       })
   }
 
-  /* 全局Notification */
+  /**
+   * @description 全局Notification
+   * @param {*} message
+   * @param {*} title
+   * @param {*} type
+   * @param {*} position
+   */
   app.config.globalProperties.$baseNotify = (
     message,
     title,
@@ -148,7 +186,10 @@ export function setup(app) {
     })
   }
 
-  /* 全局TableHeight */
+  /**
+   * @description 表格高度
+   * @param {*} formType
+   */
   app.config.globalProperties.$baseTableHeight = (formType) => {
     let height = window.innerHeight
     let paddingHeight = 313

@@ -224,7 +224,6 @@ export const asyncRoutes = [
           title: '卡片',
           roles: ['admin'],
           icon: 'inbox-line',
-          badge: 'New',
         },
       },
       {
@@ -235,7 +234,6 @@ export const asyncRoutes = [
           title: '列表',
           roles: ['admin'],
           icon: 'list-check-2',
-          badge: 'New',
         },
       },
       {
@@ -274,7 +272,6 @@ export const asyncRoutes = [
           title: '头像裁剪',
           roles: ['admin'],
           icon: 'crop-line',
-          badge: 'New',
         },
       },
       {
@@ -285,6 +282,7 @@ export const asyncRoutes = [
           title: '通知',
           roles: ['admin'],
           icon: 'message-2-line',
+          badge: 'New',
         },
       },
       {
@@ -551,7 +549,6 @@ export const asyncRoutes = [
       //     title: '手机预览',
       //     roles: ['admin'],
       //     icon: 'smartphone-line',
-      //     badge: 'New',
       //   },
       // },
       {
@@ -658,7 +655,6 @@ export const asyncRoutes = [
         component: () => import('@/views/setting/personalCenter'),
         meta: {
           title: '个人中心',
-          badge: 'New',
           icon: 'map-pin-user-line',
         },
       },
@@ -695,7 +691,6 @@ export const asyncRoutes = [
         component: () => import('@/views/setting/menuManagement'),
         meta: {
           title: '菜单管理',
-          badge: 'New',
           icon: 'menu-2-fill',
         },
       },
@@ -705,7 +700,6 @@ export const asyncRoutes = [
         component: () => import('@/views/setting/systemLog'),
         meta: {
           title: '系统日志',
-          badge: 'New',
           icon: 'file-shield-2-line',
         },
       },

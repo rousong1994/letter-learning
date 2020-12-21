@@ -166,7 +166,6 @@ const data = [
           title: '卡片',
           roles: ['admin'],
           icon: 'inbox-line',
-          badge: 'New',
         },
       },
       {
@@ -177,7 +176,6 @@ const data = [
           title: '列表',
           roles: ['admin'],
           icon: 'list-check-2',
-          badge: 'New',
         },
       },
       {
@@ -216,7 +214,6 @@ const data = [
           title: '头像裁剪',
           roles: ['admin'],
           icon: 'crop-line',
-          badge: 'New',
         },
       },
       {
@@ -227,6 +224,7 @@ const data = [
           title: '通知',
           roles: ['admin'],
           icon: 'message-2-line',
+          badge: 'New',
         },
       },
       {
@@ -586,7 +584,6 @@ const data = [
         component: '@/views/setting/personalCenter',
         meta: {
           title: '个人中心',
-          badge: 'New',
           icon: 'map-pin-user-line',
         },
       },
@@ -623,7 +620,6 @@ const data = [
         component: '@/views/setting/menuManagement',
         meta: {
           title: '菜单管理',
-          badge: 'New',
           icon: 'menu-2-fill',
         },
       },
@@ -633,7 +629,6 @@ const data = [
         component: '@/views/setting/systemLog',
         meta: {
           title: '系统日志',
-          badge: 'New',
           icon: 'file-shield-2-line',
         },
       },

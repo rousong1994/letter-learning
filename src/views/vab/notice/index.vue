@@ -17,21 +17,29 @@
           <template #header>
             <span>Message 消息提示</span>
           </template>
-          <el-button plain @click="open2">成功</el-button>
-          <el-button plain @click="open3">警告</el-button>
-          <el-button plain @click="open1">消息</el-button>
-          <el-button plain @click="open4">错误</el-button>
+          <el-divider content-position="left">element-ui风格</el-divider>
+          <el-button @click="open1">消息</el-button>
+          <el-button @click="open2">成功</el-button>
+          <el-button @click="open3">警告</el-button>
+          <el-button @click="open4">错误</el-button>
+          <br />
+          <br />
+          <el-divider content-position="left">hey-ui风格</el-divider>
+          <el-button @click="open5">成功</el-button>
+          <el-button @click="open6">警告</el-button>
+          <el-button @click="open7">消息</el-button>
+          <el-button @click="open8">错误</el-button>
         </el-card>
       </el-col>
       <el-col :lg="8" :md="12" :sm="24" :xl="8" :xs="24">
         <el-card shadow="hover">
           <template #header>
-            <span>Message 消息提示</span>
+            <span>Notification 消息提示</span>
           </template>
-          <el-button plain @click="open5">成功</el-button>
-          <el-button plain @click="open6">警告</el-button>
-          <el-button plain @click="open7">消息</el-button>
-          <el-button plain @click="open8">错误</el-button>
+          <el-button @click="open9">成功</el-button>
+          <el-button @click="open10">警告</el-button>
+          <el-button @click="open11">消息</el-button>
+          <el-button @click="open12">错误</el-button>
         </el-card>
       </el-col>
     </el-row>
@@ -57,6 +65,38 @@
         this.$baseMessage('错了哦，这是一条错误消息', 'error')
       },
       open5() {
+        this.$baseMessage(
+          '这是一条消息提示',
+          null,
+          false,
+          'vab-hey-message-info'
+        )
+      },
+      open6() {
+        this.$baseMessage(
+          '恭喜你，这是一条成功消息',
+          'success',
+          false,
+          'vab-hey-message-success'
+        )
+      },
+      open7() {
+        this.$baseMessage(
+          '警告哦，这是一条警告消息',
+          'warning',
+          false,
+          'vab-hey-message-warning'
+        )
+      },
+      open8() {
+        this.$baseMessage(
+          '错了哦，这是一条错误消息',
+          'error',
+          false,
+          'vab-hey-message-error'
+        )
+      },
+      open9() {
         this.$baseNotify(
           '这是一条成功的提示消息',
           '成功',
@@ -64,7 +104,7 @@
           'bottom-right'
         )
       },
-      open6() {
+      open10() {
         this.$baseNotify(
           '这是一条警告的提示消息',
           '警告',
@@ -72,7 +112,7 @@
           'bottom-right'
         )
       },
-      open7() {
+      open11() {
         this.$baseNotify(
           '这是一条消息的提示消息',
           '提示',
@@ -80,7 +120,7 @@
           'bottom-right'
         )
       },
-      open8() {
+      open12() {
         this.$baseNotify(
           '这是一条错误的提示消息',
           '错误',
