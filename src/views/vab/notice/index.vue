@@ -53,7 +53,7 @@
     },
     methods: {
       open1() {
-        this.$baseMessage('这是一条消息提示')
+        this.$baseMessage('这是一条消息提示', 'info')
       },
       open2() {
         this.$baseMessage('恭喜你，这是一条成功消息', 'success')
@@ -67,7 +67,7 @@
       open5() {
         this.$baseMessage(
           '这是一条消息提示',
-          null,
+          'info',
           false,
           'vab-hey-message-info'
         )
