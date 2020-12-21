@@ -218,7 +218,7 @@
   import { ref, computed, getCurrentInstance } from 'vue'
   import { useStore } from 'vuex'
   import { translateTitle } from '@/utils/i18n'
-  import { shuffle } from '@/utils'
+  import _ from 'lodash'
 
   export default {
     name: 'VabThemeDrawer',
@@ -251,19 +251,19 @@
         // 随机换肤重置移除主题，防止代码更新影响样式
         await resetTheme()
         const themeNameArray = ['default', 'ocean', 'green', 'white']
-        this.theme.value.themeName = shuffle(
+        this.theme.value.themeName = ctx._.shuffle(
           ctx._.pull(themeNameArray, [this.theme.themeName])
         )[0]
         const columnStyleArray = ['vertical', 'horizontal', 'card']
-        theme.value.columnStyle = shuffle(
+        this.theme.columnStyle = ctx._.shuffle(
           ctx._.pull(columnStyleArray, [this.theme.columnStyle])
         )[0]
         const tabsBarStyleArray = ['card', 'smart', 'smooth']
-        theme.value.tabsBarStyle = shuffle(
+        theme.value.tabsBarStyle = ctx._.shuffle(
           ctx._.pull(tabsBarStyleArray, [this.theme.tabsBarStyle])
         )[0]
         const showTabsBarIconArray = [true, false]
-        theme.value.showTabsBarIcon = shuffle(
+        theme.value.showTabsBarIcon = ctx._.shuffle(
           ctx._.pull(showTabsBarIconArray, [this.theme.showTabsBarIcon])
         )[0]
         if (device.value === 'desktop') {
@@ -274,7 +274,7 @@
             'comprehensive',
             'common',
           ]
-          theme.value.layout = shuffle(
+          theme.value.layout = ctx._.shuffle(
             ctx._.pull(layoutArray, [this.theme.layout])
           )[0]
         } else theme.value.layout = 'vertical'

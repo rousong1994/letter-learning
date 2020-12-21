@@ -32,7 +32,6 @@
   import VabChart from '@/extra/VabChart'
   import VabCount from '@/extra/VabCount'
   import _ from 'lodash'
-  import { shuffle } from '@/utils'
 
   export default {
     components: {
@@ -42,7 +41,7 @@
     data() {
       return {
         timer: null,
-        n: 10,
+        n: 5,
         countConfig: {
           startVal: 0,
           endVal: _.random(1000, 20000),
@@ -115,10 +114,10 @@
         if (this.n > 0) {
           this.n--
         } else {
-          this.options.series[0].type = shuffle(
+          this.options.series[0].type = _.sample(
             _.pull(['line', 'bar', 'scatter'], [this.options.series[0].type])
-          )[0]
-          this.n = 10
+          )
+          this.n = 5
         }
       }, 1000)
     },

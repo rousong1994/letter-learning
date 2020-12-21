@@ -29,7 +29,7 @@
 <script>
   import { getIconList } from '@/api/remixIcon'
   import VabDraggable from 'vuedraggable'
-  import { shuffle } from '@/utils'
+  import _ from 'lodash'
 
   export default {
     name: 'CardDrag',
@@ -54,15 +54,14 @@
     },
     methods: {
       randomHexColor() {
-        const arr = [
+        return _.shuffle([
           '#1890FF',
           '#36CBCB',
           '#4ECB73',
           '#FBD437',
           '#F2637B',
           '#975FE5',
-        ]
-        return shuffle(arr)
+        ])
       },
       async fetchData() {
         const { data } = await getIconList({
