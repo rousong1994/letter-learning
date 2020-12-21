@@ -184,7 +184,12 @@
     },
     methods: {
       onSubmit() {
-        this.$baseMessage('模拟保存成功', 'success')
+        this.$baseMessage(
+          '模拟保存成功',
+          'success',
+          false,
+          'vab-hey-message-success'
+        )
       },
       openDialog() {
         this.$refs['vabCropper'].dialogVisible = true

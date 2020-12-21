@@ -179,7 +179,7 @@
         if (row.path) {
           this.$baseConfirm('你确定要删除当前项吗', null, async () => {
             const { msg } = await doDelete({ paths: row.path })
-            this.$baseMessage(msg, 'success')
+            this.$baseMessage(msg, 'success', false, 'vab-hey-message-success')
             await this.fetchData()
           })
         }

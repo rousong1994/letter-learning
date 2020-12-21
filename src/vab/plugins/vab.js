@@ -100,8 +100,8 @@ export function setup(app) {
   ) => {
     ElMessage({
       showClose: true,
-      message: message,
-      type: type,
+      message,
+      type,
       dangerouslyUseHTMLString,
       duration: messageDuration,
       customClass,
@@ -119,7 +119,6 @@ export function setup(app) {
     ElMessageBox.alert(content, title || '温馨提示', {
       confirmButtonText: '确定',
       dangerouslyUseHTMLString: true,
-      lockScroll: false,
       callback: () => {
         if (callback) {
           callback()

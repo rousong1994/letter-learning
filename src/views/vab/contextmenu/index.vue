@@ -61,7 +61,12 @@
     },
     methods: {
       handleMessage(title) {
-        this.$baseMessage(`您点击了${title}`, 'success')
+        this.$baseMessage(
+          `您点击了${title}`,
+          'success',
+          false,
+          'vab-hey-message-success'
+        )
       },
     },
   }

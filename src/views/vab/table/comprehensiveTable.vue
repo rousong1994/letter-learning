@@ -240,7 +240,7 @@
         if (row.id) {
           this.$baseConfirm('你确定要删除当前项吗', null, async () => {
             const { msg } = await doDelete({ ids: row.id })
-            this.$baseMessage(msg, 'success')
+            this.$baseMessage(msg, 'success', false, 'vab-hey-message-success')
             await this.fetchData()
           })
         } else {
@@ -248,11 +248,21 @@
             const ids = this.selectRows.map((item) => item.id).join()
             this.$baseConfirm('你确定要删除选中项吗', null, async () => {
               const { msg } = await doDelete({ ids: ids })
-              this.$baseMessage(msg, 'success')
+              this.$baseMessage(
+                msg,
+                'success',
+                false,
+                'vab-hey-message-success'
+              )
               await this.fetchData()
             })
           } else {
-            this.$baseMessage('未选中任何行', 'error')
+            this.$baseMessage(
+              '未选中任何行',
+              'error',
+              false,
+              'vab-hey-message-error'
+            )
             return false
           }
         }
@@ -282,7 +292,7 @@
         this.listLoading = false
       },
       handleMessage() {
-        this.$baseMessage('test1', 'success')
+        this.$baseMessage('test1', 'success', false, 'vab-hey-message-success')
       },
       handleAlert() {
         this.$baseAlert('11')

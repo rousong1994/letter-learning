@@ -180,7 +180,6 @@
       translateTitle,
       getPhoneCode() {
         if (!isPhone(this.form.phone)) {
-          // this.$baseMessage('请输入手机号', 'error')
           this.$refs['registerForm'].validateField('phone')
           return
         }
@@ -202,7 +201,7 @@
         this.$refs['registerForm'].validate(async (valid) => {
           if (valid) {
             const { msg } = await register(this.form)
-            this.$baseMessage(msg, 'success')
+            this.$baseMessage(msg, 'success', false, 'vab-hey-message-success')
           }
         })
       },

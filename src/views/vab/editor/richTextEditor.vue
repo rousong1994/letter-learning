@@ -144,7 +144,12 @@
             }
           })
           if (valid) {
-            this.$baseMessage('submit!', 'success')
+            this.$baseMessage(
+              'submit!',
+              'success',
+              false,
+              'vab-hey-message-success'
+            )
           } else {
             return false
           }

@@ -49,7 +49,12 @@
           .then(({ value }) => {
             if (value !== 'vabp') {
               // 留给没有购买VueAdminBeautifulPro框架的人的赠言：既然你已经找到这里了，那说明你的能力很出众，也应该很喜欢这个框架吧，但是不绑定github账号依旧看不到源码的，所以加我qq买一个吧
-              ctx.$baseMessage('秘钥不正确！', 'error')
+              ctx.$baseMessage(
+                '秘钥不正确！',
+                'error',
+                false,
+                'vab-hey-message-error'
+              )
               return false
             }
             const url =

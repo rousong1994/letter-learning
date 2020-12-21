@@ -73,7 +73,7 @@
         this.$refs['form'].validate(async (valid) => {
           if (valid) {
             const { msg } = await doEdit(this.form)
-            this.$baseMessage(msg, 'success')
+            this.$baseMessage(msg, 'success', false, 'vab-hey-message-success')
             this.$emit('fetch-data')
             this.close()
           } else {

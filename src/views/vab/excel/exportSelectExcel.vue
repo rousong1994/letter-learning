@@ -97,7 +97,12 @@
             this.downloadLoading = false
           })
         } else {
-          this.$baseMessage('请至少选择一行', 'error')
+          this.$baseMessage(
+            '请至少选择一行',
+            'error',
+            false,
+            'vab-hey-message-error'
+          )
         }
       },
       formatJson(filterVal, jsonData) {

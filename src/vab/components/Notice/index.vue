@@ -70,7 +70,12 @@
       handleClearNotice() {
         this.badge = null
         this.list = []
-        this.$baseMessage('清空消息成功', 'success')
+        this.$baseMessage(
+          '清空消息成功',
+          'success',
+          false,
+          'vab-hey-message-success'
+        )
       },
       async fetchData() {
         const { data } = await getList()
