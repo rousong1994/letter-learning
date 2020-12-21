@@ -500,7 +500,7 @@ const data = [
       {
         path: 'iframe',
         name: 'Iframe',
-        component: () => import('@/views/vab/iframe'),
+        component: '@/views/vab/iframe',
         meta: {
           title: 'Iframe',
           roles: ['admin'],
