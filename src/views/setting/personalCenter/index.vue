@@ -15,6 +15,15 @@
             <div class="personal-center-user-info-description">
               {{ form.description }}
             </div>
+            <div class="personal-center-user-info-follow">
+              <a href="https://github.com/chuzhixin" target="_blank">
+                <el-button round type="primary">
+                  <vab-icon icon="group-line" />
+                  Follow me
+                </el-button>
+              </a>
+            </div>
+
             <ul class="personal-center-user-info-list">
               <li>
                 <vab-icon icon="user-3-line" />
@@ -204,6 +213,7 @@
     background: $base-color-background !important;
 
     #{$base}-user-info {
+      padding: $base-padding;
       text-align: center;
 
       :deep() {
@@ -225,8 +235,12 @@
         margin-top: 8px;
       }
 
+      &-follow {
+        margin-top: 15px;
+      }
+
       &-list {
-        margin-top: 30px;
+        margin-top: 18px;
         line-height: 30px;
         text-align: left;
         list-style: none;
