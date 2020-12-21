@@ -169,6 +169,18 @@ html {
     }
 
     /* el-button按钮 */
+    .el-button {
+      [class*='ri'] {
+        margin-right: 3px;
+        font-size: 12px;
+        color: $base-color-white;
+        vertical-align: -1.8px;
+      }
+      [class*='el-icon-'] + span {
+        margin-left: 3px;
+      }
+    }
+
     span + span,
     a + a,
     span + a,
