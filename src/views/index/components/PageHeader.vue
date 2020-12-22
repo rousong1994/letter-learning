@@ -32,7 +32,8 @@
             username: 'good luck',
           },
           {
-            avatar: 'https://avatars.githubusercontent.com/u/29328241?s=50',
+            avatar:
+              'https://gitee.com/chu1204505056/image/raw/master/user/fwfmiao.gif',
             username: 'fwfmiao',
           },
           {
