@@ -2,7 +2,12 @@
   <div class="system-log-container">
     <vab-query-form>
       <vab-query-form-top-panel>
-        <el-form :inline="true" :model="queryForm" @submit.prevent>
+        <el-form
+          :inline="true"
+          :model="queryForm"
+          label-width="60px"
+          @submit.prevent
+        >
           <el-form-item label="账号">
             <el-input
               v-model.trim="queryForm.account"
