@@ -87,7 +87,7 @@
           <el-rate v-model="row.rate" disabled></el-rate>
         </template>
       </el-table-column>
-      <el-table-column align="center" label="头像" show-overflow-tooltip>
+      <el-table-column align="center" label="头像">
         <template #default="{ row }">
           <el-image
             v-if="imgShow"
