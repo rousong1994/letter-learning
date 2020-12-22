@@ -35,6 +35,7 @@
     </el-col>
   </el-row>
 </template>
+
 <script>
   import { getIconList } from '@/api/remixIcon'
 
@@ -84,6 +85,7 @@
     },
   }
 </script>
+
 <style lang="scss">
   .icon-selector-popper {
     .el-card__body {

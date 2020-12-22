@@ -5,6 +5,7 @@
     {{ title }} {{ fullYear }} by {{ copyright }}
   </footer>
 </template>
+
 <script>
   import { copyright, title } from '@/config'
 
@@ -19,6 +20,7 @@
     },
   }
 </script>
+
 <style lang="scss" scoped>
   .vab-footer {
     display: flex;

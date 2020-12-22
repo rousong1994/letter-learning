@@ -19,6 +19,7 @@
     </div>
   </div>
 </template>
+
 <script>
   export default {
     data() {
@@ -58,6 +59,7 @@
     },
   }
 </script>
+
 <style lang="scss" scoped>
   .pay-button-group {
     display: block;

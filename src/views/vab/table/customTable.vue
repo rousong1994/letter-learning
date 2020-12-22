@@ -264,6 +264,7 @@
     },
   }
 </script>
+
 <style lang="scss" scoped>
   .custom-table-container {
     :deep() {

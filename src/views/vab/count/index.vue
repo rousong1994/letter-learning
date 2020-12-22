@@ -67,6 +67,7 @@
     },
   }
 </script>
+
 <style lang="scss" scoped>
   .count-container {
     &-text {

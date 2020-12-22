@@ -23,6 +23,7 @@
     },
   }
 </script>
+
 <style lang="scss" scoped>
   .workbench-container {
     padding: 0 !important;

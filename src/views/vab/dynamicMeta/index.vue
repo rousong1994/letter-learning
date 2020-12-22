@@ -52,6 +52,7 @@
     </el-row>
   </div>
 </template>
+
 <script>
   import { mapActions } from 'vuex'
   import getPageTitle from '@/utils/pageTitle'

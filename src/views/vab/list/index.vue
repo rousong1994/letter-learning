@@ -100,6 +100,7 @@
     },
   }
 </script>
+
 <style lang="scss" scoped>
   .list-container {
     ul {

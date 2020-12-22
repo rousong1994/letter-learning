@@ -29,6 +29,7 @@
     </div>
   </div>
 </template>
+
 <script>
   export default {
     props: {
@@ -72,6 +73,7 @@
     },
   }
 </script>
+
 <style lang="scss" scoped>
   .pay-top-content {
     text-align: center;

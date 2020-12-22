@@ -16,6 +16,7 @@
     />
   </el-card>
 </template>
+
 <script>
   import axios from 'axios'
   import VabChart from '@/extra/VabChart'

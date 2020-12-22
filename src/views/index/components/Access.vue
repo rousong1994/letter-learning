@@ -28,6 +28,7 @@
     </div>
   </el-card>
 </template>
+
 <script>
   import VabChart from '@/extra/VabChart'
   import VabCount from '@/extra/VabCount'

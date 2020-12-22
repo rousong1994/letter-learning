@@ -121,6 +121,7 @@
     },
   }
 </script>
+
 <style lang="scss" scoped>
   .card-container {
     padding: 0 0 $base-padding 0 !important;

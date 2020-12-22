@@ -43,6 +43,7 @@
     </vab-link>
   </el-col>
 </template>
+
 <script>
   import emitter from '@/vab/plugins/emitter'
 
@@ -125,6 +126,7 @@
     },
   }
 </script>
+
 <style lang="scss" scoped>
   .icon-panel {
     margin-bottom: 20px;

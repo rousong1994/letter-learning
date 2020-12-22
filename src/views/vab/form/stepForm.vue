@@ -51,6 +51,7 @@
     },
   }
 </script>
+
 <style lang="scss" scoped>
   .step-form-container {
     .el-steps {

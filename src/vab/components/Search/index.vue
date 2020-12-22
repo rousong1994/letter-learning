@@ -18,6 +18,7 @@
     </el-dialog>
   </span>
 </template>
+
 <script>
   import { computed, onMounted, reactive } from 'vue'
   import { useStore } from 'vuex'
@@ -93,6 +94,7 @@
     },
   }
 </script>
+
 <style lang="scss" scoped>
   :deep() {
     .el-dialog {

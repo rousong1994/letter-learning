@@ -21,6 +21,7 @@
     </router-link>
   </div>
 </template>
+
 <script>
   import { mapGetters } from 'vuex'
 
@@ -35,6 +36,7 @@
     },
   }
 </script>
+
 <style lang="scss" scoped>
   @mixin container {
     position: relative;

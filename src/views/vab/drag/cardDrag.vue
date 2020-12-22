@@ -26,6 +26,7 @@
     </el-row>
   </div>
 </template>
+
 <script>
   import { getIconList } from '@/api/remixIcon'
   import VabDraggable from 'vuedraggable'
@@ -79,6 +80,7 @@
     },
   }
 </script>
+
 <style lang="scss" scoped>
   .icon-panel {
     height: 120px;

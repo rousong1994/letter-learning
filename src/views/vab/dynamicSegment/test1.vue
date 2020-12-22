@@ -9,6 +9,7 @@
     />
   </div>
 </template>
+
 <script>
   export default {
     name: 'Test1',

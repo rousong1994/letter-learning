@@ -84,6 +84,7 @@
     },
   }
 </script>
+
 <style lang="scss" scoped>
   .top-bar-container {
     display: flex;

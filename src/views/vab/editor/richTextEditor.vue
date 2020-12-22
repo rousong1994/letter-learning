@@ -162,6 +162,7 @@
     },
   }
 </script>
+
 <style lang="scss" scoped>
   .editor-container {
     .news {

@@ -44,6 +44,7 @@
     },
   }
 </script>
+
 <style lang="scss" scoped>
   .index-container {
     padding: 0 !important;

@@ -56,6 +56,7 @@
     </el-menu>
   </el-scrollbar>
 </template>
+
 <script>
   import { translateTitle } from '@/utils/i18n'
   import variables from '@/vab/styles/variables/variables.scss'
@@ -118,6 +119,7 @@
     },
   }
 </script>
+
 <style lang="scss" scoped>
   @mixin active {
     &:hover {

@@ -17,6 +17,7 @@
     </el-row>
   </div>
 </template>
+
 <script>
   import { components, effects } from './components'
 
@@ -30,6 +31,7 @@
     },
   }
 </script>
+
 <style lang="scss" scoped>
   .cssfx-container {
     &-card {

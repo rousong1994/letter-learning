@@ -30,6 +30,7 @@
     </el-card>
   </div>
 </template>
+
 <script>
   import VabChart from '@/extra/VabChart'
 
@@ -266,6 +267,7 @@
     },
   }
 </script>
+
 <style lang="scss" scoped>
   .target {
     margin-bottom: $base-margin;

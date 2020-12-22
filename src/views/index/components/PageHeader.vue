@@ -15,6 +15,7 @@
     </el-card>
   </el-col>
 </template>
+
 <script>
   import { mapGetters } from 'vuex'
   import { getList } from '@/api/description'
@@ -70,6 +71,7 @@
     },
   }
 </script>
+
 <style lang="scss" scoped>
   .page-header {
     :deep() {

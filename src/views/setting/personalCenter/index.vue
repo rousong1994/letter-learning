@@ -199,6 +199,7 @@
     },
   }
 </script>
+
 <style lang="scss" scoped>
   $base: '.personal-center';
   #{$base}-container {

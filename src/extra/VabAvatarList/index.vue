@@ -11,6 +11,7 @@
     </el-tooltip>
   </div>
 </template>
+
 <script>
   export default {
     name: 'VabAvatarList',
@@ -22,6 +23,7 @@
     },
   }
 </script>
+
 <style lang="scss" scoped>
   .vab-avatar-list {
     :deep() {

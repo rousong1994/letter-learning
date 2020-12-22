@@ -89,6 +89,7 @@
     </el-card>
   </div>
 </template>
+
 <script>
   import VabChart from '@/extra/VabChart'
   import VabCount from '@/extra/VabCount'
@@ -261,6 +262,7 @@
     },
   }
 </script>
+
 <style lang="scss" scoped>
   .order {
     height: 200px;

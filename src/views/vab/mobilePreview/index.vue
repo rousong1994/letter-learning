@@ -72,6 +72,7 @@
     methods: {},
   }
 </script>
+
 <style lang="scss" scoped>
   $base: mobile;
   .#{$base}-preview-container {

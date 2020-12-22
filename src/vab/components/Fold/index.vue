@@ -26,6 +26,7 @@
     },
   }
 </script>
+
 <style lang="scss" scoped>
   .fold-unfold {
     color: $base-color-gray;

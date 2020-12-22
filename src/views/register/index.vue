@@ -92,6 +92,7 @@
     </el-row>
   </div>
 </template>
+
 <script>
   import { translateTitle } from '@/utils/i18n'
   import { isPassword, isPhone } from '@/utils/validate'
@@ -208,6 +209,7 @@
     },
   }
 </script>
+
 <style lang="scss" scoped>
   .register-container {
     height: 100vh;

@@ -71,6 +71,7 @@
     </el-scrollbar>
   </el-card>
 </template>
+
 <script>
   import { dependencies, devDependencies } from '*/package.json'
 
@@ -84,6 +85,7 @@
     },
   }
 </script>
+
 <style lang="scss" scoped>
   .version-information {
     .table {

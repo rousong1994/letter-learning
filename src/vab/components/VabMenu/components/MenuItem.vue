@@ -68,6 +68,7 @@
     },
   }
 </script>
+
 <style lang="scss" scoped>
   :deep() {
     .el-tag {

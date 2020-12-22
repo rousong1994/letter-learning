@@ -22,6 +22,7 @@
     </el-menu>
   </el-scrollbar>
 </template>
+
 <script>
   import variables from '@/vab/styles/variables/variables.scss'
   import { mapGetters } from 'vuex'
@@ -75,6 +76,7 @@
     },
   }
 </script>
+
 <style lang="scss" scoped>
   @mixin active {
     &:hover {

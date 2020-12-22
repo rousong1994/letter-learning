@@ -133,6 +133,7 @@
     },
   }
 </script>
+
 <style lang="scss" scoped>
   .goods-container {
     .goods-card-body {
