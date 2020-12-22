@@ -23,9 +23,10 @@
         </el-radio-group>
       </el-form-item>
       <el-form-item label="描述">
-        当前账号拥有的角色{{ JSON.stringify(role) }}，权限点{{
-          JSON.stringify(ability)
-        }}
+        当前账号拥有的角色
+        <el-tag>{{ JSON.stringify(role) }}</el-tag>
+        ，权限点
+        <el-tag>{{ JSON.stringify(ability) }}</el-tag>
       </el-form-item>
       <el-form-item label="按钮级角色">
         <el-button v-permissions="['admin']" type="primary">

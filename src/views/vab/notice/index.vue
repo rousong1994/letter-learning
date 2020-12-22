@@ -22,8 +22,6 @@
           <el-button @click="open2">成功</el-button>
           <el-button @click="open3">警告</el-button>
           <el-button @click="open4">错误</el-button>
-          <br />
-          <br />
           <el-divider content-position="left">hey-ui风格</el-divider>
           <el-button @click="open5">成功</el-button>
           <el-button @click="open6">警告</el-button>

@@ -12,7 +12,6 @@
         :title="`支持jpg、jpeg、png格式，单次可最多选择${limit}张图片，每张不可大于${size}M，如果大于${size}M会自动为您过滤`"
         type="info"
       />
-      <br />
       <el-upload
         ref="upload"
         :action="action"
