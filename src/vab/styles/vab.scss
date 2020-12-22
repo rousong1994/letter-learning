@@ -426,10 +426,10 @@ html {
     .vab-hey-message {
       @mixin vab-hey-message {
         min-width: 246px;
-        padding: 10px 18px;
+        padding: 15px;
         background-color: $base-color-white;
         border-color: $base-color-white;
-        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.15);
         .el-message__content,
         .el-icon-close {
           font-size: $base-font-size-small;

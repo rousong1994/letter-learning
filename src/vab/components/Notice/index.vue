@@ -31,10 +31,10 @@
         </el-tab-pane>
       </el-tabs>
       <div class="notice-clear" @click="handleClearNotice">
-        <el-link type="primary">
+        <el-button type="text">
           <vab-icon icon="close-circle-line" />
           {{ translateTitle('清空消息') }}
-        </el-link>
+        </el-button>
       </div>
     </el-popover>
   </el-badge>
