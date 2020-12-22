@@ -81,7 +81,7 @@
       },
       async fetchData() {
         const { data } = await getList()
-        this.badge = data.length
+        this.badge = data.length === 0 ? null : data.length
         this.list = data
       },
     },
