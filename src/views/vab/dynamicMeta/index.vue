@@ -23,7 +23,7 @@
           <el-button @click="resetBadge('DynamicMeta', { badge: '0' })">
             徽章清零
           </el-button>
-          <el-button @click="handleMeta('DynamicMeta', { badge: false })">
+          <el-button @click="resetBadge('DynamicMeta', { badge: false })">
             移除徽章
           </el-button>
         </el-card>
