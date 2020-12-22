@@ -82,7 +82,7 @@
         prop="author"
         show-overflow-tooltip
       />
-      <el-table-column align="center" label="评级" show-overflow-tooltip>
+      <el-table-column align="center" label="评级">
         <template #default="{ row }">
           <el-rate v-model="row.rate" disabled></el-rate>
         </template>
