@@ -50,10 +50,15 @@
     background: $base-color-background !important;
 
     :deep() {
+      .page-header {
+        margin-bottom: 20px;
+      }
+
       .access,
       .authorization,
       .version-information {
         min-height: 268px;
+        margin-bottom: 20px;
       }
 
       .el-card {

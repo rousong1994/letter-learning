@@ -11,13 +11,13 @@ export function setupVab(app) {
   })
 
   // 加载插件
-  const requirePlugin = require.context('./plugins', true, /\.js$/)
+  const requirePlugin = require.context('@/vab/plugins', true, /\.js$/)
   requirePlugin.keys().forEach((fileName) => {
-    requirePlugin(fileName)
+    requirePlugin(fileName).setup(app)
   })
 
   // 加载布局
-  const requireLayout = require.context('./layouts', true, /\.vue$/)
+  const requireLayout = require.context('@/vab/layouts', true, /\.vue$/)
   requireLayout.keys().forEach((fileName) => {
     const componentConfig = requireLayout(fileName)
     const componentName = componentConfig.default.name

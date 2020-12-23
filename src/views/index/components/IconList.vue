@@ -129,6 +129,7 @@
 </script>
 <style lang="scss" scoped>
   .icon-panel {
+    margin-bottom: 20px;
     text-align: center;
     cursor: pointer;
 

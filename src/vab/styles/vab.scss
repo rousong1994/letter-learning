@@ -57,12 +57,7 @@ html {
           transition: $base-transition;
           @include base-scrollbar;
 
-          > .vab-keep-alive > [class*='-container'],
-          > .vab-keep-alive > .vab-keep-alive > [class*='-container'],
-          > .vab-keep-alive
-            > .vab-keep-alive
-            > .vab-keep-alive
-            > [class*='-container'] {
+          > [class*='-container'] {
             min-height: $base-keep-alive-height;
             padding: $base-padding;
             background: $base-color-white;

@@ -27,6 +27,7 @@
     </el-row>
   </el-card>
 </template>
+
 <script>
   export default {
     data() {
@@ -63,8 +64,9 @@
     },
   }
 </script>
+
 <style lang="scss" scoped>
-  :deep() {
+  ::v-deep {
     .el-card__body {
       padding-bottom: 0 !important;
     }

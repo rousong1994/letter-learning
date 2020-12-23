@@ -1,8 +1,6 @@
 <template>
   <div class="app-main-container">
-    <transition mode="out-in" name="fade-transform">
-      <vab-keep-alive />
-    </transition>
+    <vab-keep-alive />
     <vab-footer />
   </div>
 </template>

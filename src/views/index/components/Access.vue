@@ -14,6 +14,7 @@
     <div class="bottom">
       <span>
         日均访问量:
+
         <vab-count
           :decimals="countConfig.decimals"
           :duration="countConfig.duration"

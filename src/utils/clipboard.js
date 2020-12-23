@@ -11,12 +11,7 @@ function clipboardSuccess(text) {
 }
 
 function clipboardError(text) {
-  ElMessage.error(
-    `复制${text}失败`,
-    'error',
-    false,
-    'vab-hey-message-success'
-  )
+  ElMessage.error(`复制${text}失败`, 'error', false, 'vab-hey-message-success')
 }
 
 /**

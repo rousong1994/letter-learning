@@ -16,45 +16,16 @@
   </el-col>
 </template>
 <script>
-  import { useStore } from 'vuex'
+  import { mapGetters } from 'vuex'
   import { getList } from '@/api/description'
-  import { ref, computed } from 'vue'
   import VabAvatarList from '@/extra/VabAvatarList'
 
   export default {
     components: { VabAvatarList },
-    setup() {
-      const store = useStore()
-      const avatar = computed(() => store.getters['user/avatar'])
-      const username = computed(() => store.getters['user/username'])
-
-      const description = ref('')
-
-      const fetchData = async () => {
-        const { data } = await getList()
-        description.value = data.description
-      }
-      fetchData()
-
-      const handleTips = computed(() => {
-        const hour = new Date().getHours()
-        return hour < 8
-          ? `早上好 ${username.value}，又是元气满满的一天。`
-          : hour <= 11
-          ? `上午好 ${username.value}，看到你我好开心。`
-          : hour <= 13
-          ? `中午好 ${username.value}，忙碌了一上午，记得吃午饭哦。`
-          : hour < 18
-          ? `下午好 ${username.value}，你一定有些累了，喝杯咖啡提提神。`
-          : `晚上好 ${username.value}，愿你天黑有灯，下雨有伞。`
-      })
-
+    data() {
       return {
-        avatar,
-        username,
-        handleTips,
-        description,
-        avatarList: [
+        description: '',
+        avatatList: [
           {
             avatar: 'https://i.gtimg.cn/club/item/face/img/2/15922_100.gif',
             username: 'good luck',
@@ -70,11 +41,38 @@
         ],
       }
     },
+    computed: {
+      ...mapGetters({
+        avatar: 'user/avatar',
+        username: 'user/username',
+      }),
+    },
+    created() {
+      this.fetchData()
+    },
+    methods: {
+      handleTips() {
+        const hour = new Date().getHours()
+        return hour < 8
+          ? `早上好 ${this.username}，又是元气满满的一天。`
+          : hour <= 11
+          ? `上午好 ${this.username}，看到你我好开心。`
+          : hour <= 13
+          ? `中午好 ${this.username}，忙碌了一上午，记得吃午饭哦。`
+          : hour < 18
+          ? `下午好 ${this.username}，你一定有些累了，喝杯咖啡提提神。`
+          : `晚上好 ${this.username}，愿你天黑有灯，下雨有伞。`
+      },
+      async fetchData() {
+        const { data } = await getList()
+        this.description = data.description
+      },
+    },
   }
 </script>
 <style lang="scss" scoped>
   .page-header {
-    :deep() {
+    ::v-deep {
       .el-card__body {
         display: flex;
         flex-wrap: wrap;

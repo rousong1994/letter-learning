@@ -31,7 +31,11 @@
                 </el-tooltip>
               </label>
             </template>
-            <el-select v-model="theme.layout" :disabled="device === 'mobile'">
+            <el-select
+              v-model="theme.layout"
+              :disabled="device === 'mobile'"
+              placeholder="请选择"
+            >
               <el-option
                 key="column"
                 :label="translateTitle('分栏')"
@@ -172,7 +176,7 @@
               />
             </el-select>
           </el-form-item>
-          <el-divider content-position="left" style="margint-top: 20px">
+          <el-divider content-position="left" style="margin-top: 20px">
             <vab-icon icon="settings-3-line" />
             {{ translateTitle('其它设置') }}
           </el-divider>
@@ -251,20 +255,20 @@
         // 随机换肤重置移除主题，防止代码更新影响样式
         await resetTheme()
         const themeNameArray = ['default', 'ocean', 'green', 'white']
-        this.theme.value.themeName = ctx._.shuffle(
-          ctx._.pull(themeNameArray, [this.theme.themeName])
+        theme.value.themeName = _.shuffle(
+          _.pull(themeNameArray, [theme.value.themeName])
         )[0]
         const columnStyleArray = ['vertical', 'horizontal', 'card']
-        this.theme.columnStyle = ctx._.shuffle(
-          ctx._.pull(columnStyleArray, [this.theme.columnStyle])
+        theme.value.columnStyle = _.shuffle(
+          _.pull(columnStyleArray, [theme.value.columnStyle])
         )[0]
         const tabsBarStyleArray = ['card', 'smart', 'smooth']
-        theme.value.tabsBarStyle = ctx._.shuffle(
-          ctx._.pull(tabsBarStyleArray, [this.theme.tabsBarStyle])
+        theme.value.tabsBarStyle = _.shuffle(
+          _.pull(tabsBarStyleArray, [theme.value.tabsBarStyle])
         )[0]
         const showTabsBarIconArray = [true, false]
-        theme.value.showTabsBarIcon = ctx._.shuffle(
-          ctx._.pull(showTabsBarIconArray, [this.theme.showTabsBarIcon])
+        theme.value.showTabsBarIcon = _.shuffle(
+          _.pull(showTabsBarIconArray, [theme.value.showTabsBarIcon])
         )[0]
         if (device.value === 'desktop') {
           const layoutArray = [
@@ -274,8 +278,8 @@
             'comprehensive',
             'common',
           ]
-          theme.value.layout = ctx._.shuffle(
-            ctx._.pull(layoutArray, [this.theme.layout])
+          theme.value.layout = _.shuffle(
+            _.pull(layoutArray, [theme.value.layout])
           )[0]
         } else theme.value.layout = 'vertical'
         await setTheme()
@@ -291,7 +295,9 @@
         )[0].className = `vab-theme-${theme.value.themeName}`
       }
       setTheme()
+
       ctx.$sub('theme', () => {
+        console.log(2)
         handleOpenTheme()
       })
       ctx.$sub('random-theme', () => {
@@ -356,9 +362,5 @@
       padding: $base-padding/2;
       border-top: 1px solid $base-border-color;
     }
-  }
-
-  .el-select--popper {
-    z-index: 3000 !important;
   }
 </style>
