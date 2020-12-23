@@ -7,6 +7,12 @@ const data = [
   },
   {
     email: '@email',
+    image: 'https://i.gtimg.cn/club/item/face/img/2/15918_100.gif',
+    notice:
+      "pro + vue3.0体验地址（不代表最终效果，全款购买pro的用户可免费升级）：<a target='_blank' href='http://beautiful.panm.cn/vue-admin-beautiful-pro-element-plus?hmsr=noticeAd&hmpl=&hmcu=&hmkw=&hmci='>https://chu1204505056.gitee.io/vue-admin-beautiful-element-plus</a>",
+  },
+  {
+    email: '@email',
     image: 'https://i.gtimg.cn/club/item/face/img/2/16022_100.gif',
     notice:
       "vue3.0 + element-plus 体验地址：<a target='_blank' href='http://beautiful.panm.cn/vue-admin-beautiful-element-plus?hmsr=noticeAd&hmpl=&hmcu=&hmkw=&hmci='>https://chu1204505056.gitee.io/vue-admin-beautiful-element-plus</a>",
