@@ -15,7 +15,7 @@
           <template #header>
             <span>markdown转换html实时演示区域</span>
           </template>
-          <div v-html="html"></div>
+          <div v-html="html" />
         </el-card>
       </el-col>
     </el-row>

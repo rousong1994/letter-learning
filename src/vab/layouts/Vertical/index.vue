@@ -12,7 +12,7 @@
       v-if="device === 'mobile' && !collapse"
       class="v-modal"
       @click="handleFoldSideBar"
-    ></div>
+    />
     <div
       :class="{
         'is-collapse-main': collapse,

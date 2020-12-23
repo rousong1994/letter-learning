@@ -1,10 +1,10 @@
 <template>
   <div>
     <input placeholder="Input Trace" type="text" />
-    <span class="bottom"></span>
-    <span class="right"></span>
-    <span class="top"></span>
-    <span class="left"></span>
+    <span class="bottom" />
+    <span class="right" />
+    <span class="top" />
+    <span class="left" />
   </div>
 </template>
 

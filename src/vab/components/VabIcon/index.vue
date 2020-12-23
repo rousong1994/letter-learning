@@ -13,7 +13,7 @@
       ['ri-' + icon]: true,
     }"
     aria-hidden="true"
-  ></i>
+  />
 </template>
 
 <script>

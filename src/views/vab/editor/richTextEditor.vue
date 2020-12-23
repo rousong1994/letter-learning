@@ -29,7 +29,7 @@
     </el-form>
     <el-dialog v-model:visible="dialogTableVisible" title="预览效果">
       <h1 class="news-title">{{ form.title }}</h1>
-      <div class="news-content" v-html="form.content"></div>
+      <div class="news-content" v-html="form.content" />
     </el-dialog>
     <vab-upload
       ref="vabUpload"

@@ -6,7 +6,7 @@
           <iframe
             class="mobile-content-iframe"
             src="https://m.baike.so.com/doc/8246271-8563260.html"
-          ></iframe>
+          />
         </div>
       </el-col>
       <el-col :lg="12" :md="11" :sm="11" :xl="12" :xs="24">

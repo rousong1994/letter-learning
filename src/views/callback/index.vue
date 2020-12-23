@@ -1,5 +1,5 @@
 <template>
-  <div class="callback-container"></div>
+  <div class="callback-container" />
 </template>
 
 <script>

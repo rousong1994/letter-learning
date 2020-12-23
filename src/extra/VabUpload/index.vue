@@ -35,7 +35,7 @@
         list-type="picture-card"
       >
         <template #trigger>
-          <i class="el-icon-plus"></i>
+          <i class="el-icon-plus" />
         </template>
         <el-dialog
           v-model:visible="dialogVisible"

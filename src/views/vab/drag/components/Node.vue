@@ -10,7 +10,7 @@
     <div class="vab-node-left"></div>
     <!-- 节点类型的图标 -->
     <div class="vab-node-left-ico flow-node-drag">
-      <i :class="nodeIcoClass"></i>
+      <i :class="nodeIcoClass" />
     </div>
     <!-- 节点名称 -->
     <div :show-overflow-tooltip="true" class="vab-node-text">
@@ -21,19 +21,19 @@
       <i
         v-show="node.state === 'success'"
         class="el-icon-circle-check el-node-state-success"
-      ></i>
+      />
       <i
         v-show="node.state === 'error'"
         class="el-icon-circle-close el-node-state-error"
-      ></i>
+      />
       <i
         v-show="node.state === 'warning'"
         class="el-icon-warning-outline el-node-state-warning"
-      ></i>
+      />
       <i
         v-show="node.state === 'running'"
         class="el-icon-loading el-node-state-running"
-      ></i>
+      />
     </div>
   </div>
 </template>

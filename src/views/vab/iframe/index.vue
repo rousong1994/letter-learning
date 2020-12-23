@@ -3,7 +3,7 @@
     <iframe
       src="https://gitee.com/chu1204505056/vue-admin-beautiful"
       frameborder="0"
-    ></iframe>
+    />
   </div>
 </template>
 

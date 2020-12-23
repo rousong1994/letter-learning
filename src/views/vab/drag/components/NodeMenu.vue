@@ -7,7 +7,7 @@
             'el-icon-caret-bottom': menu.open,
             'el-icon-caret-right': !menu.open,
           }"
-        ></i>
+        />
         &nbsp;{{ menu.name }}
       </span>
       <ul v-show="menu.open" class="vab-node-menu-ul">
@@ -23,7 +23,7 @@
             :type="subMenu.type"
             class="vab-node-menu-li"
           >
-            <i :class="subMenu.ico"></i>
+            <i :class="subMenu.ico" />
             {{ subMenu.name }}
           </li>
         </draggable>

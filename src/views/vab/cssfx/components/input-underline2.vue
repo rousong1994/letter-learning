@@ -1,7 +1,7 @@
 <template>
   <div>
     <input placeholder="Input Underline" type="text" />
-    <span></span>
+    <span />
   </div>
 </template>
 
