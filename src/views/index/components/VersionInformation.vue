@@ -28,7 +28,7 @@
         <tr>
           <td>授权渠道</td>
           <td colspan="3">
-            <el-popover trigger="hover">
+            <el-popover trigger="hover" width="400">
               <div style="width: 400px; text-align: center">
                 <el-image
                   :src="require('@/assets/skm.jpg')"
@@ -45,7 +45,7 @@
                 <el-button type="primary">获取源码 ￥699</el-button>
               </template>
             </el-popover>
-            <el-popover trigger="hover">
+            <el-popover trigger="hover" width="400">
               <div style="width: 400px; text-align: center">
                 <el-image
                   :src="require('@/assets/skm3.jpg')"
