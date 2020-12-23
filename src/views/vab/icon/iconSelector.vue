@@ -12,7 +12,7 @@
       :width="292"
     >
       <template #reference>
-        <el-button>
+        <el-button plain type="primary">
           <vab-icon :icon="icon" />
           图标选择器
           <vab-icon icon="arrow-down-s-line" />
