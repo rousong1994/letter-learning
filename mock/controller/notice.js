@@ -7,39 +7,39 @@ const data = [
   },
   {
     email: '@email',
-    image: 'https://i.gtimg.cn/club/item/face/img/2/15918_100.gif',
+    image: 'https://i.gtimg.cn/club/item/face/img//8/15918_100.gif',
     notice:
-      "pro + vue3.0体验地址（不代表最终效果，全款购买pro的用户可免费升级）：<a target='_blank' href='http://beautiful.panm.cn/vue-admin-beautiful-pro-element-plus?hmsr=noticeAd&hmpl=&hmcu=&hmkw=&hmci='>https://chu1204505056.gitee.io/vue-admin-beautiful-element-plus</a>",
+      'pro + vue3.0体验地址（不代表最终效果，全款购买pro的用户可免费升级，永久有效）：<a target="_blank" href="http://beautiful.panm.cn/vue-admin-beautiful-pro-element-plus?hmsr=noticeAd&hmpl=&hmcu=&hmkw=&hmci=">点我</a>',
   },
   {
     email: '@email',
     image: 'https://i.gtimg.cn/club/item/face/img/2/16022_100.gif',
     notice:
-      "vue3.0 + element-plus 体验地址：<a target='_blank' href='http://beautiful.panm.cn/vue-admin-beautiful-element-plus?hmsr=noticeAd&hmpl=&hmcu=&hmkw=&hmci='>https://chu1204505056.gitee.io/vue-admin-beautiful-element-plus</a>",
+      'vue3.0 + element-plus 体验地址：<a target="_blank" href="http://beautiful.panm.cn/vue-admin-beautiful-element-plus?hmsr=noticeAd&hmpl=&hmcu=&hmkw=&hmci=">点我</a>',
   },
   {
     email: '@email',
     image: 'https://i.gtimg.cn/club/item/face/img/8/15918_100.gif',
     notice:
-      "vue3.0 + antdv 体验地址：<a target='_blank' href='http://beautiful.panm.cn/vue-admin-beautiful-antdv?hmsr=noticeAd&hmpl=&hmcu=&hmkw=&hmci='>https://chu1204505056.gitee.io/vue-admin-beautiful-antdv</a>",
+      'vue3.0 + antdv 体验地址：<a target="_blank" href="http://beautiful.panm.cn/vue-admin-beautiful-antdv?hmsr=noticeAd&hmpl=&hmcu=&hmkw=&hmci=">点我</a>',
   },
   {
     email: '@email',
     image: 'https://i.gtimg.cn/club/item/face/img/8/15918_100.gif',
     notice:
-      "github开源地址：<a target='_blank' href='https://github.com/chuzhixin/vue-admin-beautiful'>https://github.com/chuzhixin/vue-admin-beautiful</a>",
+      'github开源地址：<a target="_blank" href="https://github.com/chuzhixin/vue-admin-beautiful">点我</a>',
   },
   {
     email: '@email',
     image: 'https://i.gtimg.cn/club/item/face/img/0/15640_100.gif',
     notice:
-      "开源中国地址：<a target='_blank' href='https://www.oschina.net/p/vue-admin-beautiful'>https://www.oschina.net/p/vue-admin-beautiful</a>",
+      '开源中国地址：<a target="_blank" href="https://www.oschina.net/p/vue-admin-beautiful">点我</a>',
   },
   {
     email: '@email',
     image: 'https://i.gtimg.cn/club/item/face/img/9/15919_100.gif',
     notice:
-      "gitee开源地址：<a target='_blank' href='http://beautiful.panm.cn/vue-admin-beautiful?hmsr=noticeAd&hmpl=&hmcu=&hmkw=&hmci='>https://gitee.com/chu1204505056/vue-admin-beautiful</a>",
+      "gitee开源地址：<a target='_blank' href='http://beautiful.panm.cn/vue-admin-beautiful?hmsr=noticeAd&hmpl=&hmcu=&hmkw=&hmci='>点我</a>",
   },
 ]
 module.exports = [
