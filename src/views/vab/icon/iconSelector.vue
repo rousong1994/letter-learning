@@ -6,7 +6,11 @@
       title="图标选择器演示"
       type="success"
     />
-    <el-popover popper-class="icon-selector-popper" trigger="hover" width="292">
+    <el-popover
+      popper-class="icon-selector-popper"
+      trigger="hover"
+      :width="292"
+    >
       <template #reference>
         <el-button>
           <vab-icon :icon="icon" />
