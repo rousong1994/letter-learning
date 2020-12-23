@@ -5,7 +5,7 @@
   </svg>
   <!-- 内置svg雪碧图较大，对性能要求苛刻的用户请勿使用isDefaultSvg属性 -->
   <svg v-else-if="isDefaultSvg" class="vab-icon">
-    <use :xlink:href="remixIconPath + '#ri-' + icon"></use>
+    <use :xlink:href="remixIconPath + '#ri-' + icon" />
   </svg>
   <i
     v-else

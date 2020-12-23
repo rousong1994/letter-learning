@@ -62,10 +62,10 @@
       >
         <template #default="{ row }">
           <span v-if="item.label === '评级'">
-            <el-rate v-model="row.rate" disabled></el-rate>
+            <el-rate v-model="row.rate" disabled />
           </span>
           <span v-else-if="item.label === '头像'">
-            <el-image :preview-src-list="imageList" :src="row.img"></el-image>
+            <el-image :preview-src-list="imageList" :src="row.img" />
           </span>
           <span v-else>{{ row[item.prop] }}</span>
         </template>

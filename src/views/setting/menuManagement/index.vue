@@ -13,7 +13,7 @@
           :props="defaultProps"
           node-key="id"
           @node-click="handleNodeClick"
-        ></el-tree>
+        />
       </el-col>
       <el-col :lg="20" :md="16" :sm="24" :xl="20" :xs="24">
         <vab-query-form>
@@ -139,7 +139,7 @@
         </el-table>
       </el-col>
     </el-row>
-    <edit ref="edit" @fetch-data="fetchData"></edit>
+    <edit ref="edit" @fetch-data="fetchData" />
   </div>
 </template>
 

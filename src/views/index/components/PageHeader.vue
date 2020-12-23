@@ -1,7 +1,7 @@
 <template>
   <el-col :span="24">
     <el-card class="page-header" shadow="never">
-      <el-avatar :src="avatar" class="page-header-avatar"></el-avatar>
+      <el-avatar :src="avatar" class="page-header-avatar" />
       <div class="page-header-tip">
         <p class="page-header-tip-title">
           {{ handleTips() }}

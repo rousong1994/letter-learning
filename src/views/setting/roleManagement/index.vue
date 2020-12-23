@@ -83,7 +83,7 @@
       @current-change="handleCurrentChange"
       @size-change="handleSizeChange"
     />
-    <edit ref="edit" @fetch-data="fetchData"></edit>
+    <edit ref="edit" @fetch-data="fetchData" />
   </div>
 </template>
 

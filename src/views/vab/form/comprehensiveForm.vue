@@ -30,8 +30,8 @@
           </el-form-item>
           <el-form-item label="活动区域" prop="region">
             <el-select v-model="form.region" placeholder="请选择活动区域">
-              <el-option label="区域一" value="shanghai"></el-option>
-              <el-option label="区域二" value="beijing"></el-option>
+              <el-option label="区域一" value="shanghai" />
+              <el-option label="区域二" value="beijing" />
             </el-select>
           </el-form-item>
           <el-form-item label="活动时间" prop="date">
@@ -39,30 +39,30 @@
               v-model="form.date"
               placeholder="选择日期时间"
               type="datetime"
-            ></el-date-picker>
+            />
           </el-form-item>
           <el-form-item label="即时配送" prop="delivery">
-            <el-switch v-model="form.delivery"></el-switch>
+            <el-switch v-model="form.delivery" />
           </el-form-item>
           <el-form-item label="活动性质" prop="type">
             <el-checkbox-group v-model="form.type">
-              <el-checkbox label="美食/餐厅线上活动" name="type"></el-checkbox>
-              <el-checkbox label="地推活动" name="type"></el-checkbox>
-              <el-checkbox label="线下主题活动" name="type"></el-checkbox>
-              <el-checkbox label="单纯品牌曝光" name="type"></el-checkbox>
+              <el-checkbox label="美食/餐厅线上活动" name="type" />
+              <el-checkbox label="地推活动" name="type" />
+              <el-checkbox label="线下主题活动" name="type" />
+              <el-checkbox label="单纯品牌曝光" name="type" />
             </el-checkbox-group>
           </el-form-item>
           <el-form-item label="特殊资源" prop="resource">
             <el-radio-group v-model="form.resource">
-              <el-radio label="线上品牌商赞助"></el-radio>
-              <el-radio label="线下场地免费"></el-radio>
+              <el-radio label="线上品牌商赞助" />
+              <el-radio label="线下场地免费" />
             </el-radio-group>
           </el-form-item>
           <el-form-item label="活动形式" prop="description">
             <el-input v-model="form.description" type="textarea" />
           </el-form-item>
           <el-form-item label="评星">
-            <el-rate v-model="form.rate" show-text></el-rate>
+            <el-rate v-model="form.rate" show-text />
           </el-form-item>
           <el-form-item label="穿梭框">
             <el-transfer
@@ -71,7 +71,7 @@
               :filter-method="filterMethod"
               filter-placeholder="请输入城市拼音"
               filterable
-            ></el-transfer>
+            />
           </el-form-item>
           <el-form-item>
             <el-button type="primary" @click="submitForm('form')">

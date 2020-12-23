@@ -35,7 +35,7 @@
             @nodeRightMenu="nodeRightMenu"
             @change-node-site="changeNodeSite"
             @click-node="clickNode"
-          ></node>
+          />
         </template>
       </div>
       <!-- 右侧表单 -->
@@ -44,7 +44,7 @@
           ref="nodeForm"
           @repaintEverything="repaintEverything"
           @set-line-label="setLineLabel"
-        ></node-form>
+        />
       </div>
     </div>
   </div>

@@ -6,8 +6,8 @@
       </el-form-item>
       <el-form-item label="所属模块" prop="module">
         <el-select v-model="form.module">
-          <el-option label="新闻动态" value="1"></el-option>
-          <el-option label="实时热点" value="2"></el-option>
+          <el-option label="新闻动态" value="1" />
+          <el-option label="实时热点" value="2" />
         </el-select>
       </el-form-item>
       <el-form-item class="vab-quill-content" label="内容" prop="content">
@@ -15,7 +15,7 @@
           v-model="form.content"
           :min-height="400"
           :options="options"
-        ></vab-quill>
+        />
       </el-form-item>
       <el-form-item>
         <el-button type="primary" @click="handleAddImg">

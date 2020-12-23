@@ -84,7 +84,7 @@
       />
       <el-table-column align="center" label="评级">
         <template #default="{ row }">
-          <el-rate v-model="row.rate" disabled></el-rate>
+          <el-rate v-model="row.rate" disabled />
         </template>
       </el-table-column>
       <el-table-column align="center" label="头像">
@@ -93,7 +93,7 @@
             v-if="imgShow"
             :preview-src-list="imageList"
             :src="row.img"
-          ></el-image>
+          />
         </template>
       </el-table-column>
 
@@ -116,7 +116,7 @@
             :enterable="false"
             placement="top"
           >
-            <el-switch v-model="row.switch"></el-switch>
+            <el-switch v-model="row.switch" />
           </el-tooltip>
         </template>
       </el-table-column>

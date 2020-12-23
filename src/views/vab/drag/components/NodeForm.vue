@@ -28,7 +28,7 @@
             :key="item.state"
             :label="item.label"
             :value="item.state"
-          ></el-option>
+          />
         </el-select>
       </el-form-item>
       <el-form-item>

@@ -6,7 +6,7 @@
           ref="mde"
           v-model="value"
           @show-html="handleShowHtml"
-        ></vab-markdown-editor>
+        />
         <el-button @click="handleAddText">增加文本</el-button>
         <el-button @click="handleAddImg">增加图片</el-button>
       </el-col>

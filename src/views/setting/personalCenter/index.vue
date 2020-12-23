@@ -4,11 +4,7 @@
       <el-col :lg="8" :md="12" :sm="24" :xl="8" :xs="24">
         <el-card shadow="hover">
           <div class="personal-center-user-info">
-            <el-avatar
-              :size="100"
-              :src="avatar"
-              @click="openDialog"
-            ></el-avatar>
+            <el-avatar :size="100" :src="avatar" @click="openDialog" />
             <div class="personal-center-user-info-full-name">
               {{ form.fullName }}
             </div>
@@ -68,23 +64,20 @@
               <el-col :lg="12" :md="16" :sm="24" :xl="12" :xs="24">
                 <el-form ref="form" :model="form" label-width="80px">
                   <el-form-item label="姓名">
-                    <el-input v-model="form.fullName"></el-input>
+                    <el-input v-model="form.fullName" />
                   </el-form-item>
                   <el-form-item label="昵称">
-                    <el-input v-model="form.nickname"></el-input>
+                    <el-input v-model="form.nickname" />
                   </el-form-item>
                   <el-form-item label="性别">
                     <el-select v-model="form.sex" style="width: 100%">
-                      <el-option :value="0" label="保密"></el-option>
-                      <el-option :value="1" label="男"></el-option>
-                      <el-option :value="2" label="女"></el-option>
+                      <el-option :value="0" label="保密" />
+                      <el-option :value="1" label="男" />
+                      <el-option :value="2" label="女" />
                     </el-select>
                   </el-form-item>
                   <el-form-item label="个人简介">
-                    <el-input
-                      v-model="form.description"
-                      type="textarea"
-                    ></el-input>
+                    <el-input v-model="form.description" type="textarea" />
                   </el-form-item>
                   <el-form-item>
                     <el-button type="primary" @click="onSubmit">保存</el-button>

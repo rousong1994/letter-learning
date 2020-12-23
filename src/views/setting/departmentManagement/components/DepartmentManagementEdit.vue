@@ -23,7 +23,7 @@
               :props="defaultProps"
               default-expand-all
               @node-click="handleNodeClick"
-            ></el-tree>
+            />
           </el-option>
         </el-select>
       </el-form-item>

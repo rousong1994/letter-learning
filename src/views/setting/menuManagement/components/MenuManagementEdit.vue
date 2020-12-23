@@ -43,22 +43,22 @@
         <el-input v-model="form.meta.badge" />
       </el-form-item>
       <el-form-item label="隐藏" prop="hidden">
-        <el-switch v-model="form.hidden"></el-switch>
+        <el-switch v-model="form.hidden" />
       </el-form-item>
       <el-form-item label="始终显示当前节点" prop="alwaysShow">
-        <el-switch v-model="form.alwaysShow"></el-switch>
+        <el-switch v-model="form.alwaysShow" />
       </el-form-item>
       <el-form-item label="自定义svg图标" prop="isCustomSvg">
-        <el-switch v-model="form.meta.isCustomSvg"></el-switch>
+        <el-switch v-model="form.meta.isCustomSvg" />
       </el-form-item>
       <el-form-item label="固定" prop="affix">
-        <el-switch v-model="form.meta.affix"></el-switch>
+        <el-switch v-model="form.meta.affix" />
       </el-form-item>
       <el-form-item label="无缓存" prop="noKeepAlive">
-        <el-switch v-model="form.meta.noKeepAlive"></el-switch>
+        <el-switch v-model="form.meta.noKeepAlive" />
       </el-form-item>
       <el-form-item label="不显示当前标签页" prop="tabHidden">
-        <el-switch v-model="form.meta.tabHidden"></el-switch>
+        <el-switch v-model="form.meta.tabHidden" />
       </el-form-item>
     </el-form>
     <template #footer>

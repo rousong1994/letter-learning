@@ -1,5 +1,16 @@
 <template>
   <div :class="classObj" class="vue-admin-beautiful-wrapper">
+    <!-- <el-alert
+      style="
+        position: fixed;
+        top: 10px;
+        right: 20%;
+        left: 20%;
+        z-index: 9999;
+        width: 60%;
+      "
+      title="此版本基于vue3.0 + element-plus开发，部分组件暂不支持vue3.0，不代表最终效果仅用于演示，已购买pro的用户可在vue 3.0 + element-plus正式版发布后第一时间免费升级"
+    /> -->
     <component
       :is="theme.layout"
       :collapse="collapse"

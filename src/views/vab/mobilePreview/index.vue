@@ -54,7 +54,7 @@
         <el-alert
           title="手机端支持该组件预览，请切换到PC端查看效果"
           type="success"
-        ></el-alert>
+        />
       </el-col>
     </el-row>
   </div>
