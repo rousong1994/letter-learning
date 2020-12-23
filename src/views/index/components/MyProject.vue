@@ -66,7 +66,7 @@
 </script>
 
 <style lang="scss" scoped>
-  ::v-deep {
+  :deep() {
     .el-card__body {
       padding-bottom: 0 !important;
     }

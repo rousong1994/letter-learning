@@ -72,7 +72,7 @@
 </script>
 <style lang="scss" scoped>
   .page-header {
-    ::v-deep {
+    :deep() {
       .el-card__body {
         display: flex;
         flex-wrap: wrap;

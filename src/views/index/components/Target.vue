@@ -271,7 +271,7 @@
     margin-bottom: $base-margin;
   }
 
-  ::v-deep {
+  :deep() {
     .target-echart1 {
       width: 100%;
       height: 290px;
