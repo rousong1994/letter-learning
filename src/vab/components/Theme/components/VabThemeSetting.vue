@@ -58,8 +58,6 @@
               )
               return false
             }
-            const url =
-              'https://github.com/vue-admin-beautiful/vue-admin-beautiful-pro/blob/master/src/views'
             let path = route.path + '/index.vue'
             switch (path) {
               case '/workbench':
@@ -119,11 +117,10 @@
               case '/vab/excel/exportMergeHeaderExcel':
                 path = '/vab/excel/exportMergeHeaderExcel.vue'
                 break
-              default:
-                path = '/index.vue'
-                break
             }
-            window.open(url + path)
+            window.open(
+              `https://github.com/vue-admin-beautiful/vue-admin-beautiful-pro/blob/master/src/views${path}`
+            )
           })
       }
       const removeLocalStorage = () => {
