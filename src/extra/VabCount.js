@@ -1,3 +1,3 @@
-import { VabCount } from 'zx-count'
+import VabCount from 'vab-count'
 
 export default VabCount
