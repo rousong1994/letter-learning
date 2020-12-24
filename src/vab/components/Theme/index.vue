@@ -6,18 +6,18 @@
 </template>
 
 <script>
-  import { computed, getCurrentInstance } from 'vue'
+  import { computed } from 'vue'
   import { useStore } from 'vuex'
   import { translateTitle } from '@/utils/i18n'
+  import emitter from '@/vab/plugins/emitter'
 
   export default {
     name: 'Theme',
     setup() {
       const store = useStore()
-      const { ctx } = getCurrentInstance()
 
       const handleOpenTheme = () => {
-        ctx.$pub('theme')
+        emitter.$emit('theme')
       }
 
       return {

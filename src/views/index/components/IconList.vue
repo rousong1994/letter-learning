@@ -44,12 +44,10 @@
   </el-col>
 </template>
 <script>
-  import { getCurrentInstance } from 'vue'
+  import emitter from '@/vab/plugins/emitter'
 
   export default {
     setup() {
-      const { ctx } = getCurrentInstance()
-
       // 卡片图标
       const iconList = [
         {
@@ -109,13 +107,13 @@
       ]
 
       const changeTheme = () => {
-        ctx.$pub('theme')
+        emitter.$emit('theme')
       }
       const handleMore = () => {
         this.$baseAlert('敬请期待！')
       }
       const randomTheme = () => {
-        ctx.$pub('random-theme')
+        emitter.$emit('random-theme')
       }
 
       return {

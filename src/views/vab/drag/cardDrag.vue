@@ -76,9 +76,6 @@
         const iconList = this.iconList
         this.iconList = iconList.sort((a, b) => a.order - b.order)
       },
-      reload() {
-        this.$baseEventBus.$emit('reload-router-view')
-      },
     },
   }
 </script>

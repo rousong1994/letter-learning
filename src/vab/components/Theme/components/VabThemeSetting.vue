@@ -23,6 +23,7 @@
   import { getCurrentInstance } from 'vue'
   import { useRoute } from 'vue-router'
   import { translateTitle } from '@/utils/i18n'
+  import emitter from '@/vab/plugins/emitter'
 
   export default {
     name: 'VabThemeSetting',
@@ -31,10 +32,10 @@
       const { ctx } = getCurrentInstance()
 
       const handleOpenTheme = () => {
-        ctx.$pub('theme')
+        emitter.$emit('theme')
       }
       const randomTheme = () => {
-        ctx.$pub('random-theme')
+        emitter.$emit('random-theme')
       }
       const getCode = () => {
         ctx

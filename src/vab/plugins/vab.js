@@ -7,12 +7,8 @@ import {
 } from 'element-plus'
 import store from '@/store'
 import { getToken } from '@/utils/token'
-import _ from 'lodash'
-import mitt from 'mitt'
 
 export function setup(app) {
-  const _emitter = mitt()
-
   const token = store.getters['user/token']
 
   /**
@@ -200,21 +196,5 @@ export function setup(app) {
       height = height - paddingHeight
     }
     return height
-  }
-
-  // 全局发布
-  // 这里做了$pub方法能够携带多个参数的处理，方便我们再业务中触发事件时带多个参数
-  app.config.globalProperties.$pub = (...args) => {
-    _emitter.emit(_.head(args), args.slice(1))
-  }
-
-  // 全局订阅
-  app.config.globalProperties.$sub = function () {
-    Reflect.apply(_emitter.on, _emitter, _.toArray(arguments))
-  }
-
-  // 取消订阅
-  app.config.globalProperties.$unsub = function () {
-    Reflect.apply(_emitter.off, _emitter, _.toArray(arguments))
   }
 }
