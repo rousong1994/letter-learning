@@ -1,7 +1,7 @@
 <template>
   <el-dialog
     :title="title"
-    :v-model="dialogFormVisible"
+    v-model="dialogFormVisible"
     width="500px"
     @close="close"
   >

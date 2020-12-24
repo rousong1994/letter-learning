@@ -1,7 +1,7 @@
 <template>
   <el-dialog
     :title="title"
-    :v-model="dialogFormVisible"
+    v-model="dialogFormVisible"
     width="500px"
     @close="close"
   >
@@ -71,6 +71,7 @@
     created() {
       this.fetchData()
     },
+    emits: ['fetch-data'],
     methods: {
       async fetchData() {
         const { data } = await getList()

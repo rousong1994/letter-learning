@@ -7,7 +7,7 @@
     <el-dialog
       v-drag
       :before-close="handleClose"
-      :v-model="dialogVisible"
+      v-model="dialogVisible"
       title="按住我拖拽"
       width="30%"
     >

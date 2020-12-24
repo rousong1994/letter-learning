@@ -3,7 +3,7 @@
     :before-close="handleClose"
     :close-on-click-modal="false"
     :title="title"
-    :v-model="dialogFormVisible"
+    v-model="dialogFormVisible"
     width="909px"
   >
     <div class="upload">
