@@ -1,9 +1,9 @@
 <template>
   <el-dialog
+    v-model="dialogFormVisible"
     :before-close="handleClose"
     :close-on-click-modal="false"
     :title="title"
-    v-model="dialogFormVisible"
     width="909px"
   >
     <div class="upload">
@@ -37,11 +37,7 @@
         <template #trigger>
           <i class="el-icon-plus" />
         </template>
-        <el-dialog
-          v-model:visible="dialogVisible"
-          append-to-body
-          title="查看大图"
-        >
+        <el-dialog v-model="dialogVisible" append-to-body title="查看大图">
           <div>
             <el-image :src="dialogImageUrl" />
           </div>

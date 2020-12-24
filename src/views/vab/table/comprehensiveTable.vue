@@ -128,7 +128,7 @@
             effect="dark"
             placement="top-start"
           >
-            <el-tag :type="row.status | statusFilter">
+            <el-tag :type="statusFilter(row.status)">
               {{ row.status }}
             </el-tag>
           </el-tooltip>
@@ -181,16 +181,6 @@
     components: {
       TableEdit,
     },
-    filters: {
-      statusFilter(status) {
-        const statusMap = {
-          published: 'success',
-          draft: 'gray',
-          deleted: 'danger',
-        }
-        return statusMap[status]
-      },
-    },
     data() {
       return {
         height: this.$baseTableHeight(2),
@@ -217,6 +207,14 @@
       this.fetchData()
     },
     methods: {
+      statusFilter(status) {
+        const statusMap = {
+          published: 'success',
+          draft: 'gray',
+          deleted: 'danger',
+        }
+        return statusMap[status]
+      },
       handleHeight() {
         this.height = this.$baseTableHeight(2)
       },

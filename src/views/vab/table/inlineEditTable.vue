@@ -139,7 +139,7 @@
         this.listLoading = true
         const { data, totalCount } = await getList(this.queryForm)
         this.list = data.map((v) => {
-          this.$set(v, 'edit', false)
+          v.edit = false
           v.originalTitle = v.title
           return v
         })
