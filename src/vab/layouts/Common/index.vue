@@ -82,7 +82,7 @@
     :deep() {
       .tabs-content {
         width: calc(
-          100% - 44px - #{$base-font-size-default} - #{$base-padding} - 2px
+          100% - 60px - #{$base-font-size-default} - #{$base-padding} - 2px
         ) !important;
       }
 

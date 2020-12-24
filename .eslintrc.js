@@ -3,7 +3,7 @@ module.exports = {
   env: {
     node: true,
   },
-  extends: ['plugin:vue/recommended', '@vue/prettier'],
+  extends: ['plugin:vue/vue3-recommended', '@vue/prettier'],
   rules: {
     'no-console': 'off',
     'no-debugger': 'off',
