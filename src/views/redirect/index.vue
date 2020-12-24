@@ -1,7 +1,9 @@
 <script>
+  import { h } from 'vue'
+
   export default {
-    render: (h) => {
-      return h()
+    render() {
+      return h('div')
     },
   }
 </script>

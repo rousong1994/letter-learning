@@ -7,6 +7,7 @@
 </template>
 
 <script>
+  import { nextTick } from 'vue'
   import { mapActions, mapGetters } from 'vuex'
 
   export default {
@@ -27,13 +28,14 @@
         handler() {
           this.handleCachedRoutes()
         },
+        deep: true,
       },
     },
     methods: {
       ...mapActions({
         setCachedRoutes: 'routes/setCachedRoutes',
       }),
-      async refreshRoute() {
+      refreshRoute() {
         const route = this.$route
         this.thirdRouteName = route.path
         const secondRouteName =
@@ -50,7 +52,7 @@
         })
         if (!secondRoute) secondRoute = { path: '/redirect' }
         this.handleCachedRoutes()
-        this.$nextTick(() => {
+        nextTick(() => {
           this.$router.replace(secondRoute).then(() => {
             this.thirdRouteName = ''
             this.$router.replace(route).then(() => {

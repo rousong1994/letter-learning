@@ -91,8 +91,8 @@
           : []
       },
       handleGroupTitle() {
-        return this.routes.find((item) => item.name === this.menu.first).meta
-          .title
+        const group = this.routes.find((item) => item.name === this.menu.first)
+        return group ? group.meta.title : ''
       },
     },
     watch: {

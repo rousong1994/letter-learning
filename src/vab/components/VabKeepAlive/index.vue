@@ -1,10 +1,8 @@
 <template>
   <router-view v-slot="{ Component }">
-    <transition mode="out-in" name="fade-transform">
-      <keep-alive :include="cachedRoutes" :max="keepAliveMaxNum">
-        <component :is="Component" />
-      </keep-alive>
-    </transition>
+    <keep-alive :include="cachedRoutes" :max="keepAliveMaxNum">
+      <component :is="Component" />
+    </keep-alive>
   </router-view>
 </template>
 
