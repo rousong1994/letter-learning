@@ -16,12 +16,13 @@
           :options="options"
           :origin-img="slide.oriUrl"
           :preview-img="slide.preUrl"
-          @get-vab-cropper="getCropper(arguments)"
+          @get-vab-cropper="getCropper"
         />
       </el-col>
     </el-row>
+
     <template #footer>
-      <div>
+      <div class="vab-cropper-footer">
         <el-button type="primary" @click="upload">上传并保存</el-button>
         <el-upload
           :auto-upload="false"
@@ -40,7 +41,7 @@
 </template>
 
 <script>
-  import 'vab-cropper/dist/vab-cropper.css'
+  import 'vab-cropper/lib/vab-cropper.css'
   import VabCropperBeta from 'vab-cropper'
   import { mapActions } from 'vuex'
 
@@ -69,9 +70,9 @@
       getCropper(argument) {
         if (this.timer) clearInterval(this.timer)
         this.timer = setTimeout(() => {
-          this.slide.preUrl = argument[0]
-          this.value = argument[0]
-          this.setAvatar(argument[0])
+          this.slide.preUrl = argument
+          this.value = argument
+          this.setAvatar(argument)
         }, 10)
       },
       onChange(file) {
@@ -108,38 +109,37 @@
         display: none;
       }
     }
-
     .el-textarea {
       margin-top: $base-margin;
     }
-
-    .el-dialog__footer {
-      height: 72px;
-
-      &:before {
-        display: block;
-        clear: both;
-        content: '';
-      }
-
+  }
+</style>
+<style lang="scss">
+  /* 未知原因深度选择器不好使，临时全局复写样式！！！！！！#TODO */
+  .el-dialog__footer {
+    height: 62px;
+    &:before {
+      display: block;
+      clear: both;
+      content: '';
+    }
+    > .vab-cropper-footer {
       > div {
-        > div {
-          display: inline;
+        display: inline;
 
-          .el-upload-list {
-            display: none;
-          }
+        .el-upload-list {
+          display: none;
+        }
 
-          .el-upload--picture-card {
-            float: right;
-            width: auto;
-            height: $base-input-height;
-            line-height: $base-input-height;
-            vertical-align: middle;
-            background-color: transparent;
-            border: 0;
-            border-radius: 0;
-          }
+        .el-upload--picture-card {
+          float: right;
+          width: auto;
+          height: $base-input-height;
+          line-height: $base-input-height;
+          vertical-align: middle;
+          background-color: transparent;
+          border: 0;
+          border-radius: 0;
         }
 
         .el-button {
