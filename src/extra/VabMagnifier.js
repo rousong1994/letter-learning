@@ -1,4 +1,4 @@
 import VabMagnifier from 'vab-magnifier'
-import 'vab-magnifier/dist/vab-magnifier.css'
+import 'vab-magnifier/lib/vab-magnifier.css'
 
 export default VabMagnifier
