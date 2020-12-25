@@ -15,29 +15,32 @@
       <el-col :lg="8" :md="12" :sm="24" :xl="8" :xs="24">
         <el-card shadow="hover">
           <template #header>
-            <span>Message 消息提示</span>
+            <span>element-plus风格 Message 消息提示</span>
           </template>
-          <el-divider content-position="left">element-ui风格</el-divider>
-          <el-button @click="open1">消息</el-button>
-          <el-button @click="open2">成功</el-button>
-          <el-button @click="open3">警告</el-button>
-          <el-button @click="open4">错误</el-button>
-          <el-divider content-position="left">hey-ui风格</el-divider>
-          <el-button @click="open5">成功</el-button>
-          <el-button @click="open6">警告</el-button>
-          <el-button @click="open7">消息</el-button>
-          <el-button @click="open8">错误</el-button>
+          <el-button plain type="primary" @click="open1">消息</el-button>
+          <el-button plain type="success" @click="open2">成功</el-button>
+          <el-button plain type="warning" @click="open3">警告</el-button>
+          <el-button plain type="danger" @click="open4">错误</el-button>
+        </el-card>
+        <el-card shadow="hover">
+          <template #header>
+            <span>hey-ui风格 消息提示</span>
+          </template>
+          <el-button plain type="primary" @click="open5">消息</el-button>
+          <el-button plain type="success" @click="open6">成功</el-button>
+          <el-button plain type="warning" @click="open7">警告</el-button>
+          <el-button plain type="danger" @click="open8">错误</el-button>
         </el-card>
       </el-col>
       <el-col :lg="8" :md="12" :sm="24" :xl="8" :xs="24">
         <el-card shadow="hover">
           <template #header>
-            <span>Notification 消息提示</span>
+            <span>Notification Message 消息提示</span>
           </template>
-          <el-button @click="open9">成功</el-button>
-          <el-button @click="open10">警告</el-button>
-          <el-button @click="open11">消息</el-button>
-          <el-button @click="open12">错误</el-button>
+          <el-button plain type="info" @click="open9">消息</el-button>
+          <el-button plain type="primary" @click="open10">成功</el-button>
+          <el-button plain type="warning" @click="open11">警告</el-button>
+          <el-button plain type="danger" @click="open12">错误</el-button>
         </el-card>
       </el-col>
     </el-row>
@@ -97,25 +100,25 @@
       },
       open9() {
         this.$baseNotify(
+          '这是一条消息的提示消息',
+          '提示',
+          'info',
+          'bottom-right'
+        )
+      },
+      open10() {
+        this.$baseNotify(
           '这是一条成功的提示消息',
           '成功',
           'success',
           'bottom-right'
         )
       },
-      open10() {
+      open11() {
         this.$baseNotify(
           '这是一条警告的提示消息',
           '警告',
           'warning',
-          'bottom-right'
-        )
-      },
-      open11() {
-        this.$baseNotify(
-          '这是一条消息的提示消息',
-          '提示',
-          'info',
           'bottom-right'
         )
       },
