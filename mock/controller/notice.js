@@ -9,7 +9,7 @@ const data = [
     email: '@email',
     image: 'https://i.gtimg.cn/club/item/face/img//8/15918_100.gif',
     notice:
-      'pro + vue3.0体验地址（不代表最终效果，全款购买pro的用户可免费升级，永久有效）：<a target="_blank" href="http://beautiful.panm.cn/vue-admin-beautiful-pro-element-plus?hmsr=noticeAd&hmpl=&hmcu=&hmkw=&hmci=">点我</a>',
+      'pro + vue3.0体验地址（不代表最终效果，2021年2月28日前全款购买pro的用户可免费升级）：<a target="_blank" href="http://beautiful.panm.cn/vue-admin-beautiful-pro-element-plus?hmsr=noticeAd&hmpl=&hmcu=&hmkw=&hmci=">点我</a>',
   },
   {
     email: '@email',
