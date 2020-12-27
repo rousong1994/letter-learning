@@ -11,6 +11,8 @@
 </template>
 
 <script>
+  import { mapActions } from 'vuex'
+
   export default {
     name: 'Test1',
     data() {
@@ -32,6 +34,21 @@
         },
         immediate: true,
       },
+    },
+    created() {
+      this.$nextTick(() => {
+        this.changeTabsMeta({
+          title: this.$route.meta.title,
+          meta: {
+            title: `${this.$route.meta.title} Id: ${this.$route.params.id}`,
+          },
+        })
+      })
+    },
+    methods: {
+      ...mapActions({
+        changeTabsMeta: 'tabsBar/changeTabsMeta',
+      }),
     },
   }
 </script>
