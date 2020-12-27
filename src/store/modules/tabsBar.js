@@ -85,7 +85,8 @@ const mutations = {
   changeTabsMeta(state, options) {
     function handleVisitedRoutes(visitedRoutes) {
       return visitedRoutes.map((route) => {
-        if (route.name === options.name) Object.assign(route.meta, options.meta)
+        if (route.name === options.name || route.meta.title === options.title)
+          Object.assign(route.meta, options.meta)
         if (route.children && route.children.length)
           route.children = handleVisitedRoutes(route.children)
         return route
