@@ -75,7 +75,14 @@
 
 <style lang="scss" scoped>
   .page-header {
+    min-height: 145px;
+    transition: $base-transition;
+
     :deep() {
+      * {
+        transition: $base-transition;
+      }
+
       .el-card__body {
         display: flex;
         flex-wrap: wrap;
