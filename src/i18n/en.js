@@ -104,6 +104,7 @@ export default {
     开启: 'Open',
     关闭: 'Close',
     随机换肤: 'Random',
+    购买源码: 'Buy',
     拷贝源码: 'Code',
     恢复默认: 'Defalut',
     清理缓存: 'Claer',

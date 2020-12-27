@@ -8,6 +8,10 @@
       <vab-icon icon="apps-line" />
       <p>{{ translateTitle('随机换肤') }}</p>
     </div>
+    <div @click="buy">
+      <vab-icon icon="shopping-cart-2-line" />
+      <p>{{ translateTitle('购买源码') }}</p>
+    </div>
     <div @click="getCode">
       <vab-icon icon="file-copy-line" />
       <p>{{ translateTitle('拷贝源码') }}</p>
@@ -36,6 +40,9 @@
       }
       const randomTheme = () => {
         emitter.$emit('random-theme')
+      }
+      const buy = () => {
+        window.open('http://beautiful.panm.cn/authorization')
       }
       const getCode = () => {
         ctx
@@ -132,6 +139,7 @@
         translateTitle,
         handleOpenTheme,
         randomTheme,
+        buy,
         getCode,
         removeLocalStorage,
       }
