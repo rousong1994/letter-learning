@@ -9,6 +9,7 @@
   </svg>
   <i
     v-else
+    v-icon
     :class="{
       ['ri-' + icon]: true,
     }"
@@ -22,6 +23,15 @@
 
   export default {
     name: 'VabIcon',
+    directives: {
+      icon: {
+        inserted: (el) => {
+          setTimeout(() => {
+            el.style.opacity = 1
+          }, 0)
+        },
+      },
+    },
     props: {
       icon: {
         type: String,
@@ -52,7 +62,7 @@
         return isExternal(this.icon)
       },
       svgClass() {
-        if (this.className) return 'vab-icon ' + this.className
+        if (this.className) return `vab-icon ${this.className}`
         else return 'vab-icon'
       },
     },
@@ -82,5 +92,6 @@
     font-size: $base-font-size-default + 2;
     text-align: center;
     vertical-align: -3.5px;
+    opacity: 0;
   }
 </style>
