@@ -204,7 +204,7 @@ html {
 
     /* el-loading-mask遮罩 */
     .el-loading-mask {
-      z-index: $base-z-index - 1 !important;
+      z-index: $base-z-index - 10 !important;
 
       &.is-fullscreen {
         z-index: $base-z-index + 1 !important;

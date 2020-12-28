@@ -152,6 +152,7 @@
     position: fixed;
     top: 50%;
     right: 0;
+    z-index: $base-z-index + 1;
     width: 60px;
     min-height: 60px;
     text-align: center;
