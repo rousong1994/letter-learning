@@ -1,5 +1,5 @@
 import { ElMessageBox } from 'element-plus'
-// import { title } from '@/config'
+/* import { title } from '@/config' */
 
 export function setup() {
   if (!!window.ActiveXObject || 'ActiveXObject' in window) {
