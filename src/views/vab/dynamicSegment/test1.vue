@@ -38,9 +38,9 @@
     created() {
       this.$nextTick(() => {
         this.changeTabsMeta({
-          title: this.$route.meta.title,
+          title: 'Params',
           meta: {
-            title: `${this.$route.meta.title} Id: ${this.$route.params.id}`,
+            title: `Params Id: ${this.$route.params.id}`,
           },
         })
       })
