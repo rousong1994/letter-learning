@@ -24,6 +24,14 @@
     },
     methods: {
       handleError() {
+        if (process.env.NODE_ENV === 'production') {
+          this.$baseMessage(
+            '为了防止引起歧义，演示环境不允许模拟错误，请下载源码后体验此功能。',
+            false,
+            'vab-hey-message-error'
+          )
+          return false
+        }
         this.show = true
       },
     },

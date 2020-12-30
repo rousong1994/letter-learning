@@ -158,7 +158,9 @@
           setTimeout(() => {
             this.$baseMessage(
               `上传完成! 共上传${fileList.length}张图片`,
-              'success'
+              'success',
+              false,
+              'vab-hey-message-success'
             )
           }, 1000)
         }
@@ -176,7 +178,9 @@
             file.raw.size / 1024,
             0
           )}KB`,
-          'error'
+          'error',
+          false,
+          'vab-hey-message-error'
         )
         setTimeout(() => {
           this.loading = false
@@ -196,7 +200,9 @@
           `当前限制选择 ${this.limit} 个文件，本次选择了
              ${files.length}
              个文件`,
-          'error'
+          'error',
+          false,
+          'vab-hey-message-error'
         )
       },
       handleShow(data) {
