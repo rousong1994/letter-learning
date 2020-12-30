@@ -1,5 +1,5 @@
 {
-  "name": "vue-admin-beautiful-pro",
+  "name": "admin-plus",
   "version": "1.0.0",
   "author": "chuzhixin",
   "license": "Mozilla Public License Version 2.0",
@@ -18,11 +18,12 @@
     "clear": "npm cache clean -f&&rimraf node_modules&&npm install --registry=https://registry.npm.taobao.org",
     "use:npm": "nrm use npm",
     "use:taobao": "nrm use taobao",
+    "deploy": "start ./deploy.sh",
     "update": "ncu -u --registry https://registry.npm.taobao.org&&npm install --registry=https://registry.npm.taobao.org"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/vue-admin-beautiful/vue-admin-beautiful-pro.git"
+    "url": "git+https://github.com/vue-admin-beautiful/admin-plus.git"
   },
   "dependencies": {
     "axios": "^0.21.1",

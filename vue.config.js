@@ -96,13 +96,13 @@ module.exports = {
         chunks: 'all',
         cacheGroups: {
           libs: {
-            name: 'vue-admin-beautiful-pro-libs',
+            name: 'admin-plus-libs',
             test: /[\\/]node_modules[\\/]/,
             priority: 10,
             chunks: 'initial',
           },
           elementUI: {
-            name: 'vue-admin-beautiful-pro-element-ui',
+            name: 'admin-plus-element-ui',
             priority: 20,
             test: /[\\/]node_modules[\\/]_?element-ui(.*)/,
           },

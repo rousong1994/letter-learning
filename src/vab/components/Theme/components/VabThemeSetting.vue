@@ -119,7 +119,7 @@
                 break
             }
             window.open(
-              `https://github.com/vue-admin-beautiful/vue-admin-beautiful-pro/blob/master/src/views${path}`
+              `https://github.com/vue-admin-beautiful/admin-plus/blob/master/src/views${path}`
             )
           })
       }

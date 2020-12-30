@@ -30,10 +30,8 @@
     components: { VabMarkdownEditor },
     data() {
       return {
-        value:
-          '## vue-admin-beautiful-pro is a great enterprise front-end framework',
-        html:
-          '<h2>vue-admin-beautiful-pro is a great enterprise front-end framework</h2>',
+        value: '## admin-plus is a great enterprise front-end framework',
+        html: '<h2>admin-plus is a great enterprise front-end framework</h2>',
       }
     },
     methods: {

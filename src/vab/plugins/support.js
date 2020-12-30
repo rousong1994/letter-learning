@@ -19,7 +19,7 @@ export function setup() {
   // if (process.env.NODE_ENV !== 'development') {
   //   // eslint-disable-next-line no-console
   //   console.log(
-  //     ` %c ${title}  %c 基于vue-admin-beautiful-pro构建 `,
+  //     ` %c ${title}  %c 基于admin-plus构建 `,
   //     'color: #fadfa3; background: #030307; padding:5px 0;',
   //     'background: #fadfa3; padding:5px 0;'
   //   )

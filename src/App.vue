@@ -1,5 +1,5 @@
 <template>
-  <div id="vue-admin-beautiful-pro">
+  <div id="admin-plus">
     <router-view />
     <vab-theme-drawer />
   </div>

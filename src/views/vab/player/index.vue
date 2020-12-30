@@ -51,7 +51,7 @@
       return {
         show: false,
         form: {
-          danmu: 'vue-admin-beautiful-pro是世界上最好用的vue-admin框架。。。',
+          danmu: 'admin-plus是世界上最好用的vue-admin框架。。。',
         },
         mp4Config: {
           id: 'mse1',
@@ -67,8 +67,7 @@
                 duration: 15000,
                 id: uuid(),
                 start: 3000,
-                txt:
-                  'vue-admin-beautiful-pro是世界上最好用的vue-admin框架。。。',
+                txt: 'admin-plus是世界上最好用的vue-admin框架。。。',
                 mode: 'scroll',
                 style: {
                   color: '#fff',

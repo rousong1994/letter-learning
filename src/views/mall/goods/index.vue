@@ -63,10 +63,7 @@
             </div>
             <div class="goods-detail">
               <a
-                :href="
-                  item.url +
-                  '?hmsr=vue-admin-beautiful-pro&hmpl=&hmcu=&hmkw=&hmci='
-                "
+                :href="item.url + '?hmsr=admin-plus&hmpl=&hmcu=&hmkw=&hmci='"
                 target="_blank"
               >
                 <el-button type="text">查看详情</el-button>

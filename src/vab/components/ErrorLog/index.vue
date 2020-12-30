@@ -11,7 +11,7 @@
     <el-dialog
       v-model="dialogTableVisible"
       append-to-body
-      title="vue-admin-beautiful-pro 异常捕获(温馨提示：错误必须解决)"
+      title="admin-plus 异常捕获(温馨提示：错误必须解决)"
       width="70%"
     >
       <el-table :data="errorLogs" border>
