@@ -190,3 +190,19 @@ export function isNum(value) {
   const reg = /^\d+(\.\d{1,2})?$/
   return reg.test(value)
 }
+
+/**
+ * @description 判断是否为json
+ * @param value
+ * @returns {boolean}
+ */
+export function isJson(value) {
+  if (typeof value == 'string') {
+    try {
+      const obj = JSON.parse(value)
+      return !!(typeof obj == 'object' && obj)
+    } catch (e) {
+      return false
+    }
+  }
+}
