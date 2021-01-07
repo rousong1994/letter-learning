@@ -4,7 +4,7 @@
 import { getUserInfo, login, logout } from '@/api/user'
 import { getToken, removeToken, setToken } from '@/utils/token'
 import { resetRouter } from '@/router'
-import { isArray } from '@/utils/validate'
+import { isString, isArray } from '@/utils/validate'
 import { title, tokenName } from '@/config'
 import { ElNotification, ElMessage } from 'element-plus'
 
@@ -99,27 +99,39 @@ const actions = {
     // data.ability = ['READ', 'WRITE', 'DELETE']
 
     const { username, avatar, roles, ability } = data
-    // 必须携带username和avatar
+
+    /**
+     * 检验返回数据是否正常，无对应参数，将使用默认用户名和头像
+     * username {String}
+     * avatar {String}
+     * roles {List}
+     * ability {List}
+     */
     if (
-      username &&
-      avatar &&
-      (!roles || isArray(roles)) &&
-      (!ability || isArray(ability))
+      (username && !isString(username)) ||
+      (avatar && !isString(avatar)) ||
+      (roles && !isArray(roles)) ||
+      (ability && !isArray(ability))
     ) {
-      commit('setUsername', username)
-      commit('setAvatar', avatar)
-      // 当不传递roles或ability时,默认使用管理员权限,可查看所有路由和按钮
-      // 如果不需要权限判断,可以删除条件判断,但不能删除acl/setFull
-      if (!roles && !ability) dispatch('acl/setFull', true, { root: true })
-      // 当返回数据包含roles(角色)或ability(权限),保存至vuex
-      // 如不使用roles权限控制,请不要传递roles,可删除以下代码
-      if (roles) dispatch('acl/setRole', roles, { root: true })
-      // 如不使用ability权限控制,请不要传递ability,可删除以下代码
-      if (ability) dispatch('acl/setAbility', ability, { root: true })
-    } else {
-      ElMessage.error('getUserInfo核心接口异常，请检查返回JSON格式是否正确')
+      ElMessage.error({
+        showClose: true,
+        message: 'getUserInfo核心接口异常，请检查返回JSON格式是否正确',
+        duration: 3000,
+      })
       return Promise.reject()
     }
+
+    if (username) commit('setUsername', username)
+    if (avatar) commit('setAvatar', avatar)
+
+    // 当返回数据包含roles(角色)或ability(权限),保存至vuex
+    // 如不使用roles权限控制,请不要传递roles,可删除以下代码
+    if (roles) dispatch('acl/setRole', roles, { root: true })
+    // 如不使用ability权限控制,请不要传递ability,可删除以下代码
+    if (ability) dispatch('acl/setAbility', ability, { root: true })
+    // 当不传递roles或ability时,默认使用管理员权限,可查看所有路由和按钮
+    // 如果不需要权限判断,可以删除条件判断,但不能删除acl/setFull
+    if (!roles && !ability) dispatch('acl/setFull', true, { root: true })
   },
 
   /**
@@ -127,7 +139,7 @@ const actions = {
    * @param {*} { dispatch }
    */
   async logout({ dispatch }) {
-    await logout(state.token)
+    await logout()
     await dispatch('resetAll')
   },
   /**

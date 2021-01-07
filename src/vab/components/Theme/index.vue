@@ -1,7 +1,7 @@
 <template>
   <span v-if="theme.showTheme">
     <vab-icon icon="brush-2-line" @click="handleOpenTheme" />
-    <vab-theme-setting />
+    <vab-theme-drawer />
   </span>
 </template>
 
