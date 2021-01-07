@@ -5,7 +5,7 @@
       :collapse="collapse"
       :device="device"
       :fixed-header="theme.fixedHeader"
-      :show-tabs-bar="theme.showTabsBar"
+      :show-tabs="theme.showTabs"
     />
     <el-backtop />
   </div>

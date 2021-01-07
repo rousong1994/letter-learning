@@ -88,7 +88,7 @@
             </el-select>
           </el-form-item>
           <el-form-item :label="translateTitle('标签')">
-            <el-switch v-model="theme.showTabsBar" />
+            <el-switch v-model="theme.showTabs" />
           </el-form-item>
           <el-form-item>
             <template #label>
@@ -105,7 +105,7 @@
             </template>
             <el-switch
               v-model="theme.showTabsBarIcon"
-              :disabled="!theme.showTabsBar"
+              :disabled="!theme.showTabs"
             />
           </el-form-item>
           <el-form-item>
@@ -121,10 +121,7 @@
                 </el-tooltip>
               </label>
             </template>
-            <el-select
-              v-model="theme.tabsBarStyle"
-              :disabled="!theme.showTabsBar"
-            >
+            <el-select v-model="theme.tabsBarStyle" :disabled="!theme.showTabs">
               <el-option
                 key="card"
                 :label="translateTitle('卡片')"

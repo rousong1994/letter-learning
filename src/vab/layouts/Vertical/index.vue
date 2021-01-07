@@ -3,7 +3,7 @@
   <div
     :class="{
       fixed: fixedHeader,
-      'no-tabs-bar': !showTabsBar,
+      'no-tabs-bar': !showTabs,
     }"
     class="vab-layout-vertical"
   >
@@ -26,7 +26,7 @@
         class="vab-layout-header"
       >
         <vab-nav />
-        <vab-tabs v-show="showTabsBar" />
+        <vab-tabs v-show="showTabs" />
       </div>
       <vab-app-main />
     </div>
@@ -51,7 +51,7 @@
           return true
         },
       },
-      showTabsBar: {
+      showTabs: {
         type: Boolean,
         default() {
           return true

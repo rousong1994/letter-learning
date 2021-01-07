@@ -3,7 +3,7 @@
   <div
     :class="{
       fixed: fixedHeader,
-      'no-tabs-bar': !showTabsBar,
+      'no-tabs-bar': !showTabs,
     }"
     class="vab-layout-common"
   >
@@ -17,7 +17,7 @@
       <div>
         <vab-side-bar layout="common" />
         <div
-          v-show="showTabsBar"
+          v-show="showTabs"
           :class="{
             'is-collapse-main': collapse,
           }"
@@ -54,7 +54,7 @@
           return true
         },
       },
-      showTabsBar: {
+      showTabs: {
         type: Boolean,
         default() {
           return true
