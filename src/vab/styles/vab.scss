@@ -56,17 +56,13 @@ html {
           overflow: hidden;
           transition: $base-transition;
 
-          .app-main-content {
+          > [class*='-container'],
+          .vab-keep-alive > [class*='-container'],
+          .vab-keep-alive > .vab-keep-alive > [class*='-container'] {
+            min-height: $base-keep-alive-height;
+            padding: $base-padding;
             background: $base-color-white;
-
-            > [class*='-container'],
-            .vab-keep-alive > [class*='-container'],
-            .vab-keep-alive > .vab-keep-alive > [class*='-container'] {
-              min-height: $base-keep-alive-height;
-              padding: $base-padding;
-              background: $base-color-white;
-              transition: $base-transition;
-            }
+            transition: $base-transition;
           }
         }
       }
