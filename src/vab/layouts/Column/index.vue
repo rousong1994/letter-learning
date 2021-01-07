@@ -21,10 +21,10 @@
         }"
         class="vab-layout-header"
       >
-        <nav-bar />
-        <tabs-bar v-show="showTabsBar" />
+        <vab-nav />
+        <vab-tabs v-show="showTabsBar" />
       </div>
-      <app-main />
+      <vab-app-main />
     </div>
   </div>
 </template>

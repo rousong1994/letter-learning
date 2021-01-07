@@ -13,9 +13,9 @@
       }"
       class="vab-layout-header"
     >
-      <top-bar layout="common" />
+      <vab-header layout="common" />
       <div>
-        <side-bar layout="common" />
+        <vab-side-bar layout="common" />
         <div
           v-show="showTabsBar"
           :class="{
@@ -23,7 +23,7 @@
           }"
           class="vab-main"
         >
-          <tabs-bar layout="common" />
+          <vab-tabs layout="common" />
         </div>
       </div>
     </div>
@@ -33,7 +33,7 @@
       }"
       class="vab-main main-padding"
     >
-      <app-main />
+      <vab-app-main />
     </div>
   </div>
 </template>
@@ -86,7 +86,7 @@
         ) !important;
       }
 
-      .top-bar-container {
+      .vab-header {
         .vab-main {
           width: 100%;
           margin: auto $base-margin;

@@ -11,7 +11,7 @@
   import { mapActions, mapGetters } from 'vuex'
 
   export default {
-    name: 'Refresh',
+    name: 'VabRefresh',
     data() {
       return {
         thirdRouteName: '',
@@ -20,7 +20,7 @@
     computed: {
       ...mapGetters({
         theme: 'settings/theme',
-        visitedRoutes: 'tabsBar/visitedRoutes',
+        visitedRoutes: 'tabs/visitedRoutes',
       }),
     },
     watch: {

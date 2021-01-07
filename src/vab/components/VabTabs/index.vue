@@ -1,6 +1,6 @@
 <template>
-  <div class="tabs-bar-container">
-    <fold v-if="layout === 'common'" />
+  <div class="vab-tabs">
+    <vab-fold v-if="layout === 'common'" />
     <el-tabs
       v-model="tabActive"
       :class="{
@@ -71,7 +71,7 @@
   import { handleActivePath } from '@/utils/routes'
 
   export default {
-    name: 'TabsBar',
+    name: 'VabTabs',
     props: {
       layout: {
         type: String,
@@ -87,7 +87,7 @@
     },
     computed: {
       ...mapGetters({
-        visitedRoutes: 'tabsBar/visitedRoutes',
+        visitedRoutes: 'tabs/visitedRoutes',
         routes: 'routes/routes',
         theme: 'settings/theme',
       }),
@@ -108,12 +108,12 @@
     methods: {
       translateTitle,
       ...mapActions({
-        addVisitedRoute: 'tabsBar/addVisitedRoute',
-        delVisitedRoute: 'tabsBar/delVisitedRoute',
-        delOthersVisitedRoutes: 'tabsBar/delOthersVisitedRoutes',
-        delLeftVisitedRoutes: 'tabsBar/delLeftVisitedRoutes',
-        delRightVisitedRoutes: 'tabsBar/delRightVisitedRoutes',
-        delAllVisitedRoutes: 'tabsBar/delAllVisitedRoutes',
+        addVisitedRoute: 'tabs/addVisitedRoute',
+        delVisitedRoute: 'tabs/delVisitedRoute',
+        delOthersVisitedRoutes: 'tabs/delOthersVisitedRoutes',
+        delLeftVisitedRoutes: 'tabs/delLeftVisitedRoutes',
+        delRightVisitedRoutes: 'tabs/delRightVisitedRoutes',
+        delAllVisitedRoutes: 'tabs/delAllVisitedRoutes',
       }),
       handleTabClick(tab) {
         if (!this.isActive(tab.name))
@@ -232,14 +232,14 @@
 </script>
 
 <style lang="scss" scoped>
-  .tabs-bar-container {
+  .vab-tabs {
     position: relative;
     box-sizing: border-box;
     display: flex;
     align-content: center;
     align-items: center;
     justify-content: space-between;
-    height: $base-tabs-bar-height;
+    height: $base-tabs-height;
     padding-right: $base-padding;
     padding-left: $base-padding;
     user-select: none;
@@ -372,7 +372,7 @@
             .el-tabs__item {
               height: $base-tag-item-height + 4;
               padding: 0 30px 0 30px;
-              margin-top: ($base-tabs-bar-height - $base-tag-item-height - 4)/2;
+              margin-top: ($base-tabs-height - $base-tag-item-height - 4)/2;
               margin-right: -15px;
               line-height: $base-tag-item-height + 4;
               border: 0;

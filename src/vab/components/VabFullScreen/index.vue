@@ -11,7 +11,7 @@
   import screenfull from 'screenfull'
 
   export default {
-    name: 'FullScreen',
+    name: 'VabFullScreen',
     data() {
       return {
         isFullscreen: false,

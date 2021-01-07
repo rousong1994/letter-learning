@@ -7,7 +7,7 @@
     }"
     class="vab-layout-vertical"
   >
-    <side-bar />
+    <vab-side-bar />
     <div
       v-if="device === 'mobile' && !collapse"
       class="v-modal"
@@ -25,10 +25,10 @@
         }"
         class="vab-layout-header"
       >
-        <nav-bar />
-        <tabs-bar v-show="showTabsBar" />
+        <vab-nav />
+        <vab-tabs v-show="showTabsBar" />
       </div>
-      <app-main />
+      <vab-app-main />
     </div>
   </div>
 </template>

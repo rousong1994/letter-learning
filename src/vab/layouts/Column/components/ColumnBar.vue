@@ -6,7 +6,7 @@
     }"
     class="column-bar-container"
   >
-    <logo />
+    <vab-logo />
     <el-tabs
       v-model="menu.first"
       tab-position="left"

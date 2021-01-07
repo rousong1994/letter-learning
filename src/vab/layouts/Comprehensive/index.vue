@@ -7,7 +7,7 @@
     }"
     class="vab-layout-comprehensive"
   >
-    <side-bar layout="comprehensive" />
+    <vab-side-bar layout="comprehensive" />
     <div
       :class="{
         'is-collapse-main': collapse,
@@ -20,10 +20,10 @@
         }"
         class="vab-layout-header"
       >
-        <nav-bar layout="comprehensive" />
-        <tabs-bar v-show="showTabsBar" />
+        <vab-nav layout="comprehensive" />
+        <vab-tabs v-show="showTabsBar" />
       </div>
-      <app-main />
+      <vab-app-main />
     </div>
   </div>
 </template>

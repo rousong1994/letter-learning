@@ -71,7 +71,7 @@ body.vab-theme-ocean {
   }
 
   .vab-layout-horizontal {
-    .top-bar-container {
+    .vab-header {
       background: $base-color-blue !important;
     }
 
@@ -87,7 +87,7 @@ body.vab-theme-ocean {
       }
     }
 
-    .side-bar-container,
+    .vab-side-bar,
     .comprehensive-bar-container {
       background: $base-color-blue !important;
 
@@ -100,7 +100,7 @@ body.vab-theme-ocean {
   .vab-layout-vertical,
   .vab-layout-comprehensive,
   .vab-layout-common {
-    .side-bar-container,
+    .vab-side-bar,
     .comprehensive-bar-container {
       @include container;
 
@@ -121,7 +121,7 @@ body.vab-theme-ocean {
     }
   }
 
-  .top-bar-container {
+  .vab-header {
     background-color: $base-menu-background !important;
 
     .vab-main {

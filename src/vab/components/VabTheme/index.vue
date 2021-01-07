@@ -12,7 +12,7 @@
   import emitter from '@/vab/plugins/emitter'
 
   export default {
-    name: 'Theme',
+    name: 'VabTheme',
     setup() {
       const store = useStore()
 

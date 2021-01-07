@@ -13,7 +13,7 @@
       }"
       class="vab-layout-header"
     >
-      <top-bar />
+      <vab-header />
       <div
         v-show="showTabsBar"
         :class="{
@@ -21,12 +21,12 @@
         }"
       >
         <div class="vab-main">
-          <tabs-bar />
+          <vab-tabs />
         </div>
       </div>
     </div>
     <div class="vab-main main-padding">
-      <app-main />
+      <vab-app-main />
     </div>
   </div>
 </template>
@@ -77,7 +77,7 @@
       box-shadow: $base-box-shadow;
     }
 
-    .nav-bar-container {
+    .vab-nav {
       .fold-unfold {
         display: none;
       }

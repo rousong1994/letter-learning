@@ -95,7 +95,7 @@
       }
     }
 
-    .side-bar-container,
+    .vab-side-bar,
     .comprehensive-bar-container {
       @include container;
 
@@ -118,7 +118,7 @@
       }
     }
 
-    .side-bar-container {
+    .vab-side-bar {
       @include container-common;
 
       .el-menu-item {
@@ -127,7 +127,7 @@
     }
   }
 
-  .top-bar-container {
+  .vab-header {
     @include container;
 
     .vab-main {
@@ -150,7 +150,7 @@
     }
   }
 
-  .tabs-bar-container {
+  .vab-tabs {
     .tabs-content-card {
       .el-tabs__header {
         .el-tabs__item {
@@ -206,7 +206,7 @@
     }
   }
 
-  .nav-bar-container {
+  .vab-nav {
     .el-tabs__item.is-active,
     .el-tabs__item:hover {
       color: $base-color-blue !important;

@@ -1,5 +1,5 @@
 <template>
-  <el-breadcrumb class="breadcrumb-container" separator=">">
+  <el-breadcrumb class="vab-breadcrumb" separator=">">
     <el-breadcrumb-item v-for="(item, index) in levelList" :key="index">
       <a @click.prevent="handleLink(item.redirect)">
         <vab-icon v-if="item.meta && item.meta.icon" :icon="item.meta.icon" />
@@ -13,7 +13,7 @@
   import { translateTitle } from '@/utils/i18n'
 
   export default {
-    name: 'Breadcrumb',
+    name: 'VabBreadcrumb',
     data() {
       return {
         levelList: [],
@@ -42,10 +42,10 @@
 </script>
 
 <style lang="scss" scoped>
-  .breadcrumb-container {
-    height: $base-nav-bar-height;
+  .vab-breadcrumb {
+    height: $base-nav-height;
     font-size: $base-font-size-default;
-    line-height: $base-nav-bar-height;
+    line-height: $base-nav-height;
 
     :deep() {
       .el-breadcrumb__item {

@@ -10,7 +10,7 @@
   import { mapActions, mapGetters } from 'vuex'
 
   export default {
-    name: 'Fold',
+    name: 'VabFold',
     data() {
       return {}
     },

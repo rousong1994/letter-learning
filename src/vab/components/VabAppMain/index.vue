@@ -12,6 +12,6 @@
 
 <script>
   export default {
-    name: 'AppMain',
+    name: 'VabAppMain',
   }
 </script>

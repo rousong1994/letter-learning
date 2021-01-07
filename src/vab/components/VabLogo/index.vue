@@ -26,7 +26,7 @@
   import { mapGetters } from 'vuex'
 
   export default {
-    name: 'Logo',
+    name: 'VabLogo',
     computed: {
       ...mapGetters({
         logo: 'settings/logo',

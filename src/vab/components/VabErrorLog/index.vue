@@ -11,7 +11,7 @@
     <el-dialog
       v-model="dialogTableVisible"
       append-to-body
-      title="admin-plus 异常捕获(温馨提示：错误必须解决)"
+      title="admin-plus(vue-admin-beautiful pro 版本) 异常捕获(温馨提示：错误必须解决)"
       width="70%"
     >
       <el-table :data="errorLogs" border>
@@ -65,7 +65,7 @@
   import { mapActions, mapGetters } from 'vuex'
 
   export default {
-    name: 'ErrorLog',
+    name: 'VabErrorLog',
     data() {
       return {
         dialogTableVisible: false,

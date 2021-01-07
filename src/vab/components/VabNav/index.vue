@@ -1,9 +1,9 @@
 <template>
-  <div class="nav-bar-container">
+  <div class="vab-nav">
     <el-row :gutter="15">
       <el-col :lg="12" :md="12" :sm="12" :xl="12" :xs="4">
         <div class="left-panel">
-          <fold />
+          <vab-fold />
           <el-tabs
             v-if="layout === 'comprehensive'"
             v-model="menu.first"
@@ -26,19 +26,19 @@
               </template>
             </el-tab-pane>
           </el-tabs>
-          <breadcrumb v-else class="hidden-xs-only" />
+          <vab-breadcrumb v-else class="hidden-xs-only" />
         </div>
       </el-col>
       <el-col :lg="12" :md="12" :sm="12" :xl="12" :xs="20">
         <div class="right-panel">
-          <error-log />
-          <search />
-          <notice />
-          <full-screen />
-          <language />
-          <theme />
-          <refresh />
-          <avatar />
+          <vab-error-log />
+          <vab-search />
+          <vab-notice />
+          <vab-full-screen />
+          <vab-language />
+          <vab-theme />
+          <vab-refresh />
+          <vab-avatar />
         </div>
       </el-col>
     </el-row>
@@ -51,7 +51,7 @@
   import { openFirstMenu } from '@/config'
 
   export default {
-    name: 'NavBar',
+    name: 'VabNav',
     props: {
       layout: {
         type: String,
@@ -100,9 +100,9 @@
 </script>
 
 <style lang="scss" scoped>
-  .nav-bar-container {
+  .vab-nav {
     position: relative;
-    height: $base-nav-bar-height;
+    height: $base-nav-height;
     padding-right: $base-padding;
     padding-left: $base-padding;
     overflow: hidden;
@@ -114,10 +114,10 @@
       display: flex;
       align-items: center;
       justify-items: center;
-      height: $base-nav-bar-height;
+      height: $base-nav-height;
 
       :deep() {
-        .breadcrumb-container {
+        .vab-breadcrumb {
           margin-left: $base-margin;
         }
 
@@ -151,7 +151,7 @@
       align-content: center;
       align-items: center;
       justify-content: flex-end;
-      height: $base-nav-bar-height;
+      height: $base-nav-height;
 
       :deep() {
         [class*='ri-'] {

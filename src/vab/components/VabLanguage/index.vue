@@ -15,7 +15,7 @@
   import getPageTitle from '@/utils/pageTitle'
 
   export default {
-    name: 'Language',
+    name: 'VabLanguage',
     computed: {
       ...mapGetters({
         theme: 'settings/theme',

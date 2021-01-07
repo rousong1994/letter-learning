@@ -46,7 +46,7 @@
   import { getList } from '@/api/notice'
 
   export default {
-    name: 'Notice',
+    name: 'VabNotice',
     data() {
       return {
         activeName: 'notice',

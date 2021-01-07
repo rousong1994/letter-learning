@@ -1,9 +1,9 @@
 <template>
-  <div class="top-bar-container">
+  <div class="vab-header">
     <div class="vab-main">
       <el-row :gutter="20">
         <el-col :span="6">
-          <logo />
+          <vab-logo />
         </el-col>
         <el-col :span="18">
           <div class="right-panel">
@@ -25,14 +25,14 @@
                 />
               </template>
             </el-menu>
-            <error-log />
-            <search />
-            <notice />
-            <full-screen />
-            <language />
-            <theme />
-            <refresh />
-            <avatar />
+            <vab-error-log />
+            <vab-search />
+            <vab-notice />
+            <vab-full-screen />
+            <vab-language />
+            <vab-theme />
+            <vab-refresh />
+            <vab-avatar />
           </div>
         </el-col>
       </el-row>
@@ -46,7 +46,7 @@
   import { handleActivePath } from '@/utils/routes'
 
   export default {
-    name: 'TopBar',
+    name: 'VabHeader',
     props: {
       layout: {
         type: String,
@@ -86,7 +86,7 @@
 </script>
 
 <style lang="scss" scoped>
-  .top-bar-container {
+  .vab-header {
     display: flex;
     align-items: center;
     justify-items: flex-end;

@@ -28,7 +28,7 @@
   import { toLoginRoute } from '@/utils/routes'
 
   export default {
-    name: 'Avatar',
+    name: 'VabAvatar',
     data() {
       return {
         active: false,

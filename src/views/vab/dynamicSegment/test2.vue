@@ -47,7 +47,7 @@
     },
     methods: {
       ...mapActions({
-        changeTabsMeta: 'tabsBar/changeTabsMeta',
+        changeTabsMeta: 'tabs/changeTabsMeta',
       }),
     },
   }

@@ -1,9 +1,9 @@
 <template>
   <el-scrollbar
     :class="{ 'is-collapse': collapse, 'side-bar-common': layout === 'common' }"
-    class="side-bar-container"
+    class="vab-side-bar"
   >
-    <logo v-if="layout === 'vertical' || layout === 'comprehensive'" />
+    <vab-logo v-if="layout === 'vertical' || layout === 'comprehensive'" />
     <el-menu
       :active-text-color="variables['menu-color-active']"
       :background-color="variables['menu-background']"
@@ -30,7 +30,7 @@
   import { handleActivePath } from '@/utils/routes'
 
   export default {
-    name: 'SideBar',
+    name: 'VabSideBar',
     props: {
       layout: {
         type: String,
@@ -90,7 +90,7 @@
     }
   }
 
-  .side-bar-container {
+  .vab-side-bar {
     position: fixed;
     top: 0;
     bottom: 0;

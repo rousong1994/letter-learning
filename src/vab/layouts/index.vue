@@ -89,11 +89,11 @@
       }
 
       &.fixed {
-        padding-top: $base-nav-bar-height + $base-tabs-bar-height;
+        padding-top: $base-nav-height + $base-tabs-height;
       }
 
       &.fixed.no-tabs-bar {
-        padding-top: $base-nav-bar-height;
+        padding-top: $base-nav-height;
       }
     }
 
@@ -129,7 +129,7 @@
     &.mobile {
       :deep() {
         .vab-layout-vertical {
-          .el-scrollbar.side-bar-container.is-collapse {
+          .el-scrollbar.vab-side-bar.is-collapse {
             width: 0;
           }
 
