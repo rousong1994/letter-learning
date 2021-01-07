@@ -207,7 +207,7 @@ html {
       z-index: $base-z-index - 10 !important;
 
       &.is-fullscreen {
-        z-index: $base-z-index + 1 !important;
+        z-index: $base-z-index + 99 !important;
       }
     }
 
