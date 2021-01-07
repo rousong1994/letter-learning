@@ -4,7 +4,7 @@
 import { getUserInfo, login, logout } from '@/api/user'
 import { getToken, removeToken, setToken } from '@/utils/token'
 import { resetRouter } from '@/router'
-import { isString, isArray } from '@/utils/validate'
+import { isArray, isString } from '@/utils/validate'
 import { title, tokenName } from '@/config'
 import { ElNotification, ElMessage } from 'element-plus'
 
