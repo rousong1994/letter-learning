@@ -320,7 +320,7 @@ export const asyncRoutes = [
         children: [
           {
             path: 'test1/:id',
-            name: 'test1/:id',
+            name: 'Test1',
             component: () => import('@/views/vab/dynamicSegment/test1'),
             hidden: true,
             meta: {
