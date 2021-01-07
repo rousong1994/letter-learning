@@ -5,7 +5,7 @@
       :collapse="collapse"
       :device="device"
       :fixed-header="theme.fixedHeader"
-      :show-tabs="theme.showTabs"
+      :show-tabs-bar="theme.showTabsBar"
     />
     <el-backtop />
     <!--  主题组件放到layouts下防止主题切换，导致主题组件重新加载 -->
@@ -20,7 +20,7 @@
   import { devDependencies } from '../../../package.json'
 
   export default {
-    name: 'Layout',
+    name: 'Layouts',
     setup() {
       const store = useStore()
       const device = computed(() => store.getters['settings/device'])
@@ -104,7 +104,7 @@
       }
 
       &.fixed.no-tabs-bar {
-        padding-top: $base-nav-height;
+        padding-top: $base-tabs-height;
       }
     }
 
@@ -140,7 +140,7 @@
     &.mobile {
       :deep() {
         .vab-layout-vertical {
-          .el-scrollbar.vab-side-bar.is-collapse {
+          .el-scrollbar.side-bar-container.is-collapse {
             width: 0;
           }
 

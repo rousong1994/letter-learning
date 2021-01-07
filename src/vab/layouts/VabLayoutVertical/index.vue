@@ -1,16 +1,20 @@
 <template>
-  <!--分栏布局 -->
+  <!-- 纵向布局 -->
   <div
     :class="{
       fixed: fixedHeader,
       'no-tabs-bar': !showTabs,
     }"
-    class="vab-layout-column"
+    class="vab-layout-vertical"
   >
-    <column-bar />
+    <vab-side-bar />
+    <div
+      v-if="device === 'mobile' && !collapse"
+      class="v-modal"
+      @click="handleFoldSideBar"
+    />
     <div
       :class="{
-        ['vab-main-' + theme.columnStyle]: true,
         'is-collapse-main': collapse,
       }"
       class="vab-main"
@@ -31,10 +35,9 @@
 
 <script>
   import { useStore } from 'vuex'
-  import { computed } from 'vue'
 
   export default {
-    name: 'Column',
+    name: 'VabLayoutVertical',
     props: {
       collapse: {
         type: Boolean,
@@ -54,36 +57,27 @@
           return true
         },
       },
+      device: {
+        type: String,
+        default() {
+          return 'desktop'
+        },
+      },
     },
     setup() {
       const store = useStore()
       return {
-        theme: computed(() => store.getters['settings/theme']),
+        handleFoldSideBar: () => store.dispatch('settings/foldSideBar'),
       }
     },
   }
 </script>
 
 <style lang="scss" scoped>
-  .vab-layout-column {
-    .vab-main {
-      .fixed-header {
-        left: $base-left-menu-width;
-        width: $base-right-content-width;
-      }
-
-      &.is-collapse-main {
-        &.vab-main-horizontal {
-          margin-left: $base-left-menu-width-min * 1.3;
-
-          :deep() {
-            .fixed-header {
-              left: $base-left-menu-width-min * 1.3;
-              width: calc(100% - #{$base-left-menu-width-min} * 1.3);
-            }
-          }
-        }
-      }
+  .vab-layout-vertical {
+    .fixed-header {
+      left: $base-left-menu-width;
+      width: $base-right-content-width;
     }
   }
 </style>

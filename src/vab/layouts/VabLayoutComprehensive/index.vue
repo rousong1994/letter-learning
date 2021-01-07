@@ -1,31 +1,28 @@
 <template>
-  <!-- 横向布局 -->
+  <!--综合布局 -->
   <div
     :class="{
       fixed: fixedHeader,
       'no-tabs-bar': !showTabs,
     }"
-    class="vab-layout-horizontal"
+    class="vab-layout-comprehensive"
   >
+    <vab-side-bar layout="comprehensive" />
     <div
       :class="{
-        'fixed-header': fixedHeader,
+        'is-collapse-main': collapse,
       }"
-      class="vab-layout-header"
+      class="vab-main"
     >
-      <vab-header />
       <div
-        v-show="showTabs"
         :class="{
-          'vab-tabs-horizontal': showTabs,
+          'fixed-header': fixedHeader,
         }"
+        class="vab-layout-header"
       >
-        <div class="vab-main">
-          <vab-tabs />
-        </div>
+        <vab-nav layout="comprehensive" />
+        <vab-tabs v-show="showTabs" />
       </div>
-    </div>
-    <div class="vab-main main-padding">
       <vab-app-main />
     </div>
   </div>
@@ -33,7 +30,7 @@
 
 <script>
   export default {
-    name: 'Horizontal',
+    name: 'VabLayoutComprehensive',
     props: {
       collapse: {
         type: Boolean,
@@ -64,23 +61,10 @@
 </script>
 
 <style lang="scss" scoped>
-  .vab-layout-horizontal {
-    :deep() {
-      .vab-main {
-        width: 92% !important;
-        margin: auto;
-      }
-    }
-
-    .vab-tabs-horizontal {
-      background: $base-color-white;
-      box-shadow: $base-box-shadow;
-    }
-
-    .vab-nav {
-      .fold-unfold {
-        display: none;
-      }
+  .vab-layout-comprehensive {
+    .fixed-header {
+      left: $base-left-menu-width;
+      width: $base-right-content-width;
     }
   }
 </style>
