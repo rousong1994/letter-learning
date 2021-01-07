@@ -25,7 +25,7 @@
   import { getList } from '@/api/search'
 
   export default {
-    name: 'Search',
+    name: 'VabSearch',
     directives: {
       focus: {
         mounted(el) {
