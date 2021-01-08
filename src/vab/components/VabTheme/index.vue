@@ -2,6 +2,8 @@
   <span v-if="theme.showTheme">
     <vab-icon icon="brush-2-line" @click="handleOpenTheme" />
     <vab-theme-drawer />
+    <!-- 不需要侧边按钮，可删除 -->
+    <vab-theme-setting />
   </span>
 </template>
 
