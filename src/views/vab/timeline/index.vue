@@ -11,7 +11,7 @@
             </el-radio-group>
           </template>
 
-          <el-timeline :reverse="revers1">
+          <el-timeline :reverse="reverse1">
             <el-timeline-item
               v-for="(item, index) in activities"
               :key="index"
