@@ -5,13 +5,13 @@
         <el-card shadow="hover">
           <template #header>
             常规风格
-            <el-radio-group v-model="reverse" class="card-header-radio">
+            <el-radio-group v-model="reverse1" class="card-header-radio">
               <el-radio :label="true">倒序</el-radio>
               <el-radio :label="false">正序</el-radio>
             </el-radio-group>
           </template>
 
-          <el-timeline :reverse="reverse">
+          <el-timeline :reverse="revers1">
             <el-timeline-item
               v-for="(item, index) in activities"
               :key="index"
@@ -44,13 +44,13 @@
         <el-card shadow="hover">
           <template #header>
             卡片风格
-            <el-radio-group v-model="reverse" class="card-header-radio">
+            <el-radio-group v-model="reverse2" class="card-header-radio">
               <el-radio :label="true">倒序</el-radio>
               <el-radio :label="false">正序</el-radio>
             </el-radio-group>
           </template>
 
-          <el-timeline :reverse="reverse">
+          <el-timeline :reverse="reverse2">
             <el-timeline-item
               v-for="(item, index) in activities"
               :key="index"
@@ -89,7 +89,8 @@
     components: {},
     data() {
       return {
-        reverse: true,
+        reverse1: true,
+        reverse2: true,
         activities: [
           {
             content: '支持使用小清新图标',
