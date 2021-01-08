@@ -4,8 +4,8 @@
       <el-col :lg="8" :md="12" :sm="12" :xl="8" :xs="24">
         <el-card shadow="hover">
           <template #header>
-            排序：
-            <el-radio-group v-model="reverse">
+            常规风格
+            <el-radio-group v-model="reverse" class="card-header-radio">
               <el-radio :label="true">倒序</el-radio>
               <el-radio :label="false">正序</el-radio>
             </el-radio-group>
@@ -43,8 +43,8 @@
       <el-col :lg="8" :md="12" :sm="12" :xl="8" :xs="24">
         <el-card shadow="hover">
           <template #header>
-            排序：
-            <el-radio-group v-model="reverse">
+            卡片风格
+            <el-radio-group v-model="reverse" class="card-header-radio">
               <el-radio :label="true">倒序</el-radio>
               <el-radio :label="false">正序</el-radio>
             </el-radio-group>
@@ -147,6 +147,17 @@
           width: 12px;
           height: 12px;
           margin: auto !important;
+        }
+      }
+      .el-card {
+        .el-card__header {
+          position: relative;
+
+          .card-header-radio {
+            position: absolute;
+            top: 20px;
+            right: $base-margin;
+          }
         }
       }
     }
