@@ -52,11 +52,12 @@
     methods: {
       findParent(node) {
         if (node.$options.name === 'VabAppMain') return ['VabAppMain']
-        return node.$options.name === 'VabKeepAlive' ||
-          node.$options.name === 'BaseTransition' ||
-          node.$options.name === 'RouterView' ||
-          node.$options.name === 'KeepAlive' ||
-          node.$options.name.startsWith('El')
+        return [
+          'VabKeepAlive',
+          'BaseTransition',
+          'RouterView',
+          'KeepAlive',
+        ].includes(node.$options.name) || node.$options.name.startsWith('El')
           ? this.findParent(node.$parent)
           : [...this.findParent(node.$parent), node.$options.name]
       },
