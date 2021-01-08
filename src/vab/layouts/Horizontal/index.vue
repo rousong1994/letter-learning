@@ -17,7 +17,7 @@
       <div
         v-show="showTabs"
         :class="{
-          'tag-bar-horizontal': showTabs,
+          'vab-tabs-horizontal': showTabs,
         }"
       >
         <div class="vab-main">
@@ -72,7 +72,7 @@
       }
     }
 
-    .tag-bar-horizontal {
+    .vab-tabs-horizontal {
       background: $base-color-white;
       box-shadow: $base-box-shadow;
     }

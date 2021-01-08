@@ -4,9 +4,9 @@
     <el-tabs
       v-model="tabActive"
       :class="{
-        ['tabs-content-' + theme.tabsBarStyle]: true,
+        ['vab-tabs-content-' + theme.tabsBarStyle]: true,
       }"
-      class="tabs-content"
+      class="vab-tabs-content"
       type="card"
       @tab-click="handleTabClick"
       @tab-remove="handleTabRemove"
@@ -252,7 +252,7 @@
       }
     }
 
-    .tabs-content {
+    .vab-tabs-content {
       width: calc(100% - 60px);
 
       &-card {

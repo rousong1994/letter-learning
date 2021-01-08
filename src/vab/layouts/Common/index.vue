@@ -40,7 +40,7 @@
 
 <script>
   export default {
-    name: 'Common',
+    name: 'VabLayoutCommon',
     props: {
       collapse: {
         type: Boolean,
@@ -80,7 +80,7 @@
     }
 
     :deep() {
-      .tabs-content {
+      .vab-tabs-content {
         width: calc(
           100% - 60px - #{$base-font-size-default} - #{$base-padding} - 2px
         ) !important;

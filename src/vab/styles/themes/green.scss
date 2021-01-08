@@ -151,7 +151,7 @@
   }
 
   .vab-tabs {
-    .tabs-content-card {
+    .vab-tabs-content-card {
       .el-tabs__header {
         .el-tabs__item {
           &.is-active {
@@ -167,7 +167,7 @@
       }
     }
 
-    .tabs-content-smart {
+    .vab-tabs-content-smart {
       .el-tabs__header {
         .el-tabs__item {
           &.is-active {
@@ -185,7 +185,7 @@
       }
     }
 
-    .tabs-content-smooth {
+    .vab-tabs-content-smooth {
       .el-tabs__header {
         .el-tabs__item {
           &.is-active {

@@ -1,7 +1,7 @@
 <template>
   <div :class="classObj" class="vue-admin-beautiful-wrapper">
     <component
-      :is="theme.layout"
+      :is="'vab-layout-' + theme.layout"
       :collapse="collapse"
       :device="device"
       :fixed-header="theme.fixedHeader"
