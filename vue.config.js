@@ -14,6 +14,7 @@ const {
   devPort,
   providePlugin,
   build7z,
+  buildGzip,
 } = require('./src/config')
 const { webpackBarName, webpackBanner } = require('./vab.config')
 const { version, author } = require('./package.json')
@@ -22,6 +23,8 @@ const WebpackBar = require('webpackbar')
 const FileManagerPlugin = require('filemanager-webpack-plugin')
 const dayjs = require('dayjs')
 const dateTime = dayjs().format('YYYY-M-D HH:mm:ss')
+const CompressionWebpackPlugin = require('compression-webpack-plugin')
+const productionGzipExtensions = ['html', 'js', 'css', 'svg']
 process.env.VUE_APP_TITLE = title
 process.env.VUE_APP_AUTHOR = author
 process.env.VUE_APP_UPDATE_TIME = dateTime
@@ -111,6 +114,26 @@ module.exports = {
       config
         .plugin('banner')
         .use(Webpack.BannerPlugin, [`${webpackBanner}${dateTime}`])
+      config.module
+        .rule('images')
+        .use('image-webpack-loader')
+        .loader('image-webpack-loader')
+        .options({
+          bypassOnDebug: true,
+        })
+        .end()
+      if (buildGzip)
+        config.plugin('compression').use(CompressionWebpackPlugin, [
+          {
+            filename: '[path][base].gz[query]',
+            algorithm: 'gzip',
+            test: new RegExp(
+              '\\.(' + productionGzipExtensions.join('|') + ')$'
+            ),
+            threshold: 8192,
+            minRatio: 0.8,
+          },
+        ])
       if (build7z)
         config.plugin('fileManager').use(FileManagerPlugin, [
           {
