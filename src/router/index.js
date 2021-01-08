@@ -261,6 +261,17 @@ export const asyncRoutes = [
         },
       },
       {
+        path: 'timeline',
+        name: 'Timeline',
+        component: () => import('@/views/vab/timeline'),
+        meta: {
+          title: '时间线',
+          roles: ['admin'],
+          icon: 'time-line',
+          badge: 'New',
+        },
+      },
+      {
         path: 'count',
         name: 'Count',
         component: () => import('@/views/vab/count'),

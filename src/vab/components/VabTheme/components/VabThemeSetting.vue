@@ -42,7 +42,7 @@
         emitter.$emit('random-theme')
       }
       const buy = () => {
-        window.open('http://beautiful.panm.cn/authorization')
+        window.open('https://chu1204505056.gitee.io/authorization')
       }
       const getCode = () => {
         ctx
