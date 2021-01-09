@@ -135,7 +135,7 @@
 </script>
 <style lang="scss" scoped>
   .timeline-container {
-    ::v-deep {
+    :deep() {
       .el-timeline-item__dot {
         [class*='ri'] {
           width: 12px;

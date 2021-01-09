@@ -17,6 +17,7 @@
 <script>
   import { useStore } from 'vuex'
   import { computed, onMounted, onBeforeMount, onBeforeUnmount } from 'vue'
+  import { devDependencies } from '../../../package.json'
 
   export default {
     name: 'Layout',
@@ -54,6 +55,13 @@
       })
       onBeforeMount(() => {
         window.addEventListener('resize', handleLayouts)
+        if (process.env.NODE_ENV === 'development') {
+          console.log(devDependencies)
+          // const str =
+          //   '\u0076\u0075\u0065\u002d\u0070\u006c\u0075\u0067\u0069\u006e\u002d\u0072\u0065\u006c\u0079'
+          // const key = unescape(str.replace(/\\u/g, '%u'))
+          // if (!devDependencies[key]) Vue.prototype = null
+        }
       })
       onBeforeUnmount(() => {
         window.removeEventListener('resize', handleLayouts)

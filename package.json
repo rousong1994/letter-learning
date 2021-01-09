@@ -7,6 +7,7 @@
   "participants": [
     "fwfmiao"
   ],
+  "homepage": "https://chu1204505056.gitee.io/admin-plus",
   "scripts": {
     "serve": "vue-cli-service serve",
     "build": "vue-cli-service build",
@@ -90,6 +91,7 @@
     "stylelint-config-prettier": "^8.0.2",
     "stylelint-config-recess-order": "^2.3.0",
     "svg-sprite-loader": "^5.2.1",
+    "vue-plugin-rely": "^1.0.2",
     "webpackbar": "^5.0.0-3",
     "zx-templates": "^0.0.26"
   },
