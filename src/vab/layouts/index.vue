@@ -5,7 +5,7 @@
       :collapse="collapse"
       :device="device"
       :fixed-header="theme.fixedHeader"
-      :show-tabs-bar="theme.showTabsBar"
+      :show-tabs="theme.showTabs"
     />
     <el-backtop />
     <!--  主题组件放到layouts下防止主题切换，导致主题组件重新加载 -->
@@ -96,7 +96,7 @@
       }
 
       &.fixed.no-tabs-bar {
-        padding-top: $base-tabs-height;
+        padding-top: $base-nav-height;
       }
     }
 
@@ -132,7 +132,7 @@
     &.mobile {
       :deep() {
         .vab-layout-vertical {
-          .el-scrollbar.side-bar-container.is-collapse {
+          .el-scrollbar.vab-side-bar.is-collapse {
             width: 0;
           }
 
