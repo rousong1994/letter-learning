@@ -34,7 +34,7 @@
     "axios": "^0.21.1",
     "clipboard": "^2.0.6",
     "core-js": "^3.8.2",
-    "dayjs": "^1.10.2",
+    "dayjs": "^1.10.3",
     "echarts": "^5.0.0",
     "element-plus": "^1.0.1-beta.23",
     "file-saver": "^2.0.5",
@@ -91,7 +91,7 @@
     "stylelint-config-prettier": "^8.0.2",
     "stylelint-config-recess-order": "^2.3.0",
     "svg-sprite-loader": "^5.2.1",
-    "vue-plugin-rely": "^1.0.2",
+    "vue-plugin-rely": "^1.0.3",
     "webpackbar": "^5.0.0-3",
     "zx-templates": "^0.0.26"
   },
