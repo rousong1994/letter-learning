@@ -51,6 +51,7 @@
     "vab-contextmenu": "^0.0.1",
     "vab-count": "^3.0.0",
     "vab-cropper": "^3.0.0",
+    "vab-icons": "^0.0.4",
     "vab-magnifier": "^3.0.0",
     "vab-player": "^3.0.0",
     "vue": "^3.0.5",
