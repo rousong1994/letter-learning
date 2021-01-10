@@ -77,7 +77,7 @@ const data = [
         name: 'Role',
         component: '@/views/vab/roles',
         meta: {
-          title: '角色权限控制',
+          title: '角色权限',
           icon: 'user-3-line',
           badge: 'Pro',
         },

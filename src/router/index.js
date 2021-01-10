@@ -133,7 +133,7 @@ export const asyncRoutes = [
         name: 'Role',
         component: () => import('@/views/vab/roles'),
         meta: {
-          title: '角色权限控制',
+          title: '角色权限',
           icon: 'user-3-line',
           badge: 'Pro',
         },
