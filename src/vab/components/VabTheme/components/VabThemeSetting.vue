@@ -66,7 +66,8 @@
               return false
             }
             let path = route.path + '/index.vue'
-            switch (path) {
+            let _path = route.path
+            switch (_path) {
               case '/workbench':
                 path = '/index/workbench.vue'
                 break
