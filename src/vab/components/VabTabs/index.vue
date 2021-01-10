@@ -283,7 +283,7 @@
 
               &.is-active {
                 color: $base-color-blue;
-                background: rgba($base-color-blue, 0.1);
+                background: mix($base-color-white, $base-color-blue, 90%);
                 border: 1px solid $base-color-blue;
               }
 
@@ -320,7 +320,7 @@
               transition: padding 0.3s cubic-bezier(0.645, 0.045, 0.355, 1) !important;
 
               &.is-active {
-                background: rgba($base-color-blue, 0.1);
+                background: mix($base-color-white, $base-color-blue, 90%);
 
                 &:after {
                   width: 100%;
@@ -340,7 +340,7 @@
               }
 
               &:hover {
-                background: rgba($base-color-blue, 0.1);
+                background: mix($base-color-white, $base-color-blue, 90%);
 
                 &:after {
                   width: 100%;
@@ -373,22 +373,23 @@
               height: $base-tag-item-height + 4;
               padding: 0 30px 0 30px;
               margin-top: ($base-tabs-height - $base-tag-item-height - 4)/2;
-              margin-right: -15px;
+              margin-right: -2%;
               line-height: $base-tag-item-height + 4;
+              text-align: center;
               border: 0;
               transition: padding 0.3s cubic-bezier(0.645, 0.045, 0.355, 1) !important;
 
               &.is-active {
                 padding: 0 30px 0 30px;
                 color: $base-color-blue;
-                background: rgba($base-color-blue, 0.1);
+                background: mix($base-color-white, $base-color-blue, 90%);
                 mask: url('~@/assets/tabs_images/vab-tab.png');
                 mask-size: 100% 100%;
 
                 &:hover {
                   padding: 0 30px 0 30px;
                   color: $base-color-blue;
-                  background: rgba($base-color-blue, 0.1);
+                  background: mix($base-color-white, $base-color-blue, 90%);
                   mask: url('~@/assets/tabs_images/vab-tab.png');
                   mask-size: 100% 100%;
                 }

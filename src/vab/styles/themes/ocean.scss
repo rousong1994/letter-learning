@@ -3,9 +3,9 @@
  */
 
 body.vab-theme-ocean {
-  $base-menu-background: #1890ff;
-  $base-menu-background-active: #399efd;
+  $base-color-blue-active: #399efd;
   $base-color-blue: #1890ff;
+  $base-color-blue-light: mix($base-color-white, $base-color-blue, 90%);
 
   @mixin container {
     background: linear-gradient(to right, #006cff, #399efd) !important;
@@ -14,12 +14,12 @@ body.vab-theme-ocean {
   @mixin active {
     &:hover {
       color: $base-color-white;
-      background-color: $base-menu-background-active !important;
+      background-color: $base-color-blue-active !important;
     }
 
     &.is-active {
       color: $base-color-white;
-      background-color: $base-menu-background-active !important;
+      background-color: $base-color-blue-active !important;
     }
   }
 
@@ -51,11 +51,11 @@ body.vab-theme-ocean {
       .el-menu-item:hover,
       .el-submenu__title:hover {
         i {
-          color: $base-menu-background !important;
+          color: $base-color-blue !important;
         }
 
-        color: $base-menu-background !important;
-        background-color: rgba($base-color-blue, 0.1) !important;
+        color: $base-color-blue !important;
+        background-color: $base-color-blue-light !important;
       }
     }
 
@@ -114,7 +114,7 @@ body.vab-theme-ocean {
           @include active;
 
           &.is-active {
-            background-color: $base-menu-background-active !important;
+            background-color: $base-color-blue-active !important;
           }
         }
       }
@@ -122,28 +122,28 @@ body.vab-theme-ocean {
   }
 
   .vab-header {
-    background-color: $base-menu-background !important;
+    background-color: $base-color-blue !important;
 
     .vab-main {
       .el-menu.el-menu {
-        background-color: $base-menu-background !important;
+        background-color: $base-color-blue !important;
 
         &--horizontal {
           .el-submenu,
           .el-menu-item {
-            background-color: $base-menu-background !important;
+            background-color: $base-color-blue !important;
 
             &.is-active {
-              background-color: $base-menu-background-active !important;
+              background-color: $base-color-blue-active !important;
             }
           }
 
           > .el-menu-item,
           .el-submenu__title {
-            background-color: $base-menu-background !important;
+            background-color: $base-color-blue !important;
 
             &.is-active {
-              background-color: $base-menu-background-active !important;
+              background-color: $base-color-blue-active !important;
             }
           }
         }

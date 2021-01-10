@@ -263,7 +263,7 @@ html {
 
       &--success.is-light {
         color: $base-color-green;
-        background-color: rgba($base-color-green, 0.1);
+        background-color: mix($base-color-white, $base-color-green, 90%);
         border: 1px solid $base-color-green;
 
         i {
@@ -273,7 +273,7 @@ html {
 
       &--info.is-light {
         color: $base-color-blue;
-        background-color: rgba($base-color-blue, 0.1);
+        background-color: mix($base-color-white, $base-color-blue, 90%);
         border: 1px solid $base-color-blue;
 
         i {
@@ -283,7 +283,7 @@ html {
 
       &--warning.is-light {
         color: $base-color-yellow;
-        background-color: rgba($base-color-yellow, 0.1);
+        background-color: mix($base-color-white, $base-color-yellow, 90%);
         border: 1px solid $base-color-yellow;
 
         i {
@@ -293,7 +293,7 @@ html {
 
       &--error.is-light {
         color: $base-color-red;
-        background-color: rgba($base-color-red, 0.1);
+        background-color: mix($base-color-white, $base-color-red, 90%);
         border: 1px solid $base-color-red;
 
         i {

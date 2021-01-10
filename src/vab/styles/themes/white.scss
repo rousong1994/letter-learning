@@ -4,8 +4,8 @@
 
 body.vab-theme-white {
   $base-menu-background: #fff;
-  $base-menu-background-active: #1890ff;
   $base-color-blue: #1890ff;
+  $base-color-blue-light: mix($base-color-white, $base-color-blue, 90%);
 
   @mixin container {
     color: #515a6e !important;
@@ -20,12 +20,12 @@ body.vab-theme-white {
   @mixin active {
     &:hover {
       color: $base-color-blue !important;
-      background-color: rgba($base-menu-background-active, 0.1) !important;
+      background-color: $base-color-blue-light !important;
     }
 
     &.is-active {
       color: $base-color-blue !important;
-      background-color: rgba($base-menu-background-active, 0.1) !important;
+      background-color: $base-color-blue-light !important;
     }
   }
 
@@ -81,7 +81,7 @@ body.vab-theme-white {
 
       .el-tabs__item.is-active {
         color: $base-color-white !important;
-        background: $base-menu-background-active !important;
+        background: $base-color-blue !important;
       }
     }
 
@@ -91,11 +91,11 @@ body.vab-theme-white {
       .el-menu-item:hover,
       .el-submenu__title:hover {
         i {
-          color: $base-menu-background-active !important;
+          color: $base-color-blue !important;
         }
 
-        color: $base-menu-background-active !important;
-        background-color: rgba($base-color-blue, 0.1) !important;
+        color: $base-color-blue !important;
+        background-color: $base-color-blue-light !important;
       }
     }
 

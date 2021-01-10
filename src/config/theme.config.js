@@ -7,7 +7,7 @@ module.exports = {
   // 主题名称：默认default、海洋之心ocean、绿荫草场green、碰触纯白white
   themeName: 'default',
   // 分栏风格(仅针对分栏布局column时生效)：横向风格horizontal、纵向风格vertical、卡片风格card
-  columnStyle: 'vertical',
+  columnStyle: 'card',
   // 是否固定头部固定
   fixedHeader: true,
   // 是否开启顶部进度条
@@ -15,7 +15,7 @@ module.exports = {
   // 是否开启标签页
   showTabs: true,
   // 显示标签页时标签页样式：卡片风格card、灵动风格smart、圆滑风格smooth
-  tabsBarStyle: 'card',
+  tabsBarStyle: 'smooth',
   // 是否标签页图标
   showTabsBarIcon: true,
   // 是否开启语言选择组件
