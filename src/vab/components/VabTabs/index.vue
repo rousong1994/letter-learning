@@ -376,6 +376,7 @@
               margin-right: -18px;
               line-height: $base-tag-item-height + 4;
               text-align: center;
+              text-align: center;
               border: 0;
               transition: padding 0.3s cubic-bezier(0.645, 0.045, 0.355, 1) !important;
 
