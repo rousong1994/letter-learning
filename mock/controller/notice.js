@@ -15,13 +15,13 @@ const data = [
     email: '@email',
     image: 'https://i.gtimg.cn/club/item/face/img/2/16022_100.gif',
     notice:
-      'vue3.0 + element-plus 体验地址：<a target="_blank" href="http://beautiful.panm.cn/vue-admin-beautiful-element-plus?hmsr=noticeAd&hmpl=&hmcu=&hmkw=&hmci=">点我</a>',
+      'vue3.0 + element-plus 体验地址：<a target="_blank" href="http://chu1204505056.gitee.io/vue-admin-beautiful-element-plus?hmsr=noticeAd&hmpl=&hmcu=&hmkw=&hmci=">点我</a>',
   },
   {
     email: '@email',
     image: 'https://i.gtimg.cn/club/item/face/img/8/15918_100.gif',
     notice:
-      'vue3.0 + antdv 体验地址：<a target="_blank" href="http://beautiful.panm.cn/vue-admin-beautiful-antdv?hmsr=noticeAd&hmpl=&hmcu=&hmkw=&hmci=">点我</a>',
+      'vue3.0 + antdv 体验地址：<a target="_blank" href="http://chu1204505056.gitee.io/vue-admin-beautiful-antdv?hmsr=noticeAd&hmpl=&hmcu=&hmkw=&hmci=">点我</a>',
   },
   {
     email: '@email',
