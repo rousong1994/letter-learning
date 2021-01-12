@@ -66,8 +66,10 @@
 </template>
 
 <script>
+  import { computed, watch, ref } from 'vue'
+  import { useStore } from 'vuex'
+  import { useRoute, useRouter } from 'vue-router'
   import { translateTitle } from '@/utils/i18n'
-  import { mapActions, mapGetters } from 'vuex'
   import { handleActivePath } from '@/utils/routes'
 
   export default {
@@ -78,69 +80,60 @@
         default: '',
       },
     },
-    data() {
-      return {
-        affixTabs: [],
-        tabActive: '',
-        active: false,
+    setup() {
+      const store = useStore()
+      const route = useRoute()
+      const router = useRouter()
+      const theme = computed(() => store.getters['settings/theme'])
+      const routes = computed(() => store.getters['routes/routes'])
+      const visitedRoutes = computed(() => store.getters['tabs/visitedRoutes'])
+      const addVisitedRoute = (route) =>
+        store.dispatch('tabs/addVisitedRoute', route)
+      const delVisitedRoute = (rawPath) =>
+        store.dispatch('tabs/delVisitedRoute', rawPath)
+      const delOthersVisitedRoutes = (activePath) =>
+        store.dispatch('tabs/delOthersVisitedRoutes', activePath)
+      const delLeftVisitedRoutes = (activePath) =>
+        store.dispatch('tabs/delLeftVisitedRoutes', activePath)
+      const delRightVisitedRoutes = (activePath) =>
+        store.dispatch('tabs/delRightVisitedRoutes', activePath)
+      const delAllVisitedRoutes = (activePath) =>
+        store.dispatch('tabs/delAllVisitedRoutes', activePath)
+
+      const tabActive = ref('')
+      const active = ref(false)
+
+      const isActive = (path) => {
+        return path === handleActivePath(route, true)
       }
-    },
-    computed: {
-      ...mapGetters({
-        visitedRoutes: 'tabs/visitedRoutes',
-        routes: 'routes/routes',
-        theme: 'settings/theme',
-      }),
-    },
-    watch: {
-      $route: {
-        handler(route) {
-          this.$nextTick(() => {
-            this.addTabs(route)
-          })
-        },
-        immediate: true,
-      },
-    },
-    created() {
-      this.initAffixTabs(this.routes)
-    },
-    methods: {
-      translateTitle,
-      ...mapActions({
-        addVisitedRoute: 'tabs/addVisitedRoute',
-        delVisitedRoute: 'tabs/delVisitedRoute',
-        delOthersVisitedRoutes: 'tabs/delOthersVisitedRoutes',
-        delLeftVisitedRoutes: 'tabs/delLeftVisitedRoutes',
-        delRightVisitedRoutes: 'tabs/delRightVisitedRoutes',
-        delAllVisitedRoutes: 'tabs/delAllVisitedRoutes',
-      }),
-      handleTabClick(tab) {
-        if (!this.isActive(tab.name))
-          this.$router.push(this.visitedRoutes[tab.index])
-      },
-      handleVisibleChange(val) {
-        this.active = val
-      },
-      initAffixTabs(routes) {
+      const isAffix = (tag) => {
+        return tag.meta && tag.meta.affix
+      }
+      const handleTabClick = (tab) => {
+        if (!isActive(tab.name)) router.push(visitedRoutes.value[tab.index])
+      }
+      const handleVisibleChange = (val) => {
+        active.value = val
+      }
+      const initAffixTabs = (routes) => {
         routes.forEach((route) => {
-          if (route.meta && route.meta.affix) this.addTabs(route, true)
-          if (route.children) this.initAffixTabs(route.children)
+          if (route.meta && route.meta.affix) addTabs(route, true)
+          if (route.children) initAffixTabs(route.children)
         })
-      },
+      }
       /**
        * 添加标签页
        * @param tag route
        * @param init 是否是从router获取路由
        * @returns {Promise<void>}
        */
-      async addTabs(tag, init = false) {
+      const addTabs = async (tag, init = false) => {
         let parentIcon = ''
         if (tag.matched && tag.matched.length > 1)
           parentIcon = tag.matched[1].meta.icon
         if (tag.name && tag.meta && tag.meta.tabHidden !== true) {
           const path = handleActivePath(tag, true)
-          await this.addVisitedRoute({
+          await addVisitedRoute({
             path: path,
             query: tag.query,
             params: tag.params,
@@ -151,82 +144,94 @@
             parentIcon,
             meta: { ...tag.meta },
           })
-          this.tabActive = path
+          tabActive.value = path
         }
-      },
+      }
       /**
        * 根据原生路径删除标签中的标签
        * @param rawPath 原生路径
        * @returns {Promise<void>}
        */
-      async handleTabRemove(rawPath) {
-        await this.delVisitedRoute(rawPath)
-        if (this.isActive(rawPath)) this.toLastTab()
-      },
-      handleCommand(command) {
+      const handleTabRemove = async (rawPath) => {
+        await delVisitedRoute(rawPath)
+        if (isActive(rawPath)) toLastTab()
+      }
+      const handleCommand = (command) => {
         switch (command) {
           case 'closeOthersTabs':
-            this.closeOthersTabs()
+            closeOthersTabs()
             break
           case 'closeLeftTabs':
-            this.closeLeftTabs()
+            closeLeftTabs()
             break
           case 'closeRightTabs':
-            this.closeRightTabs()
+            closeRightTabs()
             break
           case 'closeAllTabs':
-            this.closeAllTabs()
+            closeAllTabs()
             break
         }
-      },
+      }
       /**
        * 删除其他标签页
        * @returns {Promise<void>}
        */
-      async closeOthersTabs() {
-        await this.delOthersVisitedRoutes(handleActivePath(this.$route, true))
-      },
+      const closeOthersTabs = async () => {
+        await delOthersVisitedRoutes(handleActivePath(route, true))
+      }
       /**
        * 删除左侧标签页
        * @returns {Promise<void>}
        */
-      async closeLeftTabs() {
-        await this.delLeftVisitedRoutes(handleActivePath(this.$route, true))
-      },
+      const closeLeftTabs = async () => {
+        await delLeftVisitedRoutes(handleActivePath(route, true))
+      }
       /**
        * 删除右侧标签页
        * @returns {Promise<void>}
        */
-      async closeRightTabs() {
-        await this.delRightVisitedRoutes(handleActivePath(this.$route, true))
-      },
+      const closeRightTabs = async () => {
+        await delRightVisitedRoutes(handleActivePath(route, true))
+      }
       /**
        * 删除所有标签页
        * @returns {Promise<void>}
        */
-      async closeAllTabs() {
-        await this.delAllVisitedRoutes()
-        if (
-          !this.affixTabs.some((tag) =>
-            this.isActive(handleActivePath(tag, true))
-          )
-        )
-          this.toLastTab()
-      },
+      const closeAllTabs = async () => {
+        await delAllVisitedRoutes()
+        toLastTab()
+      }
       /**
        * 跳转最后一个标签页
        */
-      toLastTab() {
-        const latestView = this.visitedRoutes.slice(-1)[0]
-        if (latestView) this.$router.push(latestView)
-        else this.$router.push('/')
-      },
-      isActive(path) {
-        return path === handleActivePath(this.$route, true)
-      },
-      isAffix(tag) {
-        return tag.meta && tag.meta.affix
-      },
+      const toLastTab = () => {
+        const latestView = visitedRoutes.value.slice(-1)[0]
+        if (latestView) router.push(latestView)
+        else router.push('/')
+      }
+
+      initAffixTabs(routes.value)
+
+      watch(
+        route,
+        (route) => {
+          addTabs(route)
+        },
+        { immediate: true }
+      )
+
+      return {
+        theme,
+        active,
+        isAffix,
+        tabActive,
+        visitedRoutes,
+        handleCommand,
+        handleTabClick,
+        translateTitle,
+        handleTabRemove,
+        handleVisibleChange,
+      }
     },
   }
 </script>

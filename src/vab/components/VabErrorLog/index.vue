@@ -61,52 +61,53 @@
 </template>
 
 <script>
+  import { computed, ref } from 'vue'
+  import { useStore } from 'vuex'
   import { abbreviation, title } from '@/config'
-  import { mapActions, mapGetters } from 'vuex'
 
   export default {
     name: 'VabErrorLog',
-    data() {
-      return {
-        dialogTableVisible: false,
-        title,
-        abbreviation,
-        searchList: [
-          {
-            title: '百度搜索',
-            url: 'https://www.baidu.com/baidu?wd=',
-          },
-          {
-            title: '谷歌搜索',
-            url: 'https://www.google.com/search?q=',
-          },
-          {
-            title: 'Magi搜索',
-            url: 'https://magi.com/search?q=',
-          },
-        ],
+    setup() {
+      const store = useStore()
+      const dialogTableVisible = ref(false)
+      const clearErrorLog = () => store.dispatch('errorLog/clearErrorLog')
+
+      const searchList = [
+        {
+          title: '百度搜索',
+          url: 'https://www.baidu.com/baidu?wd=',
+        },
+        {
+          title: '谷歌搜索',
+          url: 'https://www.google.com/search?q=',
+        },
+        {
+          title: 'Magi搜索',
+          url: 'https://magi.com/search?q=',
+        },
+      ]
+
+      const clearAll = () => {
+        dialogTableVisible.value = false
+        clearErrorLog()
       }
-    },
-    computed: {
-      ...mapGetters({
-        errorLogs: 'errorLog/errorLogs',
-      }),
-    },
-    methods: {
-      ...mapActions({
-        clearErrorLog: 'errorLog/clearErrorLog',
-      }),
-      clearAll() {
-        this.dialogTableVisible = false
-        this.clearErrorLog()
-      },
-      decodeUnicode(str) {
+      const decodeUnicode = (str) => {
         str = str.replace(/\\/g, '%')
         str = unescape(str)
         str = str.replace(/%/g, '\\')
         str = str.replace(/\\/g, '')
         return str
-      },
+      }
+
+      return {
+        title,
+        clearAll,
+        searchList,
+        abbreviation,
+        decodeUnicode,
+        dialogTableVisible,
+        errorLogs: computed(() => store.getters['errorLog/errorLogs']),
+      }
     },
   }
 </script>

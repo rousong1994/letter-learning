@@ -11,25 +11,29 @@
 </template>
 
 <script>
-  import { mapActions, mapGetters } from 'vuex'
+  import { computed } from 'vue'
+  import { useStore } from 'vuex'
+  import { useRoute } from 'vue-router'
+  import { getI18n } from '@/i18n'
   import getPageTitle from '@/utils/pageTitle'
 
   export default {
     name: 'VabLanguage',
-    computed: {
-      ...mapGetters({
-        theme: 'settings/theme',
-      }),
-    },
-    methods: {
-      ...mapActions({
-        changeLanguage: 'settings/changeLanguage',
-      }),
-      handleCommand(command) {
-        this.changeLanguage(command)
-        this.$i18n.locale = command
-        document.title = getPageTitle(this.$route.meta.title)
-      },
+    setup() {
+      const store = useStore()
+      const route = useRoute()
+      const changeLanguage = () => store.dispatch('settings/changeLanguage')
+
+      const handleCommand = (command) => {
+        changeLanguage(command)
+        getI18n().global.locale = command
+        document.title = getPageTitle(route.meta.title)
+      }
+
+      return {
+        handleCommand,
+        theme: computed(() => store.getters['settings/theme']),
+      }
     },
   }
 </script>

@@ -23,16 +23,19 @@
 </template>
 
 <script>
-  import { mapGetters } from 'vuex'
+  import { computed } from 'vue'
+  import { useStore } from 'vuex'
 
   export default {
     name: 'VabLogo',
-    computed: {
-      ...mapGetters({
-        logo: 'settings/logo',
-        title: 'settings/title',
-        theme: 'settings/theme',
-      }),
+    setup() {
+      const store = useStore()
+
+      return {
+        logo: computed(() => store.getters['settings/logo']),
+        title: computed(() => store.getters['settings/title']),
+        theme: computed(() => store.getters['settings/theme']),
+      }
     },
   }
 </script>

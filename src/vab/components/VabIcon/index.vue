@@ -19,6 +19,7 @@
 <script>
   import 'remixicon/fonts/remixicon.css'
   import { isExternal } from '@/utils/validate'
+  import { computed } from 'vue'
 
   export default {
     name: 'VabIcon',
@@ -42,19 +43,17 @@
         default: '',
       },
     },
-    data() {
+    setup(props) {
+      const svgClass = computed(() => {
+        if (props.className) return `vab-icon ${props.className}`
+        else return 'vab-icon'
+      })
+
       return {
+        svgClass,
+        isExternal: isExternal(props.icon),
         remixIconPath: require('remixicon/fonts/remixicon.symbol.svg'),
       }
-    },
-    computed: {
-      isExternal() {
-        return isExternal(this.icon)
-      },
-      svgClass() {
-        if (this.className) return `vab-icon ${this.className}`
-        else return 'vab-icon'
-      },
     },
   }
 </script>

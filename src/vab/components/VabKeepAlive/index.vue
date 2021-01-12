@@ -11,46 +11,19 @@
 </template>
 
 <script>
-  import { mapGetters } from 'vuex'
+  import { computed, getCurrentInstance } from 'vue'
+  import { useStore } from 'vuex'
+  import { useRoute } from 'vue-router'
   import { keepAliveMaxNum } from '@/config'
 
   export default {
     name: 'VabKeepAlive',
-    data() {
-      return {
-        key: null,
-        keepAliveMaxNum,
-        dept: this.findParent(this).length,
-        parent: null,
-      }
-    },
-    computed: {
-      ...mapGetters({
-        cachedRoutes: 'routes/cachedRoutes',
-      }),
-    },
-    watch: {
-      $route: {
-        handler(route) {
-          const matched = this.$route.matched.map((item) => item.name)
-          if (!this.parent) this.parent = matched[this.dept - 1]
-          const tempKey = matched[this.dept]
-          const key = tempKey
-            ? this.dept === matched.length - 1
-              ? tempKey +
-                JSON.stringify(route.params) +
-                JSON.stringify(route.query)
-              : tempKey
-            : this.key
-          if (this.dept > 1) {
-            if (matched[this.dept - 1] === this.parent) this.key = key
-          } else this.key = key
-        },
-        immediate: true,
-      },
-    },
-    methods: {
-      findParent(node) {
+    setup() {
+      const store = useStore()
+      const route = useRoute()
+      const { ctx } = getCurrentInstance()
+
+      const findParent = (node) => {
         if (node.$options.name === 'VabAppMain') return ['VabAppMain']
         return [
           'VabKeepAlive',
@@ -58,9 +31,36 @@
           'RouterView',
           'KeepAlive',
         ].includes(node.$options.name) || node.$options.name.startsWith('El')
-          ? this.findParent(node.$parent)
-          : [...this.findParent(node.$parent), node.$options.name]
-      },
+          ? findParent(node.$parent)
+          : [...findParent(node.$parent), node.$options.name]
+      }
+
+      let oldKey = null
+      const dept = findParent(ctx).length
+      let parent = route.matched.map((item) => item.name)[dept - 1]
+
+      const key = computed(() => {
+        const matched = route.matched.map((item) => item.name)
+        const tempKey = matched[dept]
+        const key1 = tempKey
+          ? dept === matched.length - 1
+            ? tempKey +
+              JSON.stringify(route.params) +
+              JSON.stringify(route.query)
+            : tempKey
+          : oldKey
+        const key2 =
+          (dept > 1 && matched[dept - 1] === parent) || dept === 0 ? key1 : null
+        oldKey = key2
+        return key2
+      })
+
+      return {
+        key,
+        dept,
+        keepAliveMaxNum,
+        cachedRoutes: computed(() => store.getters['routes/cachedRoutes']),
+      }
     },
   }
 </script>

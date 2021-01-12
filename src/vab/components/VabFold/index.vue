@@ -7,22 +7,17 @@
 </template>
 
 <script>
-  import { mapActions, mapGetters } from 'vuex'
+  import { computed } from 'vue'
+  import { useStore } from 'vuex'
 
   export default {
     name: 'VabFold',
-    data() {
-      return {}
-    },
-    computed: {
-      ...mapGetters({
-        collapse: 'settings/collapse',
-      }),
-    },
-    methods: {
-      ...mapActions({
-        toggleCollapse: 'settings/toggleCollapse',
-      }),
+    setup() {
+      const store = useStore()
+      return {
+        collapse: computed(() => store.getters['errorLog/errorLogs']),
+        toggleCollapse: () => store.dispatch('settings/toggleCollapse'),
+      }
     },
   }
 </script>

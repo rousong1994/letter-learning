@@ -24,10 +24,12 @@
 </template>
 
 <script>
-  import variables from '@/vab/styles/variables/variables.scss'
-  import { mapGetters } from 'vuex'
-  import { defaultOpeneds, uniqueOpened } from '@/config'
+  import { computed } from 'vue'
+  import { useStore } from 'vuex'
+  import { useRoute } from 'vue-router'
   import { handleActivePath } from '@/utils/routes'
+  import { defaultOpeneds, uniqueOpened } from '@/config'
+  import variables from '@/vab/styles/variables/variables.scss'
 
   export default {
     name: 'VabSideBar',
@@ -37,42 +39,43 @@
         default: 'vertical',
       },
     },
-    data() {
-      return {
-        activeMenu: '',
-        defaultOpeneds,
-        uniqueOpened,
-        variables,
+    setup(props) {
+      const store = useStore()
+      const route = useRoute()
+      const collapse = computed(() => store.getters['settings/collapse'])
+      const menu = computed(() => store.getters['routes/menu'])
+      const routes = computed(() => store.getters['routes/routes'])
+
+      const handlePartialRoutes = () => {
+        return menu.value.first
+          ? routes.value.find((item) => item.name === menu.value.first).children
+          : []
       }
-    },
-    computed: {
-      ...mapGetters({
-        collapse: 'settings/collapse',
-        menu: 'routes/menu',
-        routes: 'routes/routes',
-      }),
-      handleRoutes() {
-        return this.layout === 'comprehensive'
-          ? this.handlePartialRoutes
-          : this.routes.flatMap((route) =>
+
+      const handleRoutes = computed(() => {
+        return props.layout === 'comprehensive'
+          ? handlePartialRoutes()
+          : routes.value.flatMap((route) =>
               route.menuHidden === true && route.children
                 ? route.children
                 : route
             )
-      },
-      handlePartialRoutes() {
-        return this.menu.first
-          ? this.routes.find((item) => item.name === this.menu.first).children
-          : []
-      },
-    },
-    watch: {
-      $route: {
-        handler(route) {
-          this.activeMenu = handleActivePath(route)
-        },
-        immediate: true,
-      },
+      })
+
+      const activeMenu = computed(() => {
+        return handleActivePath(route)
+      })
+
+      return {
+        menu,
+        routes,
+        collapse,
+        variables,
+        activeMenu,
+        handleRoutes,
+        uniqueOpened,
+        defaultOpeneds,
+      }
     },
   }
 </script>

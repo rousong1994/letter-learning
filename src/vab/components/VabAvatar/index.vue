@@ -23,42 +23,43 @@
 </template>
 
 <script>
-  import { translateTitle } from '@/utils/i18n'
-  import { mapActions, mapGetters } from 'vuex'
+  import { computed, ref } from 'vue'
+  import { useStore } from 'vuex'
+  import { useRoute } from 'vue-router'
   import { toLoginRoute } from '@/utils/routes'
+  import { translateTitle } from '@/utils/i18n'
 
   export default {
     name: 'VabAvatar',
-    data() {
-      return {
-        active: false,
+    setup() {
+      const store = useStore()
+      const route = useRoute()
+      const active = ref(false)
+      const _logout = () => store.dispatch('user/logout')
+
+      const handleVisibleChange = (val) => {
+        active.value = val
       }
-    },
-    computed: {
-      ...mapGetters({
-        avatar: 'user/avatar',
-        username: 'user/username',
-      }),
-    },
-    methods: {
-      translateTitle,
-      ...mapActions({
-        _logout: 'user/logout',
-      }),
-      handleCommand(command) {
+      const logout = async () => {
+        await _logout
+        await route.push(toLoginRoute(this.$route.path))
+      }
+      const handleCommand = (command) => {
         switch (command) {
           case 'logout':
-            this.logout()
+            logout()
             break
         }
-      },
-      handleVisibleChange(val) {
-        this.active = val
-      },
-      async logout() {
-        await this._logout()
-        await this.$router.push(toLoginRoute(this.$route.path))
-      },
+      }
+
+      return {
+        active,
+        handleCommand,
+        translateTitle,
+        handleVisibleChange,
+        avatar: computed(() => store.getters['user/avatar']),
+        username: computed(() => store.getters['user/username']),
+      }
     },
   }
 </script>

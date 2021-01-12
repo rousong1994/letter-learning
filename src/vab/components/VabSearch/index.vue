@@ -87,9 +87,9 @@
         theme,
         state,
         openDialog,
-        querySearchAsync,
         createFilter,
         handleSelect,
+        querySearchAsync,
       }
     },
   }

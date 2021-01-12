@@ -32,8 +32,10 @@
         },
       },
     },
-    methods: {
-      translateTitle,
+    setup() {
+      return {
+        translateTitle,
+      }
     },
   }
 </script>

@@ -7,29 +7,33 @@
 </template>
 
 <script>
-  import { mapGetters } from 'vuex'
+  import { computed, ref, onMounted, onBeforeUnmount } from 'vue'
+  import { useStore } from 'vuex'
   import screenfull from 'screenfull'
 
   export default {
     name: 'VabFullScreen',
-    data() {
-      return {
-        isFullscreen: false,
+    setup() {
+      const store = useStore()
+      const isFullscreen = ref(false)
+
+      onMounted(() => {
+        if (screenfull.isEnabled) {
+          screenfull.on('change', change)
+        }
+      })
+
+      onBeforeUnmount(() => {
+        if (screenfull.isEnabled) {
+          screenfull.off('change', change)
+        }
+      })
+
+      const change = () => {
+        this.isFullscreen = screenfull.isFullscreen
       }
-    },
-    computed: {
-      ...mapGetters({
-        theme: 'settings/theme',
-      }),
-    },
-    mounted() {
-      this.init()
-    },
-    beforeUnmount() {
-      this.destroy()
-    },
-    methods: {
-      click() {
+
+      const click = () => {
         if (!screenfull.isEnabled) {
           this.$baseMessage(
             '开启全屏失败',
@@ -40,21 +44,14 @@
           return false
         }
         screenfull.toggle()
-        this.$emit('refresh')
-      },
-      change() {
-        this.isFullscreen = screenfull.isFullscreen
-      },
-      init() {
-        if (screenfull.isEnabled) {
-          screenfull.on('change', this.change)
-        }
-      },
-      destroy() {
-        if (screenfull.isEnabled) {
-          screenfull.off('change', this.change)
-        }
-      },
+      }
+
+      return {
+        click,
+        change,
+        isFullscreen,
+        theme: computed(() => store.getters['settings/theme']),
+      }
     },
   }
 </script>

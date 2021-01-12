@@ -46,9 +46,11 @@
 </template>
 
 <script>
+  import { computed, watch } from 'vue'
+  import { useStore } from 'vuex'
   import { translateTitle } from '@/utils/i18n'
-  import { mapGetters } from 'vuex'
   import { openFirstMenu } from '@/config'
+  import { useRoute, useRouter } from 'vue-router'
 
   export default {
     name: 'VabNav',
@@ -58,43 +60,47 @@
         default: '',
       },
     },
-    data() {
-      return {
-        firstMenu: '',
-      }
-    },
-    computed: {
-      ...mapGetters({
-        menu: 'routes/menu',
-        routes: 'routes/routes',
-      }),
-      handleRoutes() {
-        return this.routes.filter((item) => item.hidden !== true && item.meta)
-      },
-      handlePartialRoutes() {
-        return this.menu.first
-          ? this.routes.find((item) => item.name === this.menu.first).children
+    setup() {
+      const store = useStore()
+      const route = useRoute()
+      const router = useRouter()
+      const menu = computed(() => store.getters['routes/menu'])
+      const routes = computed(() => store.getters['routes/routes'])
+
+      const handleRoutes = computed(() => {
+        return routes.value.filter((item) => item.hidden !== true && item.meta)
+      })
+      const handlePartialRoutes = computed(() => {
+        return menu.value.first
+          ? routes.value.find((item) => item.name === menu.value.first).children
           : []
-      },
-    },
-    watch: {
-      $route: {
-        handler(route) {
+      })
+
+      const handleTabClick = (handler) => {
+        if (handler !== true && openFirstMenu)
+          router.push(handlePartialRoutes.value.path)
+      }
+
+      watch(
+        route,
+        (route) => {
           const firstMenu = route.matched[0].name
-          if (this.menu.first !== firstMenu) {
-            this.menu.first = firstMenu
-            this.handleTabClick(true)
+          if (menu.value.first !== firstMenu) {
+            menu.value.first = firstMenu
+            handleTabClick(true)
           }
         },
-        immediate: true,
-      },
-    },
-    methods: {
-      translateTitle,
-      handleTabClick(handler) {
-        if (handler !== true && openFirstMenu)
-          this.$router.push(this.handlePartialRoutes[0].path)
-      },
+        { immediate: true }
+      )
+
+      return {
+        menu,
+        routes,
+        handleRoutes,
+        handleTabClick,
+        translateTitle,
+        handlePartialRoutes,
+      }
     },
   }
 </script>

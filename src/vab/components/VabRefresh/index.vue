@@ -7,42 +7,43 @@
 </template>
 
 <script>
-  import { nextTick } from 'vue'
-  import { mapActions, mapGetters } from 'vuex'
+  import { computed, nextTick, watch } from 'vue'
+  import { useStore } from 'vuex'
+  import { useRoute, useRouter } from 'vue-router'
 
   export default {
     name: 'VabRefresh',
-    data() {
-      return {
-        thirdRouteName: '',
+    setup() {
+      const store = useStore()
+      const route = useRoute()
+      const router = useRouter()
+      const theme = computed(() => store.getters['settings/theme'])
+      const visitedRoutes = computed(() => store.getters['tabs/visitedRoutes'])
+      const setCachedRoutes = (cachedRoutes) =>
+        store.dispatch('routes/setCachedRoutes', cachedRoutes)
+
+      let thirdRouteName = ''
+
+      const handleCachedRoutes = () => {
+        setCachedRoutes([
+          ...new Set(
+            visitedRoutes.value
+              .filter(
+                (item) => !item.meta.noKeepAlive && item.path !== thirdRouteName
+              )
+              .flatMap((item) => item.matched)
+          ),
+        ])
       }
-    },
-    computed: {
-      ...mapGetters({
-        theme: 'settings/theme',
-        visitedRoutes: 'tabs/visitedRoutes',
-      }),
-    },
-    watch: {
-      visitedRoutes: {
-        handler() {
-          this.handleCachedRoutes()
-        },
-        deep: true,
-      },
-    },
-    methods: {
-      ...mapActions({
-        setCachedRoutes: 'routes/setCachedRoutes',
-      }),
-      refreshRoute() {
-        const route = this.$route
-        this.thirdRouteName = route.path
+
+      const refreshRoute = () => {
+        const currentRoute = route.fullPath
+        thirdRouteName = route.path
         const secondRouteName =
           route.matched[
             route.matched.length >= 2 ? route.matched.length - 2 : 0
           ].name
-        let secondRoute = this.visitedRoutes.find((item) => {
+        const secondRoute = visitedRoutes.value.find((item) => {
           return (
             item.name !== route.name &&
             item.matched[
@@ -50,29 +51,30 @@
             ] === secondRouteName
           )
         })
-        if (!secondRoute) secondRoute = { path: '/redirect' }
-        this.handleCachedRoutes()
+        handleCachedRoutes()
         nextTick(() => {
-          this.$router.replace(secondRoute).then(() => {
-            this.thirdRouteName = ''
-            this.$router.replace(route).then(() => {
-              this.handleCachedRoutes()
+          router
+            .replace(secondRoute ? secondRoute : { path: '/redirect' })
+            .then(() => {
+              thirdRouteName = ''
+              router.replace(currentRoute)
             })
-          })
         })
-      },
-      handleCachedRoutes() {
-        this.setCachedRoutes([
-          ...new Set(
-            this.visitedRoutes
-              .filter(
-                (item) =>
-                  !item.meta.noKeepAlive && item.path !== this.thirdRouteName
-              )
-              .flatMap((item) => item.matched)
-          ),
-        ])
-      },
+      }
+
+      watch(
+        visitedRoutes.value,
+        () => {
+          handleCachedRoutes()
+        },
+        { immediate: true }
+      )
+
+      return {
+        theme,
+        refreshRoute,
+        visitedRoutes,
+      }
     },
   }
 </script>

@@ -41,49 +41,57 @@
 </template>
 
 <script>
-  import { mapGetters } from 'vuex'
+  import { computed, getCurrentInstance, nextTick, ref } from 'vue'
+  import { useStore } from 'vuex'
   import { translateTitle } from '@/utils/i18n'
   import { getList } from '@/api/notice'
 
   export default {
     name: 'VabNotice',
-    data() {
-      return {
-        activeName: 'notice',
-        badge: null,
-        list: [],
+    setup() {
+      const store = useStore()
+      const { ctx } = getCurrentInstance()
+
+      const list = ref([])
+      const badge = ref(null)
+      const activeName = ref('notice')
+      const theme = computed(() => store.getters['settings/theme'])
+
+      const fetchData = async () => {
+        const { data } = await getList()
+        badge.value = data.length === 0 ? null : data.length
+        list.value = data
       }
-    },
-    computed: {
-      ...mapGetters({
-        theme: 'settings/theme',
-      }),
-    },
-    created() {
-      this.$nextTick(() => {
-        if (this.theme.showNotice) this.fetchData()
+
+      nextTick(() => {
+        if (theme.value.showNotice) fetchData()
       })
-    },
-    methods: {
-      translateTitle,
-      handleClick() {
-        this.fetchData()
-      },
-      handleClearNotice() {
-        this.badge = null
-        this.list = []
-        this.$baseMessage(
+
+      const handleClick = () => {
+        fetchData()
+      }
+
+      const handleClearNotice = () => {
+        badge.value = null
+        list.value = []
+        ctx.$baseMessage(
           '清空消息成功',
           'success',
           false,
           'vab-hey-message-success'
         )
-      },
-      async fetchData() {
-        const { data } = await getList()
-        this.badge = data.length === 0 ? null : data.length
-        this.list = data
-      },
+      }
+
+      return {
+        list,
+        badge,
+        theme,
+        fetchData,
+        activeName,
+        handleClick,
+        translateTitle,
+        handleClearNotice,
+      }
     },
   }
 </script>

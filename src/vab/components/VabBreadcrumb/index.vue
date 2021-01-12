@@ -1,6 +1,6 @@
 <template>
   <el-breadcrumb class="vab-breadcrumb" separator=">">
-    <el-breadcrumb-item v-for="(item, index) in levelList" :key="index">
+    <el-breadcrumb-item v-for="(item, index) in getBreadcrumb" :key="index">
       <a @click.prevent="handleLink(item.redirect)">
         <vab-icon v-if="item.meta && item.meta.icon" :icon="item.meta.icon" />
         {{ translateTitle(item.meta.title) }}
@@ -10,33 +10,29 @@
 </template>
 
 <script>
+  import { computed } from 'vue'
+  import { useRoute, useRouter } from 'vue-router'
   import { translateTitle } from '@/utils/i18n'
 
   export default {
     name: 'VabBreadcrumb',
-    data() {
-      return {
-        levelList: [],
+    setup() {
+      const route = useRoute()
+      const router = useRouter()
+
+      const handleLink = (redirect) => {
+        if (redirect) router.push(redirect)
       }
-    },
-    watch: {
-      $route: {
-        handler() {
-          this.levelList = this.getBreadcrumb()
-        },
-        immediate: true,
-      },
-    },
-    methods: {
-      translateTitle,
-      getBreadcrumb() {
-        return this.$route.matched.filter(
-          (item) => item.meta && item.meta.title
-        )
-      },
-      handleLink(redirect) {
-        this.$router.push(redirect)
-      },
+
+      const getBreadcrumb = computed(() => {
+        return route.matched.filter((item) => item.meta && item.meta.title)
+      })
+
+      return {
+        handleLink,
+        getBreadcrumb,
+        translateTitle,
+      }
     },
   }
 </script>

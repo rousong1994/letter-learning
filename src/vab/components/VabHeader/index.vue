@@ -41,9 +41,11 @@
 </template>
 
 <script>
-  import variables from '@/vab/styles/variables/variables.scss'
-  import { mapGetters } from 'vuex'
+  import { computed, ref } from 'vue'
+  import { useStore } from 'vuex'
+  import { useRoute } from 'vue-router'
   import { handleActivePath } from '@/utils/routes'
+  import variables from '@/vab/styles/variables/variables.scss'
 
   export default {
     name: 'VabHeader',
@@ -53,34 +55,31 @@
         default: 'horizontal',
       },
     },
-    data() {
-      return {
-        activeMenu: '',
-        menuTrigger: 'hover',
-      }
-    },
-    computed: {
-      ...mapGetters({
-        routes: 'routes/routes',
-      }),
-      variables() {
-        return variables
-      },
-      handleRoutes() {
-        return this.routes.flatMap((route) => {
+    setup() {
+      const store = useStore()
+      const route = useRoute()
+      const routes = computed(() => store.getters['routes/routes'])
+
+      const menuTrigger = ref('hover')
+
+      const activeMenu = computed(() => {
+        return handleActivePath(route)
+      })
+
+      const handleRoutes = computed(() => {
+        return routes.value.flatMap((route) => {
           return route.menuHidden === true && route.children
             ? route.children
             : route
         })
-      },
-    },
-    watch: {
-      $route: {
-        handler(route) {
-          this.activeMenu = handleActivePath(route)
-        },
-        immediate: true,
-      },
+      })
+
+      return {
+        variables,
+        activeMenu,
+        menuTrigger,
+        handleRoutes,
+      }
     },
   }
 </script>
