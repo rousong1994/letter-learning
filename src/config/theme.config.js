@@ -30,6 +30,6 @@ module.exports = {
   showNotice: true,
   // 是否开启全屏组件
   showFullScreen: true,
-  // 是否开启悬浮框是否开启
+  // 是否开启右侧悬浮窗
   showThemeSetting: true,
 }
