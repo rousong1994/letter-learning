@@ -1,5 +1,5 @@
 <template>
-  <div class="vab-theme-setting">
+  <div v-if="theme.showThemeSetting" class="vab-theme-setting">
     <div @click="handleOpenTheme">
       <vab-icon icon="brush-2-line" />
       <p>{{ translateTitle('主题配置') }}</p>

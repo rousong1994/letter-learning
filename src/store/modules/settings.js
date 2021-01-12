@@ -17,6 +17,7 @@ import {
   showTabs,
   showTabsBarIcon,
   showTheme,
+  showThemeSetting,
   tabsBarStyle,
   themeName,
   title,
@@ -37,6 +38,7 @@ const defaultTheme = {
   showTheme,
   showNotice,
   showFullScreen,
+  showThemeSetting,
 }
 const getLocalStorage = (key) => {
   const value = localStorage.getItem(key)
