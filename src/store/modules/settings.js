@@ -56,7 +56,7 @@ const state = () => ({
   device: 'desktop',
   collapse: collapse || false,
   language: language || i18n,
-  theme: getLocalStorage('theme') || defaultTheme,
+  theme: getLocalStorage('theme') || { ...defaultTheme },
 })
 const getters = {
   logo: (state) => state.logo,
