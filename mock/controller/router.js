@@ -205,7 +205,7 @@ const data = [
       {
         path: 'timeline',
         name: 'Timeline',
-        component: () => import('@/views/vab/timeline'),
+        component: '@/views/vab/timeline',
         meta: {
           title: '时间线',
           roles: ['admin'],
