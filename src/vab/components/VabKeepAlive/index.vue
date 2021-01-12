@@ -24,19 +24,19 @@
       const { ctx } = getCurrentInstance()
 
       const findParent = (node) => {
-        if (node.$options.name === 'VabAppMain') return ['VabAppMain']
+        if (node.type.name === 'VabAppMain') return ['VabAppMain']
         return [
           'VabKeepAlive',
           'BaseTransition',
           'RouterView',
           'KeepAlive',
-        ].includes(node.$options.name) || node.$options.name.startsWith('El')
-          ? findParent(node.$parent)
-          : [...findParent(node.$parent), node.$options.name]
+        ].includes(node.type.name) || node.type.name.startsWith('El')
+          ? findParent(node.parent)
+          : [...findParent(node.parent), node.type.name]
       }
 
       let oldKey = null
-      const dept = findParent(ctx).length
+      const dept = findParent(ctx._).length
       let parent = route.matched.map((item) => item.name)[dept - 1]
 
       const key = computed(() => {

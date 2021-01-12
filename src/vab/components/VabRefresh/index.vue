@@ -7,7 +7,7 @@
 </template>
 
 <script>
-  import { computed, nextTick, watch } from 'vue'
+  import { computed, watchEffect, nextTick } from 'vue'
   import { useStore } from 'vuex'
   import { useRoute, useRouter } from 'vue-router'
 
@@ -62,13 +62,9 @@
         })
       }
 
-      watch(
-        visitedRoutes.value,
-        () => {
-          handleCachedRoutes()
-        },
-        { immediate: true }
-      )
+      watchEffect(() => {
+        handleCachedRoutes()
+      })
 
       return {
         theme,

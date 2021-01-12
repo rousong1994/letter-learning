@@ -66,7 +66,7 @@
 </template>
 
 <script>
-  import { computed, watch, ref } from 'vue'
+  import { computed, watchEffect, ref } from 'vue'
   import { useStore } from 'vuex'
   import { useRoute, useRouter } from 'vue-router'
   import { translateTitle } from '@/utils/i18n'
@@ -212,13 +212,9 @@
 
       initAffixTabs(routes.value)
 
-      watch(
-        route,
-        (route) => {
-          addTabs(route)
-        },
-        { immediate: true }
-      )
+      watchEffect(() => {
+        addTabs(route)
+      })
 
       return {
         theme,

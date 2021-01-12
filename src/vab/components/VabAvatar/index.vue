@@ -13,6 +13,10 @@
     </span>
     <template #dropdown>
       <el-dropdown-menu>
+        <el-dropdown-item command="personalCenter">
+          <vab-icon icon="user-line" />
+          {{ translateTitle('个人中心') }}
+        </el-dropdown-item>
         <el-dropdown-item command="logout">
           <vab-icon icon="logout-circle-r-line" />
           {{ translateTitle('退出登录') }}
@@ -25,7 +29,7 @@
 <script>
   import { computed, ref } from 'vue'
   import { useStore } from 'vuex'
-  import { useRoute } from 'vue-router'
+  import { useRoute, useRouter } from 'vue-router'
   import { toLoginRoute } from '@/utils/routes'
   import { translateTitle } from '@/utils/i18n'
 
@@ -34,6 +38,7 @@
     setup() {
       const store = useStore()
       const route = useRoute()
+      const router = useRouter()
       const active = ref(false)
       const _logout = () => store.dispatch('user/logout')
 
@@ -42,12 +47,18 @@
       }
       const logout = async () => {
         await _logout
-        await route.push(toLoginRoute(this.$route.path))
+        await router.push(toLoginRoute(route.path))
+      }
+      const personalCenter = async () => {
+        await router.push('/setting/personalCenter')
       }
       const handleCommand = (command) => {
         switch (command) {
           case 'logout':
             logout()
+            break
+          case 'personalCenter':
+            personalCenter()
             break
         }
       }
