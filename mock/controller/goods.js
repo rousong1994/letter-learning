@@ -47,7 +47,7 @@ const List = [
   {
     uuid: '@uuid',
     title: 'artemis快速开发平台',
-    image: 'https://gitee.com/chu1204505056/image/raw/master/goods/artemis.png',
+    icon: 'compass-2-line',
     price: '免费',
     label: ['spring-boot', 'vue-admin-beautiful'],
     company: '迈特云',
