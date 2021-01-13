@@ -199,17 +199,22 @@
 </script>
 
 <style lang="scss" scoped>
-  :deep() {
-    .el-form-item__content {
-      .el-rate {
-        display: inline-block;
-        font-size: 0;
-        line-height: 1;
-        vertical-align: middle;
-      }
+  .comprehensive-form-container {
+    .demo-form {
+      margin-top: 10px;
+    }
+    :deep() {
+      .el-form-item__content {
+        .el-rate {
+          display: inline-block;
+          font-size: 0;
+          line-height: 1;
+          vertical-align: middle;
+        }
 
-      .el-transfer__buttons {
-        padding: 10px 10px 0 10px;
+        .el-transfer__buttons {
+          padding: 10px 10px 0 10px;
+        }
       }
     }
   }
