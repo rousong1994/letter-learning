@@ -50,19 +50,23 @@ html {
       .vab-main {
         transition: $base-transition;
 
-        .app-main-container {
+        .vab-app-main {
           width: 100%;
           padding: $base-padding;
           overflow: hidden;
           transition: $base-transition;
-
-          > [class*='-container'],
-          .vab-keep-alive > [class*='-container'],
-          .vab-keep-alive > .vab-keep-alive > [class*='-container'] {
-            min-height: $base-keep-alive-height;
-            padding: $base-padding;
+          > section {
             background: $base-color-white;
             transition: $base-transition;
+
+            > [class*='-container'],
+            .vab-keep-alive > [class*='-container'],
+            .vab-keep-alive > .vab-keep-alive > [class*='-container'] {
+              min-height: $base-keep-alive-height;
+              padding: $base-padding;
+              background: $base-color-white;
+              transition: $base-transition;
+            }
           }
         }
       }

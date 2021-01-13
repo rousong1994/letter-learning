@@ -1,6 +1,8 @@
 <template>
-  <div class="app-main-container">
-    <vab-keep-alive />
+  <div class="vab-app-main">
+    <section>
+      <vab-keep-alive />
+    </section>
     <vab-footer />
   </div>
 </template>
