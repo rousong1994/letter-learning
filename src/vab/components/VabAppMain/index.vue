@@ -18,6 +18,7 @@
       const setCachedRoutes = (cachedRoutes) =>
         store.dispatch('routes/setCachedRoutes', cachedRoutes)
 
+      // 更新KeepAlive缓存页面
       watchEffect(() => {
         setCachedRoutes([
           ...new Set(

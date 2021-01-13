@@ -17,18 +17,6 @@
       const store = useStore()
       const isFullscreen = ref(false)
 
-      onMounted(() => {
-        if (screenfull.isEnabled) {
-          screenfull.on('change', change)
-        }
-      })
-
-      onBeforeUnmount(() => {
-        if (screenfull.isEnabled) {
-          screenfull.off('change', change)
-        }
-      })
-
       const change = () => {
         this.isFullscreen = screenfull.isFullscreen
       }
@@ -45,6 +33,18 @@
         }
         screenfull.toggle()
       }
+
+      onMounted(() => {
+        if (screenfull.isEnabled) {
+          screenfull.on('change', change)
+        }
+      })
+
+      onBeforeUnmount(() => {
+        if (screenfull.isEnabled) {
+          screenfull.off('change', change)
+        }
+      })
 
       return {
         click,

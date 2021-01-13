@@ -40,25 +40,19 @@
       const route = useRoute()
       const router = useRouter()
       const active = ref(false)
-      const _logout = () => store.dispatch('user/logout')
+      const logout = () => store.dispatch('user/logout')
 
       const handleVisibleChange = (val) => {
         active.value = val
       }
-      const logout = async () => {
-        await _logout
-        await router.push(toLoginRoute(route.path))
-      }
-      const personalCenter = async () => {
-        await router.push('/setting/personalCenter')
-      }
-      const handleCommand = (command) => {
+      const handleCommand = async (command) => {
         switch (command) {
           case 'logout':
-            logout()
+            await logout
+            await router.push(toLoginRoute(route.path))
             break
           case 'personalCenter':
-            personalCenter()
+            await router.push('/setting/personalCenter')
             break
         }
       }
