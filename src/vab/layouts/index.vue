@@ -33,6 +33,12 @@
       let isMobile = false
       let oldLayout = ''
 
+      const classObj = computed(() => {
+        return {
+          mobile: device.value === 'mobile',
+        }
+      })
+
       const handleLayouts = () => {
         const isMobileTemp =
           document.body.getBoundingClientRect().width - 1 < 992
@@ -60,17 +66,13 @@
       })
 
       return {
-        classObj: computed(() => {
-          return {
-            mobile: device.value === 'mobile',
-          }
-        }),
-        device,
-        collapse,
         theme,
-        toggleDevice,
+        device,
+        classObj,
+        collapse,
         foldSideBar,
         openSideBar,
+        toggleDevice,
       }
     },
   }

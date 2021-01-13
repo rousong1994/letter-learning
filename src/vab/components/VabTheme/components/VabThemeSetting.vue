@@ -24,14 +24,16 @@
 </template>
 
 <script>
-  import { getCurrentInstance } from 'vue'
+  import { computed, getCurrentInstance } from 'vue'
   import { useRoute } from 'vue-router'
   import { translateTitle } from '@/utils/i18n'
   import emitter from '@/vab/plugins/emitter'
+  import { useStore } from 'vuex'
 
   export default {
     name: 'VabThemeSetting',
     setup() {
+      const store = useStore()
       const route = useRoute()
       const { ctx } = getCurrentInstance()
 
@@ -137,12 +139,13 @@
       }
 
       return {
-        translateTitle,
-        handleOpenTheme,
-        randomTheme,
         buy,
         getCode,
+        randomTheme,
+        translateTitle,
+        handleOpenTheme,
         removeLocalStorage,
+        theme: computed(() => store.getters['settings/theme']),
       }
     },
   }

@@ -42,13 +42,14 @@
     setup(props) {
       const store = useStore()
       const route = useRoute()
-      const collapse = computed(() => store.getters['settings/collapse'])
-      const menu = computed(() => store.getters['routes/menu'])
+      const extra = computed(() => store.getters['routes/extra'])
       const routes = computed(() => store.getters['routes/routes'])
+      const collapse = computed(() => store.getters['settings/collapse'])
 
       const handlePartialRoutes = () => {
-        return menu.value.first
-          ? routes.value.find((item) => item.name === menu.value.first).children
+        return extra.value.first
+          ? routes.value.find((item) => item.name === extra.value.first)
+              .children
           : []
       }
 
@@ -67,7 +68,6 @@
       })
 
       return {
-        menu,
         routes,
         collapse,
         variables,

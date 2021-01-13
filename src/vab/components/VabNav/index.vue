@@ -64,15 +64,16 @@
       const store = useStore()
       const route = useRoute()
       const router = useRouter()
-      const menu = computed(() => store.getters['routes/menu'])
+      const extra = computed(() => store.getters['routes/extra'])
       const routes = computed(() => store.getters['routes/routes'])
 
       const handleRoutes = computed(() => {
         return routes.value.filter((item) => item.hidden !== true && item.meta)
       })
       const handlePartialRoutes = computed(() => {
-        return menu.value.first
-          ? routes.value.find((item) => item.name === menu.value.first).children
+        return extra.value.first
+          ? routes.value.find((item) => item.name === extra.value.first)
+              .children
           : []
       })
 
@@ -83,14 +84,14 @@
 
       watchEffect(() => {
         const firstMenu = route.matched[0].name
-        if (menu.value.first !== firstMenu) {
-          menu.value.first = firstMenu
+        if (extra.value.first !== firstMenu) {
+          extra.value.first = firstMenu
           handleTabClick(true)
         }
       })
 
       return {
-        menu,
+        menu: extra,
         routes,
         handleRoutes,
         handleTabClick,

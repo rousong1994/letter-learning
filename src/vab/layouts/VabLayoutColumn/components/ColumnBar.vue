@@ -8,7 +8,7 @@
   >
     <vab-logo />
     <el-tabs
-      v-model="menu.first"
+      v-model="extra.first"
       tab-position="left"
       @tab-click="handleTabClick"
     >
@@ -58,64 +58,73 @@
 </template>
 
 <script>
+  import { computed, watchEffect, ref } from 'vue'
+  import { useStore } from 'vuex'
+  import { useRoute, useRouter } from 'vue-router'
   import { translateTitle } from '@/utils/i18n'
-  import variables from '@/vab/styles/variables/variables.scss'
-  import { mapGetters } from 'vuex'
-  import { defaultOpeneds, openFirstMenu, uniqueOpened } from '@/config'
   import { handleActivePath } from '@/utils/routes'
+  import { defaultOpeneds, openFirstMenu, uniqueOpened } from '@/config'
+  import variables from '@/vab/styles/variables/variables.scss'
 
   export default {
     name: 'ColumnBar',
-    data() {
-      return {
-        activeMenu: '',
-        groupTitle: '',
-        defaultOpeneds,
-        uniqueOpened,
-        variables,
-      }
-    },
-    computed: {
-      ...mapGetters({
-        collapse: 'settings/collapse',
-        menu: 'routes/menu',
-        routes: 'routes/routes',
-        theme: 'settings/theme',
-      }),
-      handleRoutes() {
-        return this.routes.filter((item) => item.hidden !== true && item.meta)
-      },
-      handlePartialRoutes() {
-        return this.menu.first
-          ? this.routes.find((item) => item.name === this.menu.first).children
+    setup() {
+      const store = useStore()
+      const route = useRoute()
+      const router = useRouter()
+      const extra = computed(() => store.getters['routes/extra'])
+      const routes = computed(() => store.getters['routes/routes'])
+      const theme = computed(() => store.getters['settings/theme'])
+      const collapse = computed(() => store.getters['settings/collapse'])
+
+      const activeMenu = ref('')
+
+      const handleRoutes = computed(() => {
+        return routes.value.filter((item) => item.hidden !== true && item.meta)
+      })
+      const handlePartialRoutes = computed(() => {
+        return extra.value.first
+          ? routes.value.find((item) => item.name === extra.value.first)
+              .children
           : []
-      },
-      handleGroupTitle() {
-        const group = this.routes.find((item) => item.name === this.menu.first)
+      })
+      const handleGroupTitle = computed(() => {
+        const group = routes.value.find(
+          (item) => item.name === extra.value.first
+        )
         return group ? group.meta.title : ''
-      },
-    },
-    watch: {
-      $route: {
-        handler(route) {
-          this.activeMenu = handleActivePath(route)
-          const firstMenu = route.matched[0].name
-          if (this.menu.first !== firstMenu) {
-            this.menu.first = firstMenu
-            this.handleTabClick(true)
-          }
-        },
-        immediate: true,
-      },
-    },
-    methods: {
-      translateTitle,
-      handleTabClick(handler) {
+      })
+
+      const handleTabClick = (handler) => {
         if (handler !== true && openFirstMenu) {
-          this.$router.push(this.handlePartialRoutes[0].path)
-          this.$store.dispatch('settings/openSideBar')
+          router.push(handlePartialRoutes.value[0].path)
+          store.dispatch('settings/openSideBar')
         }
-      },
+      }
+
+      watchEffect(() => {
+        activeMenu.value = handleActivePath(route)
+        const firstMenu = route.matched[0].name
+        if (extra.value.first !== firstMenu) {
+          extra.value.first = firstMenu
+          handleTabClick(true)
+        }
+      })
+
+      return {
+        extra,
+        theme,
+        collapse,
+        variables,
+        activeMenu,
+        handleRoutes,
+        uniqueOpened,
+        defaultOpeneds,
+        handleTabClick,
+        translateTitle,
+        handleGroupTitle,
+        handlePartialRoutes,
+      }
     },
   }
 </script>
