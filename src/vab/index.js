@@ -2,8 +2,14 @@
 import '@/icon'
 // 加载样式
 import '@/vab/styles/vab.scss'
+// 加载组件
+import VabIcon from 'vab-icons'
+import 'vab-icons/lib/vab-icons.css'
 
 export function setupVab(app) {
+  // 加载组件
+  app.component('VabIcon', VabIcon)
+
   // 加载主题
   const requireTheme = require.context('@/vab/styles/themes', false, /\.scss$/)
   requireTheme.keys().forEach((fileName) => {
