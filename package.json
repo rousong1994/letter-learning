@@ -45,7 +45,7 @@
     "mitt": "^2.1.0",
     "mockjs": "^1.1.0",
     "nprogress": "^0.2.0",
-    "qs": "^6.9.4",
+    "qs": "^6.9.5",
     "remixicon": "^2.5.0",
     "screenfull": "^5.1.0",
     "vab-contextmenu": "^0.0.1",
