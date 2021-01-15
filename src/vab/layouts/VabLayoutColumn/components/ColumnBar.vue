@@ -281,6 +281,16 @@
 
           .el-tabs__nav-wrap.is-left {
             margin-right: 0 !important;
+            background: $base-column-first-menu-background;
+
+            .el-tabs__nav-scroll {
+              height: 100%;
+              overflow-y: auto;
+              &::-webkit-scrollbar {
+                width: 0px;
+                height: 0px;
+              }
+            }
           }
         }
 
