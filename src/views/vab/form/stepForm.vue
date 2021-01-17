@@ -54,7 +54,7 @@
 
 <style lang="scss" scoped>
   .step-form-container {
-    ::v-deep {
+    :deep() {
       .el-steps {
         margin: $base-margin auto $base-margin * 2 auto;
         .el-step__head.is-finish {
