@@ -340,15 +340,6 @@ html {
       }
     }
 
-    /* el-image-viewer表格大图展示*/
-    .el-image-viewer {
-      &__close {
-        .el-icon-circle-close {
-          color: $base-color-white;
-        }
-      }
-    }
-
     /* nprogress进度条 */
     #nprogress {
       position: fixed;
