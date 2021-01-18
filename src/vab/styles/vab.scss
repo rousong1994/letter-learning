@@ -423,7 +423,12 @@ html {
         background-color: $base-color-white;
         border-color: $base-color-white;
         box-shadow: 0 5px 10px rgba(0, 0, 0, 0.15);
-        .el-message__content,
+
+        .el-message__content {
+          padding-right: $base-padding;
+          color: #34495e;
+        }
+
         .el-icon-close {
           color: #34495e;
 
