@@ -7,22 +7,39 @@
   import theme from './theme/vab-echarts-theme.json'
   import debounce from 'lodash/debounce'
   import { addListener, removeListener } from 'resize-detector'
-  const INIT_TRIGGERS = ['theme', 'initOptions', 'autoresize']
+  const INIT_TRIGGERS = ['theme', 'initOptions', 'autoResize']
   const REWATCH_TRIGGERS = ['manualUpdate', 'watchShallow']
 
   export default {
     props: {
-      // eslint-disable-next-line vue/require-default-prop
-      options: Object,
-      // eslint-disable-next-line vue/require-default-prop
-      theme: [String, Object],
-      // eslint-disable-next-line vue/require-default-prop
-      initOptions: Object,
-      // eslint-disable-next-line vue/require-default-prop
-      group: String,
-      autoresize: Boolean,
-      watchShallow: Boolean,
-      manualUpdate: Boolean,
+      options: {
+        type: Object,
+        default: () => {},
+      },
+      theme: {
+        type: [String, Object],
+        default: () => {},
+      },
+      initOptions: {
+        type: Object,
+        default: () => {},
+      },
+      group: {
+        type: String,
+        default: '',
+      },
+      autoResize: {
+        type: Boolean,
+        default: true,
+      },
+      watchShallow: {
+        type: Boolean,
+        default: false,
+      },
+      manualUpdate: {
+        type: Boolean,
+        default: false,
+      },
     },
     data() {
       return {
@@ -53,24 +70,22 @@
       })
     },
     mounted() {
-      // auto init if `options` is already provided
       if (this.options) {
-        this.init()
         echarts.registerTheme('vab-echarts-theme', theme)
+        this.init()
       }
     },
     activated() {
-      if (this.autoresize) {
+      if (this.autoResize) {
         this.chart && this.chart.resize()
       }
     },
-    destroyed() {
+    unmounted() {
       if (this.chart) {
         this.destroy()
       }
     },
     methods: {
-      // provide an explicit merge option method
       mergeOptions(options, notMerge, lazyUpdate) {
         if (this.manualUpdate) {
           this.manualOptions = options
@@ -81,8 +96,6 @@
           this.delegateMethod('setOption', options, notMerge, lazyUpdate)
         }
       },
-      // just delegates ECharts methods to Vue component
-      // use explicit params to reduce transpiled size for now
       appendData(params) {
         this.delegateMethod('appendData', params)
       },
@@ -146,7 +159,9 @@
           options || this.manualOptions || this.options || {},
           true
         )
+        // eslint-disable-next-line vue/no-deprecated-dollar-listeners-api
         Object.keys(this.$listeners).forEach((event) => {
+          // eslint-disable-next-line vue/no-deprecated-dollar-listeners-api
           const handler = this.$listeners[event]
           if (event.indexOf('zr:') === 0) {
             chart.getZr().on(event.slice(3), handler)
@@ -154,12 +169,11 @@
             chart.on(event, handler)
           }
         })
-        if (this.autoresize) {
+        if (this.autoResize) {
           this.lastArea = this.getArea()
           this.__resizeHandler = debounce(
             () => {
               if (this.lastArea === 0) {
-                // emulate initial render for initially hidden charts
                 this.mergeOptions({}, true)
                 this.resize()
                 this.mergeOptions(
@@ -177,9 +191,6 @@
           addListener(this.$el, this.__resizeHandler)
         }
         Object.defineProperties(this, {
-          // Only recalculated when accessed from JavaScript.
-          // Won't update DOM on value change because getters
-          // don't depend on reactive values
           width: {
             configurable: true,
             get: () => {
@@ -219,13 +230,6 @@
               if (!this.chart && val) {
                 this.init()
               } else {
-                // mutating `options` will lead to merging
-                // replacing it with new reference will lead to not merging
-                // eg.
-                // `this.options = Object.assign({}, this.options, { ... })`
-                // will trigger `this.chart.setOption(val, true)
-                // `this.options.title.text = 'Trends'`
-                // will trigger `this.chart.setOption(val, false)`
                 this.chart.setOption(val, val !== oldVal)
               }
             },
@@ -234,7 +238,7 @@
         }
       },
       destroy() {
-        if (this.autoresize) {
+        if (this.autoResize) {
           removeListener(this.$el, this.__resizeHandler)
         }
         this.dispose()
@@ -261,9 +265,6 @@
     },
     registerMap(mapName, geoJSON, specialAreas) {
       echarts.registerMap(mapName, geoJSON, specialAreas)
-    },
-    registerTheme(name, theme) {
-      echarts.registerTheme(name, theme)
     },
     graphic: echarts.graphic,
   }
