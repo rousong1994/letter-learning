@@ -1,6 +1,11 @@
 <template>
   <div class="vab-app-main">
     <section>
+      <el-alert
+        :closable="false"
+        title="此版本基于vue3.0 + element-plus beta版开发，不代表最终效果，已购买PRO vue2.0（699）的用户可免费升级，此活动仅针对2021年2月28日前全款购买PRO（vue2.0）的用户，正式版请访问https://chu1204505056.gitee.io/admin-pro查看演示效果"
+        type="error"
+      />
       <vab-keep-alive />
     </section>
     <vab-footer />

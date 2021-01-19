@@ -3,6 +3,7 @@
 </template>
 
 <script>
+  import { watchEffect } from 'vue'
   import * as echarts from 'echarts'
   import theme from './theme/vab-echarts-theme.json'
   import debounce from 'lodash/debounce'
@@ -41,16 +42,17 @@
         default: false,
       },
     },
-    data() {
+    setup() {
+      watchEffect(() => {})
       return {
         lastArea: 0,
       }
     },
-    watch: {
+    /* watch: {
       group(group) {
         this.chart.group = group
       },
-    },
+    }, */
     created() {
       this.initOptionsWatcher()
       INIT_TRIGGERS.forEach((prop) => {
@@ -159,7 +161,8 @@
           options || this.manualOptions || this.options || {},
           true
         )
-        // eslint-disable-next-line vue/no-deprecated-dollar-listeners-api
+        /* 没看懂暂时注释 */
+        /* // eslint-disable-next-line vue/no-deprecated-dollar-listeners-api
         Object.keys(this.$listeners).forEach((event) => {
           // eslint-disable-next-line vue/no-deprecated-dollar-listeners-api
           const handler = this.$listeners[event]
@@ -168,7 +171,7 @@
           } else {
             chart.on(event, handler)
           }
-        })
+        }) */
         if (this.autoResize) {
           this.lastArea = this.getArea()
           this.__resizeHandler = debounce(
