@@ -59,6 +59,7 @@
 
   @mixin title {
     display: inline-block;
+    margin-left: 5px;
     overflow: hidden;
     font-size: 20px;
     line-height: 55px;
@@ -123,7 +124,7 @@
       .title {
         padding-right: 15px;
         padding-left: 15px;
-        margin-left: $base-left-menu-width-min;
+        margin-left: $base-left-menu-width-min !important;
         color: $base-color-black !important;
         background: $base-column-second-menu-background !important;
         @include title;

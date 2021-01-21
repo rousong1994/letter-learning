@@ -170,6 +170,12 @@
       text-align: center;
       background: $base-color-blue;
 
+      &:nth-child(2) {
+        [class*='ri-'] {
+          animation: rotate 6s linear infinite;
+        }
+      }
+
       &:hover {
         opacity: 0.9;
       }
