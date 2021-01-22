@@ -73,6 +73,7 @@ body.vab-theme-white {
   .column-bar-container {
     .el-tabs {
       @include container-column;
+
       .el-tabs__nav-wrap.is-left {
         background: #f7faff !important;
       }

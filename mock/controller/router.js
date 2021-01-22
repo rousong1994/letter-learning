@@ -319,16 +319,6 @@ const data = [
         ],
       },
       {
-        path: 'contextmenu',
-        name: 'Contextmenu',
-        component: '@/views/vab/contextmenu',
-        meta: {
-          title: '右键菜单',
-          roles: ['admin'],
-          icon: 'menu-2-fill',
-        },
-      },
-      {
         path: 'editor',
         name: 'Editor',
         component: '@/views/vab/editor',

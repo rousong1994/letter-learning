@@ -377,16 +377,6 @@ export const asyncRoutes = [
         ],
       },
       {
-        path: 'contextmenu',
-        name: 'Contextmenu',
-        component: () => import('@/views/vab/contextmenu'),
-        meta: {
-          title: '右键菜单',
-          roles: ['admin'],
-          icon: 'menu-2-fill',
-        },
-      },
-      {
         path: 'editor',
         name: 'Editor',
         component: () => import('@/views/vab/editor'),

@@ -203,6 +203,7 @@
     .demo-form {
       margin-top: 10px;
     }
+
     :deep() {
       .el-form-item__content {
         .el-rate {

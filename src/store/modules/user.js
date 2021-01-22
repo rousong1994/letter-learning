@@ -6,7 +6,7 @@ import { getToken, removeToken, setToken } from '@/utils/token'
 import { resetRouter } from '@/router'
 import { isArray, isString } from '@/utils/validate'
 import { title, tokenName } from '@/config'
-import { ElNotification, ElMessage } from 'element-plus'
+import { ElMessage, ElNotification } from 'element-plus'
 
 const state = () => ({
   token: getToken(),

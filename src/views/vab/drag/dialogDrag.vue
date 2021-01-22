@@ -5,9 +5,9 @@
     </el-button>
 
     <el-dialog
+      v-model="dialogVisible"
       v-drag
       :before-close="handleClose"
-      v-model="dialogVisible"
       title="按住我拖拽"
       width="30%"
     >

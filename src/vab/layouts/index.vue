@@ -16,7 +16,7 @@
 
 <script>
   import { useStore } from 'vuex'
-  import { computed, onMounted, onBeforeMount, onBeforeUnmount } from 'vue'
+  import { computed, onBeforeMount, onBeforeUnmount, onMounted } from 'vue'
 
   export default {
     name: 'Layouts',

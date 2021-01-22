@@ -1,7 +1,7 @@
 <template>
   <el-drawer
-    :title="translateTitle('主题配置')"
     v-model="drawerVisible"
+    :title="translateTitle('主题配置')"
     append-to-body
     custom-class="vab-drawer"
     direction="rtl"
@@ -216,7 +216,7 @@
 </template>
 
 <script>
-  import { ref, computed, getCurrentInstance } from 'vue'
+  import { computed, getCurrentInstance, ref } from 'vue'
   import { useStore } from 'vuex'
   import { translateTitle } from '@/utils/i18n'
   import emitter from '@/vab/plugins/emitter'

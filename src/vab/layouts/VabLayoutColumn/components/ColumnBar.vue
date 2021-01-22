@@ -58,7 +58,7 @@
 </template>
 
 <script>
-  import { computed, watchEffect, ref } from 'vue'
+  import { computed, ref, watchEffect } from 'vue'
   import { useStore } from 'vuex'
   import { useRoute, useRouter } from 'vue-router'
   import { translateTitle } from '@/utils/i18n'
@@ -286,6 +286,7 @@
             .el-tabs__nav-scroll {
               height: 100%;
               overflow-y: auto;
+
               &::-webkit-scrollbar {
                 width: 0px;
                 height: 0px;

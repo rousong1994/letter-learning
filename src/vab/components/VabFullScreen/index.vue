@@ -7,7 +7,7 @@
 </template>
 
 <script>
-  import { computed, ref, onMounted, onBeforeUnmount } from 'vue'
+  import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
   import { useStore } from 'vuex'
   import screenfull from 'screenfull'
 

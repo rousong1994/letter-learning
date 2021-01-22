@@ -1,6 +1,6 @@
 <template>
   <el-badge v-if="theme.showNotice" :value="badge" type="danger">
-    <el-popover placement="bottom" trigger="hover" :width="300">
+    <el-popover :width="300" placement="bottom" trigger="hover">
       <template #reference>
         <vab-icon icon="notification-line" />
       </template>

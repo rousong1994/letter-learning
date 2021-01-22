@@ -8,6 +8,7 @@
   import theme from './theme/vab-echarts-theme.json'
   import debounce from 'lodash/debounce'
   import { addListener, removeListener } from 'resize-detector'
+
   const INIT_TRIGGERS = ['theme', 'initOptions', 'autoResize']
   const REWATCH_TRIGGERS = ['manualUpdate', 'watchShallow']
 
@@ -49,10 +50,10 @@
       }
     },
     /* watch: {
-      group(group) {
-        this.chart.group = group
-      },
-    }, */
+    group(group) {
+      this.chart.group = group
+    },
+  }, */
     created() {
       this.initOptionsWatcher()
       INIT_TRIGGERS.forEach((prop) => {
@@ -163,15 +164,15 @@
         )
         /* 没看懂暂时注释 */
         /* // eslint-disable-next-line vue/no-deprecated-dollar-listeners-api
-        Object.keys(this.$listeners).forEach((event) => {
-          // eslint-disable-next-line vue/no-deprecated-dollar-listeners-api
-          const handler = this.$listeners[event]
-          if (event.indexOf('zr:') === 0) {
-            chart.getZr().on(event.slice(3), handler)
-          } else {
-            chart.on(event, handler)
-          }
-        }) */
+      Object.keys(this.$listeners).forEach((event) => {
+        // eslint-disable-next-line vue/no-deprecated-dollar-listeners-api
+        const handler = this.$listeners[event]
+        if (event.indexOf('zr:') === 0) {
+          chart.getZr().on(event.slice(3), handler)
+        } else {
+          chart.on(event, handler)
+        }
+      }) */
         if (this.autoResize) {
           this.lastArea = this.getArea()
           this.__resizeHandler = debounce(

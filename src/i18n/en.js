@@ -35,7 +35,6 @@ export default {
     弹窗拖拽: 'Dialog drag',
     卡片拖拽: 'Card drag',
     流程图拖拽: 'Flowsheet drag',
-    右键菜单: 'Contextmenu',
     列表: 'List',
     多级路由缓存: 'Menu1',
     '多级路由1-1': 'Menu1-1',
