@@ -226,7 +226,7 @@
     name: 'VabThemeDrawer',
     setup() {
       const store = useStore()
-      const { ctx } = getCurrentInstance()
+      const internalInstance = getCurrentInstance()
       const theme = computed(() => store.getters['settings/theme'])
       const device = computed(() => store.getters['settings/device'])
       const saveTheme = () => store.dispatch('settings/saveTheme')
@@ -249,7 +249,9 @@
       }
 
       const randomTheme = async () => {
-        const loading = ctx.$baseColorfullLoading(0)
+        const loading = internalInstance.appContext.config.globalProperties.$baseColorfullLoading(
+          0
+        )
         // 随机换肤重置移除主题，防止代码更新影响样式
         await resetTheme()
         const themeNameArray = ['default', 'ocean', 'green', 'white']
