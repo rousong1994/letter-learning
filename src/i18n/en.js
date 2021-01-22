@@ -42,7 +42,6 @@ export default {
     加载: 'Loading',
     视频播放器: 'Player',
     编辑器: 'Editor',
-    Markdown编辑器: 'Markdown editor',
     富文本编辑器: 'Rich text editor',
     上传: 'Upload',
     错误日志模拟: 'Log',

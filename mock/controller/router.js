@@ -319,34 +319,14 @@ const data = [
         ],
       },
       {
-        path: 'editor',
-        name: 'Editor',
-        component: '@/views/vab/editor',
+        path: 'richTextEditor',
+        name: 'RichTextEditor',
+        component: '@/views/vab/richTextEditor',
         meta: {
-          title: '编辑器',
+          title: '富文本编辑器',
           roles: ['admin'],
           icon: 'edit-2-line',
         },
-        children: [
-          {
-            path: 'richTextEditor',
-            name: 'RichTextEditor',
-            component: '@/views/vab/editor/richTextEditor',
-            meta: {
-              title: '富文本编辑器',
-              roles: ['admin'],
-            },
-          },
-          {
-            path: 'markdownEditor',
-            name: 'MarkdownEditor',
-            component: '@/views/vab/editor/markdownEditor',
-            meta: {
-              title: 'Markdown编辑器',
-              roles: ['admin'],
-            },
-          },
-        ],
       },
       {
         path: 'menu1',

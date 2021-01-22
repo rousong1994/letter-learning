@@ -3,13 +3,13 @@
  */
 import {
   createRouter,
-  createWebHistory,
   createWebHashHistory,
+  createWebHistory,
 } from 'vue-router'
 import Layout from '@/vab/layouts'
 import { getNames } from '@/utils/routes'
 import { setupGuard } from '@/router/guard'
-import { publicPath, isHashRouterMode } from '@/config'
+import { isHashRouterMode, publicPath } from '@/config'
 
 export const constantRoutes = [
   {
@@ -377,34 +377,14 @@ export const asyncRoutes = [
         ],
       },
       {
-        path: 'editor',
-        name: 'Editor',
-        component: () => import('@/views/vab/editor'),
+        path: 'richTextEditor',
+        name: 'RichTextEditor',
+        component: () => import('@/views/vab/richTextEditor'),
         meta: {
-          title: '编辑器',
+          title: '富文本编辑器',
           roles: ['admin'],
           icon: 'edit-2-line',
         },
-        children: [
-          {
-            path: 'richTextEditor',
-            name: 'RichTextEditor',
-            component: () => import('@/views/vab/editor/richTextEditor'),
-            meta: {
-              title: '富文本编辑器',
-              roles: ['admin'],
-            },
-          },
-          {
-            path: 'markdownEditor',
-            name: 'MarkdownEditor',
-            component: () => import('@/views/vab/editor/markdownEditor'),
-            meta: {
-              title: 'Markdown编辑器',
-              roles: ['admin'],
-            },
-          },
-        ],
       },
       {
         path: 'menu1',

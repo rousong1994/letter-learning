@@ -1,5 +1,5 @@
 <template>
-  <div class="editor-container">
+  <div class="rich-text-container">
     <el-form ref="form" :model="form" :rules="rules" label-width="100px">
       <el-form-item label="标题" prop="title">
         <el-input v-model="form.title" maxlength="20" />
@@ -164,7 +164,7 @@
 </script>
 
 <style lang="scss" scoped>
-  .editor-container {
+  .rich-text-container {
     .news {
       &-title {
         text-align: center;
@@ -192,6 +192,7 @@
         }
       }
     }
+
     @font-face {
       font-family: 'remixicon';
       src: url('~remixicon/fonts/remixicon.eot?t=1590207869815'); /* IE9*/
@@ -210,6 +211,7 @@
           font-family: 'remixicon' !important;
           font-size: 16px;
           font-weight: 580;
+
           &:before {
             content: '\ee46';
           }
