@@ -5,7 +5,7 @@ export function setup(app) {
    * @description 自定义指令v-permissions
    */
   app.directive('permissions', {
-    inserted(el, binding) {
+    mounted(el, binding) {
       let { value } = binding
       if (value) {
         if (!hasAccess(value)) {
