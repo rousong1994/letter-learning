@@ -32,7 +32,6 @@ export default {
     动态Meta: 'Dynamic meta',
     动态路径参数: 'Dynamic segment',
     拖拽: 'Drag',
-    弹窗拖拽: 'Dialog drag',
     卡片拖拽: 'Card drag',
     流程图拖拽: 'Flowsheet drag',
     列表: 'List',

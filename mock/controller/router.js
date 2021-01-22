@@ -292,14 +292,6 @@ const data = [
         },
         children: [
           {
-            path: 'dialogDrag',
-            name: 'DialogDrag',
-            component: '@/views/vab/drag/dialogDrag',
-            meta: {
-              title: '弹窗拖拽',
-            },
-          },
-          {
             path: 'cardDrag',
             name: 'CardDrag',
             component: '@/views/vab/drag/cardDrag',

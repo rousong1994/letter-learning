@@ -350,14 +350,6 @@ export const asyncRoutes = [
         },
         children: [
           {
-            path: 'dialogDrag',
-            name: 'DialogDrag',
-            component: () => import('@/views/vab/drag/dialogDrag'),
-            meta: {
-              title: '弹窗拖拽',
-            },
-          },
-          {
             path: 'cardDrag',
             name: 'CardDrag',
             component: () => import('@/views/vab/drag/cardDrag'),

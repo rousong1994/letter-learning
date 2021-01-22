@@ -2,23 +2,23 @@
   <div class="vab-keep-alive">
     <router-view v-slot="{ Component }">
       <transition mode="out-in" name="fade-transform">
-        <keep-alive :include="cachedRoutes" :max="keepAliveMaxNum">
-          <component :is="Component" :key="key" />
-        </keep-alive>
+        <!-- <keep-alive :include="cachedRoutes" :max="keepAliveMaxNum"> -->
+        <component :is="Component" :key="key" />
+        <!-- </keep-alive> -->
       </transition>
     </router-view>
   </div>
 </template>
 
 <script>
-  import { computed, getCurrentInstance } from 'vue'
+  /*  import { computed, getCurrentInstance } from 'vue'
   import { useStore } from 'vuex'
   import { useRoute } from 'vue-router'
-  import { keepAliveMaxNum } from '@/config'
+  import { keepAliveMaxNum } from '@/config' */
 
   export default {
     name: 'VabKeepAlive',
-    setup() {
+    /* setup() {
       const store = useStore()
       const route = useRoute()
       const { ctx } = getCurrentInstance()
@@ -61,6 +61,6 @@
         keepAliveMaxNum,
         cachedRoutes: computed(() => store.getters['routes/cachedRoutes']),
       }
-    },
+    }, */
   }
 </script>
