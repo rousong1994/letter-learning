@@ -84,43 +84,37 @@
   }
 </script>
 <style lang="scss">
-  .el-menu--horizontal > .el-menu-item.is-active,
-  .el-menu--horizontal > .el-submenu.is-active .el-submenu__title {
-    border: 0 !important;
+  .el-menu-item,
+  .el-submenu__title {
+    height: $base-top-bar-height/1.3 !important;
+    padding: 0 $base-padding !important;
+    line-height: $base-top-bar-height/1.3 !important;
   }
-  .el-menu--horizontal {
-    .el-menu-item,
-    .el-submenu__title {
-      height: $base-top-bar-height/1.3 !important;
-      padding: 0 $base-padding !important;
-      line-height: $base-top-bar-height/1.3 !important;
+
+  [class*='ri-'] {
+    margin-left: 0;
+    color: rgba($base-color-white, 0.9) !important;
+    cursor: pointer !important;
+  }
+
+  .el-submenu,
+  .el-menu-item {
+    i {
+      color: inherit !important;
     }
 
-    [class*='ri-'] {
-      margin-left: 0;
-      color: rgba($base-color-white, 0.9) !important;
-      cursor: pointer !important;
-    }
+    &.is-active {
+      border-bottom: 0 solid transparent !important;
 
-    .el-submenu,
-    .el-menu-item {
-      i {
-        color: inherit !important;
-      }
-
-      &.is-active {
+      .el-submenu__title {
         border-bottom: 0 solid transparent !important;
-
-        .el-submenu__title {
-          border-bottom: 0 solid transparent !important;
-        }
       }
     }
+  }
 
-    .el-menu-item {
-      &.is-active {
-        background: $base-color-blue !important;
-      }
+  .el-menu-item {
+    &.is-active {
+      background: $base-color-blue !important;
     }
   }
 </style>
@@ -153,7 +147,7 @@
 
           > .el-menu--horizontal.el-menu > .el-menu-item {
             .el-tag {
-              margin-top: $base-top-bar-height / 2 - 7.5 !important;
+              margin-top: $base-top-bar-height / 2 - 7 !important;
               margin-left: 5px;
             }
 
@@ -171,11 +165,9 @@
 
           .el-menu {
             &.el-menu--horizontal {
-              display: flex;
-              align-items: center;
-              justify-content: flex-end;
-              height: $base-top-bar-height;
-              border-bottom: 0 solid transparent !important;
+              * {
+                border: 0 !important;
+              }
 
               > .el-menu-item,
               > .el-submenu {

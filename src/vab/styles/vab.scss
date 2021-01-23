@@ -78,6 +78,11 @@ html {
       @include base-scrollbar;
     }
 
+    [class*='ri'] {
+      font-size: 14px !important;
+      margin-right: 3px;
+    }
+
     /*a标签 */
     a {
       color: $base-color-blue;
