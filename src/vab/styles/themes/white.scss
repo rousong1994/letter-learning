@@ -165,20 +165,28 @@ body.vab-theme-white {
       .ri-notification-line {
         color: #515a6e !important;
       }
+    }
+  }
 
-      .el-menu {
-        &--horizontal {
-          .el-menu-item {
-            &.is-active {
-              @include active;
-            }
-          }
+  .el-menu {
+    background-color: $base-color-white !important;
 
-          .el-submenu,
-          .el-menu-item {
-            @include active;
-          }
+    &--horizontal {
+      .el-submenu .el-submenu__title,
+      .el-menu-item {
+        @include container;
+        background-color: $base-color-white !important;
+      }
+
+      .el-menu-item {
+        &.is-active {
+          @include active;
         }
+      }
+
+      .el-submenu,
+      .el-menu-item {
+        @include active;
       }
     }
   }

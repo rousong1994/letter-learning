@@ -136,19 +136,17 @@
 
     .vab-main {
       @include container;
+    }
+  }
 
-      .right-panel {
-        .el-menu.el-menu {
-          &--horizontal {
-            .el-submenu,
-            .el-menu-item {
-              @include active;
+  .el-menu {
+    &--horizontal {
+      .el-submenu,
+      .el-menu-item {
+        @include active;
 
-              &.is-active {
-                background-color: $base-color-blue !important;
-              }
-            }
-          }
+        &.is-active {
+          background-color: $base-color-blue !important;
         }
       }
     }
