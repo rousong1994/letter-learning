@@ -22,7 +22,7 @@
                   :is-custom-svg="item.meta.isCustomSvg"
                   style="min-width: 16px"
                 />
-                {{ translateTitle(item.meta.title) }}
+                <span>{{ translateTitle(item.meta.title) }}</span>
               </template>
             </el-tab-pane>
           </el-tabs>

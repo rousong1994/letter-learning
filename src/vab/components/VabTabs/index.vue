@@ -27,7 +27,9 @@
             <!--  如果没有图标那么取第二级的图标 -->
             <vab-icon v-else :icon="item.parentIcon" />
           </span>
-          {{ translateTitle(item.meta.title) }}
+          <span>
+            {{ translateTitle(item.meta.title) }}
+          </span>
         </template>
       </el-tab-pane>
     </el-tabs>
