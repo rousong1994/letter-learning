@@ -82,13 +82,16 @@
           router.push(handlePartialRoutes.value.path)
       }
 
-      watchEffect(() => {
-        const firstMenu = route.matched[0].name
-        if (extra.value.first !== firstMenu) {
-          extra.value.first = firstMenu
-          handleTabClick(true)
+      watchEffect(
+        () => route.path,
+        () => {
+          const firstMenu = route.matched[0].name
+          if (extra.value.first !== firstMenu) {
+            extra.value.first = firstMenu
+            handleTabClick(true)
+          }
         }
-      })
+      )
 
       return {
         menu: extra,
