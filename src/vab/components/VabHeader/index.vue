@@ -83,6 +83,46 @@
     },
   }
 </script>
+<style lang="scss">
+  .el-menu--horizontal > .el-menu-item.is-active,
+  .el-menu--horizontal > .el-submenu.is-active .el-submenu__title {
+    border: 0 !important;
+  }
+
+  .el-menu-item,
+  .el-submenu__title {
+    height: $base-top-bar-height/1.3 !important;
+    padding: 0 $base-padding !important;
+    line-height: $base-top-bar-height/1.3 !important;
+  }
+
+  [class*='ri-'] {
+    margin-left: 0;
+    color: rgba($base-color-white, 0.9) !important;
+    cursor: pointer !important;
+  }
+
+  .el-submenu,
+  .el-menu-item {
+    i {
+      color: inherit !important;
+    }
+
+    &.is-active {
+      border-bottom: 0 solid transparent !important;
+
+      .el-submenu__title {
+        border-bottom: 0 solid transparent !important;
+      }
+    }
+  }
+
+  .el-menu-item {
+    &.is-active {
+      background: $base-color-blue !important;
+    }
+  }
+</style>
 
 <style lang="scss" scoped>
   .vab-header {
@@ -136,54 +176,15 @@
               height: $base-top-bar-height;
               border-bottom: 0 solid transparent !important;
 
-              .el-menu-item,
-              .el-submenu__title {
-                height: $base-top-bar-height/1.3;
-                padding: 0 $base-padding;
-                line-height: $base-top-bar-height/1.3;
-              }
-
               > .el-menu-item,
               > .el-submenu {
-                height: $base-top-bar-height;
-                line-height: $base-top-bar-height;
-
-                .el-submenu__icon-arrow {
-                  float: right;
-                  margin-top: ($base-menu-item-height - 16) / 2;
-                }
+                height: $base-top-bar-height !important;
+                line-height: $base-top-bar-height !important;
 
                 > .el-submenu__title {
-                  height: $base-top-bar-height;
-                  line-height: $base-top-bar-height;
+                  height: $base-top-bar-height !important;
+                  line-height: $base-top-bar-height !important;
                 }
-              }
-            }
-
-            [class*='ri-'] {
-              margin-left: 0;
-              color: rgba($base-color-white, 0.9);
-              cursor: pointer;
-            }
-
-            .el-submenu,
-            .el-menu-item {
-              i {
-                color: inherit;
-              }
-
-              &.is-active {
-                border-bottom: 0 solid transparent;
-
-                .el-submenu__title {
-                  border-bottom: 0 solid transparent;
-                }
-              }
-            }
-
-            .el-menu-item {
-              &.is-active {
-                background: $base-color-blue !important;
               }
             }
           }

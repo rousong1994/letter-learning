@@ -70,6 +70,9 @@
         width: 92% !important;
         margin: auto;
       }
+      .el-submenu__title + .el-popper {
+        // position: fixed !important;
+      }
     }
 
     .vab-tabs-horizontal {
