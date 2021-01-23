@@ -88,38 +88,39 @@
   .el-menu--horizontal > .el-submenu.is-active .el-submenu__title {
     border: 0 !important;
   }
-
-  .el-menu-item,
-  .el-submenu__title {
-    height: $base-top-bar-height/1.3 !important;
-    padding: 0 $base-padding !important;
-    line-height: $base-top-bar-height/1.3 !important;
-  }
-
-  [class*='ri-'] {
-    margin-left: 0;
-    color: rgba($base-color-white, 0.9) !important;
-    cursor: pointer !important;
-  }
-
-  .el-submenu,
-  .el-menu-item {
-    i {
-      color: inherit !important;
+  .el-menu--horizontal {
+    .el-menu-item,
+    .el-submenu__title {
+      height: $base-top-bar-height/1.3 !important;
+      padding: 0 $base-padding !important;
+      line-height: $base-top-bar-height/1.3 !important;
     }
 
-    &.is-active {
-      border-bottom: 0 solid transparent !important;
+    [class*='ri-'] {
+      margin-left: 0;
+      color: rgba($base-color-white, 0.9) !important;
+      cursor: pointer !important;
+    }
 
-      .el-submenu__title {
+    .el-submenu,
+    .el-menu-item {
+      i {
+        color: inherit !important;
+      }
+
+      &.is-active {
         border-bottom: 0 solid transparent !important;
+
+        .el-submenu__title {
+          border-bottom: 0 solid transparent !important;
+        }
       }
     }
-  }
 
-  .el-menu-item {
-    &.is-active {
-      background: $base-color-blue !important;
+    .el-menu-item {
+      &.is-active {
+        background: $base-color-blue !important;
+      }
     }
   }
 </style>
