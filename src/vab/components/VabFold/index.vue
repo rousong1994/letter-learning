@@ -15,7 +15,7 @@
     setup() {
       const store = useStore()
       return {
-        collapse: computed(() => store.getters['errorLog/errorLogs']),
+        collapse: computed(() => store.getters['settings/collapse']),
         toggleCollapse: () => store.dispatch('settings/toggleCollapse'),
       }
     },
