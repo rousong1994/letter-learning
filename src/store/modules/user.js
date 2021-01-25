@@ -129,8 +129,8 @@ const actions = {
     if (roles) dispatch('acl/setRole', roles, { root: true })
     // 如不使用ability权限控制,请不要传递ability,可删除以下代码
     if (ability) dispatch('acl/setAbility', ability, { root: true })
-    // 当不传递roles或ability时,默认使用管理员权限,可查看所有路由和按钮
-    // 如果不需要权限判断,可以删除条件判断,但不能删除acl/setFull
+    // 当不传递roles和ability时,默认使用管理员权限,可查看所有路由和按钮，如果
+    // 如果不需要权限判断,可以删除条件判断,但不能删除acl/setFull，如果你啥都不想返回又想控制精确确权限，那需要改动下方代码！！！
     if (!roles && !ability) dispatch('acl/setFull', true, { root: true })
   },
 
