@@ -70,16 +70,25 @@
       const handleRoutes = computed(() => {
         return routes.value.filter((item) => item.hidden !== true && item.meta)
       })
-      const handlePartialRoutes = computed(() => {
+
+      //这个地方为啥改写了 有bug
+      const handlePartialRoutes = () => {
         return extra.value.first
           ? routes.value.find((item) => item.name === extra.value.first)
               .children
           : []
-      })
+      }
 
       const handleTabClick = (handler) => {
         if (handler !== true && openFirstMenu)
           router.push(handlePartialRoutes.value.path)
+      }
+
+      //暂时没搞明白如何刷新时实时监听路由，手动赋值
+      const firstMenu = route.matched[0].name
+      if (extra.value.first !== firstMenu) {
+        extra.value.first = firstMenu
+        handleTabClick(true)
       }
 
       watchEffect(
@@ -99,7 +108,6 @@
         handleRoutes,
         handleTabClick,
         translateTitle,
-        handlePartialRoutes,
       }
     },
   }
