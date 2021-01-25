@@ -1,15 +1,15 @@
 const data = [
   {
     email: '@email',
-    image: 'https://i.gtimg.cn/club/item/face/img/2/15922_100.gif',
+    image: 'https://i.gtimg.cn/club/item/face/img//8/15918_100.gif',
     notice:
-      '官方QQ群1：972435319、官方QQ群2：1139183756，购买PRO请在演示地址首页付款人民币699元，完成付款后联系QQ 1204505056 即可',
+      'Admin Plus（vue3.0）体验地址（不代表最终效果，2021年2月28日前全款购买pro的用户可免费升级）：<a target="_blank" href="http://chu1204505056.gitee.io/admin-plus?hmsr=noticeAd&hmpl=&hmcu=&hmkw=&hmci=">点我</a>',
   },
   {
     email: '@email',
-    image: 'https://i.gtimg.cn/club/item/face/img//8/15918_100.gif',
+    image: 'https://i.gtimg.cn/club/item/face/img/2/15922_100.gif',
     notice:
-      'pro + vue3.0体验地址（不代表最终效果，2021年2月28日前全款购买pro的用户可免费升级）：<a target="_blank" href="http://chu1204505056.gitee.io/admin-plus?hmsr=noticeAd&hmpl=&hmcu=&hmkw=&hmci=">点我</a>',
+      '官方QQ群1：972435319、官方QQ群2：1139183756，购买PRO请在演示地址首页付款人民币699元，完成付款后联系QQ 1204505056 即可',
   },
   {
     email: '@email',
