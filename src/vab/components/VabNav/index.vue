@@ -71,7 +71,6 @@
         return routes.value.filter((item) => item.hidden !== true && item.meta)
       })
 
-      //这个地方为啥改写了 有bug
       const handlePartialRoutes = () => {
         return extra.value.first
           ? routes.value.find((item) => item.name === extra.value.first)
@@ -81,7 +80,7 @@
 
       const handleTabClick = (handler) => {
         if (handler !== true && openFirstMenu)
-          router.push(handlePartialRoutes.value.path)
+          router.push(handlePartialRoutes.value[0].path)
       }
 
       //暂时没搞明白如何刷新时实时监听路由，手动赋值
@@ -91,16 +90,13 @@
         handleTabClick(true)
       }
 
-      watchEffect(
-        () => route.path,
-        () => {
-          const firstMenu = route.matched[0].name
-          if (extra.value.first !== firstMenu) {
-            extra.value.first = firstMenu
-            handleTabClick(true)
-          }
+      watchEffect(() => {
+        const firstMenu = route.matched[0].name
+        if (extra.value.first !== firstMenu) {
+          extra.value.first = firstMenu
+          handleTabClick(true)
         }
-      )
+      })
 
       return {
         menu: extra,
