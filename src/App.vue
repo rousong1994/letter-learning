@@ -1,7 +1,5 @@
 <template>
-  <div id="admin-plus">
-    <router-view />
-  </div>
+  <router-view />
 </template>
 
 <script>
