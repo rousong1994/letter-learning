@@ -6,7 +6,7 @@
           <vab-fold />
           <el-tabs
             v-if="layout === 'comprehensive'"
-            v-model="menu.first"
+            v-model="extra.first"
             tab-position="top"
             @tab-click="handleTabClick"
           >
@@ -70,24 +70,16 @@
       const handleRoutes = computed(() => {
         return routes.value.filter((item) => item.hidden !== true && item.meta)
       })
-
-      const handlePartialRoutes = () => {
+      const handlePartialRoutes = computed(() => {
         return extra.value.first
           ? routes.value.find((item) => item.name === extra.value.first)
               .children
           : []
-      }
+      })
 
       const handleTabClick = (handler) => {
         if (handler !== true && openFirstMenu)
           router.push(handlePartialRoutes.value[0].path)
-      }
-
-      //暂时没搞明白如何刷新时实时监听路由，手动赋值
-      const firstMenu = route.matched[0].name
-      if (extra.value.first !== firstMenu) {
-        extra.value.first = firstMenu
-        handleTabClick(true)
       }
 
       watchEffect(() => {
@@ -99,7 +91,7 @@
       })
 
       return {
-        menu: extra,
+        extra,
         routes,
         handleRoutes,
         handleTabClick,
