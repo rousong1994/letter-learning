@@ -1,26 +1,41 @@
 <template>
-  <div v-if="theme.showThemeSetting" class="vab-theme-setting">
-    <div @click="handleOpenTheme">
-      <vab-icon icon="brush-2-line" />
-      <p>{{ translateTitle('主题配置') }}</p>
-    </div>
-    <div @click="randomTheme">
-      <vab-icon icon="apps-line" />
-      <p>{{ translateTitle('随机换肤') }}</p>
-    </div>
-    <div @click="buy">
-      <vab-icon icon="shopping-cart-2-line" />
-      <p>{{ translateTitle('购买源码') }}</p>
-    </div>
-    <div @click="getCode">
-      <vab-icon icon="file-copy-line" />
-      <p>{{ translateTitle('拷贝源码') }}</p>
-    </div>
-    <div @click="removeLocalStorage">
-      <vab-icon icon="delete-bin-4-line" />
-      <p>{{ translateTitle('清理缓存') }}</p>
-    </div>
-  </div>
+  <ul v-if="theme.showThemeSetting" class="vab-theme-setting">
+    <li @click="handleOpenTheme">
+      <el-tooltip :content="translateTitle('主题配置')" placement="left">
+        <a>
+          <vab-icon icon="brush-2-line" />
+        </a>
+      </el-tooltip>
+    </li>
+    <li @click="randomTheme">
+      <el-tooltip :content="translateTitle('随机换肤')" placement="left">
+        <a>
+          <vab-icon icon="apps-line" />
+        </a>
+      </el-tooltip>
+    </li>
+    <li @click="buy">
+      <el-tooltip :content="translateTitle('购买源码')" placement="left">
+        <a>
+          <vab-icon icon="shopping-cart-2-line" />
+        </a>
+      </el-tooltip>
+    </li>
+    <li @click="getCode">
+      <el-tooltip :content="translateTitle('拷贝源码')" placement="left">
+        <a>
+          <vab-icon icon="file-copy-line" />
+        </a>
+      </el-tooltip>
+    </li>
+    <li @click="removeLocalStorage">
+      <el-tooltip :content="translateTitle('清理缓存')" placement="left">
+        <a>
+          <vab-icon icon="delete-bin-4-line" />
+        </a>
+      </el-tooltip>
+    </li>
+  </ul>
 </template>
 
 <script>
@@ -157,18 +172,25 @@
     top: 50%;
     right: 0;
     z-index: $base-z-index + 1;
-    width: 60px;
-    min-height: 60px;
+    padding: 0;
+    padding: 10px 0 0 0;
+    margin: 0;
     text-align: center;
     cursor: pointer;
-    border-radius: $base-border-radius;
+    background: $base-color-white;
+    border: 1px solid $base-border-color;
+    border-top-left-radius: $base-border-radius + 3;
+    border-bottom-left-radius: $base-border-radius + 3;
+    box-shadow: 0 0 50px 0 rgb(82 63 105 / 15%);
     transform: translateY(-50%);
 
-    > div {
-      padding-top: 10px;
-      margin-top: 1px;
-      text-align: center;
-      background: $base-color-blue;
+    > li {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 8px 10px 10px;
+      margin: 0;
+      list-style: none;
 
       &:nth-child(2) {
         [class*='ri-'] {
@@ -176,26 +198,50 @@
         }
       }
 
-      &:hover {
-        opacity: 0.9;
+      $colors: (
+        1: #3698fd,
+        2: #1bc3bb,
+        3: #faa500,
+        4: #b37feb,
+        5: #ef4c5d,
+      );
+
+      @each $key, $color in $colors {
+        &:nth-child(#{$key}) {
+          a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: $color;
+
+            &:hover {
+              color: $base-color-white;
+              background: $color;
+              transition: color 0.15s ease, background-color 0.15s ease,
+                border-color 0.15s ease, box-shadow 0.15s ease,
+                -webkit-box-shadow 0.15s ease;
+            }
+          }
+        }
       }
 
-      p {
-        padding: 0;
-        margin: 0;
-        overflow: hidden;
-        font-size: $base-font-size-small;
-        line-height: 30px;
-        color: $base-color-white;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-      }
-    }
+      a {
+        display: inline-block;
+        width: 46px;
+        height: 46px;
+        text-align: center;
+        background: #f6f8f9;
+        border-radius: $base-border-radius + 3;
 
-    :deep() {
-      [class*='ri-'] {
-        margin-left: auto !important;
-        color: $base-color-white !important;
+        p {
+          padding: 0;
+          margin: 0;
+          overflow: hidden;
+          font-size: $base-font-size-small;
+          line-height: 20px;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
       }
     }
   }
