@@ -234,7 +234,7 @@
           margin: 0;
           overflow: hidden;
           font-size: $base-font-size-small;
-          line-height: 20px;
+          line-height: 25px;
           text-overflow: ellipsis;
           white-space: nowrap;
         }
