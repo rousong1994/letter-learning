@@ -1,39 +1,36 @@
 <template>
   <ul v-if="theme.showThemeSetting" class="vab-theme-setting">
     <li @click="handleOpenTheme">
-      <el-tooltip :content="translateTitle('主题配置')" placement="left">
-        <a>
-          <vab-icon icon="brush-2-line" />
-        </a>
-      </el-tooltip>
+      <a>
+        <vab-icon icon="brush-2-line" />
+        <p>{{ translateTitle('主题配置') }}</p>
+      </a>
     </li>
     <li @click="randomTheme">
-      <el-tooltip :content="translateTitle('随机换肤')" placement="left">
-        <a>
-          <vab-icon icon="apps-line" />
-        </a>
-      </el-tooltip>
+      <a>
+        <vab-icon icon="apps-line" />
+        <p>{{ translateTitle('随机换肤') }}</p>
+      </a>
     </li>
     <li @click="buy">
-      <el-tooltip :content="translateTitle('购买源码')" placement="left">
-        <a>
-          <vab-icon icon="shopping-cart-2-line" />
-        </a>
-      </el-tooltip>
+      <a>
+        <vab-icon icon="shopping-cart-2-line" />
+        <p>{{ translateTitle('购买源码') }}</p>
+      </a>
     </li>
     <li @click="getCode">
-      <el-tooltip :content="translateTitle('拷贝源码')" placement="left">
-        <a>
-          <vab-icon icon="file-copy-line" />
-        </a>
-      </el-tooltip>
+      <a>
+        <vab-icon icon="file-copy-line" />
+        <p>{{ translateTitle('拷贝源码') }}</p>
+      </a>
     </li>
     <li @click="removeLocalStorage">
-      <el-tooltip :content="translateTitle('清理缓存')" placement="left">
-        <a>
-          <vab-icon icon="delete-bin-4-line" />
-        </a>
-      </el-tooltip>
+      <a>
+        <vab-icon icon="delete-bin-4-line" />
+        <p>
+          {{ translateTitle('清理缓存') }}
+        </p>
+      </a>
     </li>
   </ul>
 </template>
@@ -209,9 +206,6 @@
       @each $key, $color in $colors {
         &:nth-child(#{$key}) {
           a {
-            display: flex;
-            align-items: center;
-            justify-content: center;
             color: $color;
             background: mix($base-color-white, $color, 90%);
             transition: color 0.15s ease, background-color 0.15s ease,
@@ -228,8 +222,9 @@
 
       a {
         display: inline-block;
-        width: 46px;
-        height: 46px;
+        width: 60px;
+        height: 60px;
+        padding-top: 10px;
         text-align: center;
         background: #f6f8f9;
         border-radius: $base-border-radius + 3;
