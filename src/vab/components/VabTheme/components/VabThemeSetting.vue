@@ -214,13 +214,13 @@
             justify-content: center;
             color: $color;
             background: mix($base-color-white, $color, 90%);
+            transition: color 0.15s ease, background-color 0.15s ease,
+              border-color 0.15s ease, box-shadow 0.15s ease,
+              -webkit-box-shadow 0.15s ease;
 
             &:hover {
               color: $base-color-white;
               background: $color;
-              transition: color 0.15s ease, background-color 0.15s ease,
-                border-color 0.15s ease, box-shadow 0.15s ease,
-                -webkit-box-shadow 0.15s ease;
             }
           }
         }
