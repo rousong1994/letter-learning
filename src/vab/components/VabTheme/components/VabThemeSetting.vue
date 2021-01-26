@@ -213,6 +213,7 @@
             align-items: center;
             justify-content: center;
             color: $color;
+            background: mix($base-color-white, $color, 90%);
 
             &:hover {
               color: $base-color-white;
