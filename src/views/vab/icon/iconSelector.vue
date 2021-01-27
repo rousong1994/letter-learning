@@ -12,7 +12,7 @@
       trigger="hover"
     >
       <template #reference>
-        <el-button plain type="primary">
+        <el-button>
           <vab-icon :icon="icon" />
           图标选择器
           <vab-icon icon="arrow-down-s-line" />
