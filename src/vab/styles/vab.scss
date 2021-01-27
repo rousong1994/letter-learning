@@ -182,11 +182,16 @@ html {
 
     span + span,
     a + a,
-    span + a,
-    .el-button + a {
+    span + a {
       .el-button {
         margin-left: 10px;
       }
+    }
+
+    a + .el-button,
+    .el-button + a {
+      display: inline;
+      margin-left: 10px;
     }
 
     .el-drawer__container {
