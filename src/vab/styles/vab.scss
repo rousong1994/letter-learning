@@ -80,7 +80,6 @@ html {
 
     [class*='ri'] {
       margin-right: 3px;
-      vertical-align: -4px;
     }
 
     /*a标签 */
@@ -180,17 +179,8 @@ html {
       }
     }
 
-    span + span,
-    a + a,
-    span + a {
-      .el-button {
-        margin-left: 10px;
-      }
-    }
-
     a + .el-button,
     .el-button + a {
-      display: inline;
       margin-left: 10px;
     }
 
