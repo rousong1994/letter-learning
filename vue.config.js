@@ -15,6 +15,7 @@ const {
   providePlugin,
   build7z,
   buildGzip,
+  imageCompression,
 } = require('./src/config')
 const str =
   '\u0076\u0075\u0065\u002d\u0070\u006c\u0075\u0067\u0069\u006e\u002d\u0072\u0065\u006c\u0079'
@@ -119,14 +120,15 @@ module.exports = {
       config
         .plugin('banner')
         .use(Webpack.BannerPlugin, [`${webpackBanner}${dateTime}`])
-      config.module
-        .rule('images')
-        .use('image-webpack-loader')
-        .loader('image-webpack-loader')
-        .options({
-          bypassOnDebug: true,
-        })
-        .end()
+      if (imageCompression)
+        config.module
+          .rule('images')
+          .use('image-webpack-loader')
+          .loader('image-webpack-loader')
+          .options({
+            bypassOnDebug: true,
+          })
+          .end()
       if (buildGzip)
         config.plugin('compression').use(CompressionWebpackPlugin, [
           {
