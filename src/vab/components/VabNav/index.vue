@@ -64,8 +64,8 @@
       const store = useStore()
       const route = useRoute()
       const router = useRouter()
-      const routes = computed(() => store.getters['routes/routes'])
       const extra = computed(() => store.getters['settings/extra'])
+      const routes = computed(() => store.getters['routes/routes'])
 
       const handleRoutes = computed(() => {
         return routes.value.filter((item) => item.hidden !== true && item.meta)

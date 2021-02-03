@@ -37,7 +37,7 @@
               .filter(
                 (item) =>
                   !item.meta.noKeepAlive &&
-                  item.path !== extra.value.refreshRoutePath
+                  item.name !== extra.value.transferRouteName
               )
               .flatMap((item) => item.matched)
           ),

@@ -23,23 +23,22 @@
       const visitedRoutes = computed(() => store.getters['tabs/visitedRoutes'])
 
       const refreshRoute = () => {
-        const currentRoute = route.fullPath
+        const currentRoute = this.$route
         extra.value.refreshRoutePath = route.path
-        const secondRouteName =
-          route.matched[
-            route.matched.length >= 2 ? route.matched.length - 2 : 0
-          ].name
+        const parentRouteName = route.matched
+          .slice(0, -1)
+          .map((item) => item.name)
+          .join(',')
         const transferRoute = visitedRoutes.value.find((item) => {
           return (
             item.name !== route.name &&
-            item.matched[
-              item.matched.length >= 2 ? item.matched.length - 2 : 0
-            ] === secondRouteName
+            item.matched.slice(0, -1).join(',') === parentRouteName
           )
         })
         if (transferRoute) {
+          this.extra.transferRouteName = currentRoute.name
           router.replace(transferRoute).then(() => {
-            extra.value.refreshRoutePath = ''
+            extra.value.transferRouteName = ''
             router.replace(currentRoute)
           })
         } else emitter.$emit('reload-router-view')
