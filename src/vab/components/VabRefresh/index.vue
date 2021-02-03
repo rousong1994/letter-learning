@@ -10,6 +10,7 @@
   import { computed } from 'vue'
   import { useStore } from 'vuex'
   import { useRoute, useRouter } from 'vue-router'
+  import emitter from '@/vab/plugins/emitter'
 
   export default {
     name: 'VabRefresh',
@@ -36,12 +37,12 @@
             ] === secondRouteName
           )
         })
-        router
-          .replace(secondRoute ? secondRoute : { path: '/redirect' })
-          .then(() => {
+        if (secondRoute) {
+          router.replace(secondRoute).then(() => {
             extra.value.refreshRoutePath = ''
             router.replace(currentRoute)
           })
+        } else emitter.$emit('reload-router-view')
       }
 
       return {

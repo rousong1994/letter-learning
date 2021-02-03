@@ -6,21 +6,25 @@
       type="error"
     />
     <section>
-      <vab-keep-alive />
+      <vab-keep-alive v-if="routerView" />
     </section>
     <vab-footer />
   </div>
 </template>
 
 <script>
-  import { computed, watchEffect } from 'vue'
+  import { computed, nextTick, ref, watchEffect } from 'vue'
   import { useStore } from 'vuex'
+  import VabProgress from 'nprogress'
+  import emitter from '@/vab/plugins/emitter'
 
   export default {
     name: 'VabAppMain',
     setup() {
       const store = useStore()
+      const routerView = ref(true)
       const extra = computed(() => store.getters['routes/extra'])
+      const theme = computed(() => store.getters['settings/theme'])
       const visitedRoutes = computed(() => store.getters['tabs/visitedRoutes'])
       const setCachedRoutes = (cachedRoutes) =>
         store.dispatch('routes/setCachedRoutes', cachedRoutes)
@@ -39,6 +43,21 @@
           ),
         ])
       })
+
+      emitter.$on('reload-router-view', () => {
+        routerView.value = false
+        if (theme.value.showProgressBar) VabProgress.start()
+        nextTick(() => {
+          routerView.value = true
+          setTimeout(() => {
+            if (theme.value.showProgressBar) VabProgress.done()
+          }, 200)
+        })
+      })
+
+      return {
+        routerView,
+      }
     },
   }
 </script>

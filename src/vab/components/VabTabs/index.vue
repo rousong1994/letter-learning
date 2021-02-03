@@ -140,9 +140,7 @@
             query: tag.query,
             params: tag.params,
             name: tag.name,
-            matched: init
-              ? [tag.name]
-              : tag.matched.map((item) => item.components.default.name),
+            matched: init ? [tag.name] : tag.matched.map((item) => item.name),
             parentIcon,
             meta: { ...tag.meta },
           })
