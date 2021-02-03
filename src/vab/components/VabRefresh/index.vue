@@ -18,7 +18,7 @@
       const store = useStore()
       const route = useRoute()
       const router = useRouter()
-      const extra = computed(() => store.getters['routes/extra'])
+      const extra = computed(() => store.getters['settings/extra'])
       const theme = computed(() => store.getters['settings/theme'])
       const visitedRoutes = computed(() => store.getters['tabs/visitedRoutes'])
 
@@ -29,7 +29,7 @@
           route.matched[
             route.matched.length >= 2 ? route.matched.length - 2 : 0
           ].name
-        const secondRoute = visitedRoutes.value.find((item) => {
+        const transferRoute = visitedRoutes.value.find((item) => {
           return (
             item.name !== route.name &&
             item.matched[
@@ -37,8 +37,8 @@
             ] === secondRouteName
           )
         })
-        if (secondRoute) {
-          router.replace(secondRoute).then(() => {
+        if (transferRoute) {
+          router.replace(transferRoute).then(() => {
             extra.value.refreshRoutePath = ''
             router.replace(currentRoute)
           })

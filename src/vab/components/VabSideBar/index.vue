@@ -42,7 +42,7 @@
     setup(props) {
       const store = useStore()
       const route = useRoute()
-      const extra = computed(() => store.getters['routes/extra'])
+      const extra = computed(() => store.getters['settings/extra'])
       const routes = computed(() => store.getters['routes/routes'])
       const collapse = computed(() => store.getters['settings/collapse'])
 

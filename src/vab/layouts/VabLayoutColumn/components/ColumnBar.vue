@@ -72,9 +72,9 @@
       const store = useStore()
       const route = useRoute()
       const router = useRouter()
-      const extra = computed(() => store.getters['routes/extra'])
       const routes = computed(() => store.getters['routes/routes'])
       const theme = computed(() => store.getters['settings/theme'])
+      const extra = computed(() => store.getters['settings/extra'])
       const collapse = computed(() => store.getters['settings/collapse'])
 
       const activeMenu = ref('')

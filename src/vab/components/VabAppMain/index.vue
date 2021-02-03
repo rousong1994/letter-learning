@@ -23,8 +23,8 @@
     setup() {
       const store = useStore()
       const routerView = ref(true)
-      const extra = computed(() => store.getters['routes/extra'])
       const theme = computed(() => store.getters['settings/theme'])
+      const extra = computed(() => store.getters['settings/extra'])
       const visitedRoutes = computed(() => store.getters['tabs/visitedRoutes'])
       const setCachedRoutes = (cachedRoutes) =>
         store.dispatch('routes/setCachedRoutes', cachedRoutes)

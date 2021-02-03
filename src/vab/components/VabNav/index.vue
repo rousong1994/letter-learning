@@ -22,7 +22,7 @@
                   :is-custom-svg="item.meta.isCustomSvg"
                   style="min-width: 16px"
                 />
-                <span>{{ translateTitle(item.meta.title) }}</span>
+                {{ translateTitle(item.meta.title) }}
               </template>
             </el-tab-pane>
           </el-tabs>
@@ -64,8 +64,8 @@
       const store = useStore()
       const route = useRoute()
       const router = useRouter()
-      const extra = computed(() => store.getters['routes/extra'])
       const routes = computed(() => store.getters['routes/routes'])
+      const extra = computed(() => store.getters['settings/extra'])
 
       const handleRoutes = computed(() => {
         return routes.value.filter((item) => item.hidden !== true && item.meta)
