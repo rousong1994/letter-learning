@@ -191,7 +191,9 @@
         }
       },
       finallyColumns() {
-        return this.columns.filter((_) => this.checkList.includes(_.label))
+        return this.columns.filter((item) =>
+          this.checkList.includes(item.label)
+        )
       },
     },
     created() {
