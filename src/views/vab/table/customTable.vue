@@ -79,7 +79,7 @@
                 <el-checkbox
                   v-for="(item, index) in columns"
                   :key="item + index"
-                  :disabled="'标题' === item.label"
+                  :disabled="item.disableCheck === true"
                   :label="item.label"
                 >
                   <vab-icon icon="drag-drop-line" />
@@ -118,7 +118,6 @@
 </template>
 
 <script>
-  import _ from 'lodash'
   import { doDelete, getList } from '@/api/table'
   import TableEdit from './components/TableEdit'
   import VabDraggable from 'vuedraggable'
@@ -132,13 +131,13 @@
     data() {
       return {
         checkList: ['标题', '作者', '评级', '头像', '点击量', '时间'],
-        allCheckList: ['标题', '作者', '评级', '头像', '点击量', '时间'],
         columns: [
           {
             label: '标题',
             width: 'auto',
             prop: 'title',
             sortable: true,
+            disableCheck: true,
           },
           {
             label: '作者',
@@ -192,24 +191,7 @@
         }
       },
       finallyColumns() {
-        let columns = [...this.columns]
-
-        // 1. 获取到没选中的checkbox的list
-        let finallyCheckList = [...this.allCheckList]
-        this.checkList.forEach((checkItem) => {
-          _.pull(finallyCheckList, checkItem)
-        })
-
-        console.log(finallyCheckList)
-
-        //2. 从已经排序好的表格数据中删除未选中的元素
-        finallyCheckList.forEach((item) => {
-          _.remove(columns, {
-            label: item,
-          })
-        })
-
-        return columns
+        return this.columns.filter((_) => this.checkList.includes(_.label))
       },
     },
     created() {
