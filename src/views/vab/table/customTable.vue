@@ -193,12 +193,6 @@
       },
       finallyColumns() {
         let columns = this.columns
-        // let finallyArray = []
-        // this.checkList.forEach((checkItem) => {
-        //   finallyArray.push(
-        //     columns.filter((item) => item.label === checkItem)[0]
-        //   )
-        // })
 
         // 1. 获取到没选中的checkbox的list
         let finallyCheckList = [...this.allCheckList]
