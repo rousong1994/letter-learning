@@ -75,12 +75,17 @@
         <template #header>
           <el-popover popper-class="custom-table-checkbox" trigger="hover">
             <el-checkbox-group v-model="checkList">
-              <el-checkbox
-                v-for="(item, index) in columns"
-                :key="index"
-                :disabled="'标题' === item.label"
-                :label="item.label"
-              />
+              <vab-draggable v-bind="dragOptions" :list="columns">
+                <el-checkbox
+                  v-for="(item, index) in columns"
+                  :key="item + index"
+                  :disabled="'标题' === item.label"
+                  :label="item.label"
+                >
+                  <vab-icon icon="drag-drop-line" />
+                  {{ item.label }}
+                </el-checkbox>
+              </vab-draggable>
             </el-checkbox-group>
             <template #reference>
               <el-button icon="el-icon-setting" />
@@ -116,53 +121,50 @@
   import _ from 'lodash'
   import { doDelete, getList } from '@/api/table'
   import TableEdit from './components/TableEdit'
+  import VabDraggable from 'vuedraggable'
 
   export default {
     name: 'CustomTable',
     components: {
       TableEdit,
+      VabDraggable,
     },
     data() {
       return {
         checkList: ['标题', '作者', '评级', '头像', '点击量', '时间'],
+        allCheckList: ['标题', '作者', '评级', '头像', '点击量', '时间'],
         columns: [
           {
-            order: 2,
             label: '标题',
             width: 'auto',
             prop: 'title',
             sortable: true,
           },
           {
-            order: 3,
             label: '作者',
             width: 'auto',
             prop: 'author',
             sortable: true,
           },
           {
-            order: 4,
             label: '评级',
             width: '200',
             prop: 'rate',
             sortable: true,
           },
           {
-            order: 5,
             label: '头像',
             width: 'auto',
             prop: 'img',
             sortable: true,
           },
           {
-            order: 6,
             label: '点击量',
             width: 'auto',
             prop: 'pageViews',
             sortable: true,
           },
           {
-            order: 7,
             label: '时间',
             width: 'auto',
             prop: 'datetime',
@@ -183,14 +185,32 @@
       }
     },
     computed: {
+      dragOptions() {
+        return {
+          animation: 600,
+          group: 'description',
+        }
+      },
       finallyColumns() {
-        let finallyArray = []
+        let columns = this.columns
+        // let finallyArray = []
+        // this.checkList.forEach((checkItem) => {
+        //   finallyArray.push(
+        //     columns.filter((item) => item.label === checkItem)[0]
+        //   )
+        // })
+
+        // 1. 获取到没选中的checkbox的list
+        let finallyCheckList = [...this.allCheckList]
         this.checkList.forEach((checkItem) => {
-          finallyArray.push(
-            this.columns.filter((item) => item.label === checkItem)[0]
-          )
+          _.pull(finallyCheckList, checkItem)
         })
-        return _.sortBy(finallyArray, (item) => item.order)
+
+        console.log(finallyCheckList)
+
+        //2. 从已经排序好的表格数据中删除未选中的元素
+
+        return columns
       },
     },
     created() {
