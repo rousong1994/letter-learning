@@ -23,7 +23,7 @@
       const visitedRoutes = computed(() => store.getters['tabs/visitedRoutes'])
 
       const refreshRoute = () => {
-        const currentRoute = this.$route
+        const currentRoute = { ...route }
         extra.value.refreshRoutePath = route.path
         const parentRouteName = route.matched
           .slice(0, -1)
@@ -36,7 +36,7 @@
           )
         })
         if (transferRoute) {
-          this.extra.transferRouteName = currentRoute.name
+          extra.value.transferRouteName = currentRoute.name
           router.replace(transferRoute).then(() => {
             extra.value.transferRouteName = ''
             router.replace(currentRoute)

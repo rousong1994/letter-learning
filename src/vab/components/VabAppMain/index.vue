@@ -6,7 +6,9 @@
       type="error"
     />
     <section>
-      <vab-keep-alive v-if="routerView" />
+      <transition mode="out-in" name="fade-transform">
+        <vab-keep-alive v-if="routerView" />
+      </transition>
     </section>
     <vab-footer />
   </div>

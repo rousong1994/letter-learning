@@ -59,6 +59,7 @@
       const findParent = (node) => {
         if (node.type.name === 'VabAppMain') return ['VabAppMain']
         return [
+          'Ka',
           'KeepAlive',
           'VabKeepAlive',
           'Transition',
