@@ -192,7 +192,7 @@
         }
       },
       finallyColumns() {
-        let columns = this.columns
+        let columns = [...this.columns]
 
         // 1. 获取到没选中的checkbox的list
         let finallyCheckList = [...this.allCheckList]
@@ -203,6 +203,11 @@
         console.log(finallyCheckList)
 
         //2. 从已经排序好的表格数据中删除未选中的元素
+        finallyCheckList.forEach((item) => {
+          _.remove(columns, {
+            label: item,
+          })
+        })
 
         return columns
       },
