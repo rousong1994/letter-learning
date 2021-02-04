@@ -22,27 +22,28 @@
       const theme = computed(() => store.getters['settings/theme'])
       const visitedRoutes = computed(() => store.getters['tabs/visitedRoutes'])
 
-      const refreshRoute = () => {
-        const currentRoute = { ...route }
-        extra.value.refreshRoutePath = route.path
-        const parentRouteName = route.matched
-          .slice(0, -1)
-          .map((item) => item.name)
-          .join(',')
-        const transferRoute = visitedRoutes.value.find((item) => {
-          return (
-            item.name !== route.name &&
-            item.matched.slice(0, -1).join(',') === parentRouteName
-          )
+    const refreshRoute = () => {
+      const currentRoute = { ...route }
+      extra.value.refreshRoutePath = route.path
+      const parentRouteName = route.matched
+        .slice(0, -1)
+        .map((item) => item.name)
+        .join(',')
+      const otherRoutes = visitedRoutes.value.filter((item) => {
+        return item.name !== currentRoute.name
+      })
+      if (otherRoutes.length) {
+        let transferRoute = otherRoutes.find(
+          (_) => _.matched.slice(0, -1).join(',') === parentRouteName
+        )
+        if (!transferRoute) transferRoute = otherRoutes[0]
+        extra.value.transferRouteName = currentRoute.name
+        router.replace(transferRoute).then(() => {
+          extra.value.transferRouteName = ''
+          router.replace(currentRoute)
         })
-        if (transferRoute) {
-          extra.value.transferRouteName = currentRoute.name
-          router.replace(transferRoute).then(() => {
-            extra.value.transferRouteName = ''
-            router.replace(currentRoute)
-          })
-        } else emitter.$emit('reload-router-view')
-      }
+      } else emitter.$emit('reload-router-view')
+    }
 
       return {
         theme,
