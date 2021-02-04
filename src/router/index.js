@@ -171,6 +171,7 @@ export const asyncRoutes = [
             component: () => import('@/views/vab/table/customTable'),
             meta: {
               title: '自定义表格',
+              badge: 'Pro',
             },
           },
         ],

@@ -129,6 +129,7 @@ const data = [
             component: '@/views/vab/table/customTable',
             meta: {
               title: '自定义表格',
+              badge: 'Pro',
             },
           },
         ],

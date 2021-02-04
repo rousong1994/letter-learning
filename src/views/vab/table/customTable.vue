@@ -2,14 +2,6 @@
   <div class="custom-table-container">
     <vab-query-form>
       <vab-query-form-left-panel>
-        <el-button icon="el-icon-plus" type="primary" @click="handleAdd">
-          添加
-        </el-button>
-        <el-button icon="el-icon-delete" type="danger" @click="handleDelete">
-          删除
-        </el-button>
-      </vab-query-form-left-panel>
-      <vab-query-form-right-panel>
         <el-form
           ref="form"
           :inline="true"
@@ -29,8 +21,68 @@
             >
               查询
             </el-button>
+            <el-button icon="el-icon-plus" type="primary" @click="handleAdd">
+              添加
+            </el-button>
+            <el-button
+              icon="el-icon-delete"
+              type="danger"
+              @click="handleDelete"
+            >
+              删除
+            </el-button>
           </el-form-item>
         </el-form>
+      </vab-query-form-left-panel>
+      <vab-query-form-right-panel>
+        <div class="stripe-panel">
+          <el-checkbox v-model="stripe">斑马纹</el-checkbox>
+        </div>
+        <div class="border-panel">
+          <el-checkbox v-model="border">边框（可拉伸列）</el-checkbox>
+        </div>
+        <el-popover popper-class="custom-table-checkbox" trigger="hover">
+          <el-radio-group v-model="lineHeight">
+            <el-radio label="medium">大</el-radio>
+            <el-radio label="small">中</el-radio>
+            <el-radio label="mini">小</el-radio>
+          </el-radio-group>
+          <template #reference>
+            <el-button
+              style="margin: 0 10px 10px 0 !important"
+              plain
+              type="primary"
+            >
+              <vab-icon icon="line-height" />
+              表格尺寸
+            </el-button>
+          </template>
+        </el-popover>
+        <el-popover popper-class="custom-table-checkbox" trigger="hover">
+          <el-checkbox-group v-model="checkList">
+            <vab-draggable v-bind="dragOptions" :list="columns">
+              <el-checkbox
+                v-for="(item, index) in columns"
+                :key="item + index"
+                :disabled="item.disableCheck === true"
+                :label="item.label"
+              >
+                <vab-icon icon="drag-drop-line" />
+                {{ item.label }}
+              </el-checkbox>
+            </vab-draggable>
+          </el-checkbox-group>
+          <template #reference>
+            <el-button
+              style="margin: 0 0 10px 0 !important"
+              icon="el-icon-setting"
+              plain
+              type="primary"
+            >
+              可拖拽列设置
+            </el-button>
+          </template>
+        </el-popover>
       </vab-query-form-right-panel>
     </vab-query-form>
 
@@ -38,7 +90,9 @@
       ref="tableSort"
       v-loading="listLoading"
       :data="list"
-      border
+      :border="border"
+      :stripe="stripe"
+      :size="lineHeight"
       @selection-change="setSelectRows"
     >
       <el-table-column align="center" type="selection" width="55" />
@@ -64,34 +118,16 @@
           <span v-if="item.label === '评级'">
             <el-rate v-model="row.rate" disabled />
           </span>
-          <span v-else-if="item.label === '头像'">
-            <el-image :preview-src-list="imageList" :src="row.img" />
-          </span>
           <span v-else>{{ row[item.prop] }}</span>
         </template>
       </el-table-column>
 
-      <el-table-column align="center" show-overflow-tooltip width="85">
-        <template #header>
-          <el-popover popper-class="custom-table-checkbox" trigger="hover">
-            <el-checkbox-group v-model="checkList">
-              <vab-draggable v-bind="dragOptions" :list="columns">
-                <el-checkbox
-                  v-for="(item, index) in columns"
-                  :key="item + index"
-                  :disabled="item.disableCheck === true"
-                  :label="item.label"
-                >
-                  <vab-icon icon="drag-drop-line" />
-                  {{ item.label }}
-                </el-checkbox>
-              </vab-draggable>
-            </el-checkbox-group>
-            <template #reference>
-              <el-button icon="el-icon-setting" />
-            </template>
-          </el-popover>
-        </template>
+      <el-table-column
+        align="center"
+        label="操作"
+        show-overflow-tooltip
+        width="85"
+      >
         <template #default="{ row }">
           <el-button type="text" @click="handleEdit(row)">编辑</el-button>
           <el-button type="text" @click="handleDelete(row)">删除</el-button>
@@ -130,7 +166,10 @@
     },
     data() {
       return {
-        checkList: ['标题', '作者', '评级', '头像', '点击量', '时间'],
+        border: true,
+        stripe: false,
+        lineHeight: 'medium',
+        checkList: ['标题', '作者', '评级', '点击量', '时间'],
         columns: [
           {
             label: '标题',
@@ -149,12 +188,6 @@
             label: '评级',
             width: '200',
             prop: 'rate',
-            sortable: true,
-          },
-          {
-            label: '头像',
-            width: 'auto',
-            prop: 'img',
             sortable: true,
           },
           {
@@ -178,7 +211,7 @@
         selectRows: '',
         queryForm: {
           pageNo: 1,
-          pageSize: 10,
+          pageSize: 20,
           title: '',
         },
       }
@@ -275,13 +308,17 @@
         cursor: pointer;
       }
     }
+    .stripe-panel,
+    .border-panel {
+      margin: 0 10px $base-margin/2 10px !important;
+    }
   }
 </style>
 <style lang="scss">
   .custom-table-checkbox {
     .el-checkbox {
       display: block !important;
-      margin: 0 0 $base-margin/4 10px;
+      margin: 8px 0 8px 10px;
     }
   }
 </style>
