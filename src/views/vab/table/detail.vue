@@ -1,6 +1,9 @@
 <template>
   <div class="detail-container">
-    <el-page-header content="详情页面" @back="goBack" />
+    <el-page-header
+      :content="'【' + $route.query.title + '】详情页面'"
+      @back="goBack"
+    />
     <el-alert
       :closable="false"
       show-icon
@@ -16,6 +19,8 @@
 </template>
 
 <script>
+  import { mapActions } from 'vuex'
+
   export default {
     name: 'Detail',
     data() {
@@ -25,6 +30,7 @@
         },
       }
     },
+    mounted() {},
     methods: {
       goBack() {
         this.$router.push('/vab/table/comprehensiveTable')

@@ -143,6 +143,7 @@ export const asyncRoutes = [
             component: () => import('@/views/vab/table/comprehensiveTable'),
             meta: {
               title: '综合表格',
+              badge: 'Pro',
             },
           },
           {

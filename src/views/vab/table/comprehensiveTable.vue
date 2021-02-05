@@ -296,6 +296,10 @@
         this.imageList = imageList
         this.total = totalCount
         this.listLoading = false
+
+        setTimeout(() => {
+          this.toggleSelection([this.list[0]])
+        }, 0)
       },
       handleMessage() {
         this.$baseMessage('test1', 'success', false, 'vab-hey-message-success')
@@ -324,9 +328,11 @@
       handleNotify() {
         this.$baseNotify('测试消息提示', 'test', 'success', 'bottom-right')
       },
-      handleDetail(row) {
+      handleDetail() {
         if (this.selectRows.length === 1) {
-          this.$router.push('/vab/table/detail?id=' + this.selectRows[0].id)
+          this.$router.push(
+            `/vab/table/detail?id=${this.selectRows[0].id}&title=${this.selectRows[0].title}`
+          )
         } else {
           this.$baseMessage(
             '请选择一行进行详情页跳转',
@@ -335,6 +341,15 @@
             'vab-hey-message-error'
           )
           return false
+        }
+      },
+      toggleSelection(rows) {
+        if (rows) {
+          rows.forEach((row) => {
+            this.$refs.tableSort.toggleRowSelection(row)
+          })
+        } else {
+          this.$refs.tableSort.clearSelection()
         }
       },
     },
