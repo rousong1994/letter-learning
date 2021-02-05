@@ -153,7 +153,8 @@ export const asyncRoutes = [
             meta: {
               title: '详情页',
               activeMenu: '/vab/table/comprehensiveTable',
-              // tabHidden: true,
+              dynamicNewTab: true, //详情页根据id传参不同可打开多个
+              // tabHidden: true, //详情页配置可隐藏标签页
             },
           },
           {
@@ -470,7 +471,7 @@ export const asyncRoutes = [
         },
       },
       {
-        path: 'iframe',
+        path: '*iframe',
         name: 'Iframe',
         component: () => import('@/views/vab/iframe'),
         meta: {
