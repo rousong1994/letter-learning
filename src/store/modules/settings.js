@@ -56,10 +56,7 @@ const state = () => ({
   device: 'desktop',
   collapse: collapse || false,
   language: language || i18n,
-  theme: getLocalStorage('theme') || {
-    ...defaultTheme,
-    oldLayout: layout,
-  },
+  theme: getLocalStorage('theme') || { ...defaultTheme },
   extra: { first: '', transferRouteName: '' },
 })
 const getters = {

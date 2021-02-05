@@ -22,6 +22,8 @@ module.exports = {
   routesWhiteList: ['/login', '/register', '/callback', '/404', '/403'],
   // 加载时显示文字
   loadingText: '正在加载中...',
+  // token名称
+  tokenName: 'token',
   // token在localStorage、sessionStorage、cookie存储的key的名称
   tokenTableName: 'admin-plus-token',
   // token存储位置localStorage sessionStorage cookie

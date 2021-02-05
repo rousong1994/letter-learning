@@ -48,7 +48,7 @@
       const handleCommand = async (command) => {
         switch (command) {
           case 'logout':
-            await logout
+            await logout()
             await router.push(toLoginRoute(route.path))
             break
           case 'personalCenter':

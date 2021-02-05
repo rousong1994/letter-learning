@@ -244,7 +244,6 @@
       }
 
       const handleSaveTheme = async () => {
-        theme.value.oldLayout = theme.value.layout
         await saveTheme()
         drawerVisible.value = false
       }
