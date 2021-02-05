@@ -31,7 +31,6 @@
       const openSideBar = () => store.dispatch('settings/openSideBar')
 
       let isMobile = false
-      let oldLayout = ''
 
       const classObj = computed(() => {
         return {
@@ -43,13 +42,10 @@
         const isMobileTemp =
           document.body.getBoundingClientRect().width - 1 < 992
         if (isMobileTemp !== isMobile) {
-          if (isMobileTemp) {
-            oldLayout = theme.value.layout
-            foldSideBar()
-          } else {
-            openSideBar()
-          }
-          theme.value.layout = isMobileTemp ? 'vertical' : oldLayout
+          if (isMobile) {
+            this.foldSideBar()
+          } else this.openSideBar()
+          theme.value.layout = isMobileTemp ? 'vertical' : theme.value.oldLayout
           toggleDevice(isMobileTemp ? 'mobile' : 'desktop')
           isMobile = isMobileTemp
         }
@@ -59,9 +55,11 @@
         handleLayouts()
       })
       onBeforeMount(() => {
+        theme.value.oldLayout = theme.value.layout
         window.addEventListener('resize', handleLayouts)
       })
       onBeforeUnmount(() => {
+        theme.value.layout = theme.value.oldLayout
         window.removeEventListener('resize', handleLayouts)
       })
 

@@ -1,7 +1,7 @@
 <template>
   <el-drawer
-    v-model="drawerVisible"
     :title="translateTitle('主题配置')"
+    v-model="drawerVisible"
     append-to-body
     custom-class="vab-drawer"
     direction="rtl"
@@ -244,6 +244,7 @@
       }
 
       const handleSaveTheme = async () => {
+        theme.value.oldLayout = theme.value.layout
         await saveTheme()
         drawerVisible.value = false
       }
