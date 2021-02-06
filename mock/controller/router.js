@@ -102,6 +102,7 @@ const data = [
             component: '@/views/vab/table/comprehensiveTable',
             meta: {
               title: '综合表格',
+              badge: 'Pro',
             },
           },
           {
@@ -112,6 +113,7 @@ const data = [
             meta: {
               title: '详情页',
               activeMenu: '/vab/table/comprehensiveTable',
+              dynamicNewTab: true,
             },
           },
           {
@@ -249,7 +251,7 @@ const data = [
         children: [
           {
             path: 'test1/:id',
-            name: 'test1/:id',
+            name: 'Test1',
             component: '@/views/vab/dynamicSegment/test1',
             hidden: true,
             meta: {
@@ -406,7 +408,6 @@ const data = [
         meta: {
           title: '外链',
           target: '_blank',
-          // 等价roles: ['admin', 'editor'],
           roles: {
             role: ['admin', 'editor'],
             mode: 'oneOf',

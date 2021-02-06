@@ -15,22 +15,55 @@
         <el-input v-model="form.text" />
       </el-form-item>
     </el-form>
+    <el-alert
+      :closable="false"
+      :title="JSON.stringify(route)"
+      show-icon
+      type="success"
+    />
   </div>
 </template>
 
 <script>
+  import { mapActions } from 'vuex'
+  import { handleActivePath } from '@/utils/routes'
+
   export default {
     name: 'Detail',
     data() {
       return {
+        route: {},
         form: {
           text: '',
         },
       }
     },
-    mounted() {},
+    created() {
+      const route = this.$route
+      this.$nextTick(() => {
+        this.changeTabsMeta({
+          title: '详情页',
+          meta: {
+            title: `${route.query.title} 详情页`,
+          },
+        })
+        this.route = {
+          path: route.path,
+          fullPath: route.fullPath,
+          params: route.params,
+          query: route.query,
+          name: route.name,
+          meta: route.meta,
+        }
+      })
+    },
     methods: {
+      ...mapActions({
+        changeTabsMeta: 'tabs/changeTabsMeta',
+        delVisitedRoute: 'tabs/delVisitedRoute',
+      }),
       goBack() {
+        this.delVisitedRoute(handleActivePath(this.$route, true))
         this.$router.push('/vab/table/comprehensiveTable')
       },
     },

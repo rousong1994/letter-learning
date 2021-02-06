@@ -81,7 +81,6 @@ const mutations = {
    * @param options
    */
   changeTabsMeta(state, options) {
-    console.log(options)
     function handleVisitedRoutes(visitedRoutes) {
       return visitedRoutes.map((route) => {
         if (route.name === options.name || route.meta.title === options.title)
@@ -91,7 +90,6 @@ const mutations = {
         return route
       })
     }
-
     state.visitedRoutes = handleVisitedRoutes(state.visitedRoutes)
   },
 }

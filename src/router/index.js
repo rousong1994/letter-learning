@@ -472,7 +472,7 @@ export const asyncRoutes = [
         },
       },
       {
-        path: '*iframe',
+        path: 'iframe',
         name: 'Iframe',
         component: () => import('@/views/vab/iframe'),
         meta: {
