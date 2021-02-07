@@ -153,8 +153,8 @@
        * @returns {Promise<void>}
        */
       const handleTabRemove = async (rawPath) => {
+        if (isActive(rawPath)) await toLastTab()
         await delVisitedRoute(rawPath)
-        if (isActive(rawPath)) toLastTab()
       }
       const handleCommand = (command) => {
         switch (command) {
@@ -198,16 +198,18 @@
        * @returns {Promise<void>}
        */
       const closeAllTabs = async () => {
+        await toLastTab()
         await delAllVisitedRoutes()
-        toLastTab()
       }
       /**
        * 跳转最后一个标签页
        */
-      const toLastTab = () => {
-        const latestView = visitedRoutes.value.slice(-1)[0]
-        if (latestView) router.push(latestView)
-        else router.push('/')
+      const toLastTab = async () => {
+        const latestView = visitedRoutes.value
+          .filter((_) => _.path !== handleActivePath(route, true))
+          .slice(-1)[0]
+        if (latestView) await router.push(latestView)
+        else await router.push('/')
       }
 
       initAffixTabs(routes.value)

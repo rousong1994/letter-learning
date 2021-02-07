@@ -26,9 +26,7 @@ const mutations = {
    * @returns
    */
   delVisitedRoute(state, path) {
-    state.visitedRoutes.forEach((item, index) => {
-      if (item.path === path) state.visitedRoutes.splice(index, 1)
-    })
+    state.visitedRoutes = state.visitedRoutes.filter((_) => _.path !== path)
   },
   /**
    * @description 删除当前标签页以外其它全部标签页
