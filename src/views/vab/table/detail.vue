@@ -15,12 +15,6 @@
         <el-input v-model="form.text" />
       </el-form-item>
     </el-form>
-    <el-alert
-      :closable="false"
-      :title="JSON.stringify(route)"
-      show-icon
-      type="success"
-    />
   </div>
 </template>
 

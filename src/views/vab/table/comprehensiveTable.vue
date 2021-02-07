@@ -22,6 +22,16 @@
           $baseConfirm
         </el-button>
         <el-button type="primary" @click="handleNotify">$baseNotify</el-button>
+        <el-badge value="New" class="item">
+          <el-button
+            icon="el-icon-info"
+            style="margin: 0 0 10px 0 !important"
+            type="primary"
+            @click="handleDetail"
+          >
+            详情页支持tab多开并高亮左侧菜单
+          </el-button>
+        </el-badge>
       </vab-query-form-left-panel>
       <vab-query-form-right-panel>
         <el-form ref="form" :inline="true" :model="queryForm" @submit.prevent>
@@ -264,10 +274,27 @@
         }
       },
       handleDetail(row) {
-        this.$router.push({
-          path: '/vab/table/detail',
-          query: row,
-        })
+        if (row.id)
+          this.$router.push({
+            path: '/vab/table/detail',
+            query: row,
+          })
+        else {
+          if (this.selectRows.length === 1) {
+            this.$router.push({
+              path: '/vab/table/detail',
+              query: this.selectRows[0],
+            })
+          } else {
+            this.$baseMessage(
+              '请选择一行进行详情页跳转',
+              'error',
+              false,
+              'vab-hey-message-error'
+            )
+            return false
+          }
+        }
       },
       handleSizeChange(val) {
         this.queryForm.pageSize = val

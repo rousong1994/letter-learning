@@ -13,14 +13,14 @@
           label-position="top"
           :model="form"
           :rules="rules"
-          class="demo-form"
           label-width="100px"
+          @submit.native.prevent
         >
           <el-form-item label="请输入跳转url" prop="url">
-            <el-input v-model="form.url" placeholder="https://www.baidu.com" />
+            <el-input v-model="form.url" />
           </el-form-item>
           <el-form-item label="请输入跳转后自动改名的Title" prop="title">
-            <el-input v-model="form.title" placeholder="百度" />
+            <el-input v-model="form.title" />
           </el-form-item>
           <el-button
             icon="el-icon-search"
@@ -37,15 +37,26 @@
 </template>
 
 <script>
+  import { isExternal } from '@/utils/validate'
+
   export default {
     name: 'IframeSearch',
     data() {
+      const validateExternal = (rule, value, callback) => {
+        if (!isExternal(value)) callback(new Error('url输入错误'))
+        else callback()
+      }
       return {
         rules: {
-          resource: [
-            { required: true, message: '请输入跳转url', trigger: 'blur' },
+          url: [
+            {
+              required: true,
+              message: '请输入跳转url',
+              trigger: 'blur',
+              validator: validateExternal,
+            },
           ],
-          description: [
+          title: [
             {
               required: true,
               message: '请输入跳转后自动改名的Title',
@@ -54,8 +65,9 @@
           ],
         },
         form: {
-          url: null,
-          title: null,
+          url:
+            'https://www.so.com/s?ie=utf-8&fr=none&src=home_suggst_revise&q=vue-admin-beautiful&eci=&nlpv=test_zc_rank1',
+          title: '360搜索',
         },
       }
     },
@@ -73,11 +85,3 @@
     },
   }
 </script>
-
-<style lang="scss" scoped>
-  .iframe-search-container {
-    .demo-form {
-      margin-top: 10px;
-    }
-  }
-</style>
