@@ -61,6 +61,7 @@
     "xlsx": "^0.16.9"
   },
   "devDependencies": {
+    "@babel/eslint-parser": "^7.12.13",
     "@vue/cli-plugin-babel": "^4.5.11",
     "@vue/cli-plugin-eslint": "^4.5.11",
     "@vue/cli-plugin-router": "^4.5.11",
@@ -68,7 +69,6 @@
     "@vue/cli-service": "^4.5.11",
     "@vue/compiler-sfc": "^3.0.5",
     "@vue/eslint-config-prettier": "^6.0.0",
-    "babel-eslint": "^11.0.0-beta.2",
     "body-parser": "^1.19.0",
     "chalk": "^4.1.0",
     "chokidar": "^3.5.1",
