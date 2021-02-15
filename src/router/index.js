@@ -323,36 +323,6 @@ export const asyncRoutes = [
         ],
       },
       {
-        path: 'drag',
-        name: 'Drag',
-        component: () => import('@/views/vab/drag'),
-        redirect: '/vab/drag/dialogDrag',
-        meta: {
-          title: '拖拽',
-          roles: ['admin'],
-          icon: 'drag-drop-line',
-        },
-        children: [
-          {
-            path: 'cardDrag',
-            name: 'CardDrag',
-            component: () => import('@/views/vab/drag/cardDrag'),
-            meta: {
-              title: '卡片拖拽',
-            },
-          },
-          {
-            path: 'flowSheetDrag',
-            name: 'FlowSheetDrag',
-            component: () => import('@/views/vab/drag/flowSheetDrag'),
-            meta: {
-              title: '流程图拖拽',
-              noKeepAlive: true,
-            },
-          },
-        ],
-      },
-      {
         path: 'richTextEditor',
         name: 'RichTextEditor',
         component: () => import('@/views/vab/richTextEditor'),
