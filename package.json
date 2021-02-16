@@ -10,7 +10,6 @@
   "homepage": "https://chu1204505056.gitee.io/admin-plus",
   "scripts": {
     "serve": "vue-cli-service serve",
-    "build": "vue-cli-service build",
     "build:report": "vue-cli-service build --report",
     "lint": "vue-cli-service lint",
     "lint:style": "stylelint **/*.{vue,scss} --fix",
@@ -75,7 +74,7 @@
     "compression-webpack-plugin": "^7.1.2",
     "eslint": "^7.20.0",
     "eslint-plugin-prettier": "^3.3.1",
-    "eslint-plugin-vue": "^7.5.0",
+    "eslint-plugin-vue": "^7.6.0",
     "filemanager-webpack-plugin": "^3.1.0",
     "image-webpack-loader": "^7.0.1",
     "lint-staged": "^10.5.3",
