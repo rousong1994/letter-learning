@@ -14,7 +14,7 @@
       <el-tab-pane
         v-for="item in visitedRoutes"
         :key="item.path"
-        :closable="!isAffix(item)"
+        :closable="!isNoCLosable(item)"
         :name="item.path"
       >
         <template #label>
@@ -102,14 +102,15 @@
       const delAllVisitedRoutes = (activePath) =>
         store.dispatch('tabs/delAllVisitedRoutes', activePath)
 
+      const noCLosableTabs = []
       const tabActive = ref('')
       const active = ref(false)
 
       const isActive = (path) => {
         return path === handleActivePath(route, true)
       }
-      const isAffix = (tag) => {
-        return tag.meta && tag.meta.affix
+      const isNoCLosable = (tag) => {
+        return tag.meta && tag.meta.noCLosable
       }
       const handleTabClick = (tab) => {
         if (!isActive(tab.name)) router.push(visitedRoutes.value[tab.index])
@@ -117,10 +118,10 @@
       const handleVisibleChange = (val) => {
         active.value = val
       }
-      const initAffixTabs = (routes) => {
+      const initNoCLosableTabs = (routes) => {
         routes.forEach((route) => {
-          if (route.meta && route.meta.affix) addTabs(route, true)
-          if (route.children) initAffixTabs(route.children)
+          if (route.meta && route.meta.noCLosable) addTabs(route, true)
+          if (route.children) initNoCLosableTabs(route.children)
         })
       }
       /**
@@ -198,8 +199,11 @@
        * @returns {Promise<void>}
        */
       const closeAllTabs = async () => {
-        await toLastTab()
         await delAllVisitedRoutes()
+        if (
+          !noCLosableTabs.some((tag) => isActive(handleActivePath(tag, true)))
+        )
+          await toLastTab()
       }
       /**
        * 跳转最后一个标签页
@@ -212,7 +216,7 @@
         else await router.push('/')
       }
 
-      initAffixTabs(routes.value)
+      initNoCLosableTabs(routes.value)
 
       watchEffect(() => {
         addTabs(route)
@@ -221,8 +225,8 @@
       return {
         theme,
         active,
-        isAffix,
         tabActive,
+        isNoCLosable,
         visitedRoutes,
         handleCommand,
         handleTabClick,

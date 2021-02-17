@@ -59,7 +59,7 @@ export const asyncRoutes = [
         meta: {
           title: '首页',
           icon: 'home-2-line',
-          affix: true,
+          noCLosable: true,
         },
       },
       {

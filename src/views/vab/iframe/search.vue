@@ -14,7 +14,7 @@
           :model="form"
           :rules="rules"
           label-width="100px"
-          @submit.native.prevent
+          @submit.prevent
         >
           <el-form-item label="请输入跳转url" prop="url">
             <el-input v-model="form.url" />

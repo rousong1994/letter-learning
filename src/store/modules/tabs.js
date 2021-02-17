@@ -36,7 +36,7 @@ const mutations = {
    */
   delOthersVisitedRoutes(state, path) {
     state.visitedRoutes = state.visitedRoutes.filter(
-      (item) => item.meta.affix || item.path === path
+      (item) => item.meta.noCLosable || item.path === path
     )
   },
   /**
@@ -50,7 +50,7 @@ const mutations = {
       state.visitedRoutes.find((item) => item.path === path)
     )
     state.visitedRoutes = state.visitedRoutes.filter((item, index) => {
-      return item.meta.affix || index >= idx
+      return item.meta.noCLosable || index >= idx
     })
   },
   /**
@@ -64,7 +64,7 @@ const mutations = {
       state.visitedRoutes.find((item) => item.path === path)
     )
     state.visitedRoutes = state.visitedRoutes.filter((item, index) => {
-      return item.meta.affix || index <= idx
+      return item.meta.noCLosable || index <= idx
     })
   },
   /**
@@ -73,7 +73,9 @@ const mutations = {
    * @returns
    */
   delAllVisitedRoutes(state) {
-    state.visitedRoutes = state.visitedRoutes.filter((item) => item.meta.affix)
+    state.visitedRoutes = state.visitedRoutes.filter(
+      (item) => item.meta.noCLosable
+    )
   },
   /**
    * @description 修改标题
