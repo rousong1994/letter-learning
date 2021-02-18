@@ -20,10 +20,10 @@
           <td>{{ dependencies['vue-router'] }}</td>
         </tr>
         <tr>
+          <td>vue-i18n</td>
+          <td>{{ dependencies['vue-i18n'] }}</td>
           <td>element-plus</td>
           <td>{{ dependencies['element-plus'] }}</td>
-          <td>axios</td>
-          <td>{{ dependencies['axios'] }}</td>
         </tr>
         <tr>
           <td>授权渠道</td>
