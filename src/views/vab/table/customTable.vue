@@ -1,5 +1,5 @@
 <template>
-  <div class="custom-table-container">
+  <div ref="custom-table" class="custom-table-container">
     <vab-query-form>
       <vab-query-form-left-panel>
         <el-form
@@ -41,6 +41,17 @@
         <div class="border-panel">
           <el-checkbox v-model="border">边框（可拉伸列）</el-checkbox>
         </div>
+        <el-button
+          style="margin: 0 10px 10px 0 !important"
+          plain
+          type="primary"
+          @click="clickFullScreen"
+        >
+          <vab-icon
+            :icon="isFullscreen ? 'fullscreen-exit-fill' : 'fullscreen-fill'"
+          />
+          表格全屏
+        </el-button>
         <el-popover popper-class="custom-table-checkbox" trigger="hover">
           <el-radio-group v-model="lineHeight">
             <el-radio label="medium">大</el-radio>
@@ -89,10 +100,11 @@
     <el-table
       ref="tableSort"
       v-loading="listLoading"
-      :data="list"
       :border="border"
-      :stripe="stripe"
+      :data="list"
+      :height="height"
       :size="lineHeight"
+      :stripe="stripe"
       @selection-change="setSelectRows"
     >
       <el-table-column align="center" type="selection" width="55" />
@@ -154,6 +166,7 @@
 </template>
 
 <script>
+  import screenfull from 'screenfull'
   import { doDelete, getList } from '@/api/table'
   import TableEdit from './components/TableEdit'
   import VabDraggable from 'vuedraggable'
@@ -166,7 +179,9 @@
     },
     data() {
       return {
+        isFullscreen: false,
         border: true,
+        height: this.$baseTableHeight(1),
         stripe: false,
         lineHeight: 'medium',
         checkList: ['标题', '作者', '评级', '点击量', '时间'],
@@ -232,7 +247,33 @@
     created() {
       this.fetchData()
     },
+    beforeMount() {
+      window.addEventListener('resize', this.handleHeight)
+    },
+    beforeUnmount() {
+      window.removeEventListener('resize', this.handleHeight)
+    },
     methods: {
+      clickFullScreen() {
+        if (screenfull.isEnabled) screenfull.on('change', this.change)
+        else {
+          this.$baseMessage(
+            '开启全屏失败',
+            'error',
+            false,
+            'vab-hey-message-error'
+          )
+          return false
+        }
+        screenfull.toggle(this.$refs['custom-table'])
+      },
+      change() {
+        this.isFullscreen = screenfull.isFullscreen
+      },
+      handleHeight() {
+        if (!this.isFullscreen) this.height = this.$baseTableHeight(1) + 210
+        else this.height = this.$baseTableHeight(1)
+      },
       setSelectRows(val) {
         this.selectRows = val
       },
