@@ -13,7 +13,6 @@
       return { url: '' }
     },
     created() {
-      console.log(this.$route.query)
       this.url = this.$route.query.url
       if (this.$route.query.title)
         this.$nextTick(() => {
