@@ -109,32 +109,32 @@ const actions = {
    * @param {*} { commit }
    * @param {*} route
    */
-  delVisitedRoute({ commit }, route) {
-    commit('delVisitedRoute', route)
+  delVisitedRoute({ commit }, path) {
+    commit('delVisitedRoute', path)
   },
   /**
    * @description 删除当前标签页以外其它全部标签页
    * @param {*} { commit }
-   * @param {*} route
+   * @param {*} path
    */
-  delOthersVisitedRoutes({ commit }, route) {
-    commit('delOthersVisitedRoutes', route)
+  delOthersVisitedRoutes({ commit }, path) {
+    commit('delOthersVisitedRoutes', path)
   },
   /**
    * @description 删除当前标签页左边全部标签页
    * @param {*} { commit }
-   * @param {*} route
+   * @param {*} path
    */
-  delLeftVisitedRoutes({ commit }, route) {
-    commit('delLeftVisitedRoutes', route)
+  delLeftVisitedRoutes({ commit }, path) {
+    commit('delLeftVisitedRoutes', path)
   },
   /**
    * @description 删除当前标签页右边全部标签页
    * @param {*} { commit }
-   * @param {*} route
+   * @param {*} path
    */
-  delRightVisitedRoutes({ commit }, route) {
-    commit('delRightVisitedRoutes', route)
+  delRightVisitedRoutes({ commit }, path) {
+    commit('delRightVisitedRoutes', path)
   },
   /**
    * @description 删除全部标签页

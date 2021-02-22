@@ -18,22 +18,26 @@
         :name="item.path"
       >
         <template #label>
-          <span v-if="theme.showTabsBarIcon">
-            <vab-icon
-              v-if="item.meta && item.meta.icon"
-              :icon="item.meta.icon"
-              :is-custom-svg="item.meta.isCustomSvg"
-            />
-            <!--  如果没有图标那么取第二级的图标 -->
-            <vab-icon v-else :icon="item.parentIcon" />
-          </span>
-          <span>
-            {{ translateTitle(item.meta.title) }}
+          <span
+            style="display: inline-block"
+            @contextmenu.prevent="openMenu($event, item)"
+          >
+            <span v-if="theme.showTabsBarIcon">
+              <vab-icon
+                v-if="item.meta && item.meta.icon"
+                :icon="item.meta.icon"
+                :is-custom-svg="item.meta.isCustomSvg"
+              />
+              <!--  如果没有图标那么取第二级的图标 -->
+              <vab-icon v-else :icon="item.parentIcon" />
+            </span>
+            <span>
+              {{ translateTitle(item.meta.title) }}
+            </span>
           </span>
         </template>
       </el-tab-pane>
     </el-tabs>
-
     <el-dropdown @command="handleCommand" @visible-change="handleVisibleChange">
       <span class="more">
         {{ translateTitle('更多') }}
@@ -47,28 +51,58 @@
         <el-dropdown-menu class="tabs-more">
           <el-dropdown-item command="closeOthersTabs">
             <vab-icon icon="close-line" />
-            {{ translateTitle('关闭其他') }}
+            <span>
+              {{ translateTitle('关闭其他') }}
+            </span>
           </el-dropdown-item>
           <el-dropdown-item command="closeLeftTabs">
             <vab-icon icon="arrow-left-line" />
-            {{ translateTitle('关闭左侧') }}
+            <span>
+              {{ translateTitle('关闭左侧') }}
+            </span>
           </el-dropdown-item>
           <el-dropdown-item command="closeRightTabs">
             <vab-icon icon="arrow-right-line" />
-            {{ translateTitle('关闭右侧') }}
+            <span>
+              {{ translateTitle('关闭右侧') }}
+            </span>
           </el-dropdown-item>
           <el-dropdown-item command="closeAllTabs">
             <vab-icon icon="close-line" />
-            {{ translateTitle('关闭全部') }}
+            <span>
+              {{ translateTitle('关闭全部') }}
+            </span>
           </el-dropdown-item>
         </el-dropdown-menu>
       </template>
     </el-dropdown>
+    <ul
+      v-if="visible"
+      :style="{ left: left + 'px', top: top + 'px' }"
+      class="contextmenu"
+    >
+      <li @click="closeOthersTabs">
+        <vab-icon icon="close-line" />
+        <span>{{ translateTitle('关闭其他') }}</span>
+      </li>
+      <li @click="closeLeftTabs">
+        <vab-icon icon="arrow-left-line" />
+        <span>{{ translateTitle('关闭左侧') }}</span>
+      </li>
+      <li @click="closeRightTabs">
+        <vab-icon icon="arrow-right-line" />
+        <span>{{ translateTitle('关闭右侧') }}</span>
+      </li>
+      <li @click="closeAllTabs">
+        <vab-icon icon="close-line" />
+        <span>{{ translateTitle('关闭全部') }}</span>
+      </li>
+    </ul>
   </div>
 </template>
 
 <script>
-  import { computed, ref, watchEffect } from 'vue'
+  import { computed, getCurrentInstance, ref, watchEffect } from 'vue'
   import { useStore } from 'vuex'
   import { useRoute, useRouter } from 'vue-router'
   import { translateTitle } from '@/utils/i18n'
@@ -86,6 +120,7 @@
       const store = useStore()
       const route = useRoute()
       const router = useRouter()
+      const { ctx } = getCurrentInstance()
       const theme = computed(() => store.getters['settings/theme'])
       const routes = computed(() => store.getters['routes/routes'])
       const visitedRoutes = computed(() => store.getters['tabs/visitedRoutes'])
@@ -102,9 +137,13 @@
       const delAllVisitedRoutes = (activePath) =>
         store.dispatch('tabs/delAllVisitedRoutes', activePath)
 
-      const noCLosableTabs = []
       const tabActive = ref('')
       const active = ref(false)
+
+      const hoverRoute = ref(null)
+      const visible = ref(false)
+      const top = ref(0)
+      const left = ref(0)
 
       const isActive = (path) => {
         return path === handleActivePath(route, true)
@@ -178,21 +217,33 @@
        * @returns {Promise<void>}
        */
       const closeOthersTabs = async () => {
-        await delOthersVisitedRoutes(handleActivePath(route, true))
+        if (hoverRoute.value) {
+          await router.push(hoverRoute.value)
+          await delOthersVisitedRoutes(hoverRoute.value.path)
+        } else await delOthersVisitedRoutes(handleActivePath(route, true))
+        await closeMenu()
       }
       /**
        * 删除左侧标签页
        * @returns {Promise<void>}
        */
       const closeLeftTabs = async () => {
-        await delLeftVisitedRoutes(handleActivePath(route, true))
+        if (hoverRoute.value) {
+          await router.push(hoverRoute.value)
+          await delLeftVisitedRoutes(hoverRoute.value.path)
+        } else await delLeftVisitedRoutes(handleActivePath(route, true))
+        await closeMenu()
       }
       /**
        * 删除右侧标签页
        * @returns {Promise<void>}
        */
       const closeRightTabs = async () => {
-        await delRightVisitedRoutes(handleActivePath(route, true))
+        if (hoverRoute.value) {
+          await router.push(hoverRoute.value)
+          await delRightVisitedRoutes(hoverRoute.value.path)
+        } else await delRightVisitedRoutes(handleActivePath(route, true))
+        await closeMenu()
       }
       /**
        * 删除所有标签页
@@ -200,10 +251,8 @@
        */
       const closeAllTabs = async () => {
         await delAllVisitedRoutes()
-        if (
-          !noCLosableTabs.some((tag) => isActive(handleActivePath(tag, true)))
-        )
-          await toLastTab()
+        await toLastTab()
+        await closeMenu()
       }
       /**
        * 跳转最后一个标签页
@@ -215,20 +264,49 @@
         if (latestView) await router.push(latestView)
         else await router.push('/')
       }
+      const openMenu = (e, item) => {
+        const offsetLeft = ctx.$el.getBoundingClientRect().left
+        const offsetWidth = ctx.$el.offsetWidth
+        const maxLeft = Math.round(offsetWidth)
+        const leftTemp = Math.round(e.clientX - offsetLeft)
+        if (leftTemp > maxLeft) left.value = maxLeft
+        else left.value = leftTemp
+        top.value = Math.round(e.clientY - 65)
+        hoverRoute.value = item
+        hoverRoute.value.fullPath = item.path
+        visible.value = true
+      }
+      const closeMenu = () => {
+        visible.value = false
+        hoverRoute.value = null
+      }
 
       initNoCLosableTabs(routes.value)
 
       watchEffect(() => {
         addTabs(route)
       })
+      watchEffect(() => {
+        if (visible.value) document.body.addEventListener('click', closeMenu)
+        else document.body.removeEventListener('click', closeMenu)
+      })
 
       return {
+        top,
+        left,
         theme,
         active,
+        visible,
+        openMenu,
+        closeMenu,
         tabActive,
         isNoCLosable,
         visitedRoutes,
         handleCommand,
+        closeOthersTabs,
+        closeLeftTabs,
+        closeRightTabs,
+        closeAllTabs,
         handleTabClick,
         translateTitle,
         handleTabRemove,
@@ -246,7 +324,7 @@
     align-content: center;
     align-items: center;
     justify-content: space-between;
-    height: $base-tabs-height;
+    min-height: $base-tabs-height;
     padding-right: $base-padding;
     padding-left: $base-padding;
     user-select: none;
@@ -383,7 +461,6 @@
               margin-right: -18px;
               line-height: $base-tag-item-height + 4;
               text-align: center;
-              text-align: center;
               border: 0;
               transition: padding 0.3s cubic-bezier(0.645, 0.045, 0.355, 1) !important;
 
@@ -412,6 +489,39 @@
               }
             }
           }
+        }
+      }
+    }
+
+    .contextmenu {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 10;
+      padding: 6px 0;
+      margin: 5px 0;
+      background-color: #ffffff;
+      border: 1px solid #ebeef5;
+      border-radius: 2.5px;
+      box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
+
+      li {
+        padding: 0 15px;
+        margin: 0;
+        font-size: 13px;
+        font-size: 14px;
+        line-height: 27px;
+        color: #606266;
+        list-style: none;
+        cursor: pointer;
+        outline: none;
+
+        i {
+          margin-right: 3px;
+        }
+
+        &:hover {
+          background: #eee;
         }
       }
     }
