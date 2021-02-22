@@ -419,11 +419,47 @@ const data = [
         path: 'iframe',
         name: 'Iframe',
         component: '@/views/vab/iframe',
+        redirect: '/vab/iframe/search',
         meta: {
           title: 'Iframe',
           roles: ['admin'],
           icon: 'window-line',
         },
+        children: [
+          {
+            path: 'view',
+            name: 'IframeView',
+            component: '@/views/vab/iframe/view',
+            hidden: true,
+            meta: {
+              title: 'Iframe',
+              icon: 'window-line',
+              dynamicNewTab: true,
+            },
+          },
+          {
+            path: 'view?url=https%3A%2Fwww.baidu.com&title=%E7%99%BE%E5%BA%A6',
+            name: 'baiduIframe',
+            component: '@/views/vab/iframe/view',
+            meta: { title: '百度', icon: 'baidu-fill' },
+          },
+          {
+            path:
+              'view?url=https%3A%2Fgitee.com%2Fchu1204505056%2Fvue-admin-beautiful&title=Gitee',
+            name: 'githubIframe',
+            component: '@/views/vab/iframe/view',
+            meta: { title: 'Gitee', icon: 'github-fill' },
+          },
+          {
+            path: 'search',
+            name: 'IframeSearch',
+            component: '@/views/vab/iframe/search',
+            meta: {
+              title: '自定义Iframe',
+              icon: 'search-2-line',
+            },
+          },
+        ],
       },
       {
         path: 'excel',

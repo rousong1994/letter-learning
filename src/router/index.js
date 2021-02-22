@@ -157,7 +157,6 @@ export const asyncRoutes = [
               title: '详情页',
               activeMenu: '/vab/table/comprehensiveTable',
               dynamicNewTab: true, //详情页根据id传参不同可打开多个
-              // tabHidden: true, //详情页配置可隐藏标签页
             },
           },
           {
