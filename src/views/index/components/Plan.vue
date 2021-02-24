@@ -58,13 +58,13 @@
           {
             title: '活到老，学到老',
             endTIme: '2030-12-31',
-            percentage: 65,
+            percentage: 25,
             color: '#5cdbd3',
           },
           {
             title: '变成像尤雨溪一样优秀的人',
             endTIme: '此生无望',
-            percentage: 70,
+            percentage: 1,
             color: '#b37feb',
           },
         ],
