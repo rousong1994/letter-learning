@@ -8,8 +8,13 @@ module.exports = {
     'eslint:recommended',
     '@vue/prettier',
   ],
+  parser: 'vue-eslint-parser',
   parserOptions: {
-    parser: '@babel/eslint-parser',
+    ecmaVersion: 2020,
+    sourceType: 'module',
+    ecmaFeatures: {
+      jsx: true,
+    },
   },
   rules: {
     'no-console': 'off',
