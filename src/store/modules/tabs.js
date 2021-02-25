@@ -36,7 +36,7 @@ const mutations = {
    */
   delOthersVisitedRoutes(state, path) {
     state.visitedRoutes = state.visitedRoutes.filter(
-      (item) => item.meta.noCLosable || item.path === path
+      (item) => item.meta.noClosable || item.path === path
     )
   },
   /**
@@ -50,7 +50,7 @@ const mutations = {
       state.visitedRoutes.find((item) => item.path === path)
     )
     state.visitedRoutes = state.visitedRoutes.filter((item, index) => {
-      return item.meta.noCLosable || index >= idx
+      return item.meta.noClosable || index >= idx
     })
   },
   /**
@@ -64,7 +64,7 @@ const mutations = {
       state.visitedRoutes.find((item) => item.path === path)
     )
     state.visitedRoutes = state.visitedRoutes.filter((item, index) => {
-      return item.meta.noCLosable || index <= idx
+      return item.meta.noClosable || index <= idx
     })
   },
   /**
@@ -74,7 +74,7 @@ const mutations = {
    */
   delAllVisitedRoutes(state) {
     state.visitedRoutes = state.visitedRoutes.filter(
-      (item) => item.meta.noCLosable
+      (item) => item.meta.noClosable
     )
   },
   /**

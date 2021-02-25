@@ -51,8 +51,8 @@
       <el-form-item label="自定义svg图标" prop="isCustomSvg">
         <el-switch v-model="form.meta.isCustomSvg" />
       </el-form-item>
-      <el-form-item label="固定" prop="noCLosable">
-        <el-switch v-model="form.meta.noCLosable" />
+      <el-form-item label="固定" prop="noClosable">
+        <el-switch v-model="form.meta.noClosable" />
       </el-form-item>
       <el-form-item label="无缓存" prop="noKeepAlive">
         <el-switch v-model="form.meta.noKeepAlive" />

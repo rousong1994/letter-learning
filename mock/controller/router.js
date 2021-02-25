@@ -19,7 +19,7 @@ const data = [
         meta: {
           title: '首页',
           icon: 'home-2-line',
-          noCLosable: true,
+          noClosable: true,
         },
       },
       {

@@ -170,12 +170,12 @@
           </el-table-column>
           <el-table-column
             align="center"
-            label="noCLosable"
+            label="noClosable"
             show-overflow-tooltip
           >
             <template #default="{ row }">
               <span v-if="row.meta">
-                {{ row.meta.noCLosable || false }}
+                {{ row.meta.noClosable || false }}
               </span>
             </template>
           </el-table-column>
