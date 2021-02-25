@@ -71,10 +71,10 @@
         return routes.value.filter((item) => item.hidden !== true && item.meta)
       })
       const handlePartialRoutes = computed(() => {
-        return extra.value.first
-          ? routes.value.find((item) => item.name === extra.value.first)
-              .children
-          : []
+        const activeMenu = routes.value.find(
+          (_) => _.name === extra.value.first
+        )
+        return activeMenu ? activeMenu.children : []
       })
 
       const handleTabClick = (handler) => {

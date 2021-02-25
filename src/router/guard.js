@@ -28,7 +28,7 @@ export function setupGuard(router) {
     if (!loginInterception) hasToken = true
 
     if (hasToken) {
-      if (store.getters['user/isLogin']) {
+      if (store.getters['routes/routes'].length) {
         // 禁止已登录用户返回登录页
         if (to.path === '/login') {
           next({ path: '/' })
