@@ -57,7 +57,7 @@
           },
           {
             title: '活到老，学到老',
-            endTIme: '2030-12-31',
+            endTIme: '2094-12-16',
             percentage: 25,
             color: '#5cdbd3',
           },
