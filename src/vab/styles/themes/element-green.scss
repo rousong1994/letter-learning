@@ -4338,10 +4338,10 @@
   .el-tabs--card > .el-tabs__header .el-tabs__item:first-child {
     border-left: none;
   }
-  .el-tabs--card > .el-tabs__header .el-tabs__item.is-closable:hover {
-    padding-right: 13px;
-    padding-left: 13px;
-  }
+  //.el-tabs--card > .el-tabs__header .el-tabs__item.is-closable:hover {
+  //  padding-right: 13px;
+  //  padding-left: 13px;
+  //}
   .el-tabs--card
     > .el-tabs__header
     .el-tabs__item.is-closable:hover
