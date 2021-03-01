@@ -22,7 +22,7 @@
             style="display: inline-block"
             @contextmenu.prevent="openMenu($event, item)"
           >
-            <span v-if="theme.showTabsBarIcon">
+            <template v-if="theme.showTabsBarIcon">
               <vab-icon
                 v-if="item.meta && item.meta.icon"
                 :icon="item.meta.icon"
@@ -30,7 +30,7 @@
               />
               <!--  如果没有图标那么取第二级的图标 -->
               <vab-icon v-else :icon="item.parentIcon" />
-            </span>
+            </template>
             <span>
               {{ translateTitle(item.meta.title) }}
             </span>
@@ -38,14 +38,13 @@
         </template>
       </el-tab-pane>
     </el-tabs>
+
     <el-dropdown @command="handleCommand" @visible-change="handleVisibleChange">
-      <span class="more">
-        {{ translateTitle('更多') }}
-        <vab-icon
-          :class="{ 'vab-dropdown-active': active }"
-          class="vab-dropdown"
-          icon="arrow-down-s-line"
-        />
+      <span class="vab-tabs-more">
+        <span class="vab-tabs-more-icon">
+          <i class="box box-t"></i>
+          <i class="box box-b"></i>
+        </span>
       </span>
       <template #dropdown>
         <el-dropdown-menu class="tabs-more">
@@ -79,21 +78,36 @@
     <ul
       v-if="visible"
       :style="{ left: left + 'px', top: top + 'px' }"
-      class="contextmenu"
+      class="contextmenu el-dropdown-menu el-dropdown-menu--small"
     >
-      <li @click="closeOthersTabs">
+      <li
+        :class="{ 'is-disabled': visitedRoutes.length === 1 }"
+        class="el-dropdown-menu__item"
+        @click="closeOthersTabs"
+      >
         <vab-icon icon="close-line" />
         <span>{{ translateTitle('关闭其他') }}</span>
       </li>
-      <li @click="closeLeftTabs">
+      <li
+        :class="{ 'is-disabled': !visitedRoutes.indexOf(hoverRoute) }"
+        class="el-dropdown-menu__item"
+        @click="closeLeftTabs"
+      >
         <vab-icon icon="arrow-left-line" />
         <span>{{ translateTitle('关闭左侧') }}</span>
       </li>
-      <li @click="closeRightTabs">
+      <li
+        :class="{
+          'is-disabled':
+            visitedRoutes.indexOf(hoverRoute) === visitedRoutes.length - 1,
+        }"
+        class="el-dropdown-menu__item"
+        @click="closeRightTabs"
+      >
         <vab-icon icon="arrow-right-line" />
         <span>{{ translateTitle('关闭右侧') }}</span>
       </li>
-      <li @click="closeAllTabs">
+      <li class="el-dropdown-menu__item" @click="closeAllTabs">
         <vab-icon icon="close-line" />
         <span>{{ translateTitle('关闭全部') }}</span>
       </li>
@@ -300,6 +314,7 @@
         openMenu,
         closeMenu,
         tabActive,
+        hoverRoute,
         isNoCLosable,
         visitedRoutes,
         handleCommand,
@@ -335,10 +350,14 @@
       .fold-unfold {
         margin-right: $base-margin;
       }
+
+      [class*='ri'] {
+        margin-right: 3px;
+      }
     }
 
-    .vab-tabs-content {
-      width: calc(100% - 60px);
+    &-content {
+      width: calc(100% - 40px);
 
       &-card {
         height: $base-tag-item-height;
@@ -370,6 +389,7 @@
                 color: $base-color-blue;
                 background: mix($base-color-white, $base-color-blue, 90%);
                 border: 1px solid $base-color-blue;
+                outline: none;
               }
 
               &:hover {
@@ -402,10 +422,12 @@
               margin-right: 5px;
               line-height: $base-tag-item-height;
               border: 0;
+              outline: none;
               transition: padding 0.3s cubic-bezier(0.645, 0.045, 0.355, 1) !important;
 
               &.is-active {
                 background: mix($base-color-white, $base-color-blue, 90%);
+                outline: none;
 
                 &:after {
                   width: 100%;
@@ -462,12 +484,14 @@
               line-height: $base-tag-item-height + 4;
               text-align: center;
               border: 0;
+              outline: none;
               transition: padding 0.3s cubic-bezier(0.645, 0.045, 0.355, 1) !important;
 
               &.is-active {
                 padding: 0 30px 0 30px;
                 color: $base-color-blue;
                 background: mix($base-color-white, $base-color-blue, 90%);
+                outline: none;
                 mask: url('~@/assets/tabs_images/vab-tab.png');
                 mask-size: 100% 100%;
 
@@ -498,39 +522,66 @@
       top: 0;
       left: 0;
       z-index: 10;
-      padding: 6px 0;
-      margin: 5px 0;
-      background-color: #ffffff;
-      border: 1px solid #ebeef5;
-      border-radius: 2.5px;
-      box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
-
-      li {
-        padding: 0 15px;
-        margin: 0;
-        font-size: 13px;
-        font-size: 14px;
-        line-height: 27px;
-        color: #606266;
-        list-style: none;
-        cursor: pointer;
-        outline: none;
-
-        i {
-          margin-right: 3px;
-        }
-
-        &:hover {
-          background: #eee;
-        }
-      }
     }
 
-    .more {
-      display: flex;
-      align-content: center;
-      align-items: center;
-      cursor: pointer;
+    &-more {
+      position: relative;
+      &:hover {
+        &:after {
+          position: absolute;
+          bottom: -1px;
+          left: 0;
+          height: 0;
+          content: '';
+        }
+        .vab-tabs-more-icon {
+          transform: rotate(90deg);
+          .box-t {
+            &:before {
+              transform: rotate(45deg);
+            }
+          }
+          .box:before,
+          .box:after {
+            background: $base-color-blue;
+          }
+        }
+      }
+      &-icon {
+        display: inline-block;
+        color: #9a9a9a;
+        cursor: pointer;
+        transition: transform 0.3s ease-out;
+        .box {
+          position: relative;
+          display: block;
+          width: 14px;
+          height: 8px;
+          &:before {
+            position: absolute;
+            top: 0;
+            left: 0px;
+            width: 6px;
+            height: 6px;
+            content: '';
+            background: #9a9a9a;
+          }
+          &:after {
+            position: absolute;
+            top: 0;
+            left: 8px;
+            width: 6px;
+            height: 6px;
+            content: '';
+            background: #9a9a9a;
+          }
+        }
+        .box-t {
+          &:before {
+            transition: transform 0.3s ease-out 0.3s;
+          }
+        }
+      }
     }
   }
 </style>
