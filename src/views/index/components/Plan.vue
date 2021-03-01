@@ -38,9 +38,9 @@
             color: '#95de64',
           },
           {
-            title: '帮助10000个人',
+            title: '帮助10万个人',
             endTIme: '2029-12-31',
-            percentage: 67,
+            percentage: 8,
             color: '#69c0ff',
           },
           {
