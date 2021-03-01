@@ -163,7 +163,7 @@
         return path === handleActivePath(route, true)
       }
       const isNoCLosable = (tag) => {
-        return tag.meta && tag.meta.noCLosable
+        return tag.meta && tag.meta.noClosable
       }
       const handleTabClick = (tab) => {
         if (!isActive(tab.name)) router.push(visitedRoutes.value[tab.index])
@@ -173,7 +173,7 @@
       }
       const initNoCLosableTabs = (routes) => {
         routes.forEach((route) => {
-          if (route.meta && route.meta.noCLosable) addTabs(route, true)
+          if (route.meta && route.meta.noClosable) addTabs(route, true)
           if (route.children) initNoCLosableTabs(route.children)
         })
       }
@@ -285,7 +285,7 @@
         const leftTemp = Math.round(e.clientX - offsetLeft)
         if (leftTemp > maxLeft) left.value = maxLeft
         else left.value = leftTemp
-        top.value = Math.round(e.clientY - 65)
+        top.value = Math.round(e.clientY - 60)
         hoverRoute.value = item
         hoverRoute.value.fullPath = item.path
         visible.value = true
