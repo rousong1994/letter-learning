@@ -22,7 +22,7 @@
           $baseConfirm
         </el-button>
         <el-button type="primary" @click="handleNotify">$baseNotify</el-button>
-        <el-badge value="New" class="item">
+        <el-badge value="New" class="item" type="danger">
           <el-button
             icon="el-icon-info"
             style="margin: 0 0 10px 0 !important"
