@@ -2,7 +2,7 @@
   <div class="vab-app-main">
     <el-alert
       :closable="false"
-      title="此版本基于vue3.0 + element-plus beta版开发，2020年1月25日，所有布局已完成vue3.0 Composition API重构，不代表最终效果，已购买PRO vue2.0（699）的用户可免费升级，此活动仅针对2021年2月28日前全款购买PRO（vue2.0）的用户，正式版请访问https://chu1204505056.gitee.io/admin-pro查看演示效果"
+      title="此版本基于vue3.0 + element-plus beta版开发，2020年1月25日，所有布局已完成vue3.0 Composition API重构，不代表最终效果，3月1日-3月31日购买立减500，仅需799元将同时获得PRO+plus双版本"
       type="error"
     />
     <section>
