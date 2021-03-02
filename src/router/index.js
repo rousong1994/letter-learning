@@ -145,7 +145,6 @@ export const asyncRoutes = [
             component: () => import('@/views/vab/table/comprehensiveTable'),
             meta: {
               title: '综合表格',
-              badge: 'Pro',
             },
           },
           {
@@ -174,7 +173,6 @@ export const asyncRoutes = [
             component: () => import('@/views/vab/table/customTable'),
             meta: {
               title: '自定义表格',
-              badge: 'Pro',
             },
           },
         ],
@@ -228,6 +226,16 @@ export const asyncRoutes = [
         ],
       },
       {
+        path: 'print',
+        name: 'Print',
+        component: () => import('@/views/vab/print'),
+        meta: {
+          title: '打印',
+          roles: ['admin'],
+          icon: 'printer-line',
+        },
+      },
+      {
         path: 'cropper',
         name: 'Cropper',
         component: () => import('@/views/vab/cropper'),
@@ -245,7 +253,6 @@ export const asyncRoutes = [
           title: '通知',
           roles: ['admin'],
           icon: 'message-2-line',
-          badge: 'New',
         },
       },
       {
@@ -256,7 +263,6 @@ export const asyncRoutes = [
           title: '时间线',
           roles: ['admin'],
           icon: 'time-line',
-          badge: 'New',
         },
       },
       {

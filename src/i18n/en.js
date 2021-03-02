@@ -25,6 +25,7 @@ export default {
     表单: 'Form',
     综合表单: 'Comprehensive form',
     分步表单: 'Step form',
+    打印: 'print',
     手机预览: 'Mobile preview',
     头像裁剪: 'Head cropper',
     时间线: 'Timeline',

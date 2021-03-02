@@ -102,7 +102,6 @@ const data = [
             component: '@/views/vab/table/comprehensiveTable',
             meta: {
               title: '综合表格',
-              badge: 'Pro',
             },
           },
           {
@@ -131,7 +130,6 @@ const data = [
             component: '@/views/vab/table/customTable',
             meta: {
               title: '自定义表格',
-              badge: 'Pro',
             },
           },
         ],
@@ -185,6 +183,16 @@ const data = [
         ],
       },
       {
+        path: 'print',
+        name: 'Print',
+        component: '@/views/vab/print',
+        meta: {
+          title: '打印',
+          roles: ['admin'],
+          icon: 'printer-line',
+        },
+      },
+      {
         path: 'cropper',
         name: 'Cropper',
         component: '@/views/vab/cropper',
@@ -202,7 +210,6 @@ const data = [
           title: '通知',
           roles: ['admin'],
           icon: 'message-2-line',
-          badge: 'New',
         },
       },
       {
@@ -213,7 +220,6 @@ const data = [
           title: '时间线',
           roles: ['admin'],
           icon: 'time-line',
-          badge: 'New',
         },
       },
       {
