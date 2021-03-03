@@ -40,7 +40,7 @@
     </el-tabs>
 
     <el-dropdown @command="handleCommand" @visible-change="handleVisibleChange">
-      <span class="vab-tabs-more">
+      <span :class="{ 'vab-tabs-more-active': active }" class="vab-tabs-more">
         <span class="vab-tabs-more-icon">
           <i class="box box-t"></i>
           <i class="box box-b"></i>
@@ -528,6 +528,8 @@
 
     &-more {
       position: relative;
+
+      &-active,
       &:hover {
         &:after {
           position: absolute;
