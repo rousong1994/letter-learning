@@ -42,7 +42,8 @@ export function setupGuard(router) {
           // 根据路由模式获取路由并根据权限过滤
           await store.dispatch('routes/setRoutes', authentication)
           next({ ...to, replace: true })
-        } catch {
+        } catch (err) {
+          console.error('vue-admin-beautiful错误拦截:', err)
           await store.dispatch('user/resetAll')
           next(toLoginRoute(to.path))
         }
