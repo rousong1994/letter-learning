@@ -226,6 +226,16 @@ export const asyncRoutes = [
         ],
       },
       {
+        path: 'workflow',
+        name: 'Workflow',
+        component: () => import('@/views/vab/workflow'),
+        meta: {
+          title: '工作流',
+          roles: ['admin'],
+          icon: 'flow-chart',
+        },
+      },
+      {
         path: 'print',
         name: 'Print',
         component: () => import('@/views/vab/print'),
