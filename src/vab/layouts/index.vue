@@ -61,7 +61,7 @@
         window.addEventListener('resize', handleLayouts)
       })
       onBeforeUnmount(() => {
-        theme.value.layout = oldLayout
+        if (isMobile) theme.value.layout = oldLayout
         window.removeEventListener('resize', handleLayouts)
       })
 
