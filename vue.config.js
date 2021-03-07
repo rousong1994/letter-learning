@@ -19,6 +19,7 @@ const {
 } = require('./src/config')
 const { webpackBarName, webpackBanner } = require('./vab.config')
 const { version, author } = require('./package.json')
+const rely = require('vue-plugin-rely')
 const Webpack = require('webpack')
 const WebpackBar = require('webpackbar')
 const FileManagerPlugin = require('filemanager-webpack-plugin')
@@ -30,6 +31,8 @@ process.env.VUE_APP_TITLE = title
 process.env.VUE_APP_AUTHOR = author
 process.env.VUE_APP_UPDATE_TIME = dateTime
 process.env.VUE_APP_VERSION = version
+process.env.VUE_APP_RELY = rely
+
 const resolve = (dir) => {
   return path.join(__dirname, dir)
 }
