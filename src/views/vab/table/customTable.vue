@@ -52,7 +52,11 @@
           />
           表格全屏
         </el-button>
-        <el-popover popper-class="custom-table-checkbox" trigger="hover">
+        <el-popover
+          :width="220"
+          popper-class="custom-table-checkbox"
+          trigger="click"
+        >
           <el-radio-group v-model="lineHeight">
             <el-radio label="medium">大</el-radio>
             <el-radio label="small">中</el-radio>
@@ -69,7 +73,8 @@
             </el-button>
           </template>
         </el-popover>
-        <el-popover popper-class="custom-table-checkbox" trigger="hover">
+        <el-popover popper-class="custom-table-checkbox" trigger="click">
+          警情期待！
           <el-checkbox-group v-model="checkList">
             <vab-draggable v-bind="dragOptions" :list="columns">
               <el-checkbox
