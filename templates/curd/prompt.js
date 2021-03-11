@@ -1,7 +1,4 @@
 const { notEmpty } = require('../utils.js')
-let {
-  templateFolder,
-} = require(`${process.cwd()}/src/config/setting.config.js`)
 module.exports = {
   description: '创建curd',
   prompts: [
@@ -15,11 +12,12 @@ module.exports = {
   actions: () => {
     const name = '{{name}}'
     const properCaseName = '{{ properCase name }}'
+    const camelCaseName = '{{ camelCase name }}'
     const dashCaseName = '{{ dashCase name }}'
     return [
       {
         type: 'add',
-        path: `src/views/${name || templateFolder}/index.vue`,
+        path: `src/views/${name}/index.vue`,
         templateFile: './templates/curd/index.hbs',
         data: {
           dashCaseName,
@@ -27,9 +25,7 @@ module.exports = {
       },
       {
         type: 'add',
-        path: `src/views/${
-          name || templateFolder
-        }/components/${properCaseName}Edit.vue`,
+        path: `src/views/${name}/components/${properCaseName}Edit.vue`,
         templateFile: './templates/curd/edit.hbs',
         data: {
           name,
@@ -37,7 +33,7 @@ module.exports = {
       },
       {
         type: 'add',
-        path: `mock/controller/${dashCaseName}.js`,
+        path: `mock/controller/${camelCaseName}.js`,
         templateFile: './templates/mock/index.hbs',
         data: {
           name,
@@ -45,7 +41,7 @@ module.exports = {
       },
       {
         type: 'add',
-        path: `src/api/${dashCaseName}.js`,
+        path: `src/api/${camelCaseName}.js`,
         templateFile: './templates/api/index.hbs',
         data: {
           name,

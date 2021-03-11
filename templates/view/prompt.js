@@ -1,7 +1,4 @@
 const { notEmpty } = require('../utils.js')
-let {
-  templateFolder,
-} = require(`${process.cwd()}/src/config/setting.config.js`)
 module.exports = {
   description: '创建view',
   prompts: [
@@ -14,12 +11,10 @@ module.exports = {
   ],
   actions: () => {
     const name = '{{name}}'
-    let fileName = name
-    if (name.includes('/')) fileName = name.split('/')[-1]
     return [
       {
         type: 'add',
-        path: `src/views/${name || templateFolder}/index.vue`,
+        path: `src/views/${name}/index.vue`,
         templateFile: './templates/view/index.hbs',
         data: {
           name,

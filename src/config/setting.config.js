@@ -57,6 +57,4 @@ module.exports = {
   debounce: ['doEdit'],
   // 分栏布局和综合布局时，是否点击一级菜单默认开启第一个二级菜单
   openFirstMenu: true,
-  // 代码生成机生成在view下的文件夹名称
-  templateFolder: 'project',
 }
