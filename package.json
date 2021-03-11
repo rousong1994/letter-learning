@@ -91,8 +91,7 @@
     "stylelint-config-recess-order": "^2.3.0",
     "svg-sprite-loader": "^5.2.1",
     "vue-eslint-parser": "^7.6.0",
-    "webpackbar": "^5.0.0-3",
-    "zx-templates": "^0.0.26"
+    "webpackbar": "^5.0.0-3"
   },
   "gitHooks": {
     "pre-commit": "lint-staged"
