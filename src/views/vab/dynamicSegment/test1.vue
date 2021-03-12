@@ -20,29 +20,35 @@
         route: {},
       }
     },
+    watch: {
+      $route: 'handleParams',
+    },
     created() {
-      const route = this.$route
-      this.$nextTick(() => {
-        this.changeTabsMeta({
-          title: 'Params',
-          meta: {
-            title: `Params Id=${route.params.id}`,
-          },
-        })
-        this.route = {
-          path: route.matched[route.matched.length - 1].path,
-          fullPath: route.fullPath,
-          params: route.params,
-          query: route.query,
-          name: route.name,
-          meta: route.meta,
-        }
-      })
+      this.handleParams()
     },
     methods: {
       ...mapActions({
         changeTabsMeta: 'tabs/changeTabsMeta',
       }),
+      handleParams() {
+        const route = this.$route
+        this.$nextTick(() => {
+          this.changeTabsMeta({
+            title: 'Params',
+            meta: {
+              title: `Params Id=${route.params.id}`,
+            },
+          })
+          this.route = {
+            path: route.matched[route.matched.length - 1].path,
+            fullPath: route.fullPath,
+            params: route.params,
+            query: route.query,
+            name: route.name,
+            meta: route.meta,
+          }
+        })
+      },
     },
   }
 </script>
