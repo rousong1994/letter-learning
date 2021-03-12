@@ -184,9 +184,12 @@
        * @returns {Promise<void>}
        */
       const addTabs = async (tag, init = false) => {
-        let parentIcon = ''
-        if (tag.matched && tag.matched.length > 1)
-          parentIcon = tag.matched[1].meta.icon
+        let parentIcon = null
+        if (tag.matched)
+          for (let i = tag.matched.length - 2; i >= 0; i--)
+            if (!parentIcon && tag.matched[i].meta.icon)
+              parentIcon = tag.matched[i].meta.icon
+        if (!parentIcon) parentIcon = 'menu-line'
         if (tag.name && tag.meta && tag.meta.tabHidden !== true) {
           const path = handleActivePath(tag, true)
           await addVisitedRoute({
