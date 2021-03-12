@@ -41,12 +41,10 @@ const CODE_MESSAGE = {
 
 const handleData = ({ config, data, status, statusText }) => {
   if (loadingInstance) loadingInstance.close()
-  // 极个别情况，若将错误code设置为0时，防止识别成false影响判断
-  if (data[statusName] === 0) data[statusName] = '0'
   // 若data.code存在，覆盖默认code
   let code = data && data[statusName] ? data[statusName] : status
   // 若code属于操作正常code，则status修改为200
-  if (codeVerificationArray.includes(code)) code = 200
+  if (codeVerificationArray.indexOf(data[statusName])) code = 200
   switch (code) {
     case 200:
       // 业务层级错误处理，以下是假定restful有一套统一输出格式(指不管成功与否都有相应的数据格式)情况下进行处理
