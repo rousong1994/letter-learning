@@ -239,4 +239,54 @@
       box-shadow: 0 0 10px $base-color-blue, 0 0 5px $base-color-blue !important;
     }
   }
+
+  .step-form-container {
+    .el-steps {
+      .el-step__head.is-finish {
+        .el-step__icon.is-text {
+          color: $base-color-white !important;
+          background: $base-color-blue !important;
+        }
+        .el-step__line {
+          background: $base-color-blue !important;
+        }
+      }
+      .el-step__head.is-process {
+        color: $base-color-blue !important;
+        border-color: $base-color-blue !important;
+        .el-step__icon.is-text {
+          color: $base-color-blue !important;
+          background: mix($base-color-white, $base-color-blue, 90%) !important;
+        }
+      }
+      .el-step__title.is-process {
+        color: $base-color-blue !important;
+      }
+      .el-step__description.is-process {
+        color: $base-color-blue !important;
+      }
+
+      .el-step__head.is-wait {
+        .el-step__line {
+          background: $base-color-blue !important;
+        }
+      }
+    }
+  }
+
+  .el-alert {
+    &--info.is-light {
+      color: $base-color-blue !important;
+      background-color: mix(
+        $base-color-white,
+        $base-color-blue,
+        90%
+      ) !important;
+      border: 1px solid $base-color-blue !important;
+
+      i {
+        color: $base-color-blue !important;
+      }
+    }
+  }
 }
