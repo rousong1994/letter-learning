@@ -6,7 +6,7 @@
           ref="form"
           :inline="true"
           :model="queryForm"
-          label-width="60px"
+          label-width="50px"
           @submit.prevent
         >
           <el-form-item label="区域">
