@@ -1,5 +1,6 @@
 <div align="center"><img width="200" src="https://gitee.com/chu1204505056/image/raw/master/logo/vab.svg" alt="VAB"/>
 <h1> admin-plus</h1>
+<h3> admin-plus为测试版本，请使用admin-pro开发正式项目</h3>
 </div>
 
 ## 🔈 框架使用约定
