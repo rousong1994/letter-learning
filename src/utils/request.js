@@ -7,7 +7,7 @@ import {
   requestTimeout,
   statusName,
   successCode,
-  // tokenName,
+  /* tokenName, */
 } from '@/config'
 import store from '@/store'
 import qs from 'qs'

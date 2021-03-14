@@ -10,15 +10,6 @@ import { getToken } from '@/utils/token'
 import { dependencies } from '../../../package.json'
 
 export function setup(app) {
-  const token = store.getters['user/token']
-
-  /**
-   * @description 全局token
-   */
-  app.config.globalProperties.$baseToken = () => {
-    return token || getToken()
-  }
-
   /**
    * @description 全局加载层
    * @param {*} index

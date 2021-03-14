@@ -101,6 +101,7 @@ html {
     /* vab-dropdown下拉动画 */
     .vab-dropdown {
       transition: $base-transition;
+
       &-active {
         transform: rotateZ(180deg);
       }

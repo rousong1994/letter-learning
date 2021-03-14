@@ -541,29 +541,35 @@
           height: 0;
           content: '';
         }
+
         .vab-tabs-more-icon {
           transform: rotate(90deg);
+
           .box-t {
             &:before {
               transform: rotate(45deg);
             }
           }
+
           .box:before,
           .box:after {
             background: $base-color-blue;
           }
         }
       }
+
       &-icon {
         display: inline-block;
         color: #9a9a9a;
         cursor: pointer;
         transition: transform 0.3s ease-out;
+
         .box {
           position: relative;
           display: block;
           width: 14px;
           height: 8px;
+
           &:before {
             position: absolute;
             top: 0;
@@ -573,6 +579,7 @@
             content: '';
             background: #9a9a9a;
           }
+
           &:after {
             position: absolute;
             top: 0;
@@ -583,6 +590,7 @@
             background: #9a9a9a;
           }
         }
+
         .box-t {
           &:before {
             transition: transform 0.3s ease-out 0.3s;

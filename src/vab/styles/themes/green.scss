@@ -247,21 +247,26 @@
           color: $base-color-white !important;
           background: $base-color-blue !important;
         }
+
         .el-step__line {
           background: $base-color-blue !important;
         }
       }
+
       .el-step__head.is-process {
         color: $base-color-blue !important;
         border-color: $base-color-blue !important;
+
         .el-step__icon.is-text {
           color: $base-color-blue !important;
           background: mix($base-color-white, $base-color-blue, 90%) !important;
         }
       }
+
       .el-step__title.is-process {
         color: $base-color-blue !important;
       }
+
       .el-step__description.is-process {
         color: $base-color-blue !important;
       }
