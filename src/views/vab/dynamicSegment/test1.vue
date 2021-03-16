@@ -1,20 +1,22 @@
 <template>
   <div class="test1-container">
-    <h3>取值方式：this.params</h3>
     <el-alert
       :closable="false"
-      :title="JSON.stringify(route)"
+      title="取值方式：this.params"
       show-icon
       type="success"
     />
+    <vab-json-viewer :value="route" :expand-depth="5" copyable sort />
   </div>
 </template>
 
 <script>
   import { mapActions } from 'vuex'
+  import VabJsonViewer from 'vue-json-viewer'
 
   export default {
     name: 'Test1',
+    components: { VabJsonViewer },
     data() {
       return {
         route: {},

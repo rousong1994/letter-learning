@@ -71,7 +71,6 @@
 
 <script>
   import _ from 'lodash'
-  import { tokenName } from '@/config'
   import { mapGetters } from 'vuex'
 
   export default {
@@ -127,7 +126,7 @@
       },
     },
     created() {
-      this.headers['Authorization'] = `Bearer ${token}`
+      this.headers['Authorization'] = `Bearer xxx`
     },
     methods: {
       submitUpload() {
@@ -215,7 +214,7 @@
         this.imgNum = 0
         this.imgSuccessNum = 0
         this.imgErrorNum = 0
-        this.headers['Authorization'] = `Bearer ${token}`
+        this.headers['Authorization'] = `Bearer xxx`
         this.dialogFormVisible = false
       },
     },

@@ -5,8 +5,6 @@ import {
   ElMessageBox,
   ElNotification,
 } from 'element-plus'
-import store from '@/store'
-import { getToken } from '@/utils/token'
 import { dependencies } from '../../../package.json'
 
 export function setup(app) {
