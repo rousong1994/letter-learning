@@ -17,17 +17,11 @@ module.exports = {
         type: 'add',
         path: `mock/controller/${name}.js`,
         templateFile: './templates/mock/index.hbs',
-        data: {
-          name,
-        },
       },
       {
         type: 'add',
         path: `src/api/${name}.js`,
         templateFile: './templates/api/index.hbs',
-        data: {
-          name,
-        },
       },
     ]
   },

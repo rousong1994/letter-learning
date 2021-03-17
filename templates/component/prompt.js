@@ -11,15 +11,12 @@ module.exports = {
     },
   ],
   actions: () => {
-    const name = '{{ properCase name }}'
+    const pathCaseName = '{{ pathCase name }}'
     return [
       {
         type: 'add',
-        path: `src/components/${name}/index.vue`,
+        path: `src/components/${pathCaseName}/index.vue`,
         templateFile: './templates/component/index.hbs',
-        data: {
-          name,
-        },
       },
     ]
   },

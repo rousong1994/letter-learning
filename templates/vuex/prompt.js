@@ -17,9 +17,6 @@ module.exports = {
         type: 'add',
         path: `src/store/modules/${name}.js`,
         templateFile: './templates/vuex/index.hbs',
-        data: {
-          name,
-        },
       },
     ]
   },

@@ -10,42 +10,29 @@ module.exports = {
     },
   ],
   actions: () => {
-    const name = '{{name}}'
+    const pathCaseName = '{{ pathCase name }}'
     const properCaseName = '{{ properCase name }}'
     const camelCaseName = '{{ camelCase name }}'
-    const dashCaseName = '{{ dashCase name }}'
     return [
       {
         type: 'add',
-        path: `src/views/${name}/index.vue`,
+        path: `src/views/${pathCaseName}/index.vue`,
         templateFile: './templates/curd/index.hbs',
-        data: {
-          dashCaseName,
-        },
       },
       {
         type: 'add',
-        path: `src/views/${name}/components/${properCaseName}Edit.vue`,
+        path: `src/views/${pathCaseName}/components/${properCaseName}Edit.vue`,
         templateFile: './templates/curd/edit.hbs',
-        data: {
-          name,
-        },
       },
       {
         type: 'add',
         path: `mock/controller/${camelCaseName}.js`,
         templateFile: './templates/mock/index.hbs',
-        data: {
-          name,
-        },
       },
       {
         type: 'add',
         path: `src/api/${camelCaseName}.js`,
         templateFile: './templates/api/index.hbs',
-        data: {
-          name,
-        },
       },
     ]
   },

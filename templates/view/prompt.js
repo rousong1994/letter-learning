@@ -10,15 +10,12 @@ module.exports = {
     },
   ],
   actions: () => {
-    const name = '{{name}}'
+    const pathCaseName = '{{ pathCase name }}'
     return [
       {
         type: 'add',
-        path: `src/views/${name}/index.vue`,
+        path: `src/views/${pathCaseName}/index.vue`,
         templateFile: './templates/view/index.hbs',
-        data: {
-          name,
-        },
       },
     ]
   },
