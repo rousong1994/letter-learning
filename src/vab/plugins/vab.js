@@ -13,18 +13,18 @@ export function setup(app) {
    * @param {*} index
    * @param {*} text
    */
-  app.config.globalProperties.$baseLoading = (index, text) => {
+  app.config.globalProperties.$baseLoading = (index, text = loadingText) => {
     let loading
     if (!index) {
       loading = ElLoading.service({
         lock: true,
-        text: text || loadingText,
+        text: text,
         background: 'hsla(0,0%,100%,.8)',
       })
     } else {
       loading = ElLoading.service({
         lock: true,
-        text: text || loadingText,
+        text: text,
         spinner: 'vab-loading-type' + index,
         background: 'hsla(0,0%,100%,.8)',
       })
@@ -37,12 +37,15 @@ export function setup(app) {
    * @param {*} index
    * @param {*} text
    */
-  app.config.globalProperties.$baseColorfullLoading = (index, text) => {
+  app.config.globalProperties.$baseColorfullLoading = (
+    index,
+    text = loadingText
+  ) => {
     let loading
     if (!index) {
       loading = ElLoading.service({
         lock: true,
-        text: text || loadingText,
+        text: text,
         spinner: 'dots-loader',
         background: 'hsla(0,0%,100%,.8)',
       })
@@ -127,12 +130,12 @@ export function setup(app) {
     title,
     callback1,
     callback2,
-    confirmButtonText,
-    cancelButtonText
+    confirmButtonText = '确定',
+    cancelButtonText = '取消'
   ) => {
     ElMessageBox.confirm(content, title || '温馨提示', {
-      confirmButtonText: confirmButtonText || '确定',
-      cancelButtonText: cancelButtonText || '取消',
+      confirmButtonText: confirmButtonText,
+      cancelButtonText: cancelButtonText,
       closeOnClickModal: false,
       type: 'warning',
       lockScroll: false,
@@ -159,14 +162,14 @@ export function setup(app) {
   app.config.globalProperties.$baseNotify = (
     message,
     title,
-    type,
-    position
+    type = 'success',
+    position = 'top-right'
   ) => {
     ElNotification({
       title: title,
       message: message,
-      position: position || 'top-right',
-      type: type || 'success',
+      position: position,
+      type: type,
       duration: messageDuration,
     })
   }
