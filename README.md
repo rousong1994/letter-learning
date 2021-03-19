@@ -21,7 +21,7 @@
 - 💻 常规版演示地址：[admin-plus](https://chu1204505056.gitee.io/admin-pro/)
 - 📝 使用文档：(文档地址及密码请查看 vip 群群公告)
 - 🗃 更新日志：[Releases](https://github.com/vue-admin-beautiful/admin-pro/releases)
-- 📌 购买地址：[购买地址](https://chu1204505056.gitee.io/authorization/)
+- 📌 购买地址：[购买地址](http://vue-admin-beautiful.com/authorization/)
 
 ## 🌱 版本
 
