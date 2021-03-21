@@ -75,7 +75,7 @@
 
 <style lang="scss" scoped>
   .page-header {
-    min-height: 145px;
+    min-height: 105px;
     transition: $base-transition;
 
     :deep() {
