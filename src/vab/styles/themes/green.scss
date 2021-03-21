@@ -3,8 +3,8 @@
  */
 
 .vab-theme-green {
-  $base-menu-background: #16181d;
-  $base-color-blue: #009688;
+  $base-menu-background: #20222a;
+  $base-color-blue: #41b584;
   $base-color-blue-light: mix($base-color-white, $base-color-blue, 90%);
 
   @mixin container {
@@ -154,6 +154,7 @@
 
   .vab-tabs {
     &-more {
+      &-active,
       &:hover {
         .vab-tabs-more-icon {
           .box:before,
@@ -293,5 +294,8 @@
         color: $base-color-blue !important;
       }
     }
+  }
+  .remix-icon-container .el-card__body::after {
+    background-color: $base-color-blue !important;
   }
 }
