@@ -85,6 +85,13 @@
                 :label="translateTitle('碰触纯白')"
                 value="white"
               />
+              <!-- 月上重火主题请查看vip群文档，【彩蛋-赏金任务】模块获取 ，如不需要直接注释即可-->
+              <el-option
+                key="red"
+                :label="translateTitle('月上重火') + '（非内置）'"
+                value="red"
+              />
+              <!-- 月上重火主题请查看vip群文档，【彩蛋-赏金任务】模块获取 ，如不需要直接注释即可-->
             </el-select>
           </el-form-item>
           <el-form-item :label="translateTitle('标签')">
@@ -202,6 +209,10 @@
             <el-switch v-model="theme.showFullScreen" />
           </el-form-item>
         </el-form>
+        <el-alert
+          :closable="false"
+          title="建议在正式项目中，关闭主题配置功能！"
+        />
       </div>
     </el-scrollbar>
     <div class="el-drawer__footer">
@@ -334,7 +345,7 @@
       padding: 0 $base-padding/2 $base-padding/2 $base-padding/2;
 
       .el-divider--horizontal {
-        margin: 28px 0 28px 0;
+        margin: 20px 0 20px 0;
       }
 
       .el-form-item {

@@ -76,6 +76,7 @@ export default {
     海洋之心: 'Ocean',
     绿荫草场: 'Green',
     碰触纯白: 'White',
+    月上重火: 'Red',
     布局: 'Layouts',
     分栏: 'Column',
     纵向: 'Vertical',
