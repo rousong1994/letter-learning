@@ -2980,6 +2980,7 @@
   .el-checkbox__inner::after {
     border: 1px solid #fff;
     border-top: 0;
+    border-left: 0;
     transition: transform 0.15s ease-in 0.05s;
   }
   .el-checkbox-button__inner {
