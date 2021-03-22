@@ -42,7 +42,7 @@
               <template #reference>
                 <a
                   target="_blank"
-                  href="http://vue-admin-beautiful.com/authorization"
+                  href="https://chu1204505056.gitee.io/authorization"
                 >
                   <el-button type="primary">购买源码 ￥799</el-button>
                 </a>
