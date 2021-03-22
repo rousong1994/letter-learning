@@ -31,11 +31,8 @@
     }
   }
 
+  .logo-container-vertical,
   .logo-container-horizontal,
-  .logo-container-vertical {
-    @include container;
-  }
-
   .logo-container-comprehensive {
     @include container;
   }
