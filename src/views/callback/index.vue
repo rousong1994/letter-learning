@@ -17,7 +17,7 @@
       callback()
       window.close()
     },
-    beforeUnmount() {
+    beforeDestroy() {
       this.loading.close()
     },
   }
