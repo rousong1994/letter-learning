@@ -197,9 +197,7 @@
             query: tag.query,
             params: tag.params,
             name: tag.name,
-            matched: init
-              ? [tag.name]
-              : tag.matched.map((item) => item.name.replaceAll('-', '')),
+            matched: init ? [tag.name] : tag.matched.map((_) => _.name),
             parentIcon,
             meta: { ...tag.meta },
           })
