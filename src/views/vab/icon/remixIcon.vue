@@ -117,7 +117,7 @@
 
         i {
           font-size: 28px;
-          color: $base-color-gray;
+          color: $base-color-grey;
           text-align: center;
           pointer-events: none;
           cursor: pointer;
