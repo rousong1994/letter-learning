@@ -39,5 +39,4 @@ public/video
 *.zip
 *.7z
 *.rar
-src/vab/styles/themes/element-red.scss
 src/vab/styles/themes/red.scss
