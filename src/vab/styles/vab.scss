@@ -1,7 +1,10 @@
-/** @description 全局样式 */
+/**
+ * @description 全局样式
+ */
+
+@import './loading.scss';
 @import './normalize.scss';
 @import './transition.scss';
-@import 'loading';
 
 @mixin base-scrollbar {
   &::-webkit-scrollbar {
@@ -60,9 +63,7 @@ html {
             background: $base-color-white;
             transition: $base-transition;
 
-            > [class*='-container'],
-            .vab-keep-alive > [class*='-container'],
-            .vab-keep-alive > .vab-keep-alive > [class*='-container'] {
+            > [class*='-container'] {
               min-height: $base-keep-alive-height;
               padding: $base-padding;
               background: $base-color-white;
@@ -75,11 +76,8 @@ html {
 
     * {
       box-sizing: border-box;
+      outline: none;
       @include base-scrollbar;
-    }
-
-    [class*='ri'] {
-      margin-right: 3px;
     }
 
     /*a标签 */
@@ -96,6 +94,12 @@ html {
       &:not([src]) {
         opacity: 0;
       }
+    }
+
+    /* plus处理图标间距 */
+
+    i + span {
+      margin-left: 3px;
     }
 
     /* vab-dropdown下拉动画 */
@@ -181,12 +185,15 @@ html {
       }
     }
 
-    a + .el-button,
-    .el-button + a {
-      margin-left: 10px;
+    span + span,
+    a + a,
+    span + a {
+      .el-button {
+        margin-left: 10px;
+      }
     }
 
-    .el-drawer__container {
+    .el-drawer__wrapper {
       outline: none !important;
 
       * {
@@ -310,6 +317,13 @@ html {
         i {
           color: $base-color-red;
         }
+      }
+    }
+
+    /* el-dropdown-menu */
+    .el-dropdown-menu__item {
+      [class*='ri-'] {
+        margin-right: 0;
       }
     }
 
