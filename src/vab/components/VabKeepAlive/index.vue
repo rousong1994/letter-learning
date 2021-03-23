@@ -1,13 +1,11 @@
 <template>
-  <div class="vab-keep-alive">
-    <router-view v-slot="{ Component, route }">
-      <transition mode="out-in" name="fade-transform">
-        <keep-alive :include="cachedRoutes" :max="keepAliveMaxNum">
-          <component :is="Component" :key="route.fullPath" />
-        </keep-alive>
-      </transition>
-    </router-view>
-  </div>
+  <router-view v-slot="{ Component, route }">
+    <transition mode="out-in" name="fade-transform">
+      <keep-alive :include="cachedRoutes" :max="keepAliveMaxNum">
+        <component :is="Component" :key="route.fullPath" />
+      </keep-alive>
+    </transition>
+  </router-view>
 </template>
 
 <script>
