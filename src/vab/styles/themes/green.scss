@@ -5,6 +5,10 @@
 .vab-theme-green {
   $base-menu-background: #20222a;
   $base-color-blue: #41b584;
+  $base-color-green: #67c23a;
+  $base-color-yellow: #e6a23c;
+  $base-color-red: #f56c6c;
+  @import '../default.scss';
   $base-color-blue-light: mix($base-color-white, $base-color-blue, 90%);
 
   @mixin container {

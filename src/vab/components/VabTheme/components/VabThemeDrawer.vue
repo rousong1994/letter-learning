@@ -85,13 +85,6 @@
                 :label="translateTitle('碰触纯白')"
                 value="white"
               />
-              <!-- 月上重火主题请查看vip群文档，【彩蛋-赏金任务】模块获取 ，如不需要直接注释即可-->
-              <el-option
-                key="red"
-                :label="translateTitle('月上重火') + '（非内置）'"
-                value="red"
-              />
-              <!-- 月上重火主题请查看vip群文档，【彩蛋-赏金任务】模块获取 ，如不需要直接注释即可-->
             </el-select>
           </el-form-item>
           <el-form-item :label="translateTitle('标签')">
