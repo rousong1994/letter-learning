@@ -202,10 +202,6 @@
             <el-switch v-model="theme.showFullScreen" />
           </el-form-item>
         </el-form>
-        <el-alert
-          :closable="false"
-          title="建议在正式项目中，关闭主题配置功能！"
-        />
       </div>
     </el-scrollbar>
     <div class="el-drawer__footer">

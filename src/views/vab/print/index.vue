@@ -1,6 +1,5 @@
 <template>
   <div ref="print-container" class="print-container">
-    <el-alert show-icon type="success" title="当前页面只支持PC端" />
     <el-button type="primary" @click="print('vab-print-image')">
       <vab-icon icon="printer-line" />
       打印图片
@@ -33,19 +32,19 @@
       return {
         tableData: [
           {
-            name: '司琦',
+            name: '马云',
             address: '上海市普陀区金沙江路',
           },
           {
-            name: '思琪',
+            name: '马化腾',
             address: '上海市普陀区金沙江路',
           },
           {
-            name: '思琦',
+            name: '李彦宏',
             address: '上海市普陀区金沙江路',
           },
           {
-            name: '司琪',
+            name: '刘强东',
             address: '上海市普陀区金沙江路',
           },
         ],

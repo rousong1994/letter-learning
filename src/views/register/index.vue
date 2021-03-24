@@ -191,8 +191,8 @@
             n--
             this.phoneCode = this.translateTitle('获取验证码 ') + n + 's'
           } else {
-            this.getPhoneInterval = null
             clearInterval(this.getPhoneInterval)
+            this.getPhoneInterval = null
             this.phoneCode = this.translateTitle('获取验证码')
             this.isGetPhone = false
           }
