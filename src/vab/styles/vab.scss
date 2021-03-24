@@ -78,7 +78,7 @@ html {
 
     * {
       box-sizing: border-box;
-      outline: none;
+      outline: none !important;
       @include base-scrollbar;
     }
 
