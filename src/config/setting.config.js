@@ -28,7 +28,7 @@ module.exports = {
   tokenTableName: 'admin-plus-token',
   // token存储位置localStorage sessionStorage cookie
   storage: 'localStorage',
-  // token失效回退到登录页时是否记录本次的路由
+  // token失效回退到登录页时是否记录本次的路由（是否记录当前tab页）
   recordRoute: true,
   // 是否开启logo，不显示时设置false，请填写src/icon路径下的图标名称
   // 如需使用内置RemixIcon图标，请自行去logo组件切换注释代码(内置svg雪碧图较大，对性能有一定影响)
