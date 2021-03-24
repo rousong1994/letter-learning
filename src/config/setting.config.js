@@ -52,7 +52,14 @@ module.exports = {
   // vertical column comprehensive common布局时是否只保持一个子菜单的展开
   uniqueOpened: false,
   // vertical column comprehensive common布局时默认展开的菜单path，使用逗号隔开建议只展开一个
-  defaultOpeneds: ['/vab'],
+  defaultOpeneds: [
+    '/vab',
+    '/vab/table',
+    '/vab/icon',
+    '/vab/form',
+    '/vab/editor',
+    '/vab/editor',
+  ],
   // 需要加loading层的请求，防止重复提交
   debounce: ['doEdit'],
   // 分栏布局和综合布局时，是否点击一级菜单默认开启第一个二级菜单

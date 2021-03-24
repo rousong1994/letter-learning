@@ -12,6 +12,7 @@ export default {
     菜单管理: 'Menu management',
     系统日志: 'System log',
     组件: 'Part',
+    其他: 'Other',
     角色权限: 'Roles',
     外链: 'External links',
     图标: 'Icon',
