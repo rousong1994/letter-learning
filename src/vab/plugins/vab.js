@@ -183,7 +183,7 @@ export function setup(app) {
     let paddingHeight = 291
     const formHeight = 60
 
-    if ('number' == typeof formType) {
+    if ('number' === typeof formType) {
       height = height - paddingHeight - formHeight * formType
     } else {
       height = height - paddingHeight
