@@ -53,7 +53,7 @@
           表格全屏
         </el-button>
         <el-popover
-          :width="220"
+          ref="popover"
           popper-class="custom-table-checkbox"
           trigger="hover"
         >
@@ -64,6 +64,7 @@
           </el-radio-group>
           <template #reference>
             <el-button
+              v-if="!isFullscreen"
               style="margin: 0 10px 10px 0 !important"
               plain
               type="primary"
@@ -86,6 +87,7 @@
           </el-checkbox-group>
           <template #reference>
             <el-button
+              v-if="!isFullscreen"
               style="margin: 0 0 10px 0 !important"
               icon="el-icon-setting"
               plain
