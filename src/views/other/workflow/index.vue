@@ -83,8 +83,7 @@
     },
     methods: {
       async fetchData() {
-        const { data } = await getList()
-        this.data = data
+        this.data = await getList()
         this.$nextTick(() => {
           this.$_initLf()
         })

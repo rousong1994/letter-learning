@@ -87,9 +87,9 @@
         this.fetchData()
       },
       async fetchData() {
-        const { data, totalCount } = await getIconList(this.queryForm)
-        this.queryIcon = data
-        this.total = totalCount
+        const { list, total } = await getIconList(this.queryForm)
+        this.queryIcon = list
+        this.total = total
       },
       handleCopyText(item, event) {
         clip(item, event)

@@ -53,9 +53,9 @@ const handleData = ({ config, data, status, statusText }) => {
       // 错误内容：{ status: 1, msg: '非法参数' }
       // 正确内容：{ status: 200, data: {  }, msg: '操作正常' }
       // 修改返回内容为 `data` 内容，对于绝大多数场景已经无须再关心业务状态码(code)和消息(msg)
-      // return data.data ? data.data : data.msg
       // 或者依然保持完整的格式
-      return data
+      // return data
+      return data.data ? data.data : data.msg
     case 401:
       store
         .dispatch('user/resetAll')

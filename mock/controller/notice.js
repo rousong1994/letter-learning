@@ -1,4 +1,4 @@
-const data = [
+const List = [
   {
     email: '@email',
     image: 'https://i.gtimg.cn/club/item/face/img/8/15918_100.gif',
@@ -26,7 +26,7 @@ module.exports = [
       return {
         code: 200,
         msg: 'success',
-        data,
+        data: { list: List, total: List.length },
       }
     },
   },

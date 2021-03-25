@@ -328,14 +328,14 @@
       },
       async fetchData() {
         this.listLoading = true
-        const { data, totalCount } = await getList(this.queryForm)
-        this.list = data
+        const { list, total } = await getList(this.queryForm)
+        this.list = list
         const imageList = []
-        data.forEach((item) => {
+        list.forEach((item) => {
           imageList.push(item.img)
         })
         this.imageList = imageList
-        this.total = totalCount
+        this.total = total
         this.listLoading = false
       },
     },

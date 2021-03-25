@@ -66,8 +66,8 @@
           : `晚上好 ${this.username}，愿你天黑有灯，下雨有伞。`
       },
       async fetchData() {
-        const { data } = await getList()
-        this.description = data.description
+        const { description } = await getList()
+        this.description = description
       },
     },
   }

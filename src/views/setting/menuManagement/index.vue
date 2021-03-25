@@ -181,8 +181,8 @@
       },
       async fetchData() {
         this.listLoading = true
-        const { data } = await getList()
-        this.list = data
+        const { list } = await getList()
+        this.list = list
         this.listLoading = false
       },
       handleNodeClick() {

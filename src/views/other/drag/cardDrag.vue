@@ -64,11 +64,11 @@
         ])
       },
       async fetchData() {
-        const { data } = await getIconList({
+        const { list } = await getIconList({
           pageNo: 1,
           pageSize: 32,
         })
-        this.iconList = data.map((icon, index) => {
+        this.iconList = list.map((icon, index) => {
           return { icon, color: this.randomHexColor(), order: index + 1 }
         })
       },
