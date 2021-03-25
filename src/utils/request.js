@@ -13,6 +13,7 @@ import store from '@/store'
 import qs from 'qs'
 import router from '@/router'
 import { isArray } from '@/utils/validate'
+import { checkNeed } from '@/vab/plugins/errorLog'
 import { ElLoading, ElMessage } from 'element-plus'
 
 let loadingInstance
@@ -56,11 +57,14 @@ const handleData = ({ config, data, status, statusText }) => {
       // 或者依然保持完整的格式
       return data
     case 401:
-      store.dispatch('user/resetAll')
-      router.push({ path: '/login', replace: true })
+      store
+        .dispatch('user/resetAll')
+        .then(() =>
+          router.push({ path: '/login', replace: true }).then(() => {})
+        )
       break
     case 403:
-      router.push({ path: '/403' })
+      router.push({ path: '/403' }).then(() => {})
       break
   }
   // 异常处理
@@ -72,7 +76,15 @@ const handleData = ({ config, data, status, statusText }) => {
       ? statusText
       : data[messageName]
   }`
-  ElMessage.error(message)
+  if (checkNeed())
+    store
+      .dispatch('errorLog/addErrorLog', {
+        err: new Error(message),
+        vm: null,
+        info: message,
+        url: config.url,
+      })
+      .then(() => {})
   return Promise.reject(message)
 }
 

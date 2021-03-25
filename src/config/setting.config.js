@@ -37,8 +37,8 @@ module.exports = {
   i18n: 'zh',
   // 消息框消失时间
   messageDuration: 3000,
-  // 在哪些环境下显示高亮错误
-  errorLog: ['development' /* , 'production' */],
+  // 在哪些环境下显示高亮错误 ['development', 'production']
+  errorLog: 'development',
   // 是否开启登录拦截
   loginInterception: true,
   // 是否开启登录RSA加密
