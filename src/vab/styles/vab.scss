@@ -187,12 +187,11 @@ html {
       }
     }
 
-    span + span,
     a + a,
-    span + a {
-      .el-button {
-        margin-left: 10px;
-      }
+    span + span,
+    a + .el-button,
+    .el-button + a {
+      margin-left: 10px;
     }
 
     .el-drawer__wrapper {

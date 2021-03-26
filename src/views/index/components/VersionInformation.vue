@@ -60,18 +60,14 @@
                 </p>
               </div>
               <template #reference>
-                <el-button style="margin-left: 10px" type="primary">
-                  开源版技术支持
-                </el-button>
+                <el-button type="primary">开源版技术支持</el-button>
               </template>
             </el-popover>
             <a
               href="https://github.com/chuzhixin/vue-admin-beautiful/"
               target="_blank"
             >
-              <el-button style="margin-left: 10px" type="warning">
-                开源免费版
-              </el-button>
+              <el-button type="warning">开源免费版</el-button>
             </a>
           </td>
         </tr>
