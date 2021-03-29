@@ -2784,7 +2784,7 @@ $base-color-grey-lighter: mix($base-color-white, $base-color-grey, 90%);
 }
 
 .el-color-dropdown__link-btn:hover {
-  color: tint($base-color-blue, 20%);
+  color: mix($base-color-white, $base-color-blue, 20%);
 }
 
 .el-color-picker__mask {

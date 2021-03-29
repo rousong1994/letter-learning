@@ -250,7 +250,7 @@
     beforeMount() {
       window.addEventListener('resize', this.handleHeight)
     },
-    beforeDestroy() {
+    beforeUnmount() {
       window.removeEventListener('resize', this.handleHeight)
     },
     methods: {

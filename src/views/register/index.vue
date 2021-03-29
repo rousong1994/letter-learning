@@ -173,7 +173,7 @@
         passwordType: 'password',
       }
     },
-    beforeDestroy() {
+    beforeUnmount() {
       this.getPhoneInterval = null
       clearInterval(this.getPhoneInterval)
     },

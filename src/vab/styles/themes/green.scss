@@ -4,19 +4,19 @@
 
 .vab-theme-green {
   $base-menu-background: #20222a;
+
   $base-color-blue: #41b584;
   $base-color-green: #67c23a;
   $base-color-yellow: #e6a23c;
   $base-color-red: #f56c6c;
   @import '../default.scss';
-  $base-color-blue-light: mix($base-color-white, $base-color-blue, 90%);
 
   @mixin container {
     background: $base-menu-background !important;
   }
 
   @mixin container-common {
-    background: #20222a !important;
+    background: $base-menu-background !important;
   }
 
   @mixin active {
@@ -68,7 +68,7 @@
         }
 
         color: $base-color-blue !important;
-        background-color: $base-color-blue-light !important;
+        background-color: $base-color-blue-light-9 !important;
       }
     }
   }
@@ -137,17 +137,19 @@
 
     .vab-main {
       @include container;
-    }
-  }
 
-  .el-menu {
-    &--horizontal {
-      .el-submenu,
-      .el-menu-item {
-        @include active;
+      .right-panel {
+        .el-menu.el-menu {
+          &--horizontal {
+            .el-submenu,
+            .el-menu-item {
+              @include active;
 
-        &.is-active {
-          background-color: $base-color-blue !important;
+              &.is-active {
+                background-color: $base-color-blue !important;
+              }
+            }
+          }
         }
       }
     }
@@ -171,7 +173,7 @@
         .el-tabs__item {
           &.is-active {
             color: $base-color-blue !important;
-            background: $base-color-blue-light !important;
+            background: $base-color-blue-light-9 !important;
             border: 1px solid $base-color-blue !important;
           }
 
@@ -186,7 +188,7 @@
       .el-tabs__header {
         .el-tabs__item {
           &.is-active {
-            background: $base-color-blue-light !important;
+            background: $base-color-blue-light-9 !important;
           }
 
           &:after {
@@ -194,7 +196,7 @@
           }
 
           &:hover {
-            background: $base-color-blue-light !important;
+            background: $base-color-blue-light-9 !important;
           }
         }
       }
@@ -205,11 +207,11 @@
         .el-tabs__item {
           &.is-active {
             color: $base-color-blue !important;
-            background: $base-color-blue-light !important;
+            background: $base-color-blue-light-9 !important;
 
             &:hover {
               color: $base-color-blue !important;
-              background: $base-color-blue-light !important;
+              background: $base-color-blue-light-9 !important;
             }
           }
 

@@ -105,7 +105,7 @@
         },
       }
     },
-    beforeDestroy() {
+    beforeUnmount() {
       this.timer = null
       clearInterval(this.timer)
     },
