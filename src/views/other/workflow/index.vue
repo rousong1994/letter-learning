@@ -17,8 +17,8 @@
     />
     <!-- 属性面板 -->
     <el-drawer
+      v-model="dialogVisible"
       title="设置节点属性"
-      :visible="dialogVisible"
       direction="rtl"
       size="400px"
       :before-close="closeDialog"
@@ -31,7 +31,7 @@
       />
     </el-drawer>
     <!-- 数据查看面板 -->
-    <el-dialog v-model:visible="dataVisible" title="数据" width="50%">
+    <el-dialog v-model="dataVisible" title="数据" width="50%">
       <DataDialog :graph-data="graphData" />
     </el-dialog>
   </div>
