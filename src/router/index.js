@@ -10,7 +10,6 @@ import Layout from '@/vab/layouts'
 /* 多级路由不需要缓存时可放开注释直接引入 用法component:VabEmptyLayout*/
 /* import VabEmptyLayout from '@/vab/layouts/VabEmptyLayout' */
 import { getNames } from '@/utils/routes'
-import { setupGuard } from '@/router/guard'
 import { isHashRouterMode, publicPath } from '@/config'
 
 export const constantRoutes = [
@@ -740,7 +739,6 @@ export function resetRouter(routes = constantRoutes) {
 
 export function setupRouter(app) {
   app.use(router)
-  setupGuard(router)
   return router
 }
 
