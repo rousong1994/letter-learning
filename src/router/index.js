@@ -15,16 +15,19 @@ import { isHashRouterMode, publicPath } from '@/config'
 export const constantRoutes = [
   {
     path: '/login',
+    name: 'Login',
     component: () => import('@/views/login'),
     hidden: true,
   },
   {
     path: '/register',
+    name: 'Register',
     component: () => import('@/views/register'),
     hidden: true,
   },
   {
     path: '/callback',
+    name: 'Callback',
     component: () => import('@/views/callback'),
     hidden: true,
   },
@@ -710,6 +713,7 @@ export const asyncRoutes = [
   {
     path: '/:pathMatch(.*)*',
     redirect: '/404',
+    name: 'NotFound',
     hidden: true,
   },
 ]
@@ -731,8 +735,7 @@ function addRouter(routes) {
 export function resetRouter(routes = constantRoutes) {
   const names = getNames(routes)
   router.getRoutes().forEach((route) => {
-    if (route.name && !names.includes(route.name))
-      router.removeRoute(route.name)
+    if (!names.includes(route.name)) router.removeRoute(route.name)
   })
   addRouter(routes)
 }
