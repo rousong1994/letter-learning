@@ -55,7 +55,7 @@ const handleData = ({ config, data, status, statusText }) => {
       // 修改返回内容为 `data` 内容，对于绝大多数场景已经无须再关心业务状态码(code)和消息(msg)
       // 或者依然保持完整的格式
       // return data
-      return data.data ? { ...data.data, ...code } : data
+      return data.data ? { ...data.data, code } : data
     case 401:
       store
         .dispatch('user/resetAll')
