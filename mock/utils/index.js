@@ -1,6 +1,5 @@
-const { Random } = require('mockjs')
-const { join } = require('path')
 const fs = require('fs')
+const { Random } = require('mockjs')
 
 /**
  * @description 随机生成图片url。
@@ -22,23 +21,17 @@ function handleRandomImage(width = 50, height = 50) {
  * @returns {[]}
  */
 function handleMockArray() {
-  const mockArray = []
-  const getFiles = (jsonPath) => {
-    const jsonFiles = []
-    const findJsonFile = (path) => {
-      const files = fs.readdirSync(path)
-      files.forEach((item) => {
-        const fPath = join(path, item)
-        const stat = fs.statSync(fPath)
-        if (stat.isDirectory() === true) findJsonFile(item)
-        if (stat.isFile() === true) jsonFiles.push(item)
-      })
-    }
-    findJsonFile(jsonPath)
-    jsonFiles.forEach((item) => mockArray.push(`./controller/${item}`))
+  const getFiles = (path, baseUrl = './controller') => {
+    const files = fs.readdirSync(path)
+    return files.flatMap((file) => {
+      const fPath = `${path}/${file}`
+      const stat = fs.statSync(fPath)
+      return stat.isDirectory()
+        ? getFiles(fPath, `${baseUrl}/${file}`)
+        : `${baseUrl}/${file}`
+    })
   }
-  getFiles('mock/controller')
-  return mockArray
+  return getFiles('mock/controller')
 }
 
 module.exports = {
