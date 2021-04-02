@@ -69,7 +69,7 @@
     "@vue/cli-plugin-router": "^4.5.12",
     "@vue/cli-plugin-vuex": "^4.5.12",
     "@vue/cli-service": "^4.5.12",
-    "@vue/compiler-sfc": "^3.0.10",
+    "@vue/compiler-sfc": "^3.0.11",
     "@vue/eslint-config-prettier": "^6.0.0",
     "body-parser": "^1.19.0",
     "chalk": "^4.1.0",
@@ -90,7 +90,7 @@
     "stylelint-config-prettier": "^8.0.2",
     "stylelint-config-recess-order": "^2.3.0",
     "svg-sprite-loader": "^6.0.2",
-    "vab-templates": "^0.0.1",
+    "vab-templates": "^0.0.2",
     "vue-eslint-parser": "^7.6.0",
     "webpackbar": "^5.0.0-3"
   },
