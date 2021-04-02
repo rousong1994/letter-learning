@@ -116,7 +116,7 @@
 </template>
 
 <script>
-  import { computed, getCurrentInstance, ref, watchEffect } from 'vue'
+  import { computed, getCurrentInstance, ref, watch, watchEffect } from 'vue'
   import { useStore } from 'vuex'
   import { useRoute, useRouter } from 'vue-router'
   import { translateTitle } from '@/utils/i18n'
@@ -190,7 +190,7 @@
             if (!parentIcon && tag.matched[i].meta.icon)
               parentIcon = tag.matched[i].meta.icon
         if (!parentIcon) parentIcon = 'menu-line'
-        if (tag.name && tag.meta && tag.meta.tabHidden !== true) {
+        if (tag.name && tag.meta.title && tag.meta.tabHidden !== true) {
           const path = handleActivePath(tag, true)
           await addVisitedRoute({
             path: path,
@@ -300,9 +300,15 @@
 
       initNoCLosableTabs(routes.value)
 
-      watchEffect(() => {
-        addTabs(route)
-      })
+      watch(
+        () => route.path,
+        () => {
+          addTabs(route)
+        },
+        {
+          immediate: true,
+        }
+      )
       watchEffect(() => {
         if (visible.value) document.body.addEventListener('click', closeMenu)
         else document.body.removeEventListener('click', closeMenu)
@@ -321,10 +327,10 @@
         isNoCLosable,
         visitedRoutes,
         handleCommand,
-        closeOthersTabs,
+        closeAllTabs,
         closeLeftTabs,
         closeRightTabs,
-        closeAllTabs,
+        closeOthersTabs,
         handleTabClick,
         translateTitle,
         handleTabRemove,
