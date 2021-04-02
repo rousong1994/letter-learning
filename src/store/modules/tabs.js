@@ -92,7 +92,6 @@ const mutations = {
         return route
       })
     }
-
     state.visitedRoutes = handleVisitedRoutes(state.visitedRoutes)
   },
 }
@@ -108,7 +107,7 @@ const actions = {
   /**
    * @description 删除当前标签页
    * @param {*} { commit }
-   * @param {*} route
+   * @param {*} path
    */
   delVisitedRoute({ commit }, path) {
     commit('delVisitedRoute', path)
