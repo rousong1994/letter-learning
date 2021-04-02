@@ -82,10 +82,9 @@ const actions = {
         position: 'top-right',
       })
     } else {
-      Vue.prototype.$baseMessage(
-        `登录接口异常，未正确返回${tokenName}...`,
-        'error'
-      )
+      const err = `登录接口异常，未正确返回${tokenName}...`
+      Vue.prototype.$baseMessage(err, 'error')
+      throw err
     }
   },
   /**
@@ -110,10 +109,9 @@ const actions = {
           : '晚上好'
       Vue.prototype.$baseNotify(`欢迎登录${title}`, `${thisTime}！`)
     } else {
-      Vue.prototype.$baseMessage(
-        `login核心接口异常，请检查返回JSON格式是否正确，是否正确返回${tokenName}...`,
-        'error'
-      )
+      const err = `login核心接口异常，请检查返回JSON格式是否正确，是否正确返回${tokenName}...`
+      Vue.prototype.$baseMessage(err, 'error')
+      throw err
     }
   },
   /**
@@ -136,10 +134,9 @@ const actions = {
       (roles && !isArray(roles)) ||
       (ability && !isArray(ability))
     ) {
-      Vue.prototype.$baseMessage(
-        'getUserInfo核心接口异常，请检查返回JSON格式是否正确',
-        'error'
-      )
+      const err = 'getUserInfo核心接口异常，请检查返回JSON格式是否正确'
+      Vue.prototype.$baseMessage(err, 'error')
+      throw err
     } else {
       // 如不使用username用户名,可删除以下代码
       if (username) commit('setUsername', username)
