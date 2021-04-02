@@ -136,8 +136,6 @@
           this.$refs.form.validateField('content', () => {})
           if (valid) {
             this.dialogTableVisible = true
-          } else {
-            return false
           }
         })
       },
@@ -156,8 +154,6 @@
               false,
               'vab-hey-message-success'
             )
-          } else {
-            return false
           }
         })
       },

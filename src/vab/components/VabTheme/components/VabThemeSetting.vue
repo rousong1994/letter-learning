@@ -77,7 +77,6 @@
                 false,
                 'vab-hey-message-error'
               )
-              return false
             }
             let path = route.path + '/index.vue'
             let _path = route.path

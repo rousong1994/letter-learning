@@ -125,8 +125,6 @@
             this.$baseMessage(msg, 'success', false, 'vab-hey-message-success')
             this.$emit('fetch-data')
             this.close()
-          } else {
-            return false
           }
         })
       },

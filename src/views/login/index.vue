@@ -186,8 +186,6 @@
             } finally {
               this.loading = false
             }
-          } else {
-            return false
           }
         })
       },

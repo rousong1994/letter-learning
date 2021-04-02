@@ -265,7 +265,6 @@
             false,
             'vab-hey-message-error'
           )
-          return false
         }
         screenfull.toggle(this.$refs['custom-table'])
       },
@@ -312,7 +311,6 @@
               false,
               'vab-hey-message-error'
             )
-            return false
           }
         }
       },

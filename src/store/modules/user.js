@@ -82,8 +82,38 @@ const actions = {
         position: 'top-right',
       })
     } else {
-      ElMessage.error(`登录接口异常，未正确返回${tokenName}...`)
-      return Promise.reject()
+      Vue.prototype.$baseMessage(
+        `登录接口异常，未正确返回${tokenName}...`,
+        'error'
+      )
+    }
+  },
+  /**
+   * @description 第三方登录
+   * @param {*} {}
+   * @param {*} tokenData
+   */
+  async socialLogin({}, tokenData) {
+    const data = await socialLogin(tokenData)
+    const token = data[tokenName]
+    if (token) {
+      const hour = new Date().getHours()
+      const thisTime =
+        hour < 8
+          ? '早上好'
+          : hour <= 11
+          ? '上午好'
+          : hour <= 13
+          ? '中午好'
+          : hour < 18
+          ? '下午好'
+          : '晚上好'
+      Vue.prototype.$baseNotify(`欢迎登录${title}`, `${thisTime}！`)
+    } else {
+      Vue.prototype.$baseMessage(
+        `login核心接口异常，请检查返回JSON格式是否正确，是否正确返回${tokenName}...`,
+        'error'
+      )
     }
   },
   /**
@@ -106,22 +136,20 @@ const actions = {
       (roles && !isArray(roles)) ||
       (ability && !isArray(ability))
     ) {
-      ElMessage.error({
-        showClose: true,
-        message: 'getUserInfo核心接口异常，请检查返回JSON格式是否正确',
-        duration: 3000,
-      })
-      return Promise.reject()
+      Vue.prototype.$baseMessage(
+        'getUserInfo核心接口异常，请检查返回JSON格式是否正确',
+        'error'
+      )
+    } else {
+      // 如不使用username用户名,可删除以下代码
+      if (username) commit('setUsername', username)
+      // 如不使用avatar头像,可删除以下代码
+      if (avatar) commit('setAvatar', avatar)
+      // 如不使用roles权限控制,可删除以下代码
+      if (roles) dispatch('acl/setRole', roles, { root: true })
+      // 如不使用ability权限控制,可删除以下代码
+      if (ability) dispatch('acl/setAbility', ability, { root: true })
     }
-
-    // 如不使用username用户名,可删除以下代码
-    if (username) commit('setUsername', username)
-    // 如不使用avatar头像,可删除以下代码
-    if (avatar) commit('setAvatar', avatar)
-    // 如不使用roles权限控制,可删除以下代码
-    if (roles) dispatch('acl/setRole', roles, { root: true })
-    // 如不使用ability权限控制,可删除以下代码
-    if (ability) dispatch('acl/setAbility', ability, { root: true })
   },
   /**
    * @description 退出登录

@@ -201,8 +201,7 @@ export function isJson(value) {
     try {
       const obj = JSON.parse(value)
       return !!(typeof obj === 'object' && obj)
-    } catch (e) {
-      return false
-    }
+    } catch (ignore) {}
   }
+  return false
 }

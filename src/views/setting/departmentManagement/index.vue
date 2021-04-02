@@ -155,7 +155,6 @@
               false,
               'vab-hey-message-error'
             )
-            return false
           }
         }
       },

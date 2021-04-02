@@ -320,7 +320,6 @@
               false,
               'vab-hey-message-error'
             )
-            return false
           }
         }
       },
@@ -343,7 +342,6 @@
               false,
               'vab-hey-message-error'
             )
-            return false
           }
         }
       },

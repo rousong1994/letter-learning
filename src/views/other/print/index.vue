@@ -23,7 +23,6 @@
 
 <script>
   import { mapActions } from 'vuex'
-
   import VabPrint from '@/extra/VabPrint'
 
   export default {
