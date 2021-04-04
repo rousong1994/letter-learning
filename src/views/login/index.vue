@@ -106,7 +106,6 @@
         else callback()
       }
       return {
-        nodeEnv: process.env.NODE_ENV,
         form: {
           username: '',
           password: '',

@@ -134,7 +134,6 @@
         getPhoneInterval: null,
         phoneCode: this.translateTitle('获取验证码'),
         showRegister: false,
-        nodeEnv: process.env.NODE_ENV,
         form: {},
         registerRules: {
           username: [
