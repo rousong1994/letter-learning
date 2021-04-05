@@ -22,7 +22,7 @@ const wrapperRefDom = (refDom) => {
 
   while (currDom) {
     if (prevDom) {
-      let element = currDom.cloneNode(false)
+      const element = currDom.cloneNode(false)
       element.appendChild(prevDom)
       prevDom = element
     } else {
@@ -33,8 +33,8 @@ const wrapperRefDom = (refDom) => {
   return prevDom
 }
 const getStyle = (options) => {
-  let str = '',
-    styles = document.querySelectorAll('style,link')
+  let str = ''
+  const styles = document.querySelectorAll('style,link')
   for (let i = 0; i < styles.length; i++) {
     str += styles[i].outerHTML
   }
@@ -45,9 +45,9 @@ const getStyle = (options) => {
   return str
 }
 const getHtml = (dom) => {
-  let inputs = document.querySelectorAll('input')
-  let textAreas = document.querySelectorAll('textarea')
-  let selects = document.querySelectorAll('select')
+  const inputs = document.querySelectorAll('input')
+  const textAreas = document.querySelectorAll('textarea')
+  const selects = document.querySelectorAll('select')
 
   for (let k = 0; k < inputs.length; k++) {
     if (inputs[k].type === 'checkbox' || inputs[k].type === 'radio') {
@@ -71,8 +71,8 @@ const getHtml = (dom) => {
 
   for (let k3 = 0; k3 < selects.length; k3++) {
     if (selects[k3].type === 'select-one') {
-      let child = selects[k3].children
-      for (let i in child) {
+      const child = selects[k3].children
+      for (const i in child) {
         if (child[i].tagName === 'OPTION') {
           if (child[i].selected === true) {
             child[i].setAttribute('selected', 'selected')
@@ -103,17 +103,15 @@ const toPrint = (frameWindow) => {
   }
 }
 const writeIframe = (content) => {
-  let w,
-    doc,
-    iframe = document.createElement('iframe'),
-    f = document.body.appendChild(iframe)
+  const iframe = document.createElement('iframe')
+  const f = document.body.appendChild(iframe)
   iframe.id = 'myIframe'
   iframe.setAttribute(
     'style',
     'position:absolute;width:0;height:0;top:-10px;left:-10px;'
   )
-  w = f.contentWindow || f.contentDocument
-  doc = f.contentDocument || f.contentWindow.document
+  const w = f.contentWindow || f.contentDocument
+  const doc = f.contentDocument || f.contentWindow.document
   doc.open()
   doc.write(content)
   doc.close()

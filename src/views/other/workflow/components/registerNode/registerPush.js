@@ -25,12 +25,7 @@ export default function registerPush(lf, clickPlus, mouseDownPlus) {
         // 判断当前节点是否子节点
         const graphData = lf.getGraphData()
         const edges = graphData.edges
-        let hasChildNode = false
-        edges.some((item) => {
-          if (item.sourceNodeId === attributes.id) {
-            hasChildNode = true
-          }
-        })
+        const hasChildNode = edges.some((_) => _.sourceNodeId === attributes.id)
         if (hasChildNode) {
           return false
         }

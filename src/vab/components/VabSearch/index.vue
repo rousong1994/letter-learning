@@ -61,8 +61,8 @@
       }
 
       const querySearchAsync = (queryString, cb) => {
-        let restaurants = state.restaurants
-        let results = queryString
+        const restaurants = state.restaurants
+        const results = queryString
           ? restaurants.filter(createFilter(queryString))
           : restaurants
         clearTimeout(timeout)

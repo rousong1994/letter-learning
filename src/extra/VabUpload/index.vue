@@ -138,11 +138,7 @@
       },
       handleChange(file, fileList) {
         if (file.size > 1048576 * this.size) {
-          fileList.map((item, index) => {
-            if (item === file) {
-              fileList.splice(index, 1)
-            }
-          })
+          fileList.filter((item) => item !== file)
           this.fileList = fileList
         } else {
           this.allImgNum = fileList.length

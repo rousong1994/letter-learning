@@ -180,7 +180,7 @@ export function setup(app) {
    */
   app.config.globalProperties.$baseTableHeight = (formType) => {
     let height = window.innerHeight
-    let paddingHeight = 291
+    const paddingHeight = 291
     const formHeight = 60
 
     if ('number' === typeof formType) {

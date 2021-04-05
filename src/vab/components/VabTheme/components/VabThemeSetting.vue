@@ -79,7 +79,7 @@
               )
             }
             let path = route.path + '/index.vue'
-            let _path = route.path
+            const _path = route.path
             switch (_path) {
               case '/workbench':
                 path = '/index/workbench.vue'
