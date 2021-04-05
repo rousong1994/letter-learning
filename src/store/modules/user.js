@@ -92,10 +92,11 @@ const actions = {
    * @param {*} {}
    * @param {*} tokenData
    */
-  async socialLogin({}, tokenData) {
+  async socialLogin({ commit }, tokenData) {
     const data = await socialLogin(tokenData)
     const token = data[tokenName]
     if (token) {
+      commit('setToken', token)
       const hour = new Date().getHours()
       const thisTime =
         hour < 8
