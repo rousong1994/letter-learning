@@ -126,7 +126,7 @@
       },
     },
     created() {
-      this.headers['Authorization'] = `Bearer xxx`
+      this.headers['Authorization'] = `Bearer ${this.token}`
     },
     methods: {
       submitUpload() {
@@ -214,7 +214,7 @@
         this.imgNum = 0
         this.imgSuccessNum = 0
         this.imgErrorNum = 0
-        this.headers['Authorization'] = `Bearer xxx`
+        this.headers['Authorization'] = `Bearer ${this.token}`
         this.dialogFormVisible = false
       },
     },
