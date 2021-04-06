@@ -5,7 +5,7 @@ import { getUserInfo, login, logout } from '@/api/user'
 import { getToken, removeToken, setToken } from '@/utils/token'
 import { resetRouter } from '@/router'
 import { isArray, isString } from '@/utils/validate'
-import { title, tokenName } from '@/config'
+import { title, tokenName, messageDuration } from '@/config'
 import { ElMessage, ElNotification } from 'element-plus'
 
 const state = () => ({
@@ -76,14 +76,21 @@ const actions = {
           : hour < 18
           ? '下午好'
           : '晚上好'
-      ElNotification.success({
-        title: `欢迎登录${title}`,
-        message: `${thisTime}！`,
+      ElNotification({
+        title: thisTime,
+        message: `欢迎登录${title}`,
         position: 'top-right',
+        type: 'success',
+        duration: messageDuration,
       })
     } else {
       const err = `登录接口异常，未正确返回${tokenName}...`
-      Vue.prototype.$baseMessage(err, 'error')
+      ElMessage({
+        showClose: true,
+        err,
+        type: 'error',
+        duration: messageDuration,
+      })
       throw err
     }
   },
@@ -108,10 +115,21 @@ const actions = {
           : hour < 18
           ? '下午好'
           : '晚上好'
-      Vue.prototype.$baseNotify(`欢迎登录${title}`, `${thisTime}！`)
+      ElNotification({
+        title: thisTime,
+        message: `欢迎登录${title}`,
+        position: 'top-right',
+        type: 'success',
+        duration: messageDuration,
+      })
     } else {
       const err = `login核心接口异常，请检查返回JSON格式是否正确，是否正确返回${tokenName}...`
-      Vue.prototype.$baseMessage(err, 'error')
+      ElMessage({
+        showClose: true,
+        err,
+        type: 'error',
+        duration: messageDuration,
+      })
       throw err
     }
   },
@@ -136,7 +154,12 @@ const actions = {
       (ability && !isArray(ability))
     ) {
       const err = 'getUserInfo核心接口异常，请检查返回JSON格式是否正确'
-      Vue.prototype.$baseMessage(err, 'error')
+      ElMessage({
+        showClose: true,
+        err,
+        type: 'error',
+        duration: messageDuration,
+      })
       throw err
     } else {
       // 如不使用username用户名,可删除以下代码

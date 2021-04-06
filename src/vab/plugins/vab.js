@@ -13,23 +13,16 @@ export function setup(app) {
    * @param {*} index
    * @param {*} text
    */
-  app.config.globalProperties.$baseLoading = (index, text = loadingText) => {
-    let loading
-    if (!index) {
-      loading = ElLoading.service({
-        lock: true,
-        text: text,
-        background: 'hsla(0,0%,100%,.8)',
-      })
-    } else {
-      loading = ElLoading.service({
-        lock: true,
-        text: text,
-        spinner: 'vab-loading-type' + index,
-        background: 'hsla(0,0%,100%,.8)',
-      })
-    }
-    return loading
+  app.config.globalProperties.$baseLoading = (
+    index = null,
+    text = loadingText
+  ) => {
+    return ElLoading.service({
+      lock: true,
+      text: text,
+      spinner: index ? 'vab-loading-type' + index : index,
+      background: 'hsla(0,0%,100%,.8)',
+    })
   }
 
   /**
