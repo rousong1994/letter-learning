@@ -13,6 +13,7 @@ module.exports = {
     },
   },
   rules: {
+    //'no-undef': 2,
     'no-console': 'off',
     'no-debugger': 'off',
     'vue/no-v-html': 'off',
