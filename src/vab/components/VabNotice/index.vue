@@ -9,7 +9,7 @@
           <div class="notice-list">
             <el-scrollbar>
               <ul>
-                <li v-for="(item, index) in list" :key="index">
+                <li v-for="(item, index) in _list" :key="index">
                   <el-avatar :size="45" :src="item.image" />
                   <span v-html="item.notice" />
                 </li>
@@ -52,14 +52,14 @@
       const store = useStore()
       const { ctx } = getCurrentInstance()
 
-      const list = ref([])
+      const _list = ref([])
       const badge = ref(null)
       const activeName = ref('notice')
       const theme = computed(() => store.getters['settings/theme'])
 
       const fetchData = async () => {
         const { list, total } = await getList()
-        list.value = list
+        _list.value = list
         badge.value = total === 0 ? null : total
       }
 
@@ -83,7 +83,7 @@
       }
 
       return {
-        list,
+        _list,
         badge,
         theme,
         fetchData,
