@@ -73,7 +73,7 @@
 
       const handleClearNotice = () => {
         badge.value = null
-        list.value = []
+        _list.value = []
         ctx.$baseMessage(
           '清空消息成功',
           'success',
