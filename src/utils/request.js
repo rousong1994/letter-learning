@@ -76,6 +76,7 @@ const handleData = ({ config, data, status, statusText }) => {
       ? statusText
       : data[messageName]
   }`
+  Vue.prototype.$baseMessage(message, 'error', false, 'vab-hey-message-error')
   if (checkNeed())
     store
       .dispatch('errorLog/addErrorLog', {
