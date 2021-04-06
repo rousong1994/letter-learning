@@ -18,12 +18,12 @@
         <p>{{ translateTitle('购买源码') }}</p>
       </a>
     </li>
-    <li @click="getCode">
+    <!--  <li @click="getCode">
       <a>
         <vab-icon icon="file-copy-line" />
         <p>{{ translateTitle('拷贝源码') }}</p>
       </a>
-    </li>
+    </li> -->
     <li @click="removeLocalStorage">
       <a>
         <vab-icon icon="delete-bin-4-line" />
