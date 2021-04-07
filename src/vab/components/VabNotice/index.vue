@@ -50,7 +50,7 @@
     name: 'VabNotice',
     setup() {
       const store = useStore()
-      const { ctx } = getCurrentInstance()
+      const { proxy } = getCurrentInstance()
 
       const _list = ref([])
       const badge = ref(null)
@@ -74,7 +74,7 @@
       const handleClearNotice = () => {
         badge.value = null
         _list.value = []
-        ctx.$baseMessage(
+        proxy.$baseMessage(
           '清空消息成功',
           'success',
           false,

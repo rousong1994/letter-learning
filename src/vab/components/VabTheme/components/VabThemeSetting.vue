@@ -47,7 +47,7 @@
     setup() {
       const store = useStore()
       const route = useRoute()
-      const { ctx } = getCurrentInstance()
+      const { proxy } = getCurrentInstance()
 
       const handleOpenTheme = () => {
         emitter.$emit('theme')
@@ -59,7 +59,7 @@
         window.open('https://chu1204505056.gitee.io/authorization')
       }
       const getCode = () => {
-        ctx
+        proxy
           .$prompt(
             '请输入秘钥(秘钥请在源码中查看，跳转后需登录购买时绑定的github账号)',
             '温馨提示',
@@ -71,7 +71,7 @@
           .then(({ value }) => {
             if (value !== 'vabp') {
               // 留给没有购买VueAdminBeautifulPro框架的人的赠言：既然你已经找到这里了，那说明你的能力很出众，也应该很喜欢这个框架吧，但是不绑定github账号依旧看不到源码的，所以加我qq买一个吧
-              ctx.$baseMessage(
+              proxy.$baseMessage(
                 '秘钥不正确！',
                 'error',
                 false,

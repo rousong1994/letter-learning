@@ -134,7 +134,7 @@
       const store = useStore()
       const route = useRoute()
       const router = useRouter()
-      const { ctx } = getCurrentInstance()
+      const { proxy } = getCurrentInstance()
       const theme = computed(() => store.getters['settings/theme'])
       const routes = computed(() => store.getters['routes/routes'])
       const visitedRoutes = computed(() => store.getters['tabs/visitedRoutes'])
@@ -282,8 +282,8 @@
         else await router.push('/')
       }
       const openMenu = (e, item) => {
-        const offsetLeft = ctx.$el.getBoundingClientRect().left
-        const offsetWidth = ctx.$el.offsetWidth
+        const offsetLeft = proxy.$el.getBoundingClientRect().left
+        const offsetWidth = proxy.$el.offsetWidth
         const maxLeft = Math.round(offsetWidth)
         const leftTemp = Math.round(e.clientX - offsetLeft)
         if (leftTemp > maxLeft) left.value = maxLeft
