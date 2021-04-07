@@ -4,7 +4,7 @@
       v-if="!loginInterception"
       :closable="false"
       show-icon
-      title="检测到您当前的登录拦截已关闭，无法模拟切换角色功能，请在src/config/settings.js中配置loginInterception为ture，开启登录拦截"
+      title="检测到您当前的登录拦截已关闭，无法模拟切换角色功能，请在src/config/setting.config.js中配置loginInterception为ture，开启登录拦截"
       type="success"
     />
     <el-alert
