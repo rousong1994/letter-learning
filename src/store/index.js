@@ -4,17 +4,18 @@
  */
 import { createStore } from 'vuex'
 
-const files = require.context('./modules', false, /\.js$/)
 const modules = {}
+const files = require.context('./modules', false, /\.js$/)
 files.keys().forEach((key) => {
-  const module = files(key).default
-  module['namespaced'] = true
-  modules[key.replace(/(\.\/|\.js)/g, '')] = module
+  modules[key.replace(/(modules|\/|\.|js)/g, '')] = {
+    ...files(key).default,
+    namespaced: true,
+  }
 })
+
 const store = createStore({ modules })
 
 export function setupStore(app) {
   app.use(store)
 }
-
 export default store
