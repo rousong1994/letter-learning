@@ -39,7 +39,6 @@
   import { computed, getCurrentInstance } from 'vue'
   import { useRoute } from 'vue-router'
   import { translateTitle } from '@/utils/i18n'
-  import emitter from '@/vab/plugins/emitter'
   import { useStore } from 'vuex'
 
   export default {
@@ -50,10 +49,10 @@
       const { proxy } = getCurrentInstance()
 
       const handleOpenTheme = () => {
-        emitter.$emit('theme')
+        proxy.$pub('theme')
       }
       const randomTheme = () => {
-        emitter.$emit('random-theme')
+        proxy.$pub('random-theme')
       }
       const buy = () => {
         window.open('https://chu1204505056.gitee.io/authorization')

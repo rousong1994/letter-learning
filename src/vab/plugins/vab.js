@@ -6,6 +6,7 @@ import {
   ElNotification,
 } from 'element-plus'
 import { dependencies } from '../../../package.json'
+import mitt from 'mitt'
 
 export function setup(app) {
   /**
@@ -182,6 +183,17 @@ export function setup(app) {
       height = height - paddingHeight
     }
     return height
+  }
+
+  const _emitter = mitt()
+  app.config.globalProperties.$pub = (...args) => {
+    _emitter.emit(_.head(args), args.slice(1))
+  }
+  app.config.globalProperties.$sub = function (event, callback) {
+    Reflect.apply(_emitter.on, _emitter, _.toArray(arguments))
+  }
+  app.config.globalProperties.$unsub = function (event, callback) {
+    Reflect.apply(_emitter.off, _emitter, _.toArray(arguments))
   }
 
   if (process.env.NODE_ENV !== 'development') {

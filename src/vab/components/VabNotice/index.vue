@@ -41,7 +41,7 @@
 </template>
 
 <script>
-  import { computed, getCurrentInstance, nextTick, ref } from 'vue'
+  import { computed, nextTick, ref, getCurrentInstance } from 'vue'
   import { useStore } from 'vuex'
   import { translateTitle } from '@/utils/i18n'
   import { getList } from '@/api/notice'

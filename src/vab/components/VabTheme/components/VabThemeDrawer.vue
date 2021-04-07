@@ -216,10 +216,9 @@
 </template>
 
 <script>
-  import { computed, getCurrentInstance, ref } from 'vue'
+  import { ref, computed, getCurrentInstance } from 'vue'
   import { useStore } from 'vuex'
   import { translateTitle } from '@/utils/i18n'
-  import emitter from '@/vab/plugins/emitter'
   import _ from 'lodash'
 
   export default {
@@ -294,10 +293,10 @@
       }
       setTheme()
 
-      emitter.$on('theme', () => {
+      proxy.$sub('theme', () => {
         handleOpenTheme()
       })
-      emitter.$on('random-theme', () => {
+      proxy.$sub('random-theme', () => {
         randomTheme()
       })
 

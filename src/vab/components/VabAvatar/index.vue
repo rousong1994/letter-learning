@@ -27,7 +27,7 @@
 </template>
 
 <script>
-  import { computed, ref } from 'vue'
+  import { ref, computed } from 'vue'
   import { useStore } from 'vuex'
   import { useRoute, useRouter } from 'vue-router'
   import { toLoginRoute } from '@/utils/routes'

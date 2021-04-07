@@ -1,7 +1,6 @@
 /**
  * @description vue.config.js全局配置
  */
-/* \u6b63\u7248\u4e0d\u8d35\uff0c\u611f\u6069\u76f8\u9047\uff0c\u4f7f\u7528\u76d7\u7248\uff0c\u5f97\u4e0d\u507f\u5931\uff0c\u6076\u610f\u5206\u4eab\uff0c\u683c\u76d8\u4e0d\u8c22 */
 const path = require('path')
 const {
   /* baseURL,*/
