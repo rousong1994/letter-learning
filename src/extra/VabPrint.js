@@ -6,12 +6,12 @@ const isDOM = (obj) => {
         obj.nodeType === 1 &&
         typeof obj.nodeName === 'string'
 }
-const extend = (obj, obj2) => {
+/* const extend = (obj, obj2) => {
   for (const k in obj2) {
     if (obj2.hasOwnProperty(k)) obj[k] = obj2[k]
   }
   return obj
-}
+} */
 const isInBody = (node) => {
   return node === document.body ? false : document.body.contains(node)
 }

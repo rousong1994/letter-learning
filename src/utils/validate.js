@@ -198,10 +198,8 @@ export function isNum(value) {
  */
 export function isJson(value) {
   if (typeof value === 'string') {
-    try {
-      const obj = JSON.parse(value)
-      return !!(typeof obj === 'object' && obj)
-    } catch (ignore) {}
+    const obj = JSON.parse(value)
+    return !!(typeof obj === 'object' && obj)
   }
   return false
 }
