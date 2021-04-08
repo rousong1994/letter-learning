@@ -7,6 +7,7 @@ import {
 } from 'element-plus'
 import { dependencies } from '../../../package.json'
 import mitt from 'mitt'
+import _ from 'lodash'
 
 export function setup(app) {
   /**
