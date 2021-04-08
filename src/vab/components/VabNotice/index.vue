@@ -9,7 +9,7 @@
           <div class="notice-list">
             <el-scrollbar>
               <ul>
-                <li v-for="(item, index) in _list" :key="index">
+                <li v-for="(item, index) in notices" :key="index">
                   <el-avatar :size="45" :src="item.image" />
                   <span v-html="item.notice" />
                 </li>
@@ -21,7 +21,7 @@
           <div class="notice-list">
             <el-scrollbar>
               <ul>
-                <li v-for="(item, index) in list" :key="index">
+                <li v-for="(item, index) in notices" :key="index">
                   <el-avatar :size="45" :src="item.image" />
                   <span>{{ item.email }}</span>
                 </li>
@@ -52,14 +52,14 @@
       const store = useStore()
       const { proxy } = getCurrentInstance()
 
-      const _list = ref([])
+      const notices = ref([])
       const badge = ref(null)
       const activeName = ref('notice')
       const theme = computed(() => store.getters['settings/theme'])
 
       const fetchData = async () => {
         const { list, total } = await getList()
-        _list.value = list
+        notices.value = list
         badge.value = total === 0 ? null : total
       }
 
@@ -73,7 +73,7 @@
 
       const handleClearNotice = () => {
         badge.value = null
-        _list.value = []
+        notices.value = []
         proxy.$baseMessage(
           '清空消息成功',
           'success',
@@ -83,9 +83,9 @@
       }
 
       return {
-        _list,
         badge,
         theme,
+        notices,
         fetchData,
         activeName,
         handleClick,
