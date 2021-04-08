@@ -82,12 +82,11 @@
       this.fetchData()
     },
     methods: {
-      fetchData() {
+      async fetchData() {
         this.listLoading = true
-        getList().then((response) => {
-          this.list = response.data
-          this.listLoading = false
-        })
+        const { list } = await getList()
+        this.list = list
+        this.listLoading = false
       },
       handleDownload() {
         this.downloadLoading = true
