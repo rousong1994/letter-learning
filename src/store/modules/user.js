@@ -165,7 +165,7 @@ const actions = {
     await dispatch('acl/setFull', false, { root: true })
     await dispatch('acl/setRole', [], { root: true })
     await dispatch('acl/setAbility', [], { root: true })
-    await dispatch('tabs/delAllVisitedRoutes', [], { root: true })
+    await dispatch('tabs/delAllVisitedRoutes', null, { root: true })
     await resetRouter()
     removeToken()
   },
