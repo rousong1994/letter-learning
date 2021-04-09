@@ -1,5 +1,5 @@
 import Clipboard from 'clipboard'
-import { gp } from '@/vab/plugins/vab'
+import { gp } from '@vab'
 
 function clipboardSuccess(text) {
   gp.$baseMessage(

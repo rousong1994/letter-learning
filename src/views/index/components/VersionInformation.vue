@@ -77,7 +77,7 @@
 </template>
 
 <script>
-  import { dependencies, devDependencies } from '*/package.json'
+  import { dependencies, devDependencies } from '~/package.json'
 
   export default {
     data() {

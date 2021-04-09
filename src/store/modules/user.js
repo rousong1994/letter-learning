@@ -6,7 +6,7 @@ import { getToken, removeToken, setToken } from '@/utils/token'
 import { resetRouter } from '@/router'
 import { isArray, isString } from '@/utils/validate'
 import { title, tokenName } from '@/config'
-import { gp } from '@/vab/plugins/vab'
+import { gp } from '@vab'
 
 const state = () => ({
   token: getToken(),

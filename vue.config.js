@@ -69,8 +69,9 @@ module.exports = {
     return {
       resolve: {
         alias: {
+          '~': resolve('.'),
           '@': resolve('src'),
-          '*': resolve(''),
+          '@vab': resolve('src/vab/plugins/vab'),
         },
       },
       plugins: [

@@ -14,7 +14,7 @@ import qs from 'qs'
 import router from '@/router'
 import { isArray } from '@/utils/validate'
 import { checkNeed } from '@/vab/plugins/errorLog'
-import { gp } from '@/vab/plugins/vab'
+import { gp } from '@vab'
 
 let loadingInstance
 
