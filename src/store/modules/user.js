@@ -5,8 +5,8 @@ import { getUserInfo, login, logout, socialLogin } from '@/api/user'
 import { getToken, removeToken, setToken } from '@/utils/token'
 import { resetRouter } from '@/router'
 import { isArray, isString } from '@/utils/validate'
-import { title, tokenName, messageDuration } from '@/config'
-import { ElMessage, ElNotification } from 'element-plus'
+import { title, tokenName } from '@/config'
+import { gp } from '@/vab/plugins/vab'
 
 const state = () => ({
   token: getToken(),
@@ -76,21 +76,10 @@ const actions = {
           : hour < 18
           ? '下午好'
           : '晚上好'
-      ElNotification({
-        title: thisTime,
-        message: `欢迎登录${title}`,
-        position: 'top-right',
-        type: 'success',
-        duration: messageDuration,
-      })
+      gp.$baseNotify(`欢迎登录${title}`, `${thisTime}！`)
     } else {
       const err = `登录接口异常，未正确返回${tokenName}...`
-      ElMessage({
-        showClose: true,
-        err,
-        type: 'error',
-        duration: messageDuration,
-      })
+      gp.$baseMessage(err, 'error')
       throw err
     }
   },
@@ -115,21 +104,10 @@ const actions = {
           : hour < 18
           ? '下午好'
           : '晚上好'
-      ElNotification({
-        title: thisTime,
-        message: `欢迎登录${title}`,
-        position: 'top-right',
-        type: 'success',
-        duration: messageDuration,
-      })
+      gp.$baseNotify(`欢迎登录${title}`, `${thisTime}！`)
     } else {
       const err = `login核心接口异常，请检查返回JSON格式是否正确，是否正确返回${tokenName}...`
-      ElMessage({
-        showClose: true,
-        err,
-        type: 'error',
-        duration: messageDuration,
-      })
+      gp.$baseMessage(err, 'error')
       throw err
     }
   },
@@ -154,12 +132,7 @@ const actions = {
       (ability && !isArray(ability))
     ) {
       const err = 'getUserInfo核心接口异常，请检查返回JSON格式是否正确'
-      ElMessage({
-        showClose: true,
-        err,
-        type: 'error',
-        duration: messageDuration,
-      })
+      gp.$baseMessage(err, 'error')
       throw err
     } else {
       // 如不使用username用户名,可删除以下代码

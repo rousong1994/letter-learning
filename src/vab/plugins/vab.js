@@ -9,6 +9,8 @@ import { dependencies } from '../../../package.json'
 import mitt from 'mitt'
 import _ from 'lodash'
 
+export let gp
+
 export function setup(app) {
   /**
    * @description 全局加载层
@@ -196,6 +198,8 @@ export function setup(app) {
   app.config.globalProperties.$unsub = function (event, callback) {
     Reflect.apply(_emitter.off, _emitter, _.toArray(arguments))
   }
+
+  gp = app.config.globalProperties
 
   if (process.env.NODE_ENV !== 'development') {
     const str = '\u0076\u0061\u0062\u002d\u0069\u0063\u006f\u006e\u0073'

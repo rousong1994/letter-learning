@@ -14,7 +14,7 @@ import qs from 'qs'
 import router from '@/router'
 import { isArray } from '@/utils/validate'
 import { checkNeed } from '@/vab/plugins/errorLog'
-import { ElLoading, ElMessage } from 'element-plus'
+import { gp } from '@/vab/plugins/vab'
 
 let loadingInstance
 
@@ -76,7 +76,7 @@ const handleData = ({ config, data, status, statusText }) => {
       ? statusText
       : data[messageName]
   }`
-  Vue.prototype.$baseMessage(message, 'error', false, 'vab-hey-message-error')
+  gp.$baseMessage(message, 'error', false, 'vab-hey-message-error')
   if (checkNeed())
     store
       .dispatch('errorLog/addErrorLog', {
@@ -120,7 +120,7 @@ instance.interceptors.request.use(
     )
       config.data = qs.stringify(config.data)
     if (debounce.some((item) => config.url.includes(item)))
-      loadingInstance = ElLoading.service({ fullscreen: true })
+      loadingInstance = gp.$baseLoading()
     return config
   },
   (error) => {
@@ -136,8 +136,9 @@ instance.interceptors.response.use(
   (error) => {
     const { response } = error
     if (response === undefined) {
-      ElMessage.error(
-        '未可知错误，大部分是由于后端不支持跨域CORS或无效配置引起'
+      gp.$baseMessage(
+        '未可知错误，大部分是由于后端不支持跨域CORS或无效配置引起',
+        'error'
       )
       return {}
     } else return handleData(response)
