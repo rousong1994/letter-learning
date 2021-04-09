@@ -68,7 +68,12 @@ const actions = {
       const { list } = await getRouterList()
       if (!isArray(list)) ElMessage.error('路由格式返回有误')
       if (list[list.length - 1].path !== '*')
-        list.push({ path: '/:pathMatch(.*)*', redirect: '/404', hidden: true })
+        list.push({
+          path: '/:pathMatch(.*)*',
+          redirect: '/404',
+          name: 'NotFound',
+          hidden: true,
+        })
       routes = convertRouter(list)
     }
     // 根据权限和rolesControl过滤路由
