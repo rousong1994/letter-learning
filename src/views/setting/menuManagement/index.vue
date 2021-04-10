@@ -158,7 +158,8 @@
       }
     },
     async created() {
-      this.data = await getTree()
+      const { list } = await getTree()
+      this.data = list
       await this.fetchData()
     },
     methods: {
