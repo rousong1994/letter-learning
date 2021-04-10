@@ -32,7 +32,7 @@
       </vab-query-form-left-panel>
     </vab-query-form>
 
-    <el-table v-loading="listLoading" :data="list" border>
+    <el-table v-loading="listLoading" border :data="list">
       <el-table-column align="center" label="序号" width="55">
         <template #default="{ $index }">
           {{ $index + 1 }}

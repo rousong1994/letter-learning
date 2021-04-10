@@ -35,7 +35,7 @@
       <vab-icon :icon="item.icon" :style="{ color: item.color }" />
       <p>{{ item.title }}</p>
     </el-card>
-    <vab-link v-else :to="item.link" target="_blank">
+    <vab-link v-else target="_blank" :to="item.link">
       <el-card class="icon-panel" shadow="hover">
         <vab-icon :icon="item.icon" :style="{ color: item.color }" />
         <p>{{ item.title }}</p>

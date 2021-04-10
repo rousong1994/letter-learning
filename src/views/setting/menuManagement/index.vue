@@ -5,8 +5,8 @@
         <el-tree
           :data="data"
           :default-expanded-keys="['root']"
-          :props="defaultProps"
           node-key="id"
+          :props="defaultProps"
           @node-click="handleNodeClick"
         />
       </el-col>
@@ -20,11 +20,11 @@
         </vab-query-form>
         <el-table
           v-loading="listLoading"
-          :data="list"
-          :tree-props="{ children: 'children', hasChildren: 'hasChildren' }"
           border
+          :data="list"
           default-expand-all
           row-key="path"
+          :tree-props="{ children: 'children', hasChildren: 'hasChildren' }"
         >
           <el-table-column
             align="center"
@@ -127,8 +127,8 @@
           </el-table-column>
           <template #empty>
             <el-image
-              :src="require('@/assets/empty_images/data_empty.png')"
               class="vab-data-empty"
+              :src="require('@/assets/empty_images/data_empty.png')"
             />
           </template>
         </el-table>

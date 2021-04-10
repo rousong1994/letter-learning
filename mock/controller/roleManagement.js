@@ -8,6 +8,7 @@ const List = [
     role: 'editor',
   },
 ]
+
 module.exports = [
   {
     url: '/roleManagement/getList',

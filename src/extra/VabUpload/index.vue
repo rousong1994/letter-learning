@@ -14,13 +14,16 @@
       />
       <el-upload
         ref="upload"
+        accept="image/png, image/jpeg"
         :action="action"
         :auto-upload="false"
+        class="upload-content"
         :close-on-click-modal="false"
         :data="data"
         :file-list="fileList"
         :headers="headers"
         :limit="limit"
+        list-type="picture-card"
         :multiple="true"
         :name="name"
         :on-change="handleChange"
@@ -30,9 +33,6 @@
         :on-progress="handleProgress"
         :on-remove="handleRemove"
         :on-success="handleSuccess"
-        accept="image/png, image/jpeg"
-        class="upload-content"
-        list-type="picture-card"
       >
         <template #trigger>
           <i class="el-icon-plus" />

@@ -7,10 +7,10 @@
       <el-col :lg="9" :md="12" :sm="24" :xl="9" :xs="24">
         <el-form
           ref="form"
-          :model="form"
-          :rules="rules"
           class="login-form"
           label-position="left"
+          :model="form"
+          :rules="rules"
         >
           <div class="title">hello !</div>
           <div class="title-tips">
@@ -33,8 +33,8 @@
               ref="password"
               v-model.trim="form.password"
               :placeholder="translateTitle('请输入密码')"
-              :type="passwordType"
               tabindex="2"
+              :type="passwordType"
               @keyup.enter="handleLogin"
             >
               <template #prefix>
@@ -57,8 +57,8 @@
             </el-input>
           </el-form-item>
           <el-button
-            :loading="loading"
             class="login-btn"
+            :loading="loading"
             type="primary"
             @click="handleLogin"
           >

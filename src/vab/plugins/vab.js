@@ -192,10 +192,10 @@ export function setup(app) {
   app.config.globalProperties.$pub = (...args) => {
     _emitter.emit(_.head(args), args.slice(1))
   }
-  app.config.globalProperties.$sub = function (event, callback) {
+  app.config.globalProperties.$sub = function () {
     Reflect.apply(_emitter.on, _emitter, _.toArray(arguments))
   }
-  app.config.globalProperties.$unsub = function (event, callback) {
+  app.config.globalProperties.$unsub = function () {
     Reflect.apply(_emitter.off, _emitter, _.toArray(arguments))
   }
 

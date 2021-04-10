@@ -8,9 +8,9 @@
     <el-form
       ref="form"
       :inline="true"
+      label-width="140px"
       :model="form"
       :rules="rules"
-      label-width="140px"
     >
       <el-form-item label="父级Id" prop="parentId">
         <el-input v-model="form.parentId" />

@@ -18,8 +18,8 @@
     <el-table
       ref="multipleTable"
       v-loading="listLoading"
-      :data="list"
       border
+      :data="list"
       @selection-change="handleSelectionChange"
     >
       <el-table-column align="center" type="selection" />

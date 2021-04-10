@@ -2271,6 +2271,7 @@ const List = [
   'zzz-fill',
   'zzz-line',
 ]
+
 module.exports = [
   {
     url: '/remixIcon/getList',

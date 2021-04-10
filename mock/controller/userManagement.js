@@ -24,6 +24,7 @@ const List = [
     datatime: '@datetime',
   },
 ]
+
 module.exports = [
   {
     url: '/userManagement/getList',

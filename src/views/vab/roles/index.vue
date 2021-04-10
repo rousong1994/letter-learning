@@ -9,12 +9,12 @@
     />
     <el-alert
       :closable="false"
-      :title="`当前路由模式为：{ authentication:${authentication} }，是否开启角色权限控制功能：{ rolesControl:${rolesControl} }`"
       show-icon
+      :title="`当前路由模式为：{ authentication:${authentication} }，是否开启角色权限控制功能：{ rolesControl:${rolesControl} }`"
       type="success"
     />
 
-    <el-form ref="form" :model="form" label-position="top" label-width="140px">
+    <el-form ref="form" label-position="top" label-width="140px" :model="form">
       <el-form-item label="账号切换">
         <el-radio-group v-model="form.account" @change="handleChangeRole">
           <el-radio-button label="admin">admin</el-radio-button>
@@ -118,11 +118,11 @@
     <el-row :gutter="20">
       <el-col :span="24">
         <el-table
-          :data="tableData"
-          :tree-props="{ children: 'children', hasChildren: 'hasChildren' }"
           border
+          :data="tableData"
           default-expand-all
           row-key="path"
+          :tree-props="{ children: 'children', hasChildren: 'hasChildren' }"
         >
           <el-table-column
             align="center"
