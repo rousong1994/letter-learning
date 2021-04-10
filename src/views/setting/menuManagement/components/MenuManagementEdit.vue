@@ -12,6 +12,9 @@
       :rules="rules"
       label-width="140px"
     >
+      <el-form-item label="父级Id" prop="parentId">
+        <el-input v-model="form.parentId" />
+      </el-form-item>
       <el-form-item label="name" prop="name">
         <el-input v-model="form.name" />
       </el-form-item>
@@ -84,6 +87,9 @@
           },
         },
         rules: {
+          parentId: [
+            { required: true, trigger: 'blur', message: '请输入父级id' },
+          ],
           name: [{ required: true, trigger: 'blur', message: '请输入name' }],
           path: [{ required: true, trigger: 'blur', message: '请输入path' }],
           component: [

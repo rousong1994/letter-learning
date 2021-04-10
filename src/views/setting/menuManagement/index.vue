@@ -158,8 +158,7 @@
       }
     },
     async created() {
-      const roleData = await getTree()
-      this.data = roleData.data
+      this.data = await getTree()
       await this.fetchData()
     },
     methods: {
