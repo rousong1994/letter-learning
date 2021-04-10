@@ -70,11 +70,11 @@ const handleData = ({ config, data, status, statusText }) => {
   // 异常处理
   // 若data.msg存在，覆盖默认提醒消息
   const message = `${config.url} 后端接口 ${code} 异常：${
-    !data
+    data && data[messageName]
+      ? data[messageName]
+      : CODE_MESSAGE[code]
       ? CODE_MESSAGE[code]
-      : !data[messageName]
-      ? statusText
-      : data[messageName]
+      : statusText
   }`
   gp.$baseMessage(message, 'error', false, 'vab-hey-message-error')
   if (checkNeed())
