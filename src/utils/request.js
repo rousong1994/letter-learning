@@ -81,8 +81,6 @@ const handleData = ({ config, data, status, statusText }) => {
     store
       .dispatch('errorLog/addErrorLog', {
         err: new Error(message),
-        vm: null,
-        info: message,
         url: config.url,
       })
       .then(() => {})
