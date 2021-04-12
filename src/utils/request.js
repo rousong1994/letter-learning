@@ -69,22 +69,23 @@ const handleData = ({ config, data, status, statusText }) => {
   }
   // 异常处理
   // 若data.msg存在，覆盖默认提醒消息
-  const message = `${config.url} 后端接口 ${code} 异常：${
+  const errMsg = `${config.url} 后端接口 ${code} 异常：${
     data && data[messageName]
       ? data[messageName]
       : CODE_MESSAGE[code]
       ? CODE_MESSAGE[code]
       : statusText
   }`
-  gp.$baseMessage(message, 'error', false, 'vab-hey-message-error')
+  gp.$baseMessage(errMsg, 'error', false, 'vab-hey-message-error')
+  const err = new Error(errMsg)
   if (checkNeed())
     store
       .dispatch('errorLog/addErrorLog', {
-        err: new Error(message),
+        err,
         url: config.url,
       })
       .then(() => {})
-  return Promise.reject(message)
+  return Promise.reject(err)
 }
 
 /**
