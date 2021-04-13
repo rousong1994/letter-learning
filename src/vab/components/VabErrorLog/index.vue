@@ -24,7 +24,7 @@
         </el-table-column>
         <el-table-column label="错误信息">
           <template #default="{ row }">
-            <el-tag type="danger">{{ decodeUnicode(row.err.message) }}</el-tag>
+            <el-tag type="danger">{{ row.err.message }}</el-tag>
           </template>
         </el-table-column>
         <el-table-column label="错误详情" width="120">
@@ -91,20 +91,12 @@
         dialogTableVisible.value = false
         clearErrorLog()
       }
-      const decodeUnicode = (str) => {
-        str = str.replace(/\\/g, '%')
-        str = unescape(str)
-        str = str.replace(/%/g, '\\')
-        str = str.replace(/\\/g, '')
-        return str
-      }
 
       return {
         title,
         clearAll,
         searchList,
         abbreviation,
-        decodeUnicode,
         dialogTableVisible,
         errorLogs: computed(() => store.getters['errorLog/errorLogs']),
       }
