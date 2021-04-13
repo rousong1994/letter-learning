@@ -270,7 +270,8 @@
         await location.reload()
       },
       async fetchData() {
-        const { list } = await getRouterList()
+        const { data } = await getRouterList()
+        const { list } = data
         this.tableData = filterRoutes([...list])
       },
     },

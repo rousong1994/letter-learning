@@ -72,7 +72,8 @@
     methods: {
       async fetchData() {
         this.listLoading = true
-        const { list } = await getList()
+        const { data } = await getList()
+        const { list } = data
         this.list = list
         this.listLoading = false
       },

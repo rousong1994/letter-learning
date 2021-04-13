@@ -58,7 +58,8 @@
       const theme = computed(() => store.getters['settings/theme'])
 
       const fetchData = async () => {
-        const { list, total } = await getList()
+        const { data } = await getList()
+        const { list, total } = data
         notices.value = list
         badge.value = total === 0 ? null : total
       }

@@ -74,7 +74,8 @@
     },
     methods: {
       async fetchData() {
-        const { list } = await getList()
+        const { data } = await getList()
+        const { list } = data
         this.treeData = list
       },
       handleNodeClick(node) {
