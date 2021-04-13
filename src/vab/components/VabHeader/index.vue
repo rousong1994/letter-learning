@@ -19,7 +19,7 @@
               <template v-for="route in handleRoutes">
                 <vab-menu
                   v-if="!route.hidden"
-                  :key="route.path"
+                  :key="route.fullPath"
                   :item="route"
                   :layout="layout"
                 />

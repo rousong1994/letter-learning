@@ -51,7 +51,7 @@
         {{ translateTitle(handleGroupTitle) }}
       </el-divider>
       <template v-for="route in handlePartialRoutes">
-        <vab-menu v-if="!route.hidden" :key="route.path" :item="route" />
+        <vab-menu v-if="!route.hidden" :key="route.fullPath" :item="route" />
       </template>
     </el-menu>
   </el-scrollbar>
@@ -97,7 +97,7 @@
 
       const handleTabClick = (handler) => {
         if (handler !== true && openFirstMenu) {
-          router.push(handlePartialRoutes.value[0].path)
+          router.push(handlePartialRoutes.value[0])
           store.dispatch('settings/openSideBar')
         }
       }
