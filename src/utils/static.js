@@ -5,7 +5,7 @@ import Mock from 'mockjs'
 import { paramObj } from '@/utils/index'
 
 const files = require.context('../../mock/controller', true, /\.js$/)
-const mocks = files.keys().flatMap((key) => files(key))
+const mocks = files.keys().flatMap(files)
 
 export function mockXHR() {
   Mock.XHR.prototype.proxy_send = Mock.XHR.prototype.send
