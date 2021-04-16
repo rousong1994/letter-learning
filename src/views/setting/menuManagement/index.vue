@@ -27,39 +27,20 @@
           :tree-props="{ children: 'children', hasChildren: 'hasChildren' }"
         >
           <el-table-column
-            align="center"
             label="标题"
             prop="meta.title"
             show-overflow-tooltip
           />
-          <el-table-column
-            align="center"
-            label="name"
-            prop="name"
-            show-overflow-tooltip
-          />
-          <el-table-column
-            align="center"
-            label="路径"
-            prop="path"
-            show-overflow-tooltip
-          />
-          <el-table-column
-            align="center"
-            label="是否隐藏"
-            show-overflow-tooltip
-          >
+          <el-table-column label="name" prop="name" show-overflow-tooltip />
+          <el-table-column label="路径" prop="path" show-overflow-tooltip />
+          <el-table-column label="是否隐藏" show-overflow-tooltip>
             <template #default="{ row }">
               <span>
                 {{ row.hidden ? '是' : '否' }}
               </span>
             </template>
           </el-table-column>
-          <el-table-column
-            align="center"
-            label="是否一直显示当前节点"
-            show-overflow-tooltip
-          >
+          <el-table-column label="是否一直显示当前节点" show-overflow-tooltip>
             <template #default="{ row }">
               <span>
                 {{ row.alwaysShow ? '是' : '否' }}
@@ -67,59 +48,44 @@
             </template>
           </el-table-column>
           <el-table-column
-            align="center"
             label="vue文件路径"
             prop="component"
             show-overflow-tooltip
           />
           <el-table-column
-            align="center"
             label="重定向"
             prop="redirect"
             show-overflow-tooltip
           />
-          <el-table-column align="center" label="图标" show-overflow-tooltip>
+          <el-table-column label="图标" show-overflow-tooltip>
             <template #default="{ row }">
               <span v-if="row.meta">
                 <vab-icon v-if="row.meta.icon" :icon="row.meta.icon" />
               </span>
             </template>
           </el-table-column>
-          <el-table-column
-            align="center"
-            label="是否固定"
-            show-overflow-tooltip
-          >
+          <el-table-column label="是否固定" show-overflow-tooltip>
             <template #default="{ row }">
               <span v-if="row.meta">
                 {{ row.meta.noClosable ? '是' : '否' }}
               </span>
             </template>
           </el-table-column>
-          <el-table-column
-            align="center"
-            label="是否无缓存"
-            show-overflow-tooltip
-          >
+          <el-table-column label="是否无缓存" show-overflow-tooltip>
             <template #default="{ row }">
               <span v-if="row.meta">
                 {{ row.meta.noKeepAlive ? '是' : '否' }}
               </span>
             </template>
           </el-table-column>
-          <el-table-column align="center" label="badge" show-overflow-tooltip>
+          <el-table-column label="badge" show-overflow-tooltip>
             <template #default="{ row }">
               <span v-if="row.meta">
                 {{ row.meta.badge }}
               </span>
             </template>
           </el-table-column>
-          <el-table-column
-            align="center"
-            label="操作"
-            show-overflow-tooltip
-            width="85"
-          >
+          <el-table-column label="操作" show-overflow-tooltip width="85">
             <template #default="{ row }">
               <el-button type="text" @click="handleEdit(row)">编辑</el-button>
               <el-button type="text" @click="handleDelete(row)">删除</el-button>

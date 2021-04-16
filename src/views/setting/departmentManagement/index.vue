@@ -36,32 +36,16 @@
       :tree-props="{ children: 'children' }"
       @selection-change="setSelectRows"
     >
-      <el-table-column align="center" show-overflow-tooltip type="selection" />
+      <el-table-column show-overflow-tooltip type="selection" />
+      <el-table-column label="名称" prop="name" show-overflow-tooltip />
+      <el-table-column label="父节点Id" prop="parentId" show-overflow-tooltip />
+      <el-table-column label="排序" prop="order" show-overflow-tooltip />
       <el-table-column
-        align="center"
-        label="名称"
-        prop="name"
-        show-overflow-tooltip
-      />
-      <el-table-column
-        align="center"
-        label="父节点Id"
-        prop="parentId"
-        show-overflow-tooltip
-      />
-      <el-table-column
-        align="center"
-        label="排序"
-        prop="order"
-        show-overflow-tooltip
-      />
-      <el-table-column
-        align="center"
         label="创建时间"
         prop="createTime"
         show-overflow-tooltip
       />
-      <el-table-column align="center" label="操作" width="85">
+      <el-table-column label="操作" width="85">
         <template #default="{ row }">
           <el-button type="text" @click="handleEdit(row)">编辑</el-button>
           <el-button
