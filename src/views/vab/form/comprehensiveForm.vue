@@ -177,7 +177,9 @@
     methods: {
       //获取行政区划
       async fetchData() {
-        this.areaOptions = await getList()
+        const { data } = await getList()
+        const { list } = data
+        this.areaOptions = list
       },
       submitForm(formName) {
         this.$refs[formName].validate((valid) => {
