@@ -61,6 +61,9 @@ const handleData = ({ config, data, status, statusText }) => {
           router.push({ path: '/login', replace: true }).then(() => {})
         )
       break
+    case 402:
+      store.dispatch('user/setToken', data.data.token)
+      return data
     case 403:
       router.push({ path: '/403' }).then(() => {})
       break
