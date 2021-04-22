@@ -56,6 +56,17 @@
               </template>
             </el-input>
           </el-form-item>
+          <el-form-item prop="verificationCode">
+            <el-input
+              v-model.trim="form.verificationCode"
+              :placeholder="translateTitle('验证码') + previewText"
+              tabindex="3"
+              type="text"
+            >
+              <template #prefix><vab-icon icon="barcode-box-line" /></template>
+            </el-input>
+            <el-image class="code" :src="codeUrl" @click="changeCode" />
+          </el-form-item>
           <el-button
             class="login-btn"
             :loading="loading"
@@ -109,6 +120,7 @@
         form: {
           username: '',
           password: '',
+          verificationCode: '',
         },
         rules: {
           username: [
@@ -125,11 +137,20 @@
               validator: validatePassword,
             },
           ],
+          /* verificationCode: [
+            {
+              required: true,
+              trigger: 'blur',
+              message: '验证码不能空',
+            },
+          ], */
         },
         loading: false,
         passwordType: 'password',
         redirect: undefined,
         timer: 0,
+        codeUrl: 'https://www.oschina.net/action/user/captcha',
+        previewText: '',
       }
     },
     computed: {
@@ -152,10 +173,12 @@
       if (
         document.domain === 'vue-admin-beautiful.com' ||
         document.domain === 'chu1204505056.gitee.io'
-      )
+      ) {
+        this.previewText = '（演示地址验证码可不填）'
         this.timer = setTimeout(() => {
           this.handleLogin()
         }, 5000)
+      }
     },
     methods: {
       ...mapActions({
@@ -187,6 +210,9 @@
             }
           }
         })
+      },
+      changeCode() {
+        this.codeUrl = `https://www.oschina.net/action/user/captcha?timestamp=${new Date().getTime()}`
       },
     },
   }
@@ -328,6 +354,14 @@
           background: #f6f4fc;
           border: 0;
         }
+      }
+
+      .code {
+        position: absolute;
+        top: 4px;
+        right: 4px;
+        cursor: pointer;
+        border-radius: $base-border-radius;
       }
     }
   }
