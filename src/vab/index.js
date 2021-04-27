@@ -8,7 +8,6 @@ import VabIcon from 'vab-icons'
 import 'vab-icons/lib/vab-icons.css'
 
 export function setupVab(app) {
-  // 加载组件
   app.component('VabIcon', VabIcon)
 
   // 加载主题
