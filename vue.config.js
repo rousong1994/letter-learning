@@ -113,9 +113,9 @@ module.exports = {
             chunks: 'initial',
           },
           elementUI: {
-            name: 'admin-plus-element-ui',
+            name: 'admin-plus-element-plus',
             priority: 20,
-            test: /[\\/]node_modules[\\/]_?element-ui(.*)/,
+            test: /[\\/]node_modules[\\/]_?element-plus(.*)/,
           },
         },
       })
