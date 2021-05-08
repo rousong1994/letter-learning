@@ -130,7 +130,7 @@
         align="center"
         :label="item.label"
         :sortable="item.sortable"
-        :width="item.width"
+        width="auto"
       >
         <template #default="{ row }">
           <span v-if="item.label === '评级'">
@@ -199,32 +199,27 @@
         columns: [
           {
             label: '标题',
-            width: 'auto',
             prop: 'title',
             sortable: true,
             disableCheck: true,
           },
           {
             label: '作者',
-            width: 'auto',
             prop: 'author',
             sortable: true,
           },
           {
             label: '评级',
-            width: '200',
             prop: 'rate',
             sortable: true,
           },
           {
             label: '点击量',
-            width: 'auto',
             prop: 'pageViews',
             sortable: true,
           },
           {
             label: '时间',
-            width: 'auto',
             prop: 'datetime',
             sortable: true,
           },
