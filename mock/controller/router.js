@@ -452,7 +452,8 @@ const List = [
       //   },
       // },
       {
-        path: 'https://github.com/chuzhixin/vue-admin-beautiful?utm_source=gold_browser_extension',
+        path:
+          'https://github.com/chuzhixin/vue-admin-beautiful?utm_source=gold_browser_extension',
         name: 'ExternalLink',
         meta: {
           title: '外链',
@@ -494,7 +495,8 @@ const List = [
             meta: { title: '百度', icon: 'baidu-fill' },
           },
           {
-            path: 'view?url=https%3A%2Fgitee.com%2Fchu1204505056%2Fvue-admin-beautiful&title=Gitee',
+            path:
+              'view?url=https%3A%2Fgitee.com%2Fchu1204505056%2Fvue-admin-beautiful&title=Gitee',
             name: 'githubIframe',
             component: '@/views/other/iframe/view',
             meta: { title: 'Gitee', icon: 'github-fill' },
