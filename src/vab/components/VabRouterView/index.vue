@@ -1,5 +1,5 @@
 <template>
-  <div class="vab-keep-alive">
+  <div>
     <router-view v-slot="{ Component, route }">
       <transition mode="out-in" name="fade-transform">
         <keep-alive :include="cachedRoutes" :max="keepAliveMaxNum">
@@ -16,7 +16,7 @@
   import { keepAliveMaxNum } from '@/config'
 
   export default {
-    name: 'VabKeepAlive',
+    name: 'VabRouterView',
     setup() {
       const store = useStore()
 
