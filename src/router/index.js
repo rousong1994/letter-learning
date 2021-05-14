@@ -412,7 +412,7 @@ export const asyncRoutes = [
         children: [
           {
             path: 'menu1-1',
-            name: 'Menu1-1',
+            name: 'Menu11',
             component: () => import('@/views/other/nested/menu1/menu1-1'),
             redirect: '/other/menu1/menu1-1/menu1-1-1/menu1-1-1-1',
             alwaysShow: true,
@@ -422,7 +422,7 @@ export const asyncRoutes = [
             children: [
               {
                 path: 'menu1-1-1',
-                name: 'Menu1-1-1',
+                name: 'Menu111',
                 component: () =>
                   import('@/views/other/nested/menu1/menu1-1/menu1-1-1'),
                 redirect: '/other/menu1/menu1-1/menu1-1-1/menu1-1-1-1',
@@ -433,7 +433,7 @@ export const asyncRoutes = [
                 children: [
                   {
                     path: 'menu1-1-1-1',
-                    name: 'Menu1-1-1-1',
+                    name: 'Menu1111',
                     meta: {
                       title: '多级路由1-1-1-1',
                     },

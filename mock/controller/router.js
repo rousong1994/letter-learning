@@ -183,15 +183,36 @@ const List = [
           },
         ],
       },
+
       {
-        path: 'richTextEditor',
-        name: 'RichTextEditor',
-        component: '@/views/vab/richTextEditor',
+        path: 'editor',
+        name: 'Editor',
+        component: '@/views/vab/editor',
         meta: {
-          title: '富文本编辑器',
+          title: '编辑器',
           roles: ['admin'],
           icon: 'edit-2-line',
         },
+        children: [
+          {
+            path: 'richTextEditor',
+            name: 'RichTextEditor',
+            component: '@/views/vab/editor/richTextEditor',
+            meta: {
+              title: '富文本编辑器',
+              roles: ['admin'],
+            },
+          },
+          {
+            path: 'markdownEditor',
+            name: 'MarkdownEditor',
+            component: '@/views/vab/editor/markdownEditor',
+            meta: {
+              title: 'Markdown编辑器',
+              roles: ['admin'],
+            },
+          },
+        ],
       },
     ],
   },
@@ -378,7 +399,7 @@ const List = [
         children: [
           {
             path: 'menu1-1',
-            name: 'Menu1-1',
+            name: 'Menu11',
             component: '@/views/other/nested/menu1/menu1-1',
             redirect: '/other/menu1/menu1-1/menu1-1-1/menu1-1-1-1',
             alwaysShow: true,
@@ -388,7 +409,7 @@ const List = [
             children: [
               {
                 path: 'menu1-1-1',
-                name: 'Menu1-1-1',
+                name: 'Menu111',
                 component: '@/views/other/nested/menu1/menu1-1/menu1-1-1',
                 redirect: '/other/menu1/menu1-1/menu1-1-1/menu1-1-1-1',
                 alwaysShow: true,
@@ -398,7 +419,7 @@ const List = [
                 children: [
                   {
                     path: 'menu1-1-1-1',
-                    name: 'Menu1-1-1-1',
+                    name: 'Menu1111',
                     meta: {
                       title: '多级路由1-1-1-1',
                     },
@@ -452,7 +473,7 @@ const List = [
       //   },
       // },
       {
-        path: 'https://github.com/chuzhixin/vue-admin-beautiful?utm_source=gold_browser_extension',
+        path: '//github.com/chuzhixin/vue-admin-beautiful?utm_source=gold_browser_extension',
         name: 'ExternalLink',
         meta: {
           title: '外链',
