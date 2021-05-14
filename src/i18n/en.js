@@ -32,6 +32,7 @@ export default {
     头像裁剪: 'Head cropper',
     时间线: 'Timeline',
     数字自增长: 'Count',
+    多标签: 'Tabs',
     动态Meta: 'Dynamic meta',
     动态路径参数: 'Dynamic segment',
     列表: 'List',

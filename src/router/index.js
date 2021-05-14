@@ -311,6 +311,16 @@ export const asyncRoutes = [
         },
       },
       {
+        path: 'tabs',
+        name: 'tabs',
+        component: () => import('@/views/other/tabs'),
+        meta: {
+          title: '多标签',
+          roles: ['admin'],
+          icon: 'bank-card-line',
+        },
+      },
+      {
         path: 'dynamicMeta',
         name: 'DynamicMeta',
         component: () => import('@/views/other/dynamicMeta'),

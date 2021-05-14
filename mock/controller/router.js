@@ -288,6 +288,16 @@ const List = [
         },
       },
       {
+        path: 'tabs',
+        name: 'tabs',
+        component: '@/views/other/tabs',
+        meta: {
+          title: '多标签',
+          roles: ['admin'],
+          icon: 'bank-card-line',
+        },
+      },
+      {
         path: 'dynamicMeta',
         name: 'DynamicMeta',
         component: '@/views/other/dynamicMeta',
