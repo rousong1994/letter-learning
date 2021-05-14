@@ -301,7 +301,7 @@
       initNoCLosableTabs(routes.value)
 
       watch(
-        () => route.path,
+        () => route.fullPath,
         () => {
           addTabs(route)
         },
