@@ -20,9 +20,6 @@
         route: {},
       }
     },
-    watch: {
-      $route: 'handleQuery',
-    },
     created() {
       this.handleQuery()
     },
