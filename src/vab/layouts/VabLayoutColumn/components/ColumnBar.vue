@@ -58,7 +58,7 @@
 </template>
 
 <script>
-  import { ref, computed, watchEffect } from 'vue'
+  import { ref, computed, watch } from 'vue'
   import { useStore } from 'vuex'
   import { useRoute, useRouter } from 'vue-router'
   import { translateTitle } from '@/utils/i18n'
@@ -102,14 +102,20 @@
         }
       }
 
-      watchEffect(() => {
-        activeMenu.value = handleActivePath(route)
-        const firstMenu = route.matched[0].name
-        if (extra.value.first !== firstMenu) {
-          extra.value.first = firstMenu
-          handleTabClick(true)
+      watch(
+        () => route.fullPath,
+        () => {
+          activeMenu.value = handleActivePath(route)
+          const firstMenu = route.matched[0].name
+          if (extra.value.first !== firstMenu) {
+            extra.value.first = firstMenu
+            handleTabClick(true)
+          }
+        },
+        {
+          immediate: true,
         }
-      })
+      )
 
       return {
         extra,
