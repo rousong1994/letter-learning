@@ -70,16 +70,12 @@
       const handleRoutes = computed(() => {
         return routes.value.filter((item) => item.hidden !== true && item.meta)
       })
-      const handlePartialRoutes = computed(() => {
-        const activeMenu = routes.value.find(
-          (_) => _.name === extra.value.first
-        )
-        return activeMenu ? activeMenu.children : []
-      })
+      const handleActiveMenu = () => {
+        return routes.value.find((_) => _.name === extra.value.first)
+      }
 
       const handleTabClick = (handler) => {
-        if (handler !== true && openFirstMenu)
-          router.push(handlePartialRoutes.value[0])
+        if (handler !== true && openFirstMenu) router.push(handleActiveMenu())
       }
 
       watchEffect(() => {

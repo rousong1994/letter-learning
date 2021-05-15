@@ -46,12 +46,14 @@ export function filterRoutes(routes, rolesControl, baseUrl = '/') {
         route.path !== '*' && !isExternal(route.path)
           ? resolve(baseUrl, route.path)
           : route.path
-      if (route.children)
+      if (route.children) {
         route.children = filterRoutes(
           route.children,
           rolesControl,
           route.fullPath
         )
+        if (!route.redirect) route.redirect = route.children[0].fullPath
+      }
       return route
     })
 }

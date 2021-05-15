@@ -607,7 +607,7 @@ const List = [
     path: '/setting',
     name: 'PersonnelManagement',
     component: 'Layout',
-    redirect: '/setting/userManagement',
+    redirect: '/setting/personalCenter',
     meta: {
       title: '配置',
       icon: 'user-settings-line',

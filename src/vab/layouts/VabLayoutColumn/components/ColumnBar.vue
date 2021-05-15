@@ -82,22 +82,21 @@
       const handleRoutes = computed(() => {
         return routes.value.filter((item) => item.hidden !== true && item.meta)
       })
+      const handleActiveMenu = () => {
+        return this.routes.find((_) => _.name === this.extra.first)
+      }
       const handlePartialRoutes = computed(() => {
-        const activeMenu = routes.value.find(
-          (_) => _.name === extra.value.first
-        )
+        const activeMenu = handleActiveMenu()
         return activeMenu ? activeMenu.children : []
       })
       const handleGroupTitle = computed(() => {
-        const activeMenu = routes.value.find(
-          (_) => _.name === extra.value.first
-        )
+        const activeMenu = handleActiveMenu()
         return activeMenu ? activeMenu.meta.title : ''
       })
 
       const handleTabClick = (handler) => {
         if (handler !== true && openFirstMenu) {
-          router.push(handlePartialRoutes.value[0])
+          router.push(handleActiveMenu())
           store.dispatch('settings/openSideBar')
         }
       }
