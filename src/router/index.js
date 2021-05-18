@@ -82,7 +82,7 @@ export const asyncRoutes = [
     path: '/vab',
     name: 'Vab',
     component: Layout,
-    redirect: '/vab/roles',
+    redirect: '/vab/icon/remixIcon',
     meta: {
       title: '组件',
       icon: 'code-box-line',
