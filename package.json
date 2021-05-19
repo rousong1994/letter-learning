@@ -30,8 +30,8 @@
     "url": "git+https://github.com/vue-admin-beautiful/admin-plus.git"
   },
   "dependencies": {
-    "@logicflow/core": "^0.4.2",
-    "@logicflow/extension": "^0.4.2",
+    "@logicflow/core": "^0.4.3",
+    "@logicflow/extension": "^0.4.3",
     "axios": "^0.21.1",
     "clipboard": "^2.0.8",
     "core-js": "^3.12.1",
