@@ -22,7 +22,7 @@ export function setupVab(app) {
   const Components = require.context('.', true, /\.vue$/)
   Components.keys()
     .map(Components)
-    .forEach((_) => {
-      app.component(_.default.name, _.default)
+    .forEach((item) => {
+      app.component(item.default.name, item.default)
     })
 }
