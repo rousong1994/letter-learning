@@ -172,7 +172,7 @@ module.exports = {
                 archive: [
                   {
                     source: `./${outputDir}`,
-                    destination: `./${outputDir}/${abbreviation}_${dayjs().unix()}.7z`,
+                    destination: `./${outputDir}/${abbreviation}_${dayjs().unix()}.zip`,
                   },
                 ],
               },
