@@ -197,7 +197,7 @@
             query: tag.query,
             params: tag.params,
             name: tag.name,
-            matched: init ? [tag.name] : tag.matched.map((_) => _.name),
+            matched: init ? [tag.name] : tag.matched.map((route) => route.name),
             parentIcon,
             meta: { ...tag.meta },
           })

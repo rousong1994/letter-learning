@@ -83,7 +83,7 @@
         return routes.value.filter((item) => item.hidden !== true && item.meta)
       })
       const handleActiveMenu = () => {
-        return this.routes.find((_) => _.name === this.extra.first)
+        return this.routes.find((route) => route.name === extra.value.first)
       }
       const handlePartialRoutes = computed(() => {
         const activeMenu = handleActiveMenu()

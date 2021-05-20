@@ -71,7 +71,7 @@
         return routes.value.filter((item) => item.hidden !== true && item.meta)
       })
       const handleActiveMenu = () => {
-        return routes.value.find((_) => _.name === extra.value.first)
+        return routes.value.find((route) => route.name === extra.value.first)
       }
 
       const handleTabClick = (handler) => {

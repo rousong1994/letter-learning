@@ -52,7 +52,7 @@
 
       const handlePartialRoutes = () => {
         const activeMenu = routes.value.find(
-          (_) => _.name === extra.value.first
+          (route) => route.name === extra.value.first
         )
         return activeMenu ? activeMenu.children : []
       }
