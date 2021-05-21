@@ -57,12 +57,13 @@
 
     ::v-deep {
       .el-link {
+        margin-bottom: 10px;
+
         &:first-child {
           margin-right: 10px;
         }
         & + .el-link {
           margin-right: 10px;
-          margin-bottom: 10px;
           margin-left: 0;
         }
       }

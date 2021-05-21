@@ -86,7 +86,7 @@
 <script>
   export default {
     name: 'Timeline',
-    components: {},
+
     data() {
       return {
         reverse1: true,

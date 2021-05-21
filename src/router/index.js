@@ -225,6 +225,110 @@ export const asyncRoutes = [
               title: '分步表单',
             },
           },
+          {
+            path: 'button',
+            name: 'Button',
+            component: () => import('@/views/vab/form/button'),
+            meta: {
+              title: '按钮',
+            },
+          },
+          {
+            path: 'link',
+            name: 'Link',
+            component: () => import('@/views/vab/form/link'),
+            meta: {
+              title: '文字链接',
+            },
+          },
+          {
+            path: 'radio',
+            name: 'Radio',
+            component: () => import('@/views/vab/form/radio'),
+            meta: {
+              title: '单选框',
+            },
+          },
+          {
+            path: 'checkbox',
+            name: 'Checkbox',
+            component: () => import('@/views/vab/form/checkbox'),
+            meta: {
+              title: '多选框',
+            },
+          },
+          {
+            path: 'input',
+            name: 'Input',
+            component: () => import('@/views/vab/form/input'),
+            meta: {
+              title: '输入框',
+            },
+          },
+          {
+            path: 'inputNumber',
+            name: 'InputNumber',
+            component: () => import('@/views/vab/form/inputNumber'),
+            meta: {
+              title: '计数器',
+            },
+          },
+          {
+            path: 'select',
+            name: 'Select',
+            component: () => import('@/views/vab/form/select'),
+            meta: {
+              title: '选择器',
+            },
+          },
+          {
+            path: 'switch',
+            name: 'Switch',
+            component: () => import('@/views/vab/form/switch'),
+            meta: {
+              title: '开关',
+            },
+          },
+          {
+            path: 'slider',
+            name: 'Slider',
+            component: () => import('@/views/vab/form/slider'),
+            meta: {
+              title: '滑块',
+            },
+          },
+          {
+            path: 'timePicker',
+            name: 'TimePicker',
+            component: () => import('@/views/vab/form/timePicker'),
+            meta: {
+              title: '时间选择器',
+            },
+          },
+          {
+            path: 'datePicker',
+            name: 'DatePicker',
+            component: () => import('@/views/vab/form/datePicker'),
+            meta: {
+              title: '日期选择器',
+            },
+          },
+          {
+            path: 'dateTimePicker',
+            name: 'DateTimePicker',
+            component: () => import('@/views/vab/form/dateTimePicker'),
+            meta: {
+              title: '日期时间选择器',
+            },
+          },
+          {
+            path: 'rate',
+            name: 'Rate',
+            component: () => import('@/views/vab/form/rate'),
+            meta: {
+              title: '评分',
+            },
+          },
         ],
       },
       {
