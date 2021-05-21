@@ -122,9 +122,13 @@
 
     ::v-deep {
       .el-button {
+        &:first-child {
+          margin-right: 10px;
+        }
         & + .el-button {
+          margin-right: 10px;
           margin-bottom: 10px;
-          margin-left: 10px;
+          margin-left: 0;
         }
       }
     }
