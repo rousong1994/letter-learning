@@ -118,7 +118,7 @@
     padding: 0 !important;
     background: $base-color-background !important;
 
-    ::v-deep {
+    :deep() {
       .el-button {
         &:first-child {
           margin-right: 10px;

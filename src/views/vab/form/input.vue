@@ -75,7 +75,7 @@
     padding: 0 !important;
     background: $base-color-background !important;
 
-    ::v-deep {
+    :deep() {
       .el-input {
         width: 180px;
         &:first-child {

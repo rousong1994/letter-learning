@@ -55,7 +55,7 @@
     padding: 0 !important;
     background: $base-color-background !important;
 
-    ::v-deep {
+    :deep() {
       .el-link {
         margin-bottom: 10px;
 
