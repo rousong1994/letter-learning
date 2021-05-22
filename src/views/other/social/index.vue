@@ -12,7 +12,6 @@
 
   export default {
     name: 'Social',
-
     data() {
       return {
         loading: null,

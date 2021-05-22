@@ -86,7 +86,6 @@
 <script>
   export default {
     name: 'Timeline',
-
     data() {
       return {
         reverse1: true,

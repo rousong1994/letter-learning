@@ -247,7 +247,6 @@
 
   export default {
     name: 'Roles',
-
     data() {
       return {
         form: {
