@@ -46,7 +46,7 @@
 </template>
 
 <script>
-  import { computed, watchEffect } from 'vue'
+  import { computed, watch } from 'vue'
   import { useStore } from 'vuex'
   import { translateTitle } from '@/utils/i18n'
   import { openFirstMenu } from '@/config'
@@ -78,13 +78,16 @@
         if (handler !== true && openFirstMenu) router.push(handleActiveMenu())
       }
 
-      watchEffect(() => {
-        const firstMenu = route.matched[0].name
-        if (extra.value.first !== firstMenu) {
-          extra.value.first = firstMenu
+      watch(
+        () => route.matched[0].name,
+        (name) => {
+          extra.value.first = name
           handleTabClick(true)
+        },
+        {
+          immediate: true,
         }
-      })
+      )
 
       return {
         extra,

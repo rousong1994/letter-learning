@@ -49,14 +49,6 @@
       const activeMenu = computed(() => {
         return handleActivePath(route)
       })
-
-      const handlePartialRoutes = () => {
-        const activeMenu = routes.value.find(
-          (route) => route.name === extra.value.first
-        )
-        return activeMenu ? activeMenu.children : []
-      }
-
       const handleRoutes = computed(() => {
         return props.layout === 'comprehensive'
           ? handlePartialRoutes()
@@ -66,6 +58,13 @@
                 : route
             )
       })
+
+      const handlePartialRoutes = () => {
+        const activeMenu = routes.value.find(
+          (route) => route.name === extra.value.first
+        )
+        return activeMenu ? activeMenu.children : []
+      }
 
       return {
         routes,

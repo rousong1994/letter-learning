@@ -58,7 +58,7 @@
 </template>
 
 <script>
-  import { ref, computed, watch } from 'vue'
+  import { computed, watch } from 'vue'
   import { useStore } from 'vuex'
   import { useRoute, useRouter } from 'vue-router'
   import { translateTitle } from '@/utils/i18n'
@@ -77,14 +77,12 @@
       const theme = computed(() => store.getters['settings/theme'])
       const collapse = computed(() => store.getters['settings/collapse'])
 
-      const activeMenu = ref('')
-
+      const activeMenu = computed(() => {
+        return handleActivePath(route)
+      })
       const handleRoutes = computed(() => {
         return routes.value.filter((item) => item.hidden !== true && item.meta)
       })
-      const handleActiveMenu = () => {
-        return routes.value.find((route) => route.name === extra.value.first)
-      }
       const handlePartialRoutes = computed(() => {
         const activeMenu = handleActiveMenu()
         return activeMenu ? activeMenu.children : []
@@ -94,6 +92,10 @@
         return activeMenu ? activeMenu.meta.title : ''
       })
 
+      const handleActiveMenu = () => {
+        return routes.value.find((route) => route.name === extra.value.first)
+      }
+
       const handleTabClick = (handler) => {
         if (handler !== true && openFirstMenu) {
           router.push(handleActiveMenu())
@@ -102,14 +104,10 @@
       }
 
       watch(
-        () => route.fullPath,
-        () => {
-          activeMenu.value = handleActivePath(route)
-          const firstMenu = route.matched[0].name
-          if (extra.value.first !== firstMenu) {
-            extra.value.first = firstMenu
-            handleTabClick(true)
-          }
+        () => route.matched[0].name,
+        (name) => {
+          extra.value.first = name
+          handleTabClick(true)
         },
         {
           immediate: true,
