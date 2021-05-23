@@ -1,9 +1,9 @@
 <template>
   <el-scrollbar
-    class="column-bar-container"
+    class="vab-column-bar-container"
     :class="{
       'is-collapse': collapse,
-      ['column-bar-container-' + theme.columnStyle]: true,
+      ['vab-column-bar-container-' + theme.columnStyle]: true,
     }"
   >
     <vab-logo />
@@ -19,9 +19,9 @@
       >
         <template #label>
           <div
-            class="column-grid"
+            class="vab-column-grid"
             :class="{
-              ['column-grid-' + theme.columnStyle]: true,
+              ['vab-column-grid-' + theme.columnStyle]: true,
             }"
             :title="translateTitle(item.meta.title)"
           >
@@ -51,7 +51,11 @@
         {{ translateTitle(handleGroupTitle) }}
       </el-divider>
       <template v-for="route in handlePartialRoutes">
-        <vab-menu v-if="!route.hidden" :key="route.fullPath" :item="route" />
+        <vab-menu
+          v-if="route.meta && !route.meta.hidden"
+          :key="route.fullPath"
+          :item="route"
+        />
       </template>
     </el-menu>
   </el-scrollbar>
@@ -67,7 +71,7 @@
   import variables from '@/vab/styles/variables/variables.scss'
 
   export default {
-    name: 'ColumnBar',
+    name: 'VabColumnBar',
     setup() {
       const store = useStore()
       const route = useRoute()
@@ -150,7 +154,7 @@
     }
   }
 
-  .column-bar-container {
+  .vab-column-bar-container {
     position: fixed;
     top: 0;
     bottom: 0;
@@ -168,7 +172,8 @@
     }
 
     &-vertical,
-    &-card {
+    &-card,
+    &-arrow {
       :deep() {
         .el-tabs + .el-menu {
           left: $base-left-menu-width-min;
@@ -204,7 +209,7 @@
           .el-tabs__item {
             padding: 5px !important;
 
-            .column-grid {
+            .vab-column-grid {
               width: $base-left-menu-width-min - 10 !important;
               height: $base-left-menu-width-min - 10 !important;
               border-radius: 5px;
@@ -213,7 +218,7 @@
             &.is-active {
               background: transparent !important;
 
-              .column-grid {
+              .vab-column-grid {
                 background: $base-color-blue;
               }
             }
@@ -233,7 +238,45 @@
       }
     }
 
-    .column-grid {
+    &-arrow {
+      ::v-deep {
+        .el-tabs {
+          .el-tabs__item {
+            &.is-active {
+              background: transparent !important;
+
+              .vab-column-grid {
+                background: transparent !important;
+                &:after {
+                  position: absolute;
+                  right: 0;
+                  width: 0;
+                  height: 0;
+                  overflow: hidden;
+                  content: '';
+                  border-color: transparent #{$base-color-white} transparent transparent;
+                  border-style: solid dashed dashed;
+                  border-width: 8px;
+                }
+              }
+            }
+          }
+        }
+
+        .el-tabs + .el-menu {
+          left: $base-left-menu-width-min + 10;
+          width: $base-left-menu-width - $base-left-menu-width-min - 20;
+        }
+
+        .el-submenu .el-submenu__title,
+        .el-menu-item {
+          min-width: 180px;
+          border-radius: 5px;
+        }
+      }
+    }
+
+    .vab-column-grid {
       display: flex;
       align-items: center;
       width: $base-left-menu-width-min;
@@ -243,7 +286,8 @@
       white-space: nowrap;
 
       &-vertical,
-      &-card {
+      &-card,
+      &-arrow {
         justify-content: center;
         height: $base-left-menu-width-min;
 

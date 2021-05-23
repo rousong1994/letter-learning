@@ -23,6 +23,7 @@ export function setupVab(app) {
   Components.keys()
     .map(Components)
     .forEach((item) => {
-      app.component(item.default.name, item.default)
+      if (item.default.name && item.default.name !== 'Layouts')
+        app.component(item.default.name, item.default)
     })
 }

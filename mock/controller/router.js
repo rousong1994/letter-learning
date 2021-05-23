@@ -38,7 +38,7 @@ const List = [
     path: '/vab',
     name: 'Vab',
     component: 'Layout',
-    redirect: '/vab/roles',
+    redirect: '/vab/icon/remixIcon',
     meta: {
       title: '组件',
       icon: 'code-box-line',
@@ -89,7 +89,6 @@ const List = [
         redirect: '/vab/table/comprehensiveTable',
         meta: {
           title: '表格',
-          // 非editor角色的用户可见
           roles: {
             role: ['editor'],
             mode: 'except',
@@ -109,8 +108,8 @@ const List = [
             path: 'detail',
             name: 'Detail',
             component: '@/views/vab/table/detail',
-            hidden: true,
             meta: {
+              hidden: true,
               title: '详情页',
               activeMenu: '/vab/table/comprehensiveTable',
               dynamicNewTab: true, //详情页根据id传参不同可打开多个
@@ -287,7 +286,6 @@ const List = [
           },
         ],
       },
-
       {
         path: 'editor',
         name: 'Editor',
@@ -417,7 +415,6 @@ const List = [
         name: 'DynamicSegment',
         component: '@/views/other/dynamicSegment',
         redirect: '/vab/dynamicSegment/test1/1',
-        alwaysShow: true,
         meta: {
           title: '动态路径参数',
           roles: ['admin'],
@@ -428,8 +425,8 @@ const List = [
             path: 'test1/:id',
             name: 'Test1',
             component: '@/views/other/dynamicSegment/test1',
-            hidden: true,
             meta: {
+              hidden: true,
               title: 'Params',
               dynamicNewTab: true,
             },
@@ -444,8 +441,8 @@ const List = [
             path: 'test2',
             name: 'Test2',
             component: '@/views/other/dynamicSegment/test2',
-            hidden: true,
             meta: {
+              hidden: true,
               title: 'Query',
               dynamicNewTab: true,
             },
@@ -504,7 +501,6 @@ const List = [
         name: 'Menu1',
         component: '@/views/other/nested/menu1',
         redirect: '/other/menu1/menu1-1/menu1-1-1/menu1-1-1-1',
-        alwaysShow: true,
         meta: {
           title: '多级路由缓存',
           roles: ['admin'],
@@ -516,7 +512,6 @@ const List = [
             name: 'Menu11',
             component: '@/views/other/nested/menu1/menu1-1',
             redirect: '/other/menu1/menu1-1/menu1-1-1/menu1-1-1-1',
-            alwaysShow: true,
             meta: {
               title: '多级路由1-1',
             },
@@ -526,7 +521,6 @@ const List = [
                 name: 'Menu111',
                 component: '@/views/other/nested/menu1/menu1-1/menu1-1-1',
                 redirect: '/other/menu1/menu1-1/menu1-1-1/menu1-1-1-1',
-                alwaysShow: true,
                 meta: {
                   title: '多级路由1-1-1',
                 },
@@ -576,23 +570,12 @@ const List = [
           icon: 'github-fill',
         },
       },
-      // {
-      //   path: 'mobilePreview',
-      //   name: 'MobilePreview',
-      //   component: '@/views/vab/mobilePreview',
-      //   meta: {
-      //     title: '手机预览',
-      //     roles: ['admin'],
-      //     icon: 'smartphone-line',
-      //   },
-      // },
       {
         path: '//github.com/chuzhixin/vue-admin-beautiful?utm_source=gold_browser_extension',
         name: 'ExternalLink',
         meta: {
           title: '外链',
           target: '_blank',
-          // 等价roles: ['admin', 'editor'],
           roles: {
             role: ['admin', 'editor'],
             mode: 'oneOf',
@@ -615,8 +598,8 @@ const List = [
             path: 'view',
             name: 'IframeView',
             component: '@/views/other/iframe/view',
-            hidden: true,
             meta: {
+              hidden: true,
               title: 'Iframe',
               icon: 'window-line',
               dynamicNewTab: true,
@@ -779,10 +762,10 @@ const List = [
     name: 'Error',
     component: 'Layout',
     redirect: '/error/403',
-    menuHidden: true,
     meta: {
       title: '错误页',
       icon: 'error-warning-line',
+      levelHidden: true,
     },
     children: [
       {

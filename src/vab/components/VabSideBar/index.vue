@@ -17,7 +17,11 @@
       :unique-opened="uniqueOpened"
     >
       <template v-for="route in handleRoutes">
-        <vab-menu v-if="!route.hidden" :key="route.fullPath" :item="route" />
+        <vab-menu
+          v-if="route.meta && !route.meta.hidden"
+          :key="route.fullPath"
+          :item="route"
+        />
       </template>
     </el-menu>
   </el-scrollbar>
@@ -53,7 +57,7 @@
         return props.layout === 'comprehensive'
           ? handlePartialRoutes()
           : routes.value.flatMap((route) =>
-              route.menuHidden === true && route.children
+              route.meta && route.meta.levelHidden === true && route.children
                 ? route.children
                 : route
             )

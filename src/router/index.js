@@ -17,31 +17,41 @@ export const constantRoutes = [
     path: '/login',
     name: 'Login',
     component: () => import('@/views/login'),
-    hidden: true,
+    meta: {
+      hidden: true,
+    },
   },
   {
     path: '/register',
     name: 'Register',
     component: () => import('@/views/register'),
-    hidden: true,
+    meta: {
+      hidden: true,
+    },
   },
   {
     path: '/callback',
     name: 'Callback',
     component: () => import('@/views/callback'),
-    hidden: true,
+    meta: {
+      hidden: true,
+    },
   },
   {
     path: '/403',
     name: '403',
     component: () => import('@/views/403'),
-    hidden: true,
+    meta: {
+      hidden: true,
+    },
   },
   {
     path: '/404',
     name: '404',
     component: () => import('@/views/404'),
-    hidden: true,
+    meta: {
+      hidden: true,
+    },
   },
 ]
 
@@ -153,8 +163,8 @@ export const asyncRoutes = [
             path: 'detail',
             name: 'Detail',
             component: () => import('@/views/vab/table/detail'),
-            hidden: true,
             meta: {
+              hidden: true,
               title: '详情页',
               activeMenu: '/vab/table/comprehensiveTable',
               dynamicNewTab: true, //详情页根据id传参不同可打开多个
@@ -440,7 +450,6 @@ export const asyncRoutes = [
         name: 'DynamicSegment',
         component: () => import('@/views/other/dynamicSegment'),
         redirect: '/vab/dynamicSegment/test1/1',
-        alwaysShow: true,
         meta: {
           title: '动态路径参数',
           roles: ['admin'],
@@ -451,8 +460,8 @@ export const asyncRoutes = [
             path: 'test1/:id',
             name: 'Test1',
             component: () => import('@/views/other/dynamicSegment/test1'),
-            hidden: true,
             meta: {
+              hidden: true,
               title: 'Params',
               dynamicNewTab: true,
             },
@@ -467,8 +476,8 @@ export const asyncRoutes = [
             path: 'test2',
             name: 'Test2',
             component: () => import('@/views/other/dynamicSegment/test2'),
-            hidden: true,
             meta: {
+              hidden: true,
               title: 'Query',
               dynamicNewTab: true,
             },
@@ -517,7 +526,6 @@ export const asyncRoutes = [
         name: 'Menu1',
         component: () => import('@/views/other/nested/menu1'),
         redirect: '/other/menu1/menu1-1/menu1-1-1/menu1-1-1-1',
-        alwaysShow: true,
         meta: {
           title: '多级路由缓存',
           roles: ['admin'],
@@ -529,7 +537,6 @@ export const asyncRoutes = [
             name: 'Menu11',
             component: () => import('@/views/other/nested/menu1/menu1-1'),
             redirect: '/other/menu1/menu1-1/menu1-1-1/menu1-1-1-1',
-            alwaysShow: true,
             meta: {
               title: '多级路由1-1',
             },
@@ -540,7 +547,6 @@ export const asyncRoutes = [
                 component: () =>
                   import('@/views/other/nested/menu1/menu1-1/menu1-1-1'),
                 redirect: '/other/menu1/menu1-1/menu1-1-1/menu1-1-1-1',
-                alwaysShow: true,
                 meta: {
                   title: '多级路由1-1-1',
                 },
@@ -631,8 +637,8 @@ export const asyncRoutes = [
             path: 'view',
             name: 'IframeView',
             component: () => import('@/views/other/iframe/view'),
-            hidden: true,
             meta: {
+              hidden: true,
               title: 'Iframe',
               icon: 'window-line',
               dynamicNewTab: true,
@@ -796,10 +802,10 @@ export const asyncRoutes = [
     name: 'Error',
     component: Layout,
     redirect: '/error/403',
-    menuHidden: true,
     meta: {
       title: '错误页',
       icon: 'error-warning-line',
+      levelHidden: true,
     },
     children: [
       {
@@ -826,7 +832,9 @@ export const asyncRoutes = [
     path: '/:pathMatch(.*)*',
     redirect: '/404',
     name: 'NotFound',
-    hidden: true,
+    meta: {
+      hidden: true,
+    },
   },
 ]
 

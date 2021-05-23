@@ -99,6 +99,7 @@ export default {
     综合: 'Comprehensive',
     常规: 'Common',
     分栏风格: 'Column style',
+    箭头: 'Arrow',
     头部固定: 'Header',
     固定: 'Fixed',
     不固定: 'No fixed',

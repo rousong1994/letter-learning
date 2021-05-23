@@ -18,7 +18,7 @@
             >
               <template v-for="route in handleRoutes">
                 <vab-menu
-                  v-if="!route.hidden"
+                  v-if="route.meta && !route.meta.hidden"
                   :key="route.fullPath"
                   :item="route"
                   :layout="layout"
@@ -68,7 +68,7 @@
 
       const handleRoutes = computed(() => {
         return routes.value.flatMap((route) => {
-          return route.menuHidden === true && route.children
+          return route.meta && route.meta.levelHidden === true && route.children
             ? route.children
             : route
         })

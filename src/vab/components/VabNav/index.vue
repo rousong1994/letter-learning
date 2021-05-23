@@ -68,7 +68,9 @@
       const routes = computed(() => store.getters['routes/routes'])
 
       const handleRoutes = computed(() => {
-        return routes.value.filter((item) => item.hidden !== true && item.meta)
+        return routes.value.filter((route) => {
+          return route.meta && route.meta.hidden !== true
+        })
       })
       const handleActiveMenu = () => {
         return routes.value.find((route) => route.name === extra.value.first)
