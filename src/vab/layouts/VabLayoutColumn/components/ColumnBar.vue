@@ -266,8 +266,8 @@
       &-horizontal {
         justify-content: left;
         width: $base-left-menu-width-min * 1.3;
-        height: $base-left-menu-width-min / 1.3;
-        padding-left: $base-padding / 2;
+        height: #{math.div($base-left-menu-width-min, 1.3)};
+        padding-left: #{math.div($base-padding, 2)};
       }
     }
 

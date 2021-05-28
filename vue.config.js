@@ -195,7 +195,10 @@ module.exports = {
             relativePath.replace(/\\/g, '/') !==
             'src/vab/styles/variables/variables.scss'
           )
-            return '@import "~@/vab/styles/variables/variables.scss";' + content
+            return (
+              '@use "sass:math";@import "~@/vab/styles/variables/variables.scss";' +
+              content
+            )
           return content
         },
       },

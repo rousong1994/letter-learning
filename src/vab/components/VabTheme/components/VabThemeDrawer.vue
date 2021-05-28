@@ -328,7 +328,10 @@
     }
 
     .el-drawer__body {
-      padding: 0 $base-padding/2 $base-padding/2 $base-padding/2;
+      padding: 0 #{math.div($base-padding, 2)} #{math.div($base-padding, 2)} #{math.div(
+          $base-padding,
+          2
+        )};
 
       .el-divider--horizontal {
         margin: 20px 0 20px 0;
@@ -355,7 +358,7 @@
     }
 
     .el-drawer__footer {
-      padding: $base-padding/2;
+      padding: #{math.div($base-padding, 2)};
       border-top: 1px solid $base-border-color;
     }
   }

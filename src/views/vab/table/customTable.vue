@@ -339,7 +339,7 @@
     }
     .stripe-panel,
     .border-panel {
-      margin: 0 10px $base-margin/2 10px !important;
+      margin: 0 10px #{math.div($base-margin, 2)} 10px !important;
     }
   }
 </style>
