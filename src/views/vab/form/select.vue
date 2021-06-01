@@ -21,6 +21,7 @@
         <el-option
           v-for="item in options2"
           :key="item.value"
+          :disabled="item.disabled"
           :label="item.label"
           :value="item.value"
         />
