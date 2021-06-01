@@ -56,9 +56,10 @@
         changeTabsMeta: 'tabs/changeTabsMeta',
         delVisitedRoute: 'tabs/delVisitedRoute',
       }),
-      goBack() {
-        this.delVisitedRoute(handleActivePath(this.$route, true))
-        this.$router.push('/vab/table/comprehensiveTable')
+      async goBack() {
+        const detailPath = await handleActivePath(this.$route, true)
+        await this.$router.push('/vab/table/comprehensiveTable')
+        await this.delVisitedRoute(detailPath)
       },
     },
   }
