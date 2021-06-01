@@ -50,12 +50,8 @@
       <el-divider>
         {{ translateTitle(handleGroupTitle) }}
       </el-divider>
-      <template v-for="route in handlePartialRoutes">
-        <vab-menu
-          v-if="route.meta && !route.meta.hidden"
-          :key="route.fullPath"
-          :item="route"
-        />
+      <template v-for="route in handlePartialRoutes" :key="route.fullPath">
+        <vab-menu v-if="route.meta && !route.meta.hidden" :item="route" />
       </template>
     </el-menu>
   </el-scrollbar>
@@ -239,7 +235,7 @@
     }
 
     &-arrow {
-      ::v-deep {
+      :deep() {
         .el-tabs {
           .el-tabs__item {
             &.is-active {

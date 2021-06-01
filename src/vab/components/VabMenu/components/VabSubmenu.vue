@@ -1,7 +1,7 @@
 <template>
   <div v-if="itemOrMenu.meta && itemOrMenu.meta.levelHidden">
-    <template v-for="route in itemOrMenu.children">
-      <vab-menu :key="route.fullPath" :item="route" />
+    <template v-for="route in itemOrMenu.children" :key="route.fullPath">
+      <vab-menu :item="route" />
     </template>
   </div>
   <el-submenu

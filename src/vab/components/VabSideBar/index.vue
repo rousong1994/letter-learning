@@ -16,12 +16,8 @@
       :text-color="variables['menu-color']"
       :unique-opened="uniqueOpened"
     >
-      <template v-for="route in handleRoutes">
-        <vab-menu
-          v-if="route.meta && !route.meta.hidden"
-          :key="route.fullPath"
-          :item="route"
-        />
+      <template v-for="route in handleRoutes" :key="route.fullPath">
+        <vab-menu v-if="route.meta && !route.meta.hidden" :item="route" />
       </template>
     </el-menu>
   </el-scrollbar>
