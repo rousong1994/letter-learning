@@ -6,7 +6,7 @@
         <p class="page-header-tip-title">
           {{ handleTips() }}
         </p>
-        <p class="page-header-tip-description">{{ description }}</p>
+        <p class="page-header-tip-description" v-html="description"></p>
       </div>
       <div class="page-header-avatar-list">
         <vab-avatar-list :avatar-list="avatatList" />
