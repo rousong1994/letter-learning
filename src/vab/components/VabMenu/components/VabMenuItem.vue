@@ -34,7 +34,7 @@
   import { isHashRouterMode } from '@/config'
 
   export default {
-    name: 'MenuItem',
+    name: 'VabMenuItem',
     props: {
       itemOrMenu: {
         type: Object,
@@ -91,6 +91,6 @@
 
   .vab-dot {
     float: right;
-    margin-top: #{math.div($base-menu-item-height - 6, 2)} + 1;
+    margin-top: #{math.div($base-menu-item-height - 6, 2)};
   }
 </style>

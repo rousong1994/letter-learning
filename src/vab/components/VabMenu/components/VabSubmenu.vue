@@ -19,7 +19,7 @@
   import { translateTitle } from '@/utils/i18n'
 
   export default {
-    name: 'Submenu',
+    name: 'VabSubmenu',
     props: {
       itemOrMenu: {
         type: Object,

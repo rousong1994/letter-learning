@@ -60,8 +60,8 @@
       })
       const menuComponent = computed(() => {
         return showChildren.length > 1 || props.item.alwaysShow === true
-          ? 'Submenu'
-          : 'MenuItem'
+          ? 'VabSubmenu'
+          : 'VabMenuItem'
       })
 
       return {
