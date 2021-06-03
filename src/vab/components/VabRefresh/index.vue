@@ -27,14 +27,15 @@
         extra.value.refreshRoutePath = route.path
         const parentRouteName = route.matched
           .slice(0, -1)
-          .map((route) => route.name)
+          .map((_route) => _route.name)
           .join(',')
         const otherRoutes = visitedRoutes.value.filter(
-          (route) => route.name !== currentRoute.name
+          (_route) => _route.name !== currentRoute.name
         )
         if (otherRoutes.length) {
           let transferRoute = otherRoutes.find(
-            (route) => route.matched.slice(0, -1).join(',') === parentRouteName
+            (_route) =>
+              _route.matched.slice(0, -1).join(',') === parentRouteName
           )
           if (!transferRoute) transferRoute = otherRoutes[0]
           extra.value.transferRouteName = currentRoute.name

@@ -79,7 +79,9 @@
 
       const activeMenu = computed(() => handleActivePath(route))
       const handleRoutes = computed(() =>
-        routes.value.filter((route) => route.meta && route.meta.hidden !== true)
+        routes.value.filter(
+          (_route) => _route.meta && _route.meta.hidden !== true
+        )
       )
       const handlePartialRoutes = computed(() => {
         const activeMenu = handleActiveMenu()
@@ -91,7 +93,7 @@
       })
 
       const handleActiveMenu = () =>
-        routes.value.find((route) => route.name === extra.value.first)
+        routes.value.find((_route) => _route.name === extra.value.first)
       const handleTabClick = (handler) => {
         if (handler !== true && openFirstMenu) {
           router.push(handleActiveMenu())
@@ -316,6 +318,8 @@
         position: fixed;
 
         .el-tabs__header.is-left {
+          margin-right: 0 !important;
+
           .el-tabs__nav-wrap.is-left {
             margin-right: 0 !important;
             background: $base-column-first-menu-background;
