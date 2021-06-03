@@ -77,12 +77,10 @@
       const theme = computed(() => store.getters['settings/theme'])
       const collapse = computed(() => store.getters['settings/collapse'])
 
-      const activeMenu = computed(() => {
-        return handleActivePath(route)
-      })
-      const handleRoutes = computed(() => {
-        return routes.value.filter((item) => item.hidden !== true && item.meta)
-      })
+      const activeMenu = computed(() => handleActivePath(route))
+      const handleRoutes = computed(() =>
+        routes.value.filter((route) => route.meta && route.meta.hidden !== true)
+      )
       const handlePartialRoutes = computed(() => {
         const activeMenu = handleActiveMenu()
         return activeMenu ? activeMenu.children : []
@@ -92,10 +90,8 @@
         return activeMenu ? activeMenu.meta.title : ''
       })
 
-      const handleActiveMenu = () => {
-        return routes.value.find((route) => route.name === extra.value.first)
-      }
-
+      const handleActiveMenu = () =>
+        routes.value.find((route) => route.name === extra.value.first)
       const handleTabClick = (handler) => {
         if (handler !== true && openFirstMenu) {
           router.push(handleActiveMenu())

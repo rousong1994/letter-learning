@@ -39,7 +39,7 @@ const mutations = {
    */
   delOthersVisitedRoutes(state, path) {
     state.visitedRoutes = state.visitedRoutes.filter(
-      (item) => item.meta.noClosable || item.path === path
+      (route) => route.meta.noClosable || route.path === path
     )
   },
   /**
@@ -76,7 +76,7 @@ const mutations = {
    */
   delAllVisitedRoutes(state) {
     state.visitedRoutes = state.visitedRoutes.filter(
-      (item) => item.meta.noClosable
+      (route) => route.meta.noClosable
     )
   },
   /**

@@ -72,10 +72,8 @@
         }, 500)
       }
 
-      const createFilter = (queryString) => {
-        return (state) => state.value.includes(queryString.toLowerCase())
-      }
-
+      const createFilter = (queryString) => (state) =>
+        state.value.includes(queryString.toLowerCase())
       const handleSelect = (item) => {
         if (item.url) {
           window.open(item.url)

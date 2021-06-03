@@ -159,12 +159,8 @@
       const top = ref(0)
       const left = ref(0)
 
-      const isActive = (path) => {
-        return path === handleActivePath(route, true)
-      }
-      const isNoCLosable = (tag) => {
-        return tag.meta && tag.meta.noClosable
-      }
+      const isActive = (path) => path === handleActivePath(route, true)
+      const isNoCLosable = (tag) => tag.meta && tag.meta.noClosable
       const handleTabClick = (tab) => {
         if (!isActive(tab.name)) router.push(visitedRoutes.value[tab.index])
       }

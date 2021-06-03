@@ -61,17 +61,15 @@
 
       const menuTrigger = ref('hover')
 
-      const activeMenu = computed(() => {
-        return handleActivePath(route)
-      })
+      const activeMenu = computed(() => handleActivePath(route))
 
-      const handleRoutes = computed(() => {
-        return routes.value.flatMap((route) => {
-          return route.meta && route.meta.levelHidden === true && route.children
+      const handleRoutes = computed(() =>
+        routes.value.flatMap((route) => {
+          route.meta && route.meta.levelHidden === true && route.children
             ? route.children
             : route
         })
-      })
+      )
 
       return {
         variables,

@@ -67,14 +67,11 @@
       const extra = computed(() => store.getters['settings/extra'])
       const routes = computed(() => store.getters['routes/routes'])
 
-      const handleRoutes = computed(() => {
-        return routes.value.filter((route) => {
-          return route.meta && route.meta.hidden !== true
-        })
-      })
-      const handleActiveMenu = () => {
-        return routes.value.find((route) => route.name === extra.value.first)
-      }
+      const handleRoutes = computed(() =>
+        routes.value.filter((route) => route.meta && route.meta.hidden !== true)
+      )
+      const handleActiveMenu = () =>
+        routes.value.find((route) => route.name === extra.value.first)
 
       const handleTabClick = (handler) => {
         if (handler !== true && openFirstMenu) router.push(handleActiveMenu())

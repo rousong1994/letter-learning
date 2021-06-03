@@ -46,18 +46,16 @@
       const routes = computed(() => store.getters['routes/routes'])
       const collapse = computed(() => store.getters['settings/collapse'])
 
-      const activeMenu = computed(() => {
-        return handleActivePath(route)
-      })
-      const handleRoutes = computed(() => {
-        return props.layout === 'comprehensive'
+      const activeMenu = computed(() => handleActivePath(route))
+      const handleRoutes = computed(() =>
+        props.layout === 'comprehensive'
           ? handlePartialRoutes()
           : routes.value.flatMap((route) =>
               route.meta && route.meta.levelHidden === true && route.children
                 ? route.children
                 : route
             )
-      })
+      )
 
       const handlePartialRoutes = () => {
         const activeMenu = routes.value.find(

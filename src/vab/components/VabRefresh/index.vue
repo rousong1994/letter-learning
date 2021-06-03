@@ -29,12 +29,12 @@
           .slice(0, -1)
           .map((route) => route.name)
           .join(',')
-        const otherRoutes = visitedRoutes.value.filter((item) => {
-          return item.name !== currentRoute.name
-        })
+        const otherRoutes = visitedRoutes.value.filter(
+          (route) => route.name !== currentRoute.name
+        )
         if (otherRoutes.length) {
           let transferRoute = otherRoutes.find(
-            (_) => _.matched.slice(0, -1).join(',') === parentRouteName
+            (route) => route.matched.slice(0, -1).join(',') === parentRouteName
           )
           if (!transferRoute) transferRoute = otherRoutes[0]
           extra.value.transferRouteName = currentRoute.name

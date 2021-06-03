@@ -36,11 +36,11 @@ export function convertRouter(asyncRoutes) {
  */
 export function filterRoutes(routes, rolesControl, baseUrl = '/') {
   return routes
-    .filter((route) => {
-      if (rolesControl && route.meta && route.meta.roles)
-        return hasAccess(route.meta.roles)
-      else return true
-    })
+    .filter((route) =>
+      rolesControl && route.meta && route.meta.roles
+        ? hasAccess(route.meta.roles)
+        : true
+    )
     .map((route) => {
       route.fullPath =
         route.path !== '*' && !isExternal(route.path)

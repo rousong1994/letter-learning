@@ -24,9 +24,9 @@
         if (redirect) router.push(redirect)
       }
 
-      const getBreadcrumb = computed(() => {
-        return route.matched.filter((item) => item.meta && item.meta.title)
-      })
+      const getBreadcrumb = computed(() =>
+        route.matched.filter((item) => item.meta && item.meta.title)
+      )
 
       return {
         handleLink,
