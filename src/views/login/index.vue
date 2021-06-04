@@ -201,7 +201,7 @@
       },
       handleLogin() {
         this.$refs.form.validate(async (valid) => {
-          if (valid) {
+          if (valid)
             try {
               this.loading = true
               await this.login(this.form)
@@ -209,7 +209,6 @@
             } finally {
               this.loading = false
             }
-          }
         })
       },
       changeCode() {
