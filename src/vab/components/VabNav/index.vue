@@ -32,24 +32,12 @@
       <el-col :lg="12" :md="12" :sm="12" :xl="12" :xs="20">
         <div class="right-panel">
           <vab-error-log />
-          <vab-search
-            :class="{ 'hidden-md-only': layout === 'comprehensive' }"
-          />
-          <vab-notice
-            :class="{ 'hidden-md-only': layout === 'comprehensive' }"
-          />
-          <vab-full-screen
-            :class="{ 'hidden-md-only': layout === 'comprehensive' }"
-          />
-          <vab-language
-            :class="{ 'hidden-md-only': layout === 'comprehensive' }"
-          />
-          <vab-theme
-            :class="{ 'hidden-md-only': layout === 'comprehensive' }"
-          />
-          <vab-refresh
-            :class="{ 'hidden-md-only': layout === 'comprehensive' }"
-          />
+          <vab-search />
+          <vab-notice />
+          <vab-full-screen />
+          <vab-language />
+          <vab-theme />
+          <vab-refresh />
           <vab-avatar />
         </div>
       </el-col>
@@ -134,10 +122,20 @@
         }
 
         .el-tabs {
+          width: 100%;
           margin-left: $base-margin;
 
           .el-tabs__header {
             margin: 0;
+            > .el-tabs__nav-wrap {
+              display: flex;
+              align-items: center;
+              .el-icon-arrow-left,
+              .el-icon-arrow-right {
+                font-weight: 600;
+                color: $base-color-grey;
+              }
+            }
           }
 
           .el-tabs__item {
