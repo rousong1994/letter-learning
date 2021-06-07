@@ -534,12 +534,13 @@
 
     &-more {
       position: relative;
+      box-sizing: border-box;
 
       &-active,
       &:hover {
         &:after {
           position: absolute;
-          bottom: -1px;
+          bottom: 0;
           left: 0;
           height: 0;
           content: '';
@@ -575,7 +576,7 @@
 
           &:before {
             position: absolute;
-            top: 0;
+            top: 2px;
             left: 0px;
             width: 6px;
             height: 6px;
@@ -585,7 +586,7 @@
 
           &:after {
             position: absolute;
-            top: 0;
+            top: 2px;
             left: 8px;
             width: 6px;
             height: 6px;
