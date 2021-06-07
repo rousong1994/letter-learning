@@ -32,12 +32,24 @@
       <el-col :lg="12" :md="12" :sm="12" :xl="12" :xs="20">
         <div class="right-panel">
           <vab-error-log />
-          <vab-search />
-          <vab-notice />
-          <vab-full-screen />
-          <vab-language />
-          <vab-theme />
-          <vab-refresh />
+          <vab-search
+            :class="{ 'hidden-md-only': layout === 'comprehensive' }"
+          />
+          <vab-notice
+            :class="{ 'hidden-md-only': layout === 'comprehensive' }"
+          />
+          <vab-full-screen
+            :class="{ 'hidden-md-only': layout === 'comprehensive' }"
+          />
+          <vab-language
+            :class="{ 'hidden-md-only': layout === 'comprehensive' }"
+          />
+          <vab-theme
+            :class="{ 'hidden-md-only': layout === 'comprehensive' }"
+          />
+          <vab-refresh
+            :class="{ 'hidden-md-only': layout === 'comprehensive' }"
+          />
           <vab-avatar />
         </div>
       </el-col>
