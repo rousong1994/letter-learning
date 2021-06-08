@@ -65,7 +65,7 @@
 
       const handleRoutes = computed(() =>
         routes.value.flatMap((route) => {
-          route.meta && route.meta.levelHidden === true && route.children
+          return route.meta && route.meta.levelHidden === true && route.children
             ? route.children
             : route
         })
