@@ -121,6 +121,7 @@
       min-width: 100px;
       margin-left: 20px;
       text-align: right;
+
       p {
         margin-right: 9px;
         line-height: 0px;

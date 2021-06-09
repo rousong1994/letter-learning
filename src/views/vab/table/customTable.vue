@@ -337,6 +337,7 @@
         cursor: pointer;
       }
     }
+
     .stripe-panel,
     .border-panel {
       margin: 0 10px #{math.div($base-margin, 2)} 10px !important;

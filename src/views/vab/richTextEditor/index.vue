@@ -194,6 +194,7 @@
         }
       }
     }
+
     @font-face {
       font-family: 'remixicon';
       src: url('~remixicon/fonts/remixicon.eot?t=1590207869815'); /* IE9*/
@@ -212,6 +213,7 @@
           font-family: 'remixicon' !important;
           font-size: 16px;
           font-weight: 580;
+
           &:before {
             content: '\ee46';
           }

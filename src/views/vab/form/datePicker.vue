@@ -117,9 +117,11 @@
 
       .el-input {
         width: 180px;
+
         &:first-child {
           margin-right: 10px;
         }
+
         & + .el-input {
           margin-right: 10px;
           margin-bottom: 10px;

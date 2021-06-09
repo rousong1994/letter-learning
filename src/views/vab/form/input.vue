@@ -50,7 +50,7 @@
         <template slot="append">.com</template>
       </el-input>
       <el-input v-model="input9" placeholder="请输入内容" style="width: 350px">
-        <el-select v-model="select" placeholder="请选择" slot="prepend">
+        <el-select slot="prepend" v-model="select" placeholder="请选择">
           <el-option label="选项1" :value="1" />
           <el-option label="选项2" :value="2" />
           <el-option label="选项3" :value="3" />
@@ -101,16 +101,19 @@
     :deep() {
       .el-input {
         width: 180px;
+
         &:first-child {
           margin-right: 10px;
           margin-bottom: 10px;
         }
+
         & + .el-input {
           margin-right: 10px;
           margin-bottom: 10px;
           margin-left: 0;
         }
       }
+
       .el-textarea {
         width: 180px;
       }

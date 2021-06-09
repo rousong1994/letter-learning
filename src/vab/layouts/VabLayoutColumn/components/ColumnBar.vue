@@ -241,6 +241,7 @@
 
               .vab-column-grid {
                 background: transparent !important;
+
                 &:after {
                   position: absolute;
                   right: 0;

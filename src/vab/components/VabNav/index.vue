@@ -127,9 +127,11 @@
 
           .el-tabs__header {
             margin: 0;
+
             > .el-tabs__nav-wrap {
               display: flex;
               align-items: center;
+
               .el-icon-arrow-left,
               .el-icon-arrow-right {
                 font-weight: 600;

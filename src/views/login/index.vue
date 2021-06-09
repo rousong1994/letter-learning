@@ -24,7 +24,9 @@
               tabindex="1"
               type="text"
             >
-              <template #prefix><vab-icon icon="user-line" /></template>
+              <template #prefix>
+                <vab-icon icon="user-line" />
+              </template>
             </el-input>
           </el-form-item>
           <el-form-item prop="password">
@@ -64,7 +66,9 @@
               tabindex="3"
               type="text"
             >
-              <template #prefix><vab-icon icon="barcode-box-line" /></template>
+              <template #prefix>
+                <vab-icon icon="barcode-box-line" />
+              </template>
             </el-input>
             <el-image class="code" :src="codeUrl" @click="changeCode" />
           </el-form-item>
