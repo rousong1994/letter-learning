@@ -20,7 +20,7 @@
 - 💻 常规版演示地址：[admin-plus](https://chu1204505056.gitee.io/admin-plus/)
 - 📝 使用文档：(文档地址及密码请查看 vip 群群公告第一条)
 - 🗃 更新日志：[Releases](https://github.com/vue-admin-beautiful/admin-plus/releases)
-- 📌 付费版及 vip 群购买地址：[购买地址](https://chu1204505056.gitee.io/authorization/)
+- 📌 付费版及 vip 群购买地址：[购买地址](http://vue-admin-beautiful.com/authorization/)
 
 ## 🌱 版本
 
@@ -28,8 +28,8 @@
 
 对于感兴趣的提交(commit)，可使用精选(Cherry-Pick)复制到自己的项目中
 
-| 分支名                                                                                     | 是否精简 commit | 是否精简功能 | 是否支持 i18n | 更新时间 |                                                                                                  维护人                                                                                                   |
-| ------------------------------------------------------------------------------------------ | :-------------: | :----------: | :-----------: | :------: | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
+| 分支名                                                                                      | 是否精简 commit | 是否精简功能 | 是否支持 i18n | 更新时间 |                                                                                                  维护人                                                                                                   |
+| ------------------------------------------------------------------------------------------- | :-------------: | :----------: | :-----------: | :------: | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
 | [master](https://github.com/vue-admin-beautiful/admin-plus/)                                |       ❌        |      ❌      |       ✔       |   即时   | <a href="https://github.com/chuzhixin" target="_blank"><img style="border-radius:999px" src="https://avatars3.githubusercontent.com/u/26647258?s=50&u=753921fb23f418996dffd6196e89729fcb2329ed&v=4"/></a> |
 | [release/main](https://github.com/vue-admin-beautiful/admin-plus/tree/release/main)         |        ✔        |      ❌      |       ✔       | 10-30 天 |  <a href="https://github.com/fwfmiao" target="_blank"><img style="border-radius:999px" src="https://avatars3.githubusercontent.com/u/29328241?s=50&u=bb0977b405ccf1a101ce4e18e4fb8d958854ca60&v=4"/></a>  |
 | [release/template](https://github.com/vue-admin-beautiful/admin-plus/tree/release/template) |        ✔        |      ✔       |       ✔       | 10-30 天 |  <a href="https://github.com/fwfmiao" target="_blank"><img style="border-radius:999px" src="https://avatars3.githubusercontent.com/u/29328241?s=50&u=bb0977b405ccf1a101ce4e18e4fb8d958854ca60&v=4"/></a>  |
@@ -79,7 +79,7 @@ Vab Admin 系列产品受国家计算机软件著作权保护（证书号：软�
 
 ### 免费名额之外，额外加入 vip 群 （100/人 仅限已购买框架的的公司员工加入，购买后联系 QQ783963206 即可）
 
-[- 购买地址，网页右下角切换付款码即可](https://chu1204505056.gitee.io/authorization/)
+[- 购买地址，网页右下角切换付款码即可](http://vue-admin-beautiful.com/authorization/)
 
 ### 致使用者的一封信
 

@@ -55,7 +55,7 @@
         proxy.$pub('random-theme')
       }
       const buy = () => {
-        window.open('https://chu1204505056.gitee.io/authorization')
+        window.open('http://vue-admin-beautiful.com/authorization')
       }
       const getCode = () => {
         proxy
