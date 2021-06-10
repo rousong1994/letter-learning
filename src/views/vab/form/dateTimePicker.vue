@@ -29,7 +29,7 @@
       <el-date-picker
         v-model="value3"
         align="right"
-        :default-time="['12:00:00', '08:00:00']"
+        :default-time="value2"
         end-placeholder="结束日期"
         start-placeholder="开始日期"
         type="datetimerange"
