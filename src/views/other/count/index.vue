@@ -1,6 +1,6 @@
 <template>
   <div class="count-container">
-    <div class="count-container-text">
+    <div class="count-text">
       <vab-count
         v-if="show"
         :decimals="form.decimals"
@@ -69,7 +69,7 @@
 
 <style lang="scss" scoped>
   .count-container {
-    &-text {
+    .count-text {
       height: 80px;
       margin-bottom: $base-margin;
       font-size: 60px;
