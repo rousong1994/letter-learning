@@ -14,6 +14,7 @@
               :default-active="activeMenu"
               menu-trigger="hover"
               mode="horizontal"
+              popper-append-to-body
               :text-color="variables['menu-color']"
             >
               <template v-for="route in handleRoutes" :key="route.fullPath">
