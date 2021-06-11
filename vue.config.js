@@ -108,7 +108,7 @@ module.exports = {
         chunks: 'all',
         cacheGroups: {
           chunk: {
-            name: 'chunk',
+            name: 'vab-chunk',
             test: /[\\/]node_modules[\\/]/,
             minSize: 131072,
             maxSize: 524288,
@@ -128,7 +128,7 @@ module.exports = {
             priority: 30,
           },
           extra: {
-            name: 'extra',
+            name: 'vab-extra',
             test: resolve('src/extra'),
             priority: 40,
           },
