@@ -50,16 +50,16 @@
       const handleRoutes = computed(() =>
         props.layout === 'comprehensive'
           ? handlePartialRoutes()
-          : routes.value.flatMap((route) =>
-              route.meta && route.meta.levelHidden === true && route.children
-                ? route.children
-                : route
+          : routes.value.flatMap((_route) =>
+              _route.meta && _route.meta.levelHidden === true && _route.children
+                ? _route.children
+                : _route
             )
       )
 
       const handlePartialRoutes = () => {
         const activeMenu = routes.value.find(
-          (route) => route.name === extra.value.first
+          (_route) => _route.name === extra.value.first
         )
         return activeMenu ? activeMenu.children : []
       }

@@ -51,8 +51,8 @@
 
       const menuComponent = computed(() =>
         props.item.children &&
-        props.item.children.some((route) => {
-          return route.meta && route.meta.hidden !== true
+        props.item.children.some((_route) => {
+          return _route.meta && _route.meta.hidden !== true
         })
           ? 'VabSubmenu'
           : 'VabMenuItem'

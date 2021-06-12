@@ -65,10 +65,12 @@
       const activeMenu = computed(() => handleActivePath(route))
 
       const handleRoutes = computed(() =>
-        routes.value.flatMap((route) => {
-          return route.meta && route.meta.levelHidden === true && route.children
-            ? route.children
-            : route
+        routes.value.flatMap((_route) => {
+          return _route.meta &&
+            _route.meta.levelHidden === true &&
+            _route.children
+            ? _route.children
+            : _route
         })
       )
 

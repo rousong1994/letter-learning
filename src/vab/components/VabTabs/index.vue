@@ -138,8 +138,8 @@
       const theme = computed(() => store.getters['settings/theme'])
       const routes = computed(() => store.getters['routes/routes'])
       const visitedRoutes = computed(() => store.getters['tabs/visitedRoutes'])
-      const addVisitedRoute = (route) =>
-        store.dispatch('tabs/addVisitedRoute', route)
+      const addVisitedRoute = (_route) =>
+        store.dispatch('tabs/addVisitedRoute', _route)
       const delVisitedRoute = (rawPath) =>
         store.dispatch('tabs/delVisitedRoute', rawPath)
       const delOthersVisitedRoutes = (activePath) =>
@@ -168,9 +168,9 @@
         active.value = val
       }
       const initNoCLosableTabs = (routes) => {
-        routes.forEach((route) => {
-          if (route.meta && route.meta.noClosable) addTabs(route, true)
-          if (route.children) initNoCLosableTabs(route.children)
+        routes.forEach((_route) => {
+          if (_route.meta && _route.meta.noClosable) addTabs(_route, true)
+          if (_route.children) initNoCLosableTabs(_route.children)
         })
       }
       /**
@@ -193,7 +193,9 @@
             query: tag.query,
             params: tag.params,
             name: tag.name,
-            matched: init ? [tag.name] : tag.matched.map((route) => route.name),
+            matched: init
+              ? [tag.name]
+              : tag.matched.map((_route) => _route.name),
             parentIcon,
             meta: { ...tag.meta },
           })
