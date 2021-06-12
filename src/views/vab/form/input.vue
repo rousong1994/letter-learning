@@ -44,18 +44,22 @@
         <span>复合型输入框</span>
       </template>
       <el-input v-model="input7" placeholder="请输入内容" style="width: 300px">
-        <template slot="prepend">Http://</template>
+        <template #prepend>Http://</template>
       </el-input>
       <el-input v-model="input8" placeholder="请输入内容" style="width: 300px">
-        <template slot="append">.com</template>
+        <template #append>.com</template>
       </el-input>
       <el-input v-model="input9" placeholder="请输入内容" style="width: 350px">
-        <el-select slot="prepend" v-model="select" placeholder="请选择">
-          <el-option label="选项1" :value="1" />
-          <el-option label="选项2" :value="2" />
-          <el-option label="选项3" :value="3" />
-        </el-select>
-        <el-button slot="append" icon="el-icon-search" />
+        <template #prepend>
+          <el-select v-model="select" placeholder="请选择">
+            <el-option label="选项1" :value="1" />
+            <el-option label="选项2" :value="2" />
+            <el-option label="选项3" :value="3" />
+          </el-select>
+        </template>
+        <template #append>
+          <el-button icon="el-icon-search" />
+        </template>
       </el-input>
     </el-card>
     <el-card shadow="hover">
