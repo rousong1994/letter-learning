@@ -1,7 +1,7 @@
 <template>
   <div class="vab-app-main">
     <section>
-      <vab-router-view />
+      <div><router-view /></div>
     </section>
     <vab-footer />
   </div>

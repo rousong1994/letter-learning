@@ -1,11 +1,11 @@
 <template>
   <div class="inline-edit-table-container">
-    <el-alert
+    <!-- <el-alert
       :closable="false"
       show-icon
       title="三级路由【不缓存路由并且不固定表格高度】的示例"
       type="success"
-    />
+    /> -->
     <vab-query-form>
       <vab-query-form-right-panel :span="24">
         <el-form ref="form" :inline="true" :model="queryForm" @submit.prevent>

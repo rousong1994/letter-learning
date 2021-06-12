@@ -1,11 +1,11 @@
 <template>
   <div class="comprehensive-table-container">
-    <el-alert
+    <!--  <el-alert
       :closable="false"
       show-icon
       title="三级路由【缓存路由、固定表格高度、并根据窗口大小自适应】的示例。详情页请点击操作列按钮，支持tab多开并高亮左侧菜单"
       type="success"
-    />
+    /> -->
     <vab-query-form>
       <vab-query-form-top-panel>
         <el-form
@@ -237,7 +237,7 @@
     data() {
       return {
         fold: false,
-        height: this.$baseTableHeight(3) - 30,
+        height: this.$baseTableHeight(2) - 30,
         imgShow: true,
         list: [],
         imageList: [],
@@ -274,8 +274,8 @@
         this.handleHeight()
       },
       handleHeight() {
-        if (this.fold) this.height = this.$baseTableHeight(2) - 47
-        else this.height = this.$baseTableHeight(3) - 30
+        if (this.fold) this.height = this.$baseTableHeight(2) + 13
+        else this.height = this.$baseTableHeight(2) - 30
       },
       tableSortChange() {
         const imageList = []

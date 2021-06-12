@@ -1,7 +1,7 @@
 <template>
   <div class="menu1-1-box">
     <el-alert :closable="false" title="多级路由 1-1" type="success">
-      <vab-router-view />
+      <div><router-view /></div>
     </el-alert>
   </div>
 </template>

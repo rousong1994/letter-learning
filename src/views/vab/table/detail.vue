@@ -4,12 +4,12 @@
       :content="'【' + $route.query.title + '】详情页面'"
       @back="goBack"
     />
-    <el-alert
+    <!--  <el-alert
       :closable="false"
       show-icon
       title="详情页菜单高亮，并缓存详情页，返回上一页再次打开可看到效果，dynamicNewTab可配置详情页只打开一个tab页还是可以根据参数不同无限打开多个，当前展示的是可以打开多个"
       type="success"
-    />
+    /> -->
     <el-form :inline="true" :model="form">
       <el-form-item label="输入框缓存">
         <el-input v-model="form.text" />
