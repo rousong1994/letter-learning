@@ -14,14 +14,14 @@
       >
         <vab-menu
           v-for="route in item.children"
-          :key="route.fullPath"
+          :key="route.path"
           :item="route"
         />
       </el-scrollbar>
       <template v-else>
         <vab-menu
           v-for="route in item.children"
-          :key="route.fullPath"
+          :key="route.path"
           :item="route"
         />
       </template>

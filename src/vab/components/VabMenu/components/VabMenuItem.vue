@@ -1,5 +1,5 @@
 <template>
-  <el-menu-item :index="itemOrMenu.fullPath" @click="handleLink">
+  <el-menu-item :index="itemOrMenu.path" @click="handleLink">
     <vab-icon
       v-if="itemOrMenu.meta && itemOrMenu.meta.icon"
       :icon="itemOrMenu.meta.icon"
@@ -55,15 +55,15 @@
         const target = props.itemOrMenu.meta.target
         if (target === '_blank') {
           if (isExternal(routePath)) window.open(routePath)
-          else if (route.fullPath !== routePath)
+          else if (route.path !== routePath)
             isHashRouterMode
               ? window.open('/#' + routePath)
               : window.open(routePath)
         } else {
           if (isExternal(routePath)) window.location.href = routePath
-          else if (route.fullPath !== routePath) {
+          else if (route.path !== routePath) {
             if (device.value === 'mobile') foldSideBar()
-            router.push(props.itemOrMenu.fullPath)
+            router.push(props.itemOrMenu.path)
           }
         }
       }

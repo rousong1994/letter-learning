@@ -17,7 +17,7 @@
               popper-append-to-body
               :text-color="variables['menu-color']"
             >
-              <template v-for="route in handleRoutes" :key="route.fullPath">
+              <template v-for="route in handleRoutes" :key="route.path">
                 <vab-menu
                   v-if="route.meta && !route.meta.hidden"
                   :item="route"

@@ -50,7 +50,7 @@
       <el-divider>
         {{ translateTitle(handleGroupTitle) }}
       </el-divider>
-      <template v-for="route in handlePartialRoutes" :key="route.fullPath">
+      <template v-for="route in handlePartialRoutes" :key="route.path">
         <vab-menu v-if="route.meta && !route.meta.hidden" :item="route" />
       </template>
     </el-menu>

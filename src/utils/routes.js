@@ -42,18 +42,17 @@ export function filterRoutes(routes, rolesControl, baseUrl = '/') {
         : true
     )
     .map((route) => {
-      route.fullPath =
+      route.path =
         route.path !== '*' && !isExternal(route.path)
           ? resolve(baseUrl, route.path)
           : route.path
       if (route.children) {
-        route.children = filterRoutes(
-          route.children,
-          rolesControl,
-          route.fullPath
+        route.children = filterRoutes(route.children, rolesControl, route.path)
+        route.childrenPathList = route.children.flatMap(
+          (_) => _.childrenPathList
         )
-        if (!route.redirect) route.redirect = route.children[0].fullPath
-      }
+        if (!route.redirect) route.redirect = route.children[0].path
+      } else route.childrenPathList = [route.path]
       return route
     })
 }
@@ -65,10 +64,10 @@ export function filterRoutes(routes, rolesControl, baseUrl = '/') {
  * @returns {string|*}
  */
 export function handleActivePath(route, isTabsBar = false) {
-  const { meta, fullPath } = route
+  const { meta, path, fullPath } = route
   const rawPath = route.matched
     ? route.matched[route.matched.length - 1].path
-    : fullPath
+    : path
   if (isTabsBar) return meta.dynamicNewTab ? fullPath : rawPath
   if (meta.activeMenu) return meta.activeMenu
   return fullPath ? fullPath : rawPath

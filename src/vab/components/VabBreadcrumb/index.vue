@@ -13,20 +13,33 @@
   import { computed } from 'vue'
   import { useRoute, useRouter } from 'vue-router'
   import { translateTitle } from '@/utils/i18n'
+  import { useStore } from 'vuex'
 
   export default {
     name: 'VabBreadcrumb',
     setup() {
+      const store = useStore()
       const route = useRoute()
       const router = useRouter()
+      const routes = computed(() => store.getters['routes/routes'])
 
       const handleLink = (redirect) => {
         if (redirect) router.push(redirect)
       }
 
-      const getBreadcrumb = computed(() =>
-        route.matched.filter((item) => item.meta && item.meta.title)
-      )
+      const getBreadcrumb = computed(() => {
+        const breadcrumbList = []
+        const updateBreadcrumbList = (_routes) => {
+          _routes.forEach((_route) => {
+            if (_route.childrenPathList.indexOf(route.path) + 1) {
+              breadcrumbList.push(_route)
+              if (_route.children) updateBreadcrumbList(_route.children)
+            }
+          })
+        }
+        updateBreadcrumbList(routes.value)
+        return breadcrumbList.filter((item) => item.meta && item.meta.title)
+      })
 
       return {
         handleLink,

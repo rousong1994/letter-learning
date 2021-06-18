@@ -51,11 +51,11 @@
     setup() {
       const store = useStore()
       const { proxy } = getCurrentInstance()
+      const theme = computed(() => store.getters['settings/theme'])
 
+      const activeName = ref('notice')
       const notices = ref([])
       const badge = ref(null)
-      const activeName = ref('notice')
-      const theme = computed(() => store.getters['settings/theme'])
 
       const fetchData = async () => {
         const { data } = await getList()

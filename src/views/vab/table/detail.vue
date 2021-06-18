@@ -35,6 +35,7 @@
     created() {
       const route = this.$route
       this.$nextTick(() => {
+        console.log(`${route.query.title} 详情页`)
         this.changeTabsMeta({
           title: '详情页',
           meta: {
@@ -43,7 +44,6 @@
         })
         this.route = {
           path: route.path,
-          fullPath: route.fullPath,
           params: route.params,
           query: route.query,
           name: route.name,

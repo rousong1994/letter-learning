@@ -288,7 +288,7 @@
         else left.value = leftTemp
         top.value = Math.round(e.clientY - 60)
         hoverRoute.value = item
-        hoverRoute.value.fullPath = item.path
+        hoverRoute.value.path = item.path
         visible.value = true
       }
       const closeMenu = () => {

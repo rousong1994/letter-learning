@@ -38,7 +38,6 @@
           })
           this.route = {
             path: route.matched[route.matched.length - 1].path,
-            fullPath: route.fullPath,
             params: route.params,
             query: route.query,
             name: route.name,

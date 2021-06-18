@@ -1,13 +1,13 @@
 <template>
   <div v-if="itemOrMenu.meta && itemOrMenu.meta.levelHidden">
-    <template v-for="route in itemOrMenu.children" :key="route.fullPath">
+    <template v-for="route in itemOrMenu.children" :key="route.path">
       <vab-menu :item="route" />
     </template>
   </div>
   <el-submenu
     v-else
     ref="subMenu"
-    :index="itemOrMenu.fullPath"
+    :index="itemOrMenu.path"
     :popper-append-to-body="false"
   >
     <template #title>

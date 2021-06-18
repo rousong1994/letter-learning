@@ -6,15 +6,14 @@ import { getRouterList } from '@/api/router'
 import { convertRouter, filterRoutes } from '@/utils/routes'
 import { authentication, rolesControl } from '@/config'
 import { isArray } from '@/utils/validate'
+import { deepClone } from '@/utils'
 import { gp } from '@vab'
 
 const state = () => ({
   routes: [],
-  cachedRoutes: [],
 })
 const getters = {
   routes: (state) => state.routes,
-  cachedRoutes: (state) => state.cachedRoutes,
 }
 const mutations = {
   /**
@@ -24,14 +23,6 @@ const mutations = {
    */
   setRoutes(state, routes) {
     state.routes = routes
-  },
-  /**
-   * @description 设置缓存Name数组
-   * @param {*} state
-   * @param {*} routes
-   */
-  setCachedRoutes(state, routes) {
-    state.cachedRoutes = routes
   },
   /**
    * @description 修改Meta
@@ -47,7 +38,6 @@ const mutations = {
         return route
       })
     }
-
     state.routes = handleRoutes(state.routes)
   },
 }
@@ -84,19 +74,14 @@ const actions = {
       routes = convertRouter(list)
     }
     // 根据权限和rolesControl过滤路由
-    const finallyRoutes = filterRoutes([...constantRoutes, ...routes], control)
+    const menuRoutes = filterRoutes(
+      [...constantRoutes, ...deepClone(routes)],
+      control
+    )
     // 设置菜单所需路由
-    commit('setRoutes', finallyRoutes)
+    commit('setRoutes', deepClone(menuRoutes))
     // 根据可访问路由重置Vue Router
-    await resetRouter(finallyRoutes)
-  },
-  /**
-   * @description 设置缓存Name数组
-   * @param {*} { commit }
-   * @param {*} routes
-   */
-  setCachedRoutes({ commit }, routes) {
-    commit('setCachedRoutes', routes)
+    await resetRouter(menuRoutes)
   },
   /**
    * @description 修改Route Meta

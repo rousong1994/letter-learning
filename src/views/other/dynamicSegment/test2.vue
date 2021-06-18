@@ -38,7 +38,6 @@
           })
           this.route = {
             path: route.path,
-            fullPath: route.fullPath,
             params: route.params,
             query: route.query,
             name: route.name,
