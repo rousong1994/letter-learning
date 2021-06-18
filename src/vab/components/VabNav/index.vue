@@ -64,6 +64,7 @@
       const store = useStore()
       const route = useRoute()
       const router = useRouter()
+
       const extra = computed(() => store.getters['settings/extra'])
       const routes = computed(() => store.getters['routes/routes'])
 

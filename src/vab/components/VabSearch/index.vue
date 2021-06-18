@@ -35,6 +35,7 @@
     },
     setup() {
       const store = useStore()
+
       const theme = computed(() => store.getters['settings/theme'])
 
       let timeout = null

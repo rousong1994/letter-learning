@@ -72,6 +72,7 @@
       const store = useStore()
       const route = useRoute()
       const router = useRouter()
+
       const routes = computed(() => store.getters['routes/routes'])
       const extra = computed(() => store.getters['settings/extra'])
       const theme = computed(() => store.getters['settings/theme'])
@@ -330,8 +331,8 @@
               overflow-y: auto;
 
               &::-webkit-scrollbar {
-                width: 0px;
-                height: 0px;
+                width: 0;
+                height: 0;
               }
             }
           }

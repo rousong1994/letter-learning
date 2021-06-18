@@ -210,7 +210,7 @@
     :deep() {
       .vab-quill {
         .ql-vab-upload-image {
-          font-family: 'remixicon' !important;
+          font-family: 'remixicon', sans-serif !important;
           font-size: 16px;
           font-weight: 580;
 

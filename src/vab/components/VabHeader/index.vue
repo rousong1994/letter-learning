@@ -58,11 +58,11 @@
     setup() {
       const store = useStore()
       const route = useRoute()
+
       const routes = computed(() => store.getters['routes/routes'])
+      const activeMenu = computed(() => handleActivePath(route))
 
       const menuTrigger = ref('hover')
-
-      const activeMenu = computed(() => handleActivePath(route))
 
       const handleRoutes = computed(() =>
         routes.value.flatMap((_route) => {

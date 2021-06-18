@@ -134,10 +134,11 @@
       const store = useStore()
       const route = useRoute()
       const router = useRouter()
-      const { proxy } = getCurrentInstance()
+
       const theme = computed(() => store.getters['settings/theme'])
       const routes = computed(() => store.getters['routes/routes'])
       const visitedRoutes = computed(() => store.getters['tabs/visitedRoutes'])
+
       const addVisitedRoute = (_route) =>
         store.dispatch('tabs/addVisitedRoute', _route)
       const delVisitedRoute = (rawPath) =>
@@ -150,6 +151,8 @@
         store.dispatch('tabs/delRightVisitedRoutes', activePath)
       const delAllVisitedRoutes = (activePath) =>
         store.dispatch('tabs/delAllVisitedRoutes', activePath)
+
+      const { proxy } = getCurrentInstance()
 
       const tabActive = ref('')
       const active = ref(false)
@@ -579,7 +582,7 @@
           &:before {
             position: absolute;
             top: 2px;
-            left: 0px;
+            left: 0;
             width: 6px;
             height: 6px;
             content: '';

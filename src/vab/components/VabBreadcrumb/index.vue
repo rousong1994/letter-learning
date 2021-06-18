@@ -21,6 +21,7 @@
       const store = useStore()
       const route = useRoute()
       const router = useRouter()
+
       const routes = computed(() => store.getters['routes/routes'])
 
       const handleLink = (redirect) => {

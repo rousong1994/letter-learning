@@ -15,7 +15,7 @@ export function setup(app) {
       closeOnPressEscape: false,
       closeOnHashChange: false,
       dangerouslyUseHTMLString: true,
-    })
+    }).then(() => {})
   }
   if (process.env.NODE_ENV !== 'development') {
     // eslint-disable-next-line no-console

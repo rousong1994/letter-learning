@@ -47,7 +47,9 @@
       const store = useStore()
       const route = useRoute()
       const router = useRouter()
+
       const device = computed(() => store.getters['settings/device'])
+
       const foldSideBar = () => store.dispatch('settings/foldSideBar')
 
       const handleLink = () => {

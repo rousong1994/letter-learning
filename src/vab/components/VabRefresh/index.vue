@@ -15,8 +15,10 @@
     name: 'VabRefresh',
     setup() {
       const store = useStore()
-      const { proxy } = getCurrentInstance()
+
       const theme = computed(() => store.getters['settings/theme'])
+
+      const { proxy } = getCurrentInstance()
 
       const refreshRoute = () => {
         if (theme.value.showProgressBar) VabProgress.start()

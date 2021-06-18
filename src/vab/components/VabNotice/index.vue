@@ -50,8 +50,10 @@
     name: 'VabNotice',
     setup() {
       const store = useStore()
-      const { proxy } = getCurrentInstance()
+
       const theme = computed(() => store.getters['settings/theme'])
+
+      const { proxy } = getCurrentInstance()
 
       const activeName = ref('notice')
       const notices = ref([])

@@ -27,8 +27,10 @@
     setup() {
       const store = useStore()
       const route = useRoute()
-      const { proxy } = getCurrentInstance()
+
       const visitedRoutes = computed(() => store.getters['tabs/visitedRoutes'])
+
+      const { proxy } = getCurrentInstance()
 
       let refreshRouteName = null
       const routerKey = ref(null)

@@ -129,7 +129,7 @@
           position: absolute;
           bottom: -30px;
           width: 100%;
-          padding: 4px 0px;
+          padding: 4px 0;
           font-size: $base-font-size-small;
           color: rgb(255, 255, 255);
           text-align: center;

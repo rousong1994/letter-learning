@@ -124,7 +124,7 @@
 
       p {
         margin-right: 9px;
-        line-height: 0px;
+        line-height: 0;
       }
     }
   }

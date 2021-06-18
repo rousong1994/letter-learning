@@ -47,6 +47,7 @@
     },
     setup(props) {
       const store = useStore()
+
       const collapse = computed(() => store.getters['settings/collapse'])
 
       const menuComponent = computed(() =>

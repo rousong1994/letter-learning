@@ -46,6 +46,7 @@
     setup() {
       const store = useStore()
       const route = useRoute()
+
       const { proxy } = getCurrentInstance()
 
       const handleOpenTheme = () => {
