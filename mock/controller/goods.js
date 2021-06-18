@@ -1,6 +1,15 @@
 const List = [
   {
     uuid: '@uuid',
+    icon: 'dashboard-2-line',
+    title: 'Dashboard Pro',
+    price: '众筹版 ￥899',
+    label: ['敬请期待', '人工智能', '科技风'],
+    company: 'vdp',
+    url: '',
+  },
+  {
+    uuid: '@uuid',
     svg: 'https://gitee.com/chu1204505056/image/raw/master/logo/vab.svg',
     title: 'vue-admin-beautiful',
     price: '免费',
