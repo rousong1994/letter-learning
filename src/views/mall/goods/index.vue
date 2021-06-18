@@ -20,7 +20,6 @@
         </el-form>
       </vab-query-form-right-panel>
     </vab-query-form>
-
     <el-row :gutter="20">
       <el-col
         v-for="(item, index) in list"
@@ -56,6 +55,9 @@
               <el-tag v-for="label in item.label" :key="label" hit>
                 {{ label }}
               </el-tag>
+            </div>
+            <div class="goods-description">
+              {{ item.description }}
             </div>
             <div class="goods-detail">
               <a
@@ -193,6 +195,16 @@
         s {
           color: #c5c8ce;
         }
+      }
+
+      .goods-description {
+        height: 20px;
+        margin-top: $base-margin - 5px;
+        overflow: hidden;
+        font-size: 12px;
+        color: #767676;
+        text-overflow: ellipsis;
+        white-space: nowrap;
       }
 
       .goods-detail {

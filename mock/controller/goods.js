@@ -6,7 +6,8 @@ const List = [
     price: '众筹版 ￥899',
     label: ['敬请期待', '人工智能', '科技风'],
     company: 'vdp',
-    url: '',
+    url: 'http://vue-admin-beautiful.com/dashboard-pro',
+    description: 'Admin Pro、Admin PLus用户购买此版本立返现金红包100元',
   },
   {
     uuid: '@uuid',
@@ -16,6 +17,7 @@ const List = [
     label: ['vue', 'element-ui', 'MIT协议'],
     company: 'vab',
     url: 'https://github.com/chuzhixin/vue-admin-beautiful',
+    description: '绝佳的开源、企业级、中后台前端框架',
   },
   {
     uuid: '@uuid',
@@ -25,8 +27,8 @@ const List = [
     label: ['数据大屏'],
     company: 'vdb',
     url: 'https://github.com/vue-datav-beautiful',
+    description: '立志做国内最好的数据大屏应用',
   },
-
   {
     uuid: '@uuid',
     image: 'https://gitee.com/chu1204505056/image/raw/master/goods/uview.gif',
@@ -35,6 +37,7 @@ const List = [
     label: ['uniapp', '跨平台', '组件'],
     company: '言信网络',
     url: 'http://uviewui.com',
+    description: '跨 7 端移动端框架',
   },
   {
     uuid: '@uuid',
