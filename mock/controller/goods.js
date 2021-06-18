@@ -8,7 +8,7 @@ const List = [
     company: 'vdp',
     url: 'http://vue-admin-beautiful.com/dashboard-pro',
     description:
-      'Admin Pro、Admin Plus老用户新购买Dashboard Pro版本立返现金红包100元',
+      '为答谢付费版用户支持：凡是购买过Admin Pro、Admin Plus版本老用户新购买Dashboard Pro版本立返现金红包100元',
   },
   {
     uuid: '@uuid',
@@ -38,7 +38,8 @@ const List = [
     label: ['uniapp', '跨平台', '组件'],
     company: '言信网络',
     url: 'http://uviewui.com',
-    description: '跨 7 端移动端框架',
+    description:
+      '跨 7 端移动端框架，全面的组件和便捷的工具会让您信手拈来，如鱼得水',
   },
   {
     uuid: '@uuid',
@@ -48,6 +49,7 @@ const List = [
     label: ['element-ui', '表单设计器'],
     company: 'form-generator',
     url: 'https://mrhj.gitee.io/form-generator',
+    description: 'Element UI表单设计及代码生成器',
   },
   {
     uuid: '@uuid',
@@ -57,15 +59,7 @@ const List = [
     label: ['spring-boot', 'vue-admin-beautiful'],
     company: 'OPSLI',
     url: 'http://demo.opsli.arcinbj.com/',
-  },
-  {
-    uuid: '@uuid',
-    title: 'artemis',
-    icon: 'compass-2-line',
-    price: '免费',
-    label: ['spring-boot', 'vue-admin-beautiful'],
-    company: '迈特云',
-    url: 'https://cloud.mate.vip/',
+    description: 'vue-admin-beautiful开源版即可spring boot的最佳实践',
   },
 ]
 

@@ -198,13 +198,16 @@
       }
 
       .goods-description {
-        height: 20px;
+        display: -webkit-box;
+        height: 45px;
         margin-top: $base-margin - 5px;
         overflow: hidden;
         font-size: 12px;
+        line-height: 20px;
         color: #767676;
         text-overflow: ellipsis;
-        white-space: nowrap;
+        box-orient: vertical;
+        line-clamp: 2;
       }
 
       .goods-detail {
