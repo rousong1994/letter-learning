@@ -1,13 +1,4 @@
 const List = [
-  /* {
-    uuid: '@uuid',
-    svg: 'https://gitee.com/chu1204505056/image/raw/master/logo/vdb.svg',
-    title: 'vue-datav-beautiful-pro',
-    price: '敬请期待',
-    label: ['vue', 'element-ui', '数据大屏'],
-    company: 'vdb',
-    url: 'https://github.com/vue-datav-beautiful',
-  }, */
   {
     uuid: '@uuid',
     svg: 'https://gitee.com/chu1204505056/image/raw/master/logo/vab.svg',
@@ -17,6 +8,16 @@ const List = [
     company: 'vab',
     url: 'https://github.com/chuzhixin/vue-admin-beautiful',
   },
+  {
+    uuid: '@uuid',
+    svg: 'https://gitee.com/chu1204505056/image/raw/master/logo/vdb.svg',
+    title: 'vue-datav-beautiful-pro',
+    price: 'Admin Pro + Admin Plus 1299版本赠品',
+    label: ['数据大屏'],
+    company: 'vdb',
+    url: 'https://github.com/vue-datav-beautiful',
+  },
+
   {
     uuid: '@uuid',
     image: 'https://gitee.com/chu1204505056/image/raw/master/goods/uview.gif',
