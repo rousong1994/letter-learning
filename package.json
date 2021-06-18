@@ -30,8 +30,8 @@
     "url": "git+https://github.com/vue-admin-beautiful/admin-plus.git"
   },
   "dependencies": {
-    "@logicflow/core": "^0.4.13",
-    "@logicflow/extension": "^0.4.13",
+    "@logicflow/core": "^0.4.15",
+    "@logicflow/extension": "^0.4.15",
     "axios": "^0.21.1",
     "clipboard": "^2.0.8",
     "core-js": "^3.14.0",
@@ -71,7 +71,7 @@
     "@vue/eslint-config-prettier": "^6.0.0",
     "body-parser": "^1.19.0",
     "chalk-next": "^5.1.2",
-    "chokidar-next": "^4.0.6",
+    "chokidar-next": "^4.0.9",
     "compression-webpack-plugin": "^6.1.1",
     "eslint": "^7.28.0",
     "eslint-plugin-prettier": "^3.4.0",
@@ -82,7 +82,7 @@
     "plop": "^2.7.4",
     "prettier": "^2.3.1",
     "raw-loader": "^4.0.2",
-    "sass": "^1.34.1",
+    "sass": "^1.35.1",
     "sass-loader": "^10.2.0",
     "stylelint": "^13.13.1",
     "stylelint-config-prettier": "^8.0.2",
