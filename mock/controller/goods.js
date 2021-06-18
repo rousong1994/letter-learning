@@ -7,7 +7,8 @@ const List = [
     label: ['敬请期待', '人工智能', '科技风'],
     company: 'vdp',
     url: 'http://vue-admin-beautiful.com/dashboard-pro',
-    description: 'Admin Pro、Admin PLus用户购买此版本立返现金红包100元',
+    description:
+      'Admin Pro、Admin Plus老用户新购买Dashboard Pro版本立返现金红包100元',
   },
   {
     uuid: '@uuid',
