@@ -195,7 +195,7 @@
             name: tag.name,
             matched: init
               ? [tag.name]
-              : tag.matched.map((_route) => _route.name),
+              : tag.matched.map((_route) => _route.components.default.name),
             parentIcon,
             meta: { ...tag.meta },
           })
