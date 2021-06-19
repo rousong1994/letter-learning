@@ -6,7 +6,6 @@ import { getRouterList } from '@/api/router'
 import { convertRouter, filterRoutes } from '@/utils/routes'
 import { authentication, rolesControl } from '@/config'
 import { isArray } from '@/utils/validate'
-import { deepClone } from '@/utils'
 import { gp } from '@vab'
 
 const state = () => ({
@@ -74,14 +73,11 @@ const actions = {
       routes = convertRouter(list)
     }
     // 根据权限和rolesControl过滤路由
-    const menuRoutes = filterRoutes(
-      [...constantRoutes, ...deepClone(routes)],
-      control
-    )
+    const accessRoutes = filterRoutes([...constantRoutes, ...routes], control)
     // 设置菜单所需路由
-    commit('setRoutes', deepClone(menuRoutes))
+    commit('setRoutes', JSON.parse(JSON.stringify(accessRoutes)))
     // 根据可访问路由重置Vue Router
-    await resetRouter(menuRoutes)
+    await resetRouter(accessRoutes)
   },
   /**
    * @description 修改Route Meta

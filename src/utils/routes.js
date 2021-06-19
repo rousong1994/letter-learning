@@ -42,6 +42,7 @@ export function filterRoutes(routes, rolesControl, baseUrl = '/') {
         : true
     )
     .map((route) => {
+      route = { ...route }
       route.path =
         route.path !== '*' && !isExternal(route.path)
           ? resolve(baseUrl, route.path)
