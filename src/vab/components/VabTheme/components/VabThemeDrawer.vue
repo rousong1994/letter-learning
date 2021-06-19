@@ -9,7 +9,7 @@
   >
     <el-scrollbar class="theme-scrollbar">
       <div class="el-drawer__body">
-        <el-form ref="form" label-position="left" :model="theme">
+        <el-form label-position="left" :model="theme">
           <el-divider content-position="left">
             <vab-icon icon="settings-3-line" />
             {{ translateTitle('常用设置') }}

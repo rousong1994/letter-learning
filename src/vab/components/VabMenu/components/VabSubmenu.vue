@@ -4,12 +4,7 @@
       <vab-menu :item="route" />
     </template>
   </div>
-  <el-submenu
-    v-else
-    ref="subMenu"
-    :index="itemOrMenu.path"
-    :popper-append-to-body="false"
-  >
+  <el-submenu v-else :index="itemOrMenu.path" :popper-append-to-body="false">
     <template #title>
       <vab-icon
         v-if="itemOrMenu.meta && itemOrMenu.meta.icon"
