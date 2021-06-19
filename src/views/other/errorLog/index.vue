@@ -27,7 +27,10 @@
         }
         show.value = true
       }
-      return { show, handleError }
+      return {
+        show,
+        handleError,
+      }
     },
   }
 </script>
