@@ -37,32 +37,35 @@
 
 <script>
   import VabCount from '@/extra/VabCount'
+  import { ref } from 'vue'
 
   export default {
     name: 'Count',
     components: { VabCount },
-    data() {
-      return {
-        show: true,
-        form: {
-          startVal: 0,
-          endVal: 999,
-          decimals: 0,
-          prefix: '',
-          suffix: '',
-          separator: ',',
-          duration: 8000,
-        },
-      }
-    },
-    created() {},
-    methods: {
-      handleChange() {
-        this.show = false
+    setup() {
+      const show = ref(true)
+      const form = ref({
+        startVal: 0,
+        endVal: 999,
+        decimals: 0,
+        prefix: '',
+        suffix: '',
+        separator: ',',
+        duration: 8000,
+      })
+
+      function handleChange() {
+        show.value = false
         setTimeout(() => {
-          this.show = true
+          show.value = true
         }, 300)
-      },
+      }
+
+      return {
+        show,
+        form,
+        handleChange,
+      }
     },
   }
 </script>
@@ -76,7 +79,7 @@
       font-weight: bold;
       text-align: center;
       background: linear-gradient(to top, #77e0a0, #75c3e9);
-      -webkit-background-clip: text;
+      background-clip: text;
       -webkit-text-fill-color: transparent;
     }
   }
