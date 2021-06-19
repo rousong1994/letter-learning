@@ -79,46 +79,54 @@
 <script>
   import VabMagnifier from '@/extra/VabMagnifier'
   import { getList } from '@/api/table'
+  import { ref } from 'vue'
 
   export default {
     name: 'Card',
     components: { VabMagnifier },
-    data() {
-      return {
-        queryForm: {
-          pageNo: 1,
-          pageSize: 20,
-          title: '',
-        },
-        list: [],
-        listLoading: true,
-        layout: 'total, sizes, prev, pager, next, jumper',
-        total: 0,
+    setup() {
+      const queryForm = ref({
+        pageNo: 1,
+        pageSize: 20,
+        title: '',
+      })
+      const list = ref([])
+      const listLoading = ref(true)
+      const layout = ref('total, sizes, prev, pager, next, jumper')
+      const total = ref(0)
+
+      function handleSizeChange(val) {
+        queryForm.value.pageSize = val
+        fetchData()
       }
-    },
-    created() {
-      this.fetchData()
-    },
-    methods: {
-      handleSizeChange(val) {
-        this.queryForm.pageSize = val
-        this.fetchData()
-      },
-      handleCurrentChange(val) {
-        this.queryForm.pageNo = val
-        this.fetchData()
-      },
-      handleQuery() {
-        this.queryForm.pageNo = 1
-        this.fetchData()
-      },
-      async fetchData() {
-        this.listLoading = true
-        const { data } = await getList(this.queryForm)
-        const { list, total } = data
-        this.list = list
-        this.total = total
-      },
+      function handleCurrentChange(val) {
+        queryForm.value.pageNo = val
+        fetchData()
+      }
+      function handleQuery() {
+        queryForm.value.pageNo = 1
+        fetchData()
+      }
+      async function fetchData() {
+        listLoading.value = true
+        const { data } = await getList(queryForm.value)
+        const { list: _list, total: _total } = data
+        list.value = _list
+        total.value = _total
+      }
+
+      fetchData()
+
+      return {
+        queryForm,
+        list,
+        listLoading,
+        layout,
+        total,
+        handleSizeChange,
+        handleCurrentChange,
+        handleQuery,
+      }
     },
   }
 </script>
