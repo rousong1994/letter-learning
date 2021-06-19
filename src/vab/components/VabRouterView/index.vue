@@ -32,11 +32,10 @@
 
       const { proxy } = getCurrentInstance()
 
-      let refreshRouteName = null
       const routerKey = ref(null)
       const keepAliveNameList = ref([])
 
-      const updateCacheRoutes = () => {
+      const updateKeepAliveNameList = (refreshRouteName = null) => {
         keepAliveNameList.value = [
           ...new Set(
             visitedRoutes.value
@@ -52,17 +51,16 @@
       // 更新KeepAlive缓存页面
       watchEffect(() => {
         routerKey.value = route.fullPath
-        updateCacheRoutes()
+        updateKeepAliveNameList()
       })
 
       onBeforeMount(() => {
         proxy.$sub('reload-router-view', () => {
-          refreshRouteName = route.name
           routerKey.value = null
-          updateCacheRoutes()
+          updateKeepAliveNameList(route.name)
           nextTick(() => {
-            refreshRouteName = ''
             routerKey.value = route.fullPath
+            updateKeepAliveNameList()
           })
         })
       })
