@@ -73,7 +73,7 @@
     "chalk-next": "^5.1.2",
     "chokidar-next": "^4.0.9",
     "compression-webpack-plugin": "^6.1.1",
-    "eslint": "^7.28.0",
+    "eslint": "^7.29.0",
     "eslint-plugin-prettier": "^3.4.0",
     "eslint-plugin-vue": "^7.11.1",
     "filemanager-webpack-plugin": "^3.1.1",
