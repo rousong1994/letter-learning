@@ -7,11 +7,15 @@
 </template>
 
 <script>
+  import { ref } from 'vue'
+
   export default {
     name: 'Menu1111',
-    data() {
+    setup() {
+      const value = ref('')
+
       return {
-        value: '',
+        value,
       }
     },
   }
