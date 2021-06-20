@@ -11,9 +11,9 @@
 
 <script>
   import { computed, ref, watchEffect } from 'vue'
+  import { useStore } from 'vuex'
   import { useRoute, useRouter } from 'vue-router'
   import { translateTitle } from '@/utils/i18n'
-  import { useStore } from 'vuex'
 
   export default {
     name: 'VabBreadcrumb',

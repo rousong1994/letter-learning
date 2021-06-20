@@ -42,9 +42,9 @@
 </template>
 
 <script>
+  import { getCurrentInstance, reactive, toRefs } from 'vue'
   import VabQuill from '@/extra/VabQuill'
   import VabUpload from '@/extra/VabUpload'
-  import { getCurrentInstance, reactive, toRefs } from 'vue'
 
   export default {
     name: 'RichTextEditor',

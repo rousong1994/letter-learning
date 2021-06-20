@@ -21,8 +21,8 @@
 </template>
 
 <script>
-  import { doEdit } from '@/api/table'
   import { getCurrentInstance, reactive, toRefs } from 'vue'
+  import { doEdit } from '@/api/table'
 
   export default {
     name: 'TableEdit',

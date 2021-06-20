@@ -19,8 +19,8 @@
     watchEffect,
   } from 'vue'
   import { useStore } from 'vuex'
-  import { keepAliveMaxNum } from '@/config'
   import { useRoute } from 'vue-router'
+  import { keepAliveMaxNum } from '@/config'
 
   export default {
     name: 'VabRouterView',

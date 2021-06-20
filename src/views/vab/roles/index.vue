@@ -234,6 +234,7 @@
 </template>
 
 <script>
+  import { computed, getCurrentInstance, reactive, toRefs } from 'vue'
   import { useStore } from 'vuex'
   import {
     authentication,
@@ -244,7 +245,6 @@
   import { getRouterList } from '@/api/router'
   import { filterRoutes } from '@/utils/routes'
   import { refreshToken } from '@/api/refreshToken'
-  import { computed, getCurrentInstance, reactive, toRefs } from 'vue'
 
   export default {
     name: 'Roles',

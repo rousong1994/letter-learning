@@ -95,8 +95,8 @@
 </template>
 
 <script>
-  import { getList } from '@/api/area'
   import { reactive, toRefs } from 'vue'
+  import { getList } from '@/api/area'
 
   export default {
     name: 'ComprehensiveForm',

@@ -53,9 +53,9 @@
 </template>
 
 <script>
+  import { reactive, toRefs } from 'vue'
   import { getIconList } from '@/api/remixIcon'
   import clip from '@/utils/clipboard'
-  import { reactive, toRefs } from 'vue'
 
   export default {
     name: 'RemixIcon',

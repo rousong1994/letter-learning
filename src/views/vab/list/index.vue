@@ -57,8 +57,8 @@
 </template>
 
 <script>
-  import { getList } from '@/api/table'
   import { reactive, toRefs } from 'vue'
+  import { getList } from '@/api/table'
 
   export default {
     name: 'List',

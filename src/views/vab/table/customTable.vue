@@ -166,10 +166,10 @@
 </template>
 
 <script>
+  import { computed, getCurrentInstance, reactive, toRefs } from 'vue'
   import { doDelete, getList } from '@/api/table'
   import TableEdit from './components/TableEdit'
   import VabDraggable from 'vuedraggable'
-  import { computed, getCurrentInstance, reactive, toRefs } from 'vue'
 
   export default {
     name: 'CustomTable',

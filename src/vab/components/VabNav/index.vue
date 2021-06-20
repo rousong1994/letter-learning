@@ -48,9 +48,9 @@
 <script>
   import { computed, watch } from 'vue'
   import { useStore } from 'vuex'
+  import { useRoute, useRouter } from 'vue-router'
   import { translateTitle } from '@/utils/i18n'
   import { openFirstMenu } from '@/config'
-  import { useRoute, useRouter } from 'vue-router'
 
   export default {
     name: 'VabNav',

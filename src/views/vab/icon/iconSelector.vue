@@ -24,8 +24,8 @@
 </template>
 
 <script>
-  import VabIconSelector from '@/extra/VabIconSelector'
   import { reactive, toRefs } from 'vue'
+  import VabIconSelector from '@/extra/VabIconSelector'
 
   export default {
     name: 'IconSelector',

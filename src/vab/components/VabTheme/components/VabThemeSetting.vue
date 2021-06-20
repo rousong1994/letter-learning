@@ -37,9 +37,9 @@
 
 <script>
   import { computed, getCurrentInstance } from 'vue'
+  import { useStore } from 'vuex'
   import { useRoute } from 'vue-router'
   import { translateTitle } from '@/utils/i18n'
-  import { useStore } from 'vuex'
 
   export default {
     name: 'VabThemeSetting',

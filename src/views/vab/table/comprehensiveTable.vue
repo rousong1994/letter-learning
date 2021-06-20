@@ -225,8 +225,6 @@
 </template>
 
 <script>
-  import { doDelete, getList } from '@/api/table'
-  import TableEdit from './components/TableEdit'
   import {
     getCurrentInstance,
     onBeforeMount,
@@ -235,6 +233,8 @@
     toRefs,
   } from 'vue'
   import { useRouter } from 'vue-router'
+  import { doDelete, getList } from '@/api/table'
+  import TableEdit from './components/TableEdit'
 
   export default {
     name: 'ComprehensiveTable',

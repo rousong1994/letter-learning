@@ -16,10 +16,10 @@
 </template>
 
 <script>
-  import { useStore } from 'vuex'
-  import { handleActivePath } from '@/utils/routes'
   import { nextTick, reactive, toRefs } from 'vue'
+  import { useStore } from 'vuex'
   import { useRoute, useRouter } from 'vue-router'
+  import { handleActivePath } from '@/utils/routes'
 
   export default {
     name: 'Detail',
