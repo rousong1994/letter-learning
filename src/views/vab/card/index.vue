@@ -3,7 +3,6 @@
     <vab-query-form class="page-header">
       <vab-query-form-top-panel :span="24">
         <el-form
-          ref="form"
           :inline="true"
           label-width="50px"
           :model="queryForm"

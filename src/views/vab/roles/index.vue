@@ -14,14 +14,9 @@
       type="success"
     />
 
-    <el-form
-      ref="form"
-      label-position="top"
-      label-width="140px"
-      :model="formData"
-    >
+    <el-form label-position="top" label-width="140px" :model="form">
       <el-form-item label="账号切换">
-        <el-radio-group v-model="formData.account" @change="handleChangeRole">
+        <el-radio-group v-model="form.account" @change="handleChangeRole">
           <el-radio-button label="admin">admin</el-radio-button>
           <el-radio-button label="editor">editor</el-radio-button>
           <el-radio-button label="test">test</el-radio-button>
@@ -261,8 +256,7 @@
       const { proxy } = getCurrentInstance()
 
       const state = reactive({
-        form: null,
-        formData: {
+        form: {
           account: username.value,
         },
         tableData: [],
@@ -281,7 +275,7 @@
         proxy.$baseLoading(0, '正在切换账号请稍后...')
         await localStorage.setItem(
           tokenTableName,
-          `${state.formData.account}-token`
+          `${state.form.account}-token`
         )
         await location.reload()
       }

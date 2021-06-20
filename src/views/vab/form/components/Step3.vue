@@ -5,10 +5,10 @@
       <p>支付成功</p>
     </div>
     <el-form
-      ref="form"
+      ref="formRef"
       class="pay-bottom"
       label-width="100px"
-      :model="formData"
+      :model="form"
       :rules="rules"
     >
       <el-form-item label="付款账户">
@@ -45,8 +45,8 @@
     emits: ['change-step'],
     setup(props, { emit }) {
       const state = reactive({
-        form: null,
-        formData: {
+        formRef: null,
+        form: {
           password: '123456',
         },
         rules: {
@@ -58,7 +58,7 @@
       })
 
       const handleSubmit = () => {
-        state.form.validate((valid) => {
+        state['formRef'].validate((valid) => {
           if (valid) {
             state.loading = true
             setTimeout(() => {

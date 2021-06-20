@@ -1,6 +1,6 @@
 <template>
   <div>
-    <el-form ref="form" label-width="100px" :model="formData" :rules="rules">
+    <el-form ref="formRef" label-width="100px" :model="form" :rules="rules">
       <el-form-item label="付款账户">
         {{ infoData.payAccount }}
       </el-form-item>
@@ -14,7 +14,7 @@
         <strong>￥{{ infoData.price }}元</strong>
       </el-form-item>
       <el-form-item label="支付密码" prop="password">
-        <el-input v-model="formData.password" type="password" />
+        <el-input v-model="form.password" type="password" />
       </el-form-item>
     </el-form>
     <div class="pay-button-group">
@@ -41,8 +41,8 @@
     emits: ['change-step'],
     setup(props, { emit }) {
       const state = reactive({
-        form: null,
-        formData: {
+        formRef: null,
+        form: {
           password: '123456',
         },
         rules: {
@@ -54,7 +54,7 @@
       })
 
       const handleSubmit = () => {
-        state.form.validate((valid) => {
+        state['formRef'].validate((valid) => {
           if (valid) {
             state.loading = true
             setTimeout(() => {

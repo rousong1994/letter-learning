@@ -1,17 +1,17 @@
 <template>
   <div>
-    <el-form ref="form" label-width="100px" :model="formData" :rules="rules">
+    <el-form ref="formRef" label-width="100px" :model="form" :rules="rules">
       <el-form-item label="付款账户" prop="payAccount">
-        <el-input v-model="formData.payAccount" />
+        <el-input v-model="form.payAccount" />
       </el-form-item>
       <el-form-item label="收款账户" prop="gatheringAccount">
-        <el-input v-model="formData.gatheringAccount" />
+        <el-input v-model="form.gatheringAccount" />
       </el-form-item>
       <el-form-item label="收款人姓名" prop="gatheringName">
-        <el-input v-model="formData.gatheringName" />
+        <el-input v-model="form.gatheringName" />
       </el-form-item>
       <el-form-item label="转账金额" prop="price">
-        <el-input v-model="formData.price" />
+        <el-input v-model="form.price" />
       </el-form-item>
     </el-form>
     <div class="pay-button-group">
@@ -35,8 +35,8 @@
     emits: ['change-step'],
     setup(props, { emit }) {
       const state = reactive({
-        form: null,
-        formData: {
+        formRef: null,
+        form: {
           payAccount: 'XXXXXXXXXXXXXXXX',
           gatheringAccount: '1204505056@qq.com',
           gatheringName: 'chuzhixin',
@@ -61,9 +61,9 @@
       })
 
       const handleSubmit = () => {
-        state.form.validate((valid) => {
+        state['formRef'].validate((valid) => {
           if (valid) {
-            emit('change-step', 2, state.formData)
+            emit('change-step', 2, state.form)
           }
         })
       }

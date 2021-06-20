@@ -1,9 +1,6 @@
 <template>
   <div class="detail-container">
-    <el-page-header
-      :content="'【' + $route.query.title + '】详情页面'"
-      @back="goBack"
-    />
+    <el-page-header :content="'【' + title + '】详情页面'" @back="goBack" />
     <!--  <el-alert
       :closable="false"
       show-icon
@@ -19,30 +16,46 @@
 </template>
 
 <script>
-  import { mapActions } from 'vuex'
+  import { useStore } from 'vuex'
   import { handleActivePath } from '@/utils/routes'
+  import { nextTick, reactive, toRefs } from 'vue'
+  import { useRoute, useRouter } from 'vue-router'
 
   export default {
     name: 'Detail',
-    data() {
-      return {
+    setup() {
+      const store = useStore()
+      const route = useRoute()
+      const router = useRouter()
+
+      const changeTabsMeta = (options) =>
+        store.dispatch('tabs/changeTabsMeta', options)
+      const delVisitedRoute = (path) =>
+        store.dispatch('tabs/delVisitedRoute', path)
+
+      const state = reactive({
         route: {},
         form: {
           text: '',
         },
+        title: '加载中',
+      })
+
+      const goBack = async () => {
+        const detailPath = await handleActivePath(route, true)
+        await router.push('/vab/table/comprehensiveTable')
+        await delVisitedRoute(detailPath)
       }
-    },
-    created() {
-      const route = this.$route
-      this.$nextTick(() => {
-        console.log(`${route.query.title} 详情页`)
-        this.changeTabsMeta({
+
+      nextTick(() => {
+        changeTabsMeta({
           title: '详情页',
           meta: {
             title: `${route.query.title} 详情页`,
           },
         })
-        this.route = {
+        state.title = route.query.title
+        state.route = {
           path: route.path,
           params: route.params,
           query: route.query,
@@ -50,17 +63,11 @@
           meta: route.meta,
         }
       })
-    },
-    methods: {
-      ...mapActions({
-        changeTabsMeta: 'tabs/changeTabsMeta',
-        delVisitedRoute: 'tabs/delVisitedRoute',
-      }),
-      async goBack() {
-        const detailPath = await handleActivePath(this.$route, true)
-        await this.$router.push('/vab/table/comprehensiveTable')
-        await this.delVisitedRoute(detailPath)
-      },
+
+      return {
+        ...toRefs(state),
+        goBack,
+      }
     },
   }
 </script>
