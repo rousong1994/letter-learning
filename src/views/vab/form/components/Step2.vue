@@ -1,6 +1,6 @@
 <template>
   <div>
-    <el-form ref="form" label-width="100px" :model="form" :rules="rules">
+    <el-form ref="form" label-width="100px" :model="formData" :rules="rules">
       <el-form-item label="付款账户">
         {{ infoData.payAccount }}
       </el-form-item>
@@ -14,7 +14,7 @@
         <strong>￥{{ infoData.price }}元</strong>
       </el-form-item>
       <el-form-item label="支付密码" prop="password">
-        <el-input v-model="form.password" type="password" />
+        <el-input v-model="formData.password" type="password" />
       </el-form-item>
     </el-form>
     <div class="pay-button-group">
@@ -27,6 +27,8 @@
 </template>
 
 <script>
+  import { reactive, toRefs } from 'vue'
+
   export default {
     props: {
       infoData: {
@@ -37,9 +39,10 @@
       },
     },
     emits: ['change-step'],
-    data() {
-      return {
-        form: {
+    setup(props, { emit }) {
+      const state = reactive({
+        form: null,
+        formData: {
           password: '123456',
         },
         rules: {
@@ -48,25 +51,30 @@
           ],
         },
         loading: false,
-      }
-    },
-    methods: {
-      handleSubmit() {
-        this.$refs.form.validate((valid) => {
+      })
+
+      const handleSubmit = () => {
+        state.form.validate((valid) => {
           if (valid) {
-            this.loading = true
+            state.loading = true
             setTimeout(() => {
-              this.$emit('change-step', 3)
-              this.loading = false
+              emit('change-step', 3)
+              state.loading = false
             }, 2000)
           } else {
-            this.loading = false
+            state.loading = false
           }
         })
-      },
-      handlePrev() {
-        this.$emit('change-step', 1)
-      },
+      }
+      const handlePrev = () => {
+        emit('change-step', 1)
+      }
+
+      return {
+        ...toRefs(state),
+        handleSubmit,
+        handlePrev,
+      }
     },
   }
 </script>

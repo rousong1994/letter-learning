@@ -77,10 +77,12 @@
 </template>
 
 <script>
+  import { reactive, toRefs } from 'vue'
+
   export default {
     name: 'Input',
-    data() {
-      return {
+    setup() {
+      const state = reactive({
         input1: '',
         input2: '',
         input3: '',
@@ -92,6 +94,10 @@
         input9: '',
         select: 1,
         textarea: '',
+      })
+
+      return {
+        ...toRefs(state),
       }
     },
   }

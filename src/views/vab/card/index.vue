@@ -30,7 +30,7 @@
               icon="el-icon-search"
               native-type="submit"
               type="primary"
-              @click="handleQuery"
+              @click="queryData"
             >
               查询
             </el-button>
@@ -79,53 +79,45 @@
 <script>
   import VabMagnifier from '@/extra/VabMagnifier'
   import { getList } from '@/api/table'
-  import { ref } from 'vue'
+  import { reactive, toRefs } from 'vue'
 
   export default {
     name: 'Card',
     components: { VabMagnifier },
     setup() {
-      const queryForm = ref({
-        pageNo: 1,
-        pageSize: 20,
-        title: '',
+      const state = reactive({
+        list: [],
+        total: 0,
+        queryForm: { pageNo: 1, pageSize: 20, title: '' },
+        layout: 'total, sizes, prev, pager, next, jumper',
       })
-      const list = ref([])
-      const listLoading = ref(true)
-      const layout = ref('total, sizes, prev, pager, next, jumper')
-      const total = ref(0)
 
-      function handleSizeChange(val) {
-        queryForm.value.pageSize = val
-        fetchData()
-      }
-      function handleCurrentChange(val) {
-        queryForm.value.pageNo = val
-        fetchData()
-      }
-      function handleQuery() {
-        queryForm.value.pageNo = 1
-        fetchData()
-      }
-      async function fetchData() {
-        listLoading.value = true
-        const { data } = await getList(queryForm.value)
+      const fetchData = async () => {
+        const { data } = await getList(state.queryForm)
         const { list: _list, total: _total } = data
-        list.value = _list
-        total.value = _total
+        state.list = _list
+        state.total = _total
+      }
+      const handleSizeChange = (val) => {
+        state.queryForm.pageSize = val
+        fetchData()
+      }
+      const handleCurrentChange = (val) => {
+        state.queryForm.pageNo = val
+        fetchData()
+      }
+      const queryData = () => {
+        state.queryForm.pageNo = 1
+        fetchData()
       }
 
       fetchData()
 
       return {
-        queryForm,
-        list,
-        listLoading,
-        layout,
-        total,
+        ...toRefs(state),
         handleSizeChange,
         handleCurrentChange,
-        handleQuery,
+        queryData,
       }
     },
   }

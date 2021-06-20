@@ -8,7 +8,7 @@
       ref="form"
       class="pay-bottom"
       label-width="100px"
-      :model="form"
+      :model="formData"
       :rules="rules"
     >
       <el-form-item label="付款账户">
@@ -31,6 +31,8 @@
 </template>
 
 <script>
+  import { reactive, toRefs } from 'vue'
+
   export default {
     props: {
       infoData: {
@@ -41,9 +43,10 @@
       },
     },
     emits: ['change-step'],
-    data() {
-      return {
-        form: {
+    setup(props, { emit }) {
+      const state = reactive({
+        form: null,
+        formData: {
           password: '123456',
         },
         rules: {
@@ -52,25 +55,30 @@
           ],
         },
         loading: false,
-      }
-    },
-    methods: {
-      handleSubmit() {
-        this.$refs.form.validate((valid) => {
+      })
+
+      const handleSubmit = () => {
+        state.form.validate((valid) => {
           if (valid) {
-            this.loading = true
+            state.loading = true
             setTimeout(() => {
-              this.$emit('change-step', 3)
-              this.loading = false
-            }, 1000)
+              emit('change-step', 3)
+              state.loading = false
+            }, 2000)
           } else {
-            this.loading = false
+            state.loading = false
           }
         })
-      },
-      handlePrev() {
-        this.$emit('change-step', 1)
-      },
+      }
+      const handlePrev = () => {
+        emit('change-step', 1)
+      }
+
+      return {
+        ...toRefs(state),
+        handleSubmit,
+        handlePrev,
+      }
     },
   }
 </script>

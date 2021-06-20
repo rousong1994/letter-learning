@@ -39,16 +39,22 @@
 </template>
 
 <script>
+  import { reactive, toRefs } from 'vue'
+
   export default {
     name: 'DateTimePicker',
-    data() {
-      return {
+    setup() {
+      const state = reactive({
         value1: '',
         value2: [
           new Date(2000, 10, 10, 10, 10),
           new Date(2000, 10, 11, 10, 10),
         ],
         value3: '',
+      })
+
+      return {
+        ...toRefs(state),
       }
     },
   }

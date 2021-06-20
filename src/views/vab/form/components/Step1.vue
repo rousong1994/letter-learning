@@ -1,17 +1,17 @@
 <template>
   <div>
-    <el-form ref="form" label-width="100px" :model="form" :rules="rules">
+    <el-form ref="form" label-width="100px" :model="formData" :rules="rules">
       <el-form-item label="付款账户" prop="payAccount">
-        <el-input v-model="form.payAccount" />
+        <el-input v-model="formData.payAccount" />
       </el-form-item>
       <el-form-item label="收款账户" prop="gatheringAccount">
-        <el-input v-model="form.gatheringAccount" />
+        <el-input v-model="formData.gatheringAccount" />
       </el-form-item>
       <el-form-item label="收款人姓名" prop="gatheringName">
-        <el-input v-model="form.gatheringName" />
+        <el-input v-model="formData.gatheringName" />
       </el-form-item>
       <el-form-item label="转账金额" prop="price">
-        <el-input v-model="form.price" />
+        <el-input v-model="formData.price" />
       </el-form-item>
     </el-form>
     <div class="pay-button-group">
@@ -29,11 +29,14 @@
 </template>
 
 <script>
+  import { reactive, toRefs } from 'vue'
+
   export default {
     emits: ['change-step'],
-    data() {
-      return {
-        form: {
+    setup(props, { emit }) {
+      const state = reactive({
+        form: null,
+        formData: {
           payAccount: 'XXXXXXXXXXXXXXXX',
           gatheringAccount: '1204505056@qq.com',
           gatheringName: 'chuzhixin',
@@ -55,16 +58,20 @@
             { pattern: /^(\d+)((?:\.\d+)?)$/, message: '请输入合法金额数字' },
           ],
         },
-      }
-    },
-    methods: {
-      handleSubmit() {
-        this.$refs.form.validate((valid) => {
+      })
+
+      const handleSubmit = () => {
+        state.form.validate((valid) => {
           if (valid) {
-            this.$emit('change-step', 2, this.form)
+            emit('change-step', 2, state.formData)
           }
         })
-      },
+      }
+
+      return {
+        ...toRefs(state),
+        handleSubmit,
+      }
     },
   }
 </script>

@@ -1,11 +1,11 @@
 <template>
   <div class="rich-text-editor-container">
-    <el-form ref="form" label-width="100px" :model="form" :rules="rules">
+    <el-form ref="form" label-width="100px" :model="formData" :rules="rules">
       <el-form-item label="标题" prop="title">
-        <el-input v-model="form.title" maxlength="20" />
+        <el-input v-model="formData.title" maxlength="20" />
       </el-form-item>
       <el-form-item label="所属模块" prop="module">
-        <el-select v-model="form.module">
+        <el-select v-model="formData.module">
           <el-option label="新闻动态" value="1" />
           <el-option label="实时热点" value="2" />
         </el-select>
@@ -13,7 +13,7 @@
       <el-form-item class="vab-quill-content" label="内容" prop="content">
         <vab-quill
           ref="vab-quill"
-          v-model="form.content"
+          v-model="formData.content"
           :min-height="400"
           :options="options"
         />
@@ -29,8 +29,8 @@
       </el-form-item>
     </el-form>
     <el-dialog v-model="dialogTableVisible" title="预览效果">
-      <h1 class="news-title">{{ form.title }}</h1>
-      <div class="news-content" v-html="form.content" />
+      <h1 class="news-title">{{ formData.title }}</h1>
+      <div class="news-content" v-html="formData.content" />
     </el-dialog>
     <vab-upload
       ref="vabUpload"
@@ -45,15 +45,20 @@
 <script>
   import VabQuill from '@/extra/VabQuill'
   import VabUpload from '@/extra/VabUpload'
+  import { getCurrentInstance, reactive, toRefs } from 'vue'
 
   export default {
     name: 'RichTextEditor',
     components: { VabQuill, VabUpload },
-    data() {
-      return {
+    setup() {
+      const { proxy } = getCurrentInstance()
+
+      const state = reactive({
+        form: null,
+        vabUpload: null,
         borderColor: '#dcdfe6',
         dialogTableVisible: false,
-        form: {
+        formData: {
           title: '',
           module: '',
           content: '',
@@ -104,14 +109,14 @@
               ],
               handlers: {
                 'vab-upload-image': () => {
-                  this.$baseConfirm(
+                  proxy.$baseConfirm(
                     '演示环境未使用真实文件服务器，故图片上传回显不会生效，开发时请修改为正式文件服务器地址',
                     '开发注意事项！！！',
                     () => {
-                      this.$refs['vabUpload'].handleShow()
+                      state.vabUpload.handleShow()
                     },
                     () => {
-                      this.handleAddImg()
+                      handleAddImg()
                     },
                     '模拟打开文件上传',
                     '模拟添加一张文件服务器图片'
@@ -123,32 +128,26 @@
           placeholder: '内容...',
           readOnly: false,
         },
-      }
-    },
-    mounted() {
-      // this.$nextTick(() => {
-      //   console.log(this.$refs['vab-quill'].Quill)
-      // })
-    },
-    methods: {
-      handlePreview() {
-        this.$refs['form'].validate((valid) => {
-          this.$refs.form.validateField('content', () => {})
+      })
+
+      const handlePreview = () => {
+        state.form.validate((valid) => {
+          state.form.validateField('content', () => {})
           if (valid) {
-            this.dialogTableVisible = true
+            state.dialogTableVisible = true
           }
         })
-      },
-      handleSave() {
-        this.$refs['form'].validate((valid) => {
-          this.$refs.form.validateField('content', (errorMsg) => {
-            this.borderColor = '#dcdfe6'
+      }
+      const handleSave = () => {
+        state.form.validate((valid) => {
+          state.form.validateField('content', (errorMsg) => {
+            state.borderColor = '#dcdfe6'
             if (errorMsg) {
-              this.borderColor = '#F56C6C'
+              state.borderColor = '#F56C6C'
             }
           })
           if (valid) {
-            this.$baseMessage(
+            proxy.$baseMessage(
               'submit!',
               'success',
               false,
@@ -156,11 +155,18 @@
             )
           }
         })
-      },
-      handleAddImg() {
-        this.form.content +=
+      }
+      const handleAddImg = () => {
+        state.formData.content +=
           '<img src="https://gitee.com/chu1204505056/image/raw/master/ewm.png" />'
-      },
+      }
+
+      return {
+        ...toRefs(state),
+        handlePreview,
+        handleSave,
+        handleAddImg,
+      }
     },
   }
 </script>

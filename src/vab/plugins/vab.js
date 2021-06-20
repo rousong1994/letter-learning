@@ -81,8 +81,8 @@ export function setup(app) {
   app.config.globalProperties.$baseMessage = (
     message,
     type,
-    dangerouslyUseHTMLString,
-    customClass
+    dangerouslyUseHTMLString = false,
+    customClass = false
   ) => {
     ElMessage({
       showClose: true,
