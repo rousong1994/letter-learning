@@ -36,8 +36,9 @@
     components: {
       VabChart,
     },
-    data() {
+    setup() {
       const colorList = ['#9E87FF', '#73DDFF', '#fe9a8b', '#F56948', '#9E87FF']
+
       return {
         initOptions: {
           renderer: 'svg',

@@ -3,8 +3,8 @@
 </template>
 
 <script>
-  import { callback } from '@/utils/social'
   import { getCurrentInstance, onBeforeUnmount } from 'vue'
+  import { callback } from '@/utils/social'
 
   export default {
     name: 'Callback',

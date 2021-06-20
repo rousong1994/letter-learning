@@ -82,8 +82,8 @@
 </template>
 
 <script>
-  import { getList } from '@/api/goods'
   import { reactive, toRefs } from 'vue'
+  import { getList } from '@/api/goods'
 
   export default {
     name: 'Goods',

@@ -80,7 +80,7 @@
   import { dependencies, devDependencies } from '~/package.json'
 
   export default {
-    data() {
+    setup() {
       return {
         updateTime: process.env.VUE_APP_UPDATE_TIME,
         dependencies,
