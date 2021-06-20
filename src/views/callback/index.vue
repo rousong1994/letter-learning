@@ -4,21 +4,21 @@
 
 <script>
   import { callback } from '@/utils/social'
+  import { getCurrentInstance, onBeforeUnmount } from 'vue'
 
   export default {
     name: 'Callback',
-    data() {
-      return {
-        loading: null,
-      }
-    },
-    created() {
-      this.loading = this.$baseLoading()
+    setup() {
+      const { proxy } = getCurrentInstance()
+
+      const loading = proxy.$baseLoading()
       callback()
+      window.open(' ', '_self')
       window.close()
-    },
-    beforeUnmount() {
-      this.loading.close()
+
+      onBeforeUnmount(() => {
+        loading.close()
+      })
     },
   }
 </script>
