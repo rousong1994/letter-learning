@@ -139,7 +139,9 @@ instance.interceptors.response.use(
     if (response === undefined) {
       gp.$baseMessage(
         '未可知错误，大部分是由于后端不支持跨域CORS或无效配置引起',
-        'error'
+        'error',
+        false,
+        'vab-hey-message-error'
       )
       return {}
     } else return handleData(response)

@@ -281,8 +281,10 @@
         await location.reload()
       }
       const handleRefreshToken = async () => {
-        const { msg, data } = await refreshToken()
-        const { token } = data
+        const {
+          msg,
+          data: { token },
+        } = await refreshToken()
         proxy.$baseMessage(' [' + token + '] ' + msg, 'success')
       }
 
