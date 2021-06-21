@@ -74,10 +74,10 @@
       const fetchData = async () => {
         state.listLoading = true
         const {
-          data: { list: _list, total: _total },
+          data: { list, total },
         } = await getList(state.queryForm)
-        state.list = _list
-        state.total = _total
+        state.list = list
+        state.total = total
         state.listLoading = false
       }
       const handleSizeChange = (val) => {

@@ -69,10 +69,10 @@
 
       const fetchData = async () => {
         const {
-          data: { list: _list, total: _total },
+          data: { list, total },
         } = await getIconList(state.queryForm)
-        state.queryIcon = _list
-        state.total = _total
+        state.queryIcon = list
+        state.total = total
       }
       const handleSizeChange = (val) => {
         state.queryForm.pageSize = val
