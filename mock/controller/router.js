@@ -317,6 +317,16 @@ const List = [
         },
       },
       {
+        path: 'echarts',
+        name: 'Echarts',
+        component: '@/views/other/echarts',
+        meta: {
+          title: '图表',
+          roles: ['admin'],
+          icon: 'bubble-chart-line',
+        },
+      },
+      {
         path: 'print',
         name: 'Print',
         component: '@/views/other/print',
