@@ -151,8 +151,9 @@
       }
       const fetchData = async (role) => {
         state.listLoading = true
-        const { data } = await getList({ role })
-        const { list } = data
+        const {
+          data: { list },
+        } = await getList({ role })
         state.list = list
         state.listLoading = false
       }

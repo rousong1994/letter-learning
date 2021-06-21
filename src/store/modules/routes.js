@@ -54,8 +54,9 @@ const actions = {
     const control = mode === 'visit' ? false : rolesControl
     // 设置后端路由(不需要可以删除)
     if (authentication === 'all') {
-      const { data } = await getRouterList()
-      const { list } = data
+      const {
+        data: { list },
+      } = await getRouterList()
       if (!isArray(list))
         gp.$baseMessage(
           '路由格式返回有误！',

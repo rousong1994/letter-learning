@@ -156,8 +156,9 @@
       }
       const fetchData = async () => {
         state.listLoading = true
-        const { data } = await getList(state.queryForm)
-        const { list, total } = data
+        const {
+          data: { list, total },
+        } = await getList(state.queryForm)
         state.list = list
         state.total = total
         state.listLoading = false

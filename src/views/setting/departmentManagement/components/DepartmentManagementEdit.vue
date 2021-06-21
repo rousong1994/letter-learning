@@ -74,8 +74,9 @@
       })
 
       const fetchData = async () => {
-        const { data } = await getList()
-        const { list } = data
+        const {
+          data: { list },
+        } = await getList()
         state.treeData = list
       }
       const handleNodeClick = (node) => {

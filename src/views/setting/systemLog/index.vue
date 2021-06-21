@@ -113,8 +113,9 @@
 
       const fetchData = async () => {
         this.listLoading = true
-        const { data } = await getList(this.queryForm)
-        const { list, total } = data
+        const {
+          data: { list, total },
+        } = await getList(this.queryForm)
         this.list = list
         this.total = total
         this.listLoading = false

@@ -92,8 +92,9 @@
       })
 
       const fetchData = async () => {
-        const { data } = await getList(state.queryForm)
-        const { list: _list, total: _total } = data
+        const {
+          data: { list: _list, total: _total },
+        } = await getList(state.queryForm)
         state.list = _list
         state.total = _total
       }

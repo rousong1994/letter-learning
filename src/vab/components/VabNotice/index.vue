@@ -60,8 +60,9 @@
       const badge = ref(null)
 
       const fetchData = async () => {
-        const { data } = await getList()
-        const { list, total } = data
+        const {
+          data: { list, total },
+        } = await getList()
         notices.value = list
         badge.value = total === 0 ? null : total
       }

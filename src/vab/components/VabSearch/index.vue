@@ -48,8 +48,9 @@
       })
 
       const loadAll = async () => {
-        const { data } = await getList()
-        const { list } = data
+        const {
+          data: { list },
+        } = await getList()
         state.restaurants = list
       }
 

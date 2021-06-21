@@ -267,8 +267,9 @@
       })
 
       const fetchData = async () => {
-        const { data } = await getRouterList()
-        const { list } = data
+        const {
+          data: { list },
+        } = await getRouterList()
         state.tableData = filterRoutes([...list])
       }
       const handleChangeRole = async () => {

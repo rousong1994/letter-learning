@@ -61,8 +61,9 @@
           : `晚上好 ${username.value}，愿你天黑有灯，下雨有伞。`
       }
       const fetchData = async () => {
-        const { data } = await getList()
-        const { description } = data
+        const {
+          data: { description },
+        } = await getList()
         state.description = description
       }
 
