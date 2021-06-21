@@ -14,7 +14,7 @@
   export default {
     name: 'ErrorLog',
     components: { ErrorTest },
-    data() {
+    setup() {
       const show = ref(false)
 
       function handleError() {
