@@ -8,7 +8,7 @@
       <vab-chart
         class="target-echart1"
         :init-options="initOptions"
-        :options="options"
+        :option="option"
         theme="vab-echarts-theme"
       />
     </el-card>

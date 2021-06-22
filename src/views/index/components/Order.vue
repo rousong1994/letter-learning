@@ -80,7 +80,7 @@
           <vab-chart
             class="order-chart"
             :init-options="initOptions"
-            :options="options"
+            :option="option"
             theme="vab-echarts-theme"
           />
         </el-col>
@@ -112,7 +112,7 @@
         initOptions: {
           renderer: 'svg',
         },
-        options: {
+        option: {
           tooltip: {
             trigger: 'axis',
             extraCssText: 'z-index:1',

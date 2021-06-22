@@ -369,6 +369,16 @@ export const asyncRoutes = [
         },
       },
       {
+        path: 'echarts',
+        name: 'Echarts',
+        component: () => import('@/views/other/echarts'),
+        meta: {
+          title: '图表',
+          roles: ['admin'],
+          icon: 'bubble-chart-line',
+        },
+      },
+      {
         path: 'print',
         name: 'Print',
         component: () => import('@/views/other/print'),
