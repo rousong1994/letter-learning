@@ -9,7 +9,7 @@
     </template>
     <vab-chart
       :init-options="initOptions"
-      :options="options"
+      :option="option"
       style="height: 283px"
       theme="vab-echarts-theme"
     />
@@ -41,7 +41,7 @@
           renderer: 'svg',
         },
         // 中国地图
-        options: {},
+        option: {},
       })
 
       const getMap = async () => {
@@ -50,7 +50,7 @@
           method: 'get',
         })
         VabChart.registerMap('china', data)
-        state.options = {
+        state.option = {
           title: {
             text: '2099年全国GDP分布',
             subtext: '数据来自vue-admin-beautiful杜撰',

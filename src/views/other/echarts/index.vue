@@ -55,7 +55,7 @@
   .echarts-container {
     padding: 0 !important;
     background: $base-color-background !important;
-    ::v-deep {
+    :deep() {
       .echarts {
         width: 100%;
         height: 200px;

@@ -7,7 +7,7 @@
     </template>
     <vab-chart
       :init-options="initOptions"
-      :options="options"
+      :option="option"
       theme="vab-echarts-theme"
     />
     <div class="bottom">
@@ -53,7 +53,7 @@
         initOptions: {
           renderer: 'svg',
         },
-        options: {
+        option: {
           tooltip: {
             trigger: 'axis',
             extraCssText: 'z-index:1',
@@ -129,12 +129,12 @@
           addData()
         }
         addData(true)
-        state.options.xAxis[0].data = date
-        state.options.series[0].data = data
+        state.option.xAxis[0].data = date
+        state.option.series[0].data = data
         state.timer = setInterval(() => {
           addData(true)
-          state.options.xAxis[0].data = date
-          state.options.series[0].data = data
+          state.option.xAxis[0].data = date
+          state.option.series[0].data = data
         }, 6000)
       })
 

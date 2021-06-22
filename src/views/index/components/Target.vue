@@ -7,7 +7,7 @@
       </template>
       <vab-chart
         class="target-echart1"
-        :init-options="initOptions"
+        :init-option="initOptions"
         :option="option"
         theme="vab-echarts-theme"
       />
@@ -22,7 +22,7 @@
       <vab-chart
         class="target-echart2"
         :init-options="initOptions"
-        :options="options2"
+        :option="option2"
         theme="vab-echarts-theme"
       />
     </el-card>
@@ -43,7 +43,7 @@
         initOptions: {
           renderer: 'svg',
         },
-        options: {
+        option: {
           tooltip: {
             trigger: 'axis',
             extraCssText: 'z-index:1',
@@ -117,7 +117,7 @@
             },
           ],
         },
-        options2: {
+        option2: {
           tooltip: {
             trigger: 'axis',
             extraCssText: 'z-index:1',

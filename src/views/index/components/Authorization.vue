@@ -7,7 +7,7 @@
     </template>
     <vab-chart
       :init-options="initOptions"
-      :options="options"
+      :option="option"
       theme="vab-echarts-theme"
     />
     <div class="bottom">
@@ -56,7 +56,7 @@
           renderer: 'svg',
         },
         // 授权数
-        options: {
+        option: {
           tooltip: {
             trigger: 'axis',
             extraCssText: 'z-index:1',
@@ -115,8 +115,8 @@
           if (state.n > 0) {
             state.n--
           } else {
-            state.options.series[0].type = _.sample(
-              _.pull(['line', 'bar', 'scatter'], [state.options.series[0].type])
+            state.option.series[0].type = _.sample(
+              _.pull(['line', 'bar', 'scatter'], [state.option.series[0].type])
             )
             state.n = 5
           }
