@@ -48,7 +48,7 @@
           if (isMobileTemp) {
             oldLayout = theme.value.layout
             foldSideBar()
-          } else openSideBar()
+          } /*  else this.openSideBar() */
           theme.value.layout = isMobileTemp ? 'vertical' : oldLayout
           toggleDevice(isMobileTemp ? 'mobile' : 'desktop')
           isMobile = isMobileTemp
