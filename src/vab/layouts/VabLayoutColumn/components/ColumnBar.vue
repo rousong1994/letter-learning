@@ -12,32 +12,33 @@
       tab-position="left"
       @tab-click="handleTabClick"
     >
-      <el-tab-pane
-        v-for="item in handleRoutes"
-        :key="item.name"
-        :name="item.name"
+      <template
+        v-for="(route, index) in handleRoutes"
+        :key="index + route.name"
       >
-        <template #label>
-          <div
-            class="vab-column-grid"
-            :class="{
-              ['vab-column-grid-' + theme.columnStyle]: true,
-            }"
-            :title="translateTitle(item.meta.title)"
-          >
-            <div>
-              <vab-icon
-                v-if="item.meta.icon"
-                :icon="item.meta.icon"
-                :is-custom-svg="item.meta.isCustomSvg"
-              />
-              <span>
-                {{ translateTitle(item.meta.title) }}
-              </span>
+        <el-tab-pane :name="route.name">
+          <template #label>
+            <div
+              class="vab-column-grid"
+              :class="{
+                ['vab-column-grid-' + theme.columnStyle]: true,
+              }"
+              :title="translateTitle(item.meta.title)"
+            >
+              <div>
+                <vab-icon
+                  v-if="item.meta.icon"
+                  :icon="item.meta.icon"
+                  :is-custom-svg="item.meta.isCustomSvg"
+                />
+                <span>
+                  {{ translateTitle(item.meta.title) }}
+                </span>
+              </div>
             </div>
-          </div>
-        </template>
-      </el-tab-pane>
+          </template>
+        </el-tab-pane>
+      </template>
     </el-tabs>
 
     <el-menu

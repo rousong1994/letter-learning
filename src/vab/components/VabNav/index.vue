@@ -10,21 +10,22 @@
             tab-position="top"
             @tab-click="handleTabClick"
           >
-            <el-tab-pane
-              v-for="item in handleRoutes"
-              :key="item.name"
-              :name="item.name"
+            <template
+              v-for="(route, index) in handleRoutes"
+              :key="index + route.name"
             >
-              <template #label>
-                <vab-icon
-                  v-if="item.meta.icon"
-                  :icon="item.meta.icon"
-                  :is-custom-svg="item.meta.isCustomSvg"
-                  style="min-width: 16px"
-                />
-                {{ translateTitle(item.meta.title) }}
-              </template>
-            </el-tab-pane>
+              <el-tab-pane :name="route.name">
+                <template #label>
+                  <vab-icon
+                    v-if="route.meta.icon"
+                    :icon="route.meta.icon"
+                    :is-custom-svg="route.meta.isCustomSvg"
+                    style="min-width: 16px"
+                  />
+                  {{ translateTitle(route.meta.title) }}
+                </template>
+              </el-tab-pane>
+            </template>
           </el-tabs>
           <vab-breadcrumb v-else class="hidden-xs-only" />
         </div>

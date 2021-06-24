@@ -16,7 +16,10 @@
       :text-color="variables['menu-color']"
       :unique-opened="uniqueOpened"
     >
-      <template v-for="route in handleRoutes" :key="route.path">
+      <template
+        v-for="(route, index) in handleRoutes"
+        :key="index + route.name"
+      >
         <vab-menu v-if="route.meta && !route.meta.hidden" :item="route" />
       </template>
     </el-menu>
