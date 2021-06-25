@@ -87,7 +87,7 @@ module.exports = {
     }
   },
   chainWebpack(config) {
-    config.resolve.alias.set('vue-i18n', 'vue-i18n/dist/vue-i18n.cjs.js')
+    //config.resolve.alias.set('vue-i18n', 'vue-i18n/dist/vue-i18n.cjs.js')
     config.resolve.symlinks(true)
     config.module.rule('svg').exclude.add(resolve('src/icon'))
     config.module
