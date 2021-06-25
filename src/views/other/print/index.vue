@@ -56,7 +56,7 @@
       }),
       async print(val) {
         await this.foldSideBar()
-        await VabPrint(this.$refs[val])
+        await VabPrint(this.$refs[val], { noPrintParent: true })
         await this.openSideBar()
       },
     },
