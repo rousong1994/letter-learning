@@ -28,6 +28,7 @@
       }
 
       return {
+        vabUploadRef,
         handleShow,
       }
     },
