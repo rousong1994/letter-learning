@@ -1,8 +1,8 @@
 const { Random } = require('mockjs')
 const tokens = {
-  admin: `admin-token-${Random.guid()}`,
-  editor: `editor-token-${Random.guid()}`,
-  test: `test-token-${Random.guid()}`,
+  admin: `admin-token-${Random.guid()}-${new Date().getTime()}`,
+  editor: `editor-token-${Random.guid()}-${new Date().getTime()}`,
+  test: `test-token-${Random.guid()}-${new Date().getTime()}`,
 }
 
 module.exports = [
