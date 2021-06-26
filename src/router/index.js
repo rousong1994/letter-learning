@@ -360,56 +360,6 @@ export const asyncRoutes = [
     },
     children: [
       {
-        path: 'systemmonitor',
-        name: 'Systemmonitor',
-        component: '@/views/sys/monitor/view',
-        meta: {
-          title: '系统监控',
-          icon: 'table-2',
-          roles: {
-            mode: 'allOf except',
-          },
-        },
-        children: [
-          {
-            path: '//118.89.240.155:8848/nacos/',
-            name: 'Nacos',
-            meta: {
-              title: 'nacos监控',
-              icon: 'external-link-line',
-              roles: {
-                mode: 'allOf except',
-              },
-              target: '_blank',
-            },
-          },
-          {
-            path: '//192.168.1.104:8001/druid',
-            name: 'Druid',
-            meta: {
-              title: 'druid监控',
-              icon: 'external-link-line',
-              roles: {
-                mode: 'allOf except',
-              },
-              target: '_blank',
-            },
-          },
-          {
-            path: '//118.89.240.155:8849/',
-            name: 'Sentiel',
-            meta: {
-              title: 'sentiel监控',
-              icon: 'external-link-line',
-              roles: {
-                mode: 'allOf except',
-              },
-              target: '_blank',
-            },
-          },
-        ],
-      },
-      {
         path: 'workflow',
         name: 'Workflow',
         component: () => import('@/views/other/workflow'),
