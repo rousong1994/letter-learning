@@ -61,7 +61,6 @@ const actions = {
         gp.$baseMessage(
           '路由格式返回有误！',
           'error',
-          false,
           'vab-hey-message-error'
         )
       if (list[list.length - 1].path !== '*')

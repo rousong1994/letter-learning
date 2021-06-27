@@ -85,12 +85,7 @@
       },
       upload() {
         this.setAvatar(this.value)
-        this.$baseMessage(
-          '模拟保存成功',
-          'success',
-          false,
-          'vab-hey-message-success'
-        )
+        this.$baseMessage('模拟保存成功', 'success', 'vab-hey-message-success')
         this.dialogVisible = false
       },
     },

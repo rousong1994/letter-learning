@@ -48,7 +48,6 @@
             this.$baseMessage(
               '第三方登录失败，未返回令牌',
               'error',
-              false,
               'vab-hey-message-error'
             )
             this.loading.close()

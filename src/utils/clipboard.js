@@ -5,13 +5,16 @@ function clipboardSuccess(text) {
   gp.$baseMessage(
     `复制${text}成功`,
     'success',
-    false,
     'vab-hey-message-success'
   )
 }
 
 function clipboardError(text) {
-  gp.$baseMessage(`复制${text}失败`, 'error', false, 'vab-hey-message-success')
+  gp.$baseMessage(
+    `复制${text}失败`,
+    'error',
+    'vab-hey-message-success'
+  )
 }
 
 /**

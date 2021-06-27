@@ -74,7 +74,6 @@
               proxy.$baseMessage(
                 '秘钥不正确！',
                 'error',
-                false,
                 'vab-hey-message-error'
               )
             }

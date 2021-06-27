@@ -46,6 +46,11 @@ const CODE_MESSAGE = {
   504: '网关超时',
 }
 
+/**
+ * axios请求拦截器配置
+ * @param config
+ * @returns {any}
+ */
 const requestConf = (config) => {
   const token = store.getters['user/token']
 
@@ -65,9 +70,10 @@ const requestConf = (config) => {
     loadingInstance = gp.$baseLoading()
   return config
 }
+
 /**
  * 刷新刷新令牌
- * @param config 过期请求
+ * @param config 过期请求配置
  * @returns {any} 返回结果
  */
 const tryRefreshToken = async (config) => {
@@ -100,6 +106,14 @@ const tryRefreshToken = async (config) => {
   }
 }
 
+/**
+ * axios响应拦截器
+ * @param config 请求配置
+ * @param data response数据
+ * @param status HTTP status
+ * @param statusText HTTP status text
+ * @returns {Promise<*|*>}
+ */
 const handleData = async ({ config, data, status, statusText }) => {
   if (loadingInstance) loadingInstance.close()
   // 若data.code存在，覆盖默认code
@@ -136,7 +150,7 @@ const handleData = async ({ config, data, status, statusText }) => {
       ? CODE_MESSAGE[code]
       : statusText
   }`
-  gp.$baseMessage(errMsg, 'error', false, 'vab-hey-message-error')
+  gp.$baseMessage(errMsg, 'error', 'vab-hey-message-error')
   const err = new Error(errMsg)
   if (checkNeed())
     store
@@ -177,7 +191,6 @@ instance.interceptors.response.use(
       gp.$baseMessage(
         '未可知错误，大部分是由于后端不支持跨域CORS或无效配置引起',
         'error',
-        false,
         'vab-hey-message-error'
       )
       return {}

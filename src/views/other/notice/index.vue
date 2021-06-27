@@ -67,18 +67,12 @@
         proxy.$baseMessage('错了哦，这是一条错误消息', 'error')
       }
       const open5 = () => {
-        proxy.$baseMessage(
-          '这是一条消息提示',
-          'info',
-          false,
-          'vab-hey-message-info'
-        )
+        proxy.$baseMessage('这是一条消息提示', 'info', 'vab-hey-message-info')
       }
       const open6 = () => {
         proxy.$baseMessage(
           '恭喜你，这是一条成功消息',
           'success',
-          false,
           'vab-hey-message-success'
         )
       }
@@ -86,7 +80,6 @@
         proxy.$baseMessage(
           '警告哦，这是一条警告消息',
           'warning',
-          false,
           'vab-hey-message-warning'
         )
       }
@@ -94,7 +87,6 @@
         proxy.$baseMessage(
           '错了哦，这是一条错误消息',
           'error',
-          false,
           'vab-hey-message-error'
         )
       }

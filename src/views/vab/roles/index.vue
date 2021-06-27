@@ -286,7 +286,6 @@
         proxy.$baseMessage(
           `${msg}: [${token.value}] `,
           'success',
-          false,
           'vab-hey-message-success'
         )
       }

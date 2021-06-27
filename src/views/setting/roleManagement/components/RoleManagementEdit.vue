@@ -53,8 +53,8 @@
       const save = () => {
         state['formRef'].validate(async (valid) => {
           if (valid) {
-            const { msg } = await doEdit(this.form)
-            proxy.$baseMessage(msg, 'success', false, 'vab-hey-message-success')
+            const { msg } = await doEdit(state.form)
+            proxy.$baseMessage(msg, 'success', 'vab-hey-message-success')
             emit('fetch-data')
             close()
           }

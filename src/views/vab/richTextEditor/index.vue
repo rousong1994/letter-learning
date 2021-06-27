@@ -146,12 +146,7 @@
             }
           })
           if (valid) {
-            proxy.$baseMessage(
-              'submit!',
-              'success',
-              false,
-              'vab-hey-message-success'
-            )
+            proxy.$baseMessage('submit!', 'success', 'vab-hey-message-success')
           }
         })
       }

@@ -200,7 +200,7 @@
         state['registerFormRef'].validate(async (valid) => {
           if (valid) {
             const { msg } = await register(state.form)
-            proxy.$baseMessage(msg, 'success', false, 'vab-hey-message-success')
+            proxy.$baseMessage(msg, 'success', 'vab-hey-message-success')
           }
         })
       }

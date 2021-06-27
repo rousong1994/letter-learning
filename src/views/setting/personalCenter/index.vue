@@ -194,12 +194,7 @@
         state['vabCropperRef'].dialogVisible = true
       }
       const onSubmit = () => {
-        proxy.$baseMessage(
-          '模拟保存成功',
-          'success',
-          false,
-          'vab-hey-message-success'
-        )
+        proxy.$baseMessage('模拟保存成功', 'success', 'vab-hey-message-success')
       }
 
       return {

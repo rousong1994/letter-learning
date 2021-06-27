@@ -78,12 +78,7 @@
       const handleClearNotice = () => {
         badge.value = null
         notices.value = []
-        proxy.$baseMessage(
-          '清空消息成功',
-          'success',
-          false,
-          'vab-hey-message-success'
-        )
+        proxy.$baseMessage('清空消息成功', 'success', 'vab-hey-message-success')
       }
 
       return {
