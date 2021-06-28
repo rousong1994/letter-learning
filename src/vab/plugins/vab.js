@@ -17,7 +17,10 @@ export function setup(app) {
    * @param {number} index 自定义加载图标类名ID
    * @param {string} text 显示在加载图标下方的加载文案
    */
-  app.config.globalProperties.$baseLoading = (index = undefined, text = loadingText) => {
+  app.config.globalProperties.$baseLoading = (
+    index = undefined,
+    text = loadingText
+  ) => {
     return ElLoading.service({
       lock: true,
       text: text,

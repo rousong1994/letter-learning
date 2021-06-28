@@ -56,7 +56,7 @@
 
     <el-card shadow="hover">
       <template #header>
-        <span>图标按钮</span>
+        <span>elemenr内置图标按钮</span>
       </template>
       <el-button icon="el-icon-edit" type="primary" />
       <el-button icon="el-icon-share" type="primary" />
@@ -65,6 +65,25 @@
       <el-button type="primary">
         上传
         <i class="el-icon-upload el-icon--right" />
+      </el-button>
+    </el-card>
+
+    <el-card shadow="hover">
+      <template #header>
+        <span>自定义图标按钮</span>
+      </template>
+      <el-button type="primary">
+        <vab-icon icon="24-hours-line" />
+      </el-button>
+      <el-button type="primary">
+        <vab-icon icon="4k-line" />
+      </el-button>
+      <el-button type="primary">
+        <vab-icon icon="a-b" />
+      </el-button>
+      <el-button type="primary">
+        <vab-icon icon="account-box-line" />
+        用户名
       </el-button>
     </el-card>
 
