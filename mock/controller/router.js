@@ -23,6 +23,16 @@ const List = [
         },
       },
       {
+        path: 'dashboard',
+        name: 'Dashboard',
+        component: '@/views/index/dashboard',
+        meta: {
+          title: '看板',
+          icon: 'dashboard-line',
+          badge: 'new',
+        },
+      },
+      {
         path: 'workbench',
         name: 'Workbench',
         component: '@/views/index/workbench',

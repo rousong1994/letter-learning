@@ -1,7 +1,7 @@
 export default {
   vabI18n: {
     首页: 'Home',
-    仪表盘: 'Dashboard',
+    看板: 'Dashboard',
     工作台: 'Workbench',
     更新日志: 'Change log',
     配置: 'Settings',
