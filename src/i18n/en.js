@@ -53,6 +53,8 @@ export default {
     多级路由缓存: 'Menu1',
     '多级路由1-1': 'Menu1-1',
     '多级路由1-1-1': 'Menu1-1-1',
+    拖拽: 'Drag',
+    卡片拖拽: 'Card drag',
     加载: 'Loading',
     视频播放器: 'Player',
     编辑器: 'Editor',

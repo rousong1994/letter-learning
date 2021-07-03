@@ -442,6 +442,26 @@ const List = [
         ],
       },
       {
+        path: 'drag',
+        name: 'Drag',
+        redirect: '/vab/drag/dialogDrag',
+        meta: {
+          title: '拖拽',
+          roles: ['admin'],
+          icon: 'drag-drop-line',
+        },
+        children: [
+          {
+            path: 'cardDrag',
+            name: 'CardDrag',
+            component: '@/views/other/drag/cardDrag',
+            meta: {
+              title: '卡片拖拽',
+            },
+          },
+        ],
+      },
+      {
         path: 'loading',
         name: 'Loading',
         component: '@/views/other/loading',
