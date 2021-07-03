@@ -50,14 +50,13 @@
     name: 'Loading',
     setup() {
       const { proxy } = getCurrentInstance()
-
-      function handleLoading(index) {
+      const handleLoading = (index) => {
         const Loading = proxy.$baseLoading(index)
         setTimeout(() => {
           Loading.close()
         }, 3000)
       }
-      function handleColorfullLoading(index) {
+      const handleColorfullLoading = (index) => {
         const Loading = proxy.$baseColorfullLoading(index)
         setTimeout(() => {
           Loading.close()

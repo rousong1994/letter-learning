@@ -14,8 +14,7 @@
     components: { VabCropper },
     setup() {
       const vabCropperRef = ref()
-
-      function openDialog() {
+      const openDialog = () => {
         vabCropperRef.value.dialogVisible = true
       }
 

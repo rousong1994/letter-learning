@@ -22,8 +22,7 @@
     },
     setup() {
       const vabUploadRef = ref()
-
-      function handleShow() {
+      const handleShow = () => {
         vabUploadRef.value.handleShow()
       }
 

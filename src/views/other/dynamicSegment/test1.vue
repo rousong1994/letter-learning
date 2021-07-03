@@ -21,8 +21,7 @@
       const state = reactive({
         route: {},
       })
-
-      function handleParams() {
+      const handleParams = () => {
         const route = proxy.$route
         nextTick(() => {
           proxy.changeTabsMeta({

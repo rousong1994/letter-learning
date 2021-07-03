@@ -64,30 +64,28 @@
     components: { VabIconSelector },
     setup() {
       const { proxy } = getCurrentInstance()
-
       const state = reactive({
         badge: 0,
         icon: proxy.$route.meta.icon,
         defaultTitle: proxy.$route.meta.title,
       })
-
-      function handleBadge(name) {
+      const handleBadge = (name) => {
         state.badge = state.badge + 1
         proxy.changeMenuMeta({
           name,
           meta: { badge: state.badge },
         })
       }
-      function resetBadge(name, meta) {
+      const resetBadge = (name, meta) => {
         state.badge = 0
         proxy.changeMenuMeta({ name, meta })
       }
-      function handleMeta(name, meta) {
+      const handleMeta = (name, meta) => {
         if (meta.title) document.title = getPageTitle(meta.title)
         proxy.changeMenuMeta({ name, meta })
         proxy.changeTabsMeta({ name, meta })
       }
-      function handleIcon(item) {
+      const handleIcon = (item) => {
         state.icon = item
         proxy.changeMenuMeta({ name: 'DynamicMeta', meta: { icon: item } })
         proxy.changeTabsMeta({ name: 'DynamicMeta', meta: { icon: item } })

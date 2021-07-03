@@ -54,20 +54,19 @@
     name: 'Notice',
     setup() {
       const { proxy } = getCurrentInstance()
-
-      function open1() {
+      const open1 = () => {
         proxy.$baseMessage('这是一条消息提示', 'info')
       }
-      function open2() {
+      const open2 = () => {
         proxy.$baseMessage('恭喜你，这是一条成功消息', 'success')
       }
-      function open3() {
+      const open3 = () => {
         proxy.$baseMessage('警告哦，这是一条警告消息', 'warning')
       }
-      function open4() {
+      const open4 = () => {
         proxy.$baseMessage('错了哦，这是一条错误消息', 'error')
       }
-      function open5() {
+      const open5 = () => {
         proxy.$baseMessage(
           '这是一条消息提示',
           'info',
@@ -75,7 +74,7 @@
           'vab-hey-message-info'
         )
       }
-      function open6() {
+      const open6 = () => {
         proxy.$baseMessage(
           '恭喜你，这是一条成功消息',
           'success',
@@ -83,7 +82,7 @@
           'vab-hey-message-success'
         )
       }
-      function open7() {
+      const open7 = () => {
         proxy.$baseMessage(
           '警告哦，这是一条警告消息',
           'warning',
@@ -91,7 +90,7 @@
           'vab-hey-message-warning'
         )
       }
-      function open8() {
+      const open8 = () => {
         proxy.$baseMessage(
           '错了哦，这是一条错误消息',
           'error',
@@ -99,7 +98,7 @@
           'vab-hey-message-error'
         )
       }
-      function open9() {
+      const open9 = () => {
         proxy.$baseNotify(
           '这是一条消息的提示消息',
           '提示',
@@ -107,7 +106,7 @@
           'bottom-right'
         )
       }
-      function open10() {
+      const open10 = () => {
         proxy.$baseNotify(
           '这是一条成功的提示消息',
           '成功',
@@ -115,7 +114,7 @@
           'bottom-right'
         )
       }
-      function open11() {
+      const open11 = () => {
         proxy.$baseNotify(
           '这是一条警告的提示消息',
           '警告',
@@ -123,7 +122,7 @@
           'bottom-right'
         )
       }
-      function open12() {
+      const open12 = () => {
         proxy.$baseNotify(
           '这是一条错误的提示消息',
           '错误',

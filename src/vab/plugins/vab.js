@@ -82,7 +82,7 @@ export function setup(app) {
     message,
     type,
     dangerouslyUseHTMLString = false,
-    customClass = false
+    customClass = ''
   ) => {
     ElMessage({
       showClose: true,
