@@ -30,32 +30,18 @@
   import { getIconList } from '@/api/remixIcon'
   import VabDraggable from 'vuedraggable'
   import _ from 'lodash'
+  import { computed, reactive, toRefs } from 'vue'
 
   export default {
     name: 'CardDrag',
     components: {
       VabDraggable,
     },
-    data() {
-      return {
+    setup() {
+      const state = reactive({
         iconList: [],
-      }
-    },
-    computed: {
-      dragOptions() {
-        return {
-          animation: 600,
-          group: 'description',
-          disabled: false,
-          ghostClass: 'ghost',
-        }
-      },
-    },
-    created() {
-      this.fetchData()
-    },
-    methods: {
-      randomHexColor() {
+      })
+      const randomHexColor = () => {
         return _.shuffle([
           '#1890FF',
           '#36CBCB',
@@ -64,24 +50,40 @@
           '#F2637B',
           '#975FE5',
         ])
-      },
-      async fetchData() {
+      }
+      const fetchData = async () => {
         const {
           data: { list },
         } = await getIconList({
           pageNo: 1,
           pageSize: 88,
         })
-        this.iconList = list
+        state.iconList = list
           .filter((icon) => icon.includes('-line'))
           .map((icon, index) => {
-            return { icon, color: this.randomHexColor(), order: index + 1 }
+            return { icon, color: randomHexColor(), order: index + 1 }
           })
-      },
-      sort() {
-        const iconList = this.iconList
-        this.iconList = iconList.sort((a, b) => a.order - b.order)
-      },
+      }
+      const sort = () => {
+        state.iconList = state.iconList.sort((a, b) => a.order - b.order)
+      }
+      const dragOptions = computed(() => {
+        return {
+          animation: 600,
+          group: 'description',
+          disabled: false,
+          ghostClass: 'ghost',
+        }
+      })
+
+      fetchData()
+
+      return {
+        ...toRefs(state),
+        fetchData,
+        sort,
+        dragOptions,
+      }
     },
   }
 </script>

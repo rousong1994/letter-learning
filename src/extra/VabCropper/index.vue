@@ -1,7 +1,6 @@
 <template>
   <el-dialog
     v-model="dialogVisible"
-    v-model:visible="dialogVisible"
     :close-on-click-modal="false"
     title="头像裁剪"
     width="470px"
