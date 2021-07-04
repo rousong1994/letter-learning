@@ -13,7 +13,7 @@ import store from '@/store'
 import qs from 'qs'
 import router from '@/router'
 import { isArray } from '@/utils/validate'
-import { checkNeed } from '@/vab/plugins/errorLog'
+import { needErrorLog, addErrorLog } from '@/vab/plugins/errorLog'
 import { refreshToken } from '@/api/refreshToken'
 import { gp } from '@vab'
 
@@ -150,16 +150,12 @@ const handleData = async ({ config, data, status, statusText }) => {
       ? CODE_MESSAGE[code]
       : statusText
   }`
-  gp.$baseMessage(errMsg, 'error', 'vab-hey-message-error')
-  const err = new Error(errMsg)
-  if (checkNeed())
-    store
-      .dispatch('errorLog/addErrorLog', {
-        err,
-        url: config.url,
-      })
-      .then(() => {})
-  return Promise.reject(err)
+  // 是否显示高亮错误(与errorHandler钩子触发逻辑一致)
+  if (needErrorLog()) {
+    gp.prototype.$baseMessage(errMsg, 'error', 'vab-hey-message-error')
+    addErrorLog({ message: errMsg, stack: data })
+  }
+  return data
 }
 
 /**
