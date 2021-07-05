@@ -90,7 +90,7 @@
 </script>
 
 <style lang="scss" scoped>
-  ::v-deep {
+  :deep() {
     .el-card {
       height: 383px !important;
     }

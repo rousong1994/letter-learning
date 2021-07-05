@@ -40,7 +40,7 @@
     padding: 0 !important;
     background: $base-color-background !important;
 
-    ::v-deep {
+    :deep() {
       .el-card {
         height: 300px;
 
