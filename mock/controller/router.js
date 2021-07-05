@@ -29,7 +29,6 @@ const List = [
         meta: {
           title: '看板',
           icon: 'dashboard-line',
-          badge: 'new',
         },
       },
       {
