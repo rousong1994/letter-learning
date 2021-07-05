@@ -4,6 +4,7 @@ import { setupVab } from '@/vab'
 import { setupI18n } from '@/i18n'
 import { setupStore } from '@/store'
 import { setupRouter } from '@/router'
+import './registerServiceWorker'
 
 const app = createApp(App)
 
@@ -12,7 +13,6 @@ const app = createApp(App)
  */
 import { baseURL } from './config'
 import { isExternal } from '@/utils/validate'
-import './registerServiceWorker'
 
 if (process.env.NODE_ENV === 'production' && !isExternal(baseURL)) {
   const { mockXHR } = require('@/utils/static')

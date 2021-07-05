@@ -37,7 +37,7 @@
     "mockjs": "^1.1.0",
     "nprogress": "^0.2.0",
     "qs": "^6.10.1",
-    "register-service-worker": "^1.7.1",
+    "register-service-worker": "^1.7.2",
     "resize-detector": "^0.3.0",
     "screenfull": "^5.1.0",
     "vab-count": "^3.0.0",
@@ -56,7 +56,7 @@
   "devDependencies": {
     "@vue/cli-plugin-babel": "^4.5.13",
     "@vue/cli-plugin-eslint": "^4.5.13",
-    "@vue/cli-plugin-pwa": "~4.5.0",
+    "@vue/cli-plugin-pwa": "^4.5.13",
     "@vue/cli-plugin-router": "^4.5.13",
     "@vue/cli-plugin-vuex": "^4.5.13",
     "@vue/cli-service": "^4.5.13",
