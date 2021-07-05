@@ -23,16 +23,16 @@
               :class="{
                 ['vab-column-grid-' + theme.columnStyle]: true,
               }"
-              :title="translateTitle(item.meta.title)"
+              :title="translateTitle(route.meta.title)"
             >
               <div>
                 <vab-icon
-                  v-if="item.meta.icon"
-                  :icon="item.meta.icon"
-                  :is-custom-svg="item.meta.isCustomSvg"
+                  v-if="route.meta.icon"
+                  :icon="route.meta.icon"
+                  :is-custom-svg="route.meta.isCustomSvg"
                 />
                 <span>
-                  {{ translateTitle(item.meta.title) }}
+                  {{ translateTitle(route.meta.title) }}
                 </span>
               </div>
             </div>
