@@ -28,7 +28,8 @@ body.vab-theme-ocean {
   }
 
   .logo-container-vertical,
-  .logo-container-comprehensive {
+  .logo-container-comprehensive,
+  .logo-container-float {
     @include container;
   }
 
@@ -103,7 +104,8 @@ body.vab-theme-ocean {
 
   .vab-layout-vertical,
   .vab-layout-comprehensive,
-  .vab-layout-common {
+  .vab-layout-common,
+  .vab-layout-float {
     .vab-side-bar,
     .comprehensive-bar-container {
       @include container;
@@ -121,6 +123,17 @@ body.vab-theme-ocean {
             background-color: $base-color-blue-active !important;
           }
         }
+      }
+    }
+  }
+
+  .vab-layout-float {
+    .el-scrollbar__view .el-menu--collapse.el-menu li.el-submenu.is-active {
+      .el-submenu__title {
+        background-color: transparent !important;
+      }
+      > .el-submenu__title {
+        background-color: $base-color-blue !important;
       }
     }
   }

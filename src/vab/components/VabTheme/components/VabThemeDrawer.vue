@@ -61,6 +61,11 @@
                 :label="translateTitle('常规')"
                 value="common"
               />
+              <el-option
+                key="float"
+                :label="translateTitle('浮动')"
+                value="float"
+              />
             </el-select>
           </el-form-item>
           <el-form-item :label="translateTitle('主题')">
@@ -288,6 +293,7 @@
             'column',
             'comprehensive',
             'common',
+            'float',
           ]
           theme.value.layout = _.shuffle(
             _.pull(layoutArray, [theme.value.layout])

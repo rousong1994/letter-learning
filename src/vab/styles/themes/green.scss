@@ -33,7 +33,8 @@
 
   .logo-container-vertical,
   .logo-container-horizontal,
-  .logo-container-comprehensive {
+  .logo-container-comprehensive,
+  .logo-container-float {
     @include container;
   }
 
@@ -99,7 +100,8 @@
 
   .vab-layout-vertical,
   .vab-layout-horizontal,
-  .vab-layout-comprehensive {
+  .vab-layout-comprehensive,
+  .vab-layout-float {
     .el-menu {
       @include container;
 
@@ -118,6 +120,17 @@
 
       .el-menu-item {
         @include active;
+      }
+    }
+  }
+
+  .vab-layout-float {
+    .el-scrollbar__view .el-menu--collapse.el-menu li.el-submenu.is-active {
+      .el-submenu__title {
+        background-color: transparent !important;
+      }
+      > .el-submenu__title {
+        background-color: $base-color-blue !important;
       }
     }
   }

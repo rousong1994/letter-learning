@@ -10,7 +10,7 @@
           (layout === 'horizontal' && item.children.length > 18) ||
           (layout !== 'horizontal' && collapse && item.children.length > 18)
         "
-        style="height: 86vh"
+        class="vab-menu-children-height"
       >
         <vab-menu
           v-for="route in item.children"
@@ -66,3 +66,9 @@
     },
   }
 </script>
+
+<style lang="scss" scoped>
+  .vab-menu-children-height {
+    height: 60vh !important;
+  }
+</style>

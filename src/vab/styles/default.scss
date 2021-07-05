@@ -284,7 +284,7 @@ $--background-color-base: $base-color-background;
 }
 
 .el-menu--collapse .el-submenu .el-menu {
-  border: 1px solid $--border-color-light;
+  border: 0;
 }
 
 .el-menu--popup {

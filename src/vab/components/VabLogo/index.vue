@@ -86,7 +86,8 @@
 
     &-vertical,
     &-column,
-    &-comprehensive {
+    &-comprehensive,
+    &-float {
       @include container;
 
       height: $base-logo-height;

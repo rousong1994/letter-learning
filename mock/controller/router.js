@@ -677,6 +677,7 @@ const List = [
       title: '物料源',
       icon: 'apps-line',
       roles: ['admin'],
+      levelHidden: true,
     },
     children: [
       {

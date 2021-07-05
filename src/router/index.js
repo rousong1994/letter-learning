@@ -743,6 +743,7 @@ export const asyncRoutes = [
     meta: {
       title: '物料源',
       icon: 'apps-line',
+      levelHidden: true,
       roles: ['admin'],
     },
     children: [

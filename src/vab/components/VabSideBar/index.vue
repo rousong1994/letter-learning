@@ -3,7 +3,13 @@
     class="vab-side-bar"
     :class="{ 'is-collapse': collapse, 'side-bar-common': layout === 'common' }"
   >
-    <vab-logo v-if="layout === 'vertical' || layout === 'comprehensive'" />
+    <vab-logo
+      v-if="
+        layout === 'vertical' ||
+        layout === 'comprehensive' ||
+        layout === 'float'
+      "
+    />
     <el-menu
       :active-text-color="variables['menu-color-active']"
       :background-color="variables['menu-background']"
