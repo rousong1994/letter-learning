@@ -52,7 +52,10 @@ export function filterRoutes(routes, rolesControl, baseUrl = '/') {
         route.childrenPathList = route.children.flatMap(
           (_) => _.childrenPathList
         )
-        if (!route.redirect) route.redirect = route.children[0].path
+        if (!route.redirect)
+          route.redirect = route.children[0].redirect
+            ? route.children[0].redirect
+            : route.children[0].path
       } else route.childrenPathList = [route.path]
       return route
     })
