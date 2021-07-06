@@ -155,7 +155,7 @@ const handleData = async ({ config, data, status, statusText }) => {
     gp.prototype.$baseMessage(errMsg, 'error', 'vab-hey-message-error')
     addErrorLog({ message: errMsg, stack: data })
   }
-  return data
+  throw data
 }
 
 /**
