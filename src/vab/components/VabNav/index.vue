@@ -10,8 +10,11 @@
             tab-position="top"
             @tab-click="handleTabClick"
           >
-            <template v-for="(route, index) in handleRoutes">
-              <el-tab-pane :key="index + route.name" :name="route.name">
+            <template
+              v-for="(route, index) in handleRoutes"
+              :key="index + route.name"
+            >
+              <el-tab-pane :name="route.name">
                 <template #label>
                   <vab-icon
                     v-if="route.meta.icon"

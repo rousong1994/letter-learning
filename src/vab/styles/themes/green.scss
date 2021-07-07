@@ -129,6 +129,7 @@
       .el-submenu__title {
         background-color: transparent !important;
       }
+
       > .el-submenu__title {
         background-color: $base-color-blue !important;
       }
@@ -326,5 +327,46 @@
 
   .remix-icon-container .el-card__body::after {
     background-color: $base-color-blue !important;
+  }
+
+  /*由于element-plus
+bug使用popper-append-to-body=false会导致多级路由无法显示，故所有菜单必须生成至body下，样式必须放到body下*/
+  .el-menu {
+    border-right: 0;
+  }
+
+  .el-menu--collapse.el-menu li.el-submenu.is-active > .el-submenu__title {
+    background-color: $base-color-blue !important;
+  }
+
+  .el-popper {
+    .el-menu--horizontal {
+      .el-menu-item {
+        &.is-active {
+          background: $base-color-blue !important;
+        }
+      }
+    }
+
+    .el-menu--vertical {
+      .el-menu-item,
+      .el-submenu__title {
+        i {
+          color: inherit;
+        }
+      }
+
+      .el-menu-item {
+        &:hover {
+          color: $base-color-white;
+          background-color: $base-color-blue !important;
+        }
+
+        &.is-active {
+          color: $base-color-white;
+          background-color: $base-color-blue !important;
+        }
+      }
+    }
   }
 }

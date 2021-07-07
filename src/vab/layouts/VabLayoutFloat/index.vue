@@ -46,7 +46,7 @@
       //浮动布局不允许合并展开
       this.foldSideBar()
     },
-    destroyed() {
+    unmounted() {
       this.openSideBar()
     },
     methods: {
@@ -58,20 +58,25 @@
   }
 </script>
 
+<!--由于element-plus
+bug使用popper-append-to-body=false会导致多级路由无法显示，故所有菜单必须生成至body下，样式必须放到body下-->
 <style lang="scss" scoped>
   .vab-layout-float {
     .vab-main {
       margin-left: $base-left-menu-width-min;
+
       .fixed-header {
         left: $base-left-menu-width-min;
         width: calc(100% - #{$base-left-menu-width-min});
       }
     }
-    ::v-deep {
+
+    :deep() {
       .el-menu--collapse.el-menu li.el-submenu.is-active {
         .el-submenu__title {
           background-color: transparent !important;
         }
+
         > .el-submenu__title {
           background-color: $base-color-blue !important;
         }
@@ -85,6 +90,7 @@
         &--vertical {
           .el-menu--popup-right-start {
             width: 335px !important;
+
             .el-submenu__title,
             .el-menu-item {
               float: left;
@@ -93,13 +99,27 @@
               margin: 0 0 5px 5px;
               border-radius: $base-border-radius;
             }
-            /* .el-submenu__title:nth-child(even),
-            .el-menu-item:nth-child(even) {
-              margin: 5px;
-            } */
           }
         }
       }
     }
+  }
+</style>
+
+<!--由于element-plus
+bug使用popper-append-to-body=false会导致多级路由无法显示，故所有菜单必须生成至body下，样式必须放到body下-->
+<style lang="scss">
+  .el-menu--collapse.el-menu li.el-submenu.is-active {
+    .el-submenu__title {
+      background-color: transparent !important;
+    }
+
+    > .el-submenu__title {
+      background-color: $base-color-blue !important;
+    }
+  }
+
+  .vab-menu-children-height {
+    height: auto !important;
   }
 </style>

@@ -115,7 +115,9 @@
 
           > .el-menu--horizontal.el-menu > .el-menu-item {
             .el-tag {
-              margin-top: #{math.div($base-top-bar-height, 2)} - 7.5 !important;
+              margin-top: calc(
+                #{math.div($base-top-bar-height, 2)} - 7.5px
+              ) !important;
               margin-left: 5px;
             }
 
@@ -214,6 +216,59 @@
             }
           }
         }
+      }
+    }
+  }
+</style>
+
+<!--由于element-plus
+bug使用popper-append-to-body=false会导致多级路由无法显示，故所有菜单必须生成至body下，样式必须放到body下-->
+<style lang="scss">
+  .el-popper {
+    .el-menu--horizontal {
+      height: #{math.div($base-top-bar-height, 1.3)};
+      border-bottom: 0 solid transparent !important;
+
+      @media only screen and (max-width: 1199px) {
+        .el-tag {
+          display: none;
+        }
+      }
+
+      .el-menu-item,
+      .el-submenu {
+        height: #{math.div($base-top-bar-height, 1.3)};
+        line-height: #{math.div($base-top-bar-height, 1.3)};
+
+        i {
+          color: inherit;
+        }
+
+        .el-submenu__icon-arrow {
+          float: right;
+        }
+
+        .el-submenu__title {
+          height: #{math.div($base-top-bar-height, 1.3)};
+          line-height: #{math.div($base-top-bar-height, 1.3)};
+        }
+      }
+    }
+
+    .el-submenu,
+    .el-menu-item {
+      &.is-active {
+        border-bottom: 0 solid transparent;
+
+        .el-submenu__title {
+          border-bottom: 0 solid transparent;
+        }
+      }
+    }
+
+    .el-menu-item {
+      &.is-active {
+        background: $base-color-blue !important;
       }
     }
   }

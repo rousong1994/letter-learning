@@ -10,6 +10,7 @@
         layout === 'float'
       "
     />
+
     <el-menu
       :active-text-color="variables['menu-color-active']"
       :background-color="variables['menu-background']"
@@ -155,8 +156,34 @@
         overflow-x: hidden;
       }
 
+      .el-menu-item,
+      .el-submenu__title {
+        height: $base-menu-item-height;
+        overflow: hidden;
+        line-height: $base-menu-item-height;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        vertical-align: middle;
+
+        i {
+          color: inherit;
+        }
+      }
+
+      .el-menu-item {
+        @include active;
+      }
+    }
+  }
+</style>
+
+<!--由于element-plus
+bug使用popper-append-to-body=false会导致多级路由无法显示，故所有菜单必须生成至body下，样式必须放到body下-->
+<style lang="scss">
+  .el-popper {
+    .el-menu--vertical {
       .el-menu {
-        border: 0;
+        border-right: 0;
       }
 
       .el-menu-item,
@@ -174,7 +201,15 @@
       }
 
       .el-menu-item {
-        @include active;
+        &:hover {
+          color: $base-color-white;
+          background-color: $base-color-blue !important;
+        }
+
+        &.is-active {
+          color: $base-color-white;
+          background-color: $base-color-blue !important;
+        }
       }
     }
   }
