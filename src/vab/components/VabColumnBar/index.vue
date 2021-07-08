@@ -59,7 +59,7 @@
 </template>
 
 <script>
-  import { computed, watch } from 'vue'
+  import { computed, ref, watch, watchEffect } from 'vue'
   import { useStore } from 'vuex'
   import { useRoute, useRouter } from 'vue-router'
   import { translateTitle } from '@/utils/i18n'
@@ -75,11 +75,12 @@
       const router = useRouter()
 
       const routes = computed(() => store.getters['routes/routes'])
+      const _activeMenu = computed(() => store.getters['routes/activeMenu'])
       const extra = computed(() => store.getters['settings/extra'])
       const theme = computed(() => store.getters['settings/theme'])
       const collapse = computed(() => store.getters['settings/collapse'])
 
-      const activeMenu = computed(() => handleActivePath(route))
+      const activeMenu = ref(null)
       const handleRoutes = computed(() =>
         routes.value.filter(
           (_route) => _route.meta && _route.meta.hidden !== true
@@ -103,6 +104,8 @@
         }
       }
 
+      watchEffect(() => (activeMenu.value = handleActivePath(route)))
+
       watch(
         () => route.matched[0].name,
         (name) => {
@@ -111,6 +114,16 @@
         },
         {
           immediate: true,
+        }
+      )
+
+      watch(
+        () => _activeMenu.value,
+        () => {
+          activeMenu.value = _activeMenu.value
+        },
+        {
+          deep: true,
         }
       )
 

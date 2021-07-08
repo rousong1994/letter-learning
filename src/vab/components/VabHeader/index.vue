@@ -44,7 +44,7 @@
 </template>
 
 <script>
-  import { ref, computed } from 'vue'
+  import { ref, computed, watch, watchEffect } from 'vue'
   import { useStore } from 'vuex'
   import { useRoute } from 'vue-router'
   import { handleActivePath } from '@/utils/routes'
@@ -63,8 +63,9 @@
       const route = useRoute()
 
       const routes = computed(() => store.getters['routes/routes'])
-      const activeMenu = computed(() => handleActivePath(route))
+      const _activeMenu = computed(() => store.getters['routes/activeMenu'])
 
+      const activeMenu = ref(null)
       const menuTrigger = ref('hover')
 
       const handleRoutes = computed(() =>
@@ -75,6 +76,18 @@
             ? _route.children
             : _route
         })
+      )
+
+      watchEffect(() => (activeMenu.value = handleActivePath(route)))
+
+      watch(
+        () => _activeMenu.value,
+        () => {
+          activeMenu.value = _activeMenu.value
+        },
+        {
+          deep: true,
+        }
       )
 
       return {

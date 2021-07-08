@@ -34,7 +34,7 @@
 </template>
 
 <script>
-  import { computed } from 'vue'
+  import { computed, ref, watch, watchEffect } from 'vue'
   import { useStore } from 'vuex'
   import { useRoute } from 'vue-router'
   import { handleActivePath } from '@/utils/routes'
@@ -55,9 +55,10 @@
 
       const extra = computed(() => store.getters['settings/extra'])
       const routes = computed(() => store.getters['routes/routes'])
+      const _activeMenu = computed(() => store.getters['routes/activeMenu'])
       const collapse = computed(() => store.getters['settings/collapse'])
 
-      const activeMenu = computed(() => handleActivePath(route))
+      const activeMenu = ref(null)
       const handleRoutes = computed(() =>
         props.layout === 'comprehensive'
           ? handlePartialRoutes()
@@ -74,6 +75,18 @@
         )
         return activeMenu ? activeMenu.children : []
       }
+
+      watchEffect(() => (activeMenu.value = handleActivePath(route)))
+
+      watch(
+        () => _activeMenu.value,
+        () => {
+          activeMenu.value = _activeMenu.value
+        },
+        {
+          deep: true,
+        }
+      )
 
       return {
         routes,
