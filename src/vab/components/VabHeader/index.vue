@@ -224,6 +224,27 @@
 <!--由于element-plus
 bug使用popper-append-to-body=false会导致多级路由无法显示，故所有菜单必须生成至body下，样式必须放到body下-->
 <style lang="scss">
+  @mixin menuActiveHover {
+    &:hover,
+    &.is-active {
+      i {
+        color: $base-color-white !important;
+      }
+
+      color: $base-color-white !important;
+      background: $base-color-blue !important;
+
+      .el-submenu__title {
+        i {
+          color: $base-color-white !important;
+        }
+
+        color: $base-color-white !important;
+        background: $base-color-blue !important;
+      }
+    }
+  }
+
   .el-popper {
     .el-menu--horizontal {
       height: #{math.div($base-top-bar-height, 1.3)};
@@ -239,6 +260,7 @@ bug使用popper-append-to-body=false会导致多级路由无法显示，故所�
       .el-submenu {
         height: #{math.div($base-top-bar-height, 1.3)};
         line-height: #{math.div($base-top-bar-height, 1.3)};
+        @include menuActiveHover;
 
         i {
           color: inherit;
@@ -251,24 +273,8 @@ bug使用popper-append-to-body=false会导致多级路由无法显示，故所�
         .el-submenu__title {
           height: #{math.div($base-top-bar-height, 1.3)};
           line-height: #{math.div($base-top-bar-height, 1.3)};
+          @include menuActiveHover;
         }
-      }
-    }
-
-    .el-submenu,
-    .el-menu-item {
-      &.is-active {
-        border-bottom: 0 solid transparent;
-
-        .el-submenu__title {
-          border-bottom: 0 solid transparent;
-        }
-      }
-    }
-
-    .el-menu-item {
-      &.is-active {
-        background: $base-color-blue !important;
       }
     }
   }

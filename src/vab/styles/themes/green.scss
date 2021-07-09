@@ -331,8 +331,29 @@
 
   /*由于element-plus
 bug使用popper-append-to-body=false会导致多级路由无法显示，故所有菜单必须生成至body下，样式必须放到body下*/
-  .el-menu {
-    border-right: 0;
+  @mixin menuDefalut {
+    color: $base-color-white !important;
+  }
+
+  @mixin menuActiveHover {
+    &:hover,
+    &.is-active {
+      i {
+        color: $base-color-white !important;
+      }
+
+      color: $base-color-white !important;
+      background: $base-color-blue !important;
+
+      .el-submenu__title {
+        i {
+          color: $base-color-white !important;
+        }
+
+        color: $base-color-white !important;
+        background: $base-color-blue !important;
+      }
+    }
   }
 
   .el-menu--collapse.el-menu li.el-submenu.is-active > .el-submenu__title {
@@ -340,31 +361,22 @@ bug使用popper-append-to-body=false会导致多级路由无法显示，故所�
   }
 
   .el-popper {
-    .el-menu--horizontal {
-      .el-menu-item {
-        &.is-active {
-          background: $base-color-blue !important;
-        }
-      }
-    }
-
+    .el-menu--horizontal,
     .el-menu--vertical {
-      .el-menu-item,
-      .el-submenu__title {
-        i {
-          color: inherit;
-        }
+      @include menuDefalut;
+
+      .el-menu.el-menu--popup {
+        @include menuDefalut;
       }
 
-      .el-menu-item {
-        &:hover {
-          color: $base-color-white;
-          background-color: $base-color-blue !important;
-        }
+      .el-menu-item,
+      .el-submenu {
+        @include menuDefalut;
+        @include menuActiveHover;
 
-        &.is-active {
-          color: $base-color-white;
-          background-color: $base-color-blue !important;
+        .el-submenu__title {
+          @include menuDefalut;
+          @include menuActiveHover;
         }
       }
     }

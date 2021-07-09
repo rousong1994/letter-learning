@@ -180,35 +180,53 @@
 <!--由于element-plus
 bug使用popper-append-to-body=false会导致多级路由无法显示，故所有菜单必须生成至body下，样式必须放到body下-->
 <style lang="scss">
-  .el-popper {
-    .el-menu--vertical {
-      .el-menu {
-        border-right: 0;
+  @mixin menuActiveHover {
+    &:hover,
+    &.is-active {
+      i {
+        color: $base-color-white !important;
       }
 
-      .el-menu-item,
+      color: $base-color-white !important;
+      background: $base-color-blue !important;
+
       .el-submenu__title {
+        i {
+          color: $base-color-white !important;
+        }
+
+        color: $base-color-white !important;
+        background: $base-color-blue !important;
+      }
+    }
+  }
+
+  .el-menu {
+    border-right: 0;
+  }
+
+  .el-popper {
+    .el-menu--vertical {
+      .el-menu-item,
+      .el-submenu {
         height: $base-menu-item-height;
-        overflow: hidden;
         line-height: $base-menu-item-height;
         text-overflow: ellipsis;
         white-space: nowrap;
         vertical-align: middle;
+        @include menuActiveHover;
 
         i {
           color: inherit;
         }
-      }
 
-      .el-menu-item {
-        &:hover {
-          color: $base-color-white;
-          background-color: $base-color-blue !important;
-        }
-
-        &.is-active {
-          color: $base-color-white;
-          background-color: $base-color-blue !important;
+        .el-submenu__title {
+          height: $base-menu-item-height;
+          line-height: $base-menu-item-height;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+          vertical-align: middle;
+          @include menuActiveHover;
         }
       }
     }
