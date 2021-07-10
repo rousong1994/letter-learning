@@ -47,8 +47,10 @@
 </template>
 
 <script>
+  import { computed, watch } from 'vue'
+  import { useStore } from 'vuex'
+  import { useRoute, useRouter } from 'vue-router'
   import { translateTitle } from '@/utils/i18n'
-  import { mapGetters } from 'vuex'
   import { openFirstMenu } from '@/config'
 
   export default {
@@ -59,47 +61,44 @@
         default: '',
       },
     },
-    data() {
-      return {
-        firstMenu: '',
-      }
-    },
-    computed: {
-      ...mapGetters({
-        extra: 'settings/extra',
-        routes: 'routes/routes',
-      }),
-      handleRoutes() {
-        return this.routes.filter(
-          (route) => route.meta && route.meta.hidden !== true
+    setup() {
+      const store = useStore()
+      const route = useRoute()
+      const router = useRouter()
+
+      const extra = computed(() => store.getters['settings/extra'])
+      const routes = computed(() => store.getters['routes/routes'])
+
+      const handleRoutes = computed(() =>
+        routes.value.filter(
+          (_route) => _route.meta && _route.meta.hidden !== true
         )
-      },
-      handleActiveMenu() {
-        return this.routes.find((route) => route.name === this.extra.first)
-      },
-      handlePartialRoutes() {
-        const activeMenu = this.handleActiveMenu
-        return activeMenu ? activeMenu.children : []
-      },
-    },
-    watch: {
-      $route: {
-        handler(route) {
-          const firstMenu = route.matched[0].name
-          if (this.extra.first !== firstMenu) {
-            this.extra.first = firstMenu
-            this.handleTabClick(true)
-          }
+      )
+      const handleActiveMenu = () =>
+        routes.value.find((_route) => _route.name === extra.value.first)
+
+      const handleTabClick = (handler) => {
+        if (handler !== true && openFirstMenu) router.push(handleActiveMenu())
+      }
+
+      watch(
+        () => route.matched[0].name,
+        (name) => {
+          extra.value.first = name
+          handleTabClick(true)
         },
-        immediate: true,
-      },
-    },
-    methods: {
-      translateTitle,
-      handleTabClick(handler) {
-        if (handler !== true && openFirstMenu)
-          this.$router.push(this.handleActiveMenu)
-      },
+        {
+          immediate: true,
+        }
+      )
+
+      return {
+        extra,
+        routes,
+        handleRoutes,
+        handleTabClick,
+        translateTitle,
+      }
     },
   }
 </script>
