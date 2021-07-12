@@ -68,7 +68,7 @@
           </el-form-item>
         </el-form>
       </vab-query-form-top-panel>
-      <vab-query-form-left-panel>
+      <vab-query-form-left-panel :span="24">
         <el-button icon="el-icon-plus" type="primary" @click="handleAdd">
           添加
         </el-button>
@@ -83,7 +83,14 @@
           $baseConfirm
         </el-button>
         <el-button type="primary" @click="handleNotify">$baseNotify</el-button>
-        <el-badge class="item" type="danger" value="New">
+        <el-button
+          icon="el-icon-info"
+          type="primary"
+          @click="handleDetailStayTable"
+        >
+          打开详情页后停留在本页（不常用）
+        </el-button>
+        <el-badge class="item" value="New">
           <el-button
             icon="el-icon-info"
             style="margin: 0 0 10px 0 !important"
@@ -346,6 +353,30 @@
           }
         }
       }
+      const handleDetailStayTable = () => {
+        if (state.selectRows.length === 1) {
+          const loading = proxy.$baseLoading()
+          router
+            .push({
+              path: '/vab/table/detail',
+              query: state.selectRows[0],
+            })
+            .then(() => {
+              setTimeout(() => {
+                router.push('/vab/table/comprehensiveTable')
+              }, 500)
+              setTimeout(() => {
+                loading.close()
+              }, 1500)
+            })
+        } else {
+          proxy.$baseMessage(
+            '请选择一行进行详情页跳转并停留到表格页',
+            'error',
+            'vab-hey-message-error'
+          )
+        }
+      }
       const handleDetail = (row) => {
         if (row.id)
           router.push({
@@ -426,6 +457,7 @@
         handleAdd,
         handleEdit,
         handleDelete,
+        handleDetailStayTable,
         handleDetail,
         handleMessage,
         handleAlert,
