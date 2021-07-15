@@ -56,9 +56,13 @@
     padding: 0 !important;
     background: $base-color-background !important;
     :deep() {
-      .echarts {
-        width: 100%;
-        height: 200px;
+      .vab-card {
+        height: 300px;
+
+        .echarts {
+          width: 100%;
+          height: 200px;
+        }
       }
     }
   }
