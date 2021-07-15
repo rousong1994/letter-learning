@@ -10,14 +10,15 @@
       :rows="skeletonRows"
     >
       <template #default>
-        <slot />
+        <slot class="vab-card-transition" />
       </template>
     </el-skeleton>
-    <slot v-else />
+    <slot v-else class="vab-card-transition" />
   </el-card>
 </template>
 
 <script>
+  import { onBeforeRouteLeave } from 'vue-router'
   import { reactive, toRefs } from 'vue'
 
   export default {
@@ -47,11 +48,17 @@
     setup() {
       const state = reactive({
         skeletonShow: true,
+        timer: null,
       })
 
-      setTimeout(() => {
+      state.timer = setTimeout(() => {
         state.skeletonShow = false
       }, 500)
+
+      onBeforeRouteLeave((to, from, next) => {
+        clearInterval(state.timer)
+        next()
+      })
 
       return {
         ...toRefs(state),
@@ -59,3 +66,11 @@
     },
   }
 </script>
+
+<style lang="scss" scoped>
+  .vab-card {
+    &-transition {
+      transition: $base-transition;
+    }
+  }
+</style>
