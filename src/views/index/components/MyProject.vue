@@ -1,5 +1,5 @@
 <template>
-  <el-card shadow="hover">
+  <vab-card shadow="hover">
     <template #header>
       <vab-icon icon="github-line" />
       我的开源项目
@@ -25,7 +25,7 @@
         </div>
       </el-col>
     </el-row>
-  </el-card>
+  </vab-card>
 </template>
 
 <script>

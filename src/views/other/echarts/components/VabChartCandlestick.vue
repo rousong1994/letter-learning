@@ -1,6 +1,6 @@
 <template>
   <el-col :lg="8" :md="12" :sm="24" :xl="6" :xs="24">
-    <el-card shadow="hover">
+    <vab-card shadow="hover">
       <template #header>
         <span>{{ title }}</span>
       </template>
@@ -9,7 +9,7 @@
         :option="option"
         theme="vab-echarts-theme"
       />
-    </el-card>
+    </vab-card>
   </el-col>
 </template>
 

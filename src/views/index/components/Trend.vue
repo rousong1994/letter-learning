@@ -1,20 +1,18 @@
 <template>
-  <div class="trend">
-    <el-card class="trend-card" shadow="hover">
-      <template #header>
-        <span>
-          <vab-icon icon="line-chart-fill" />
-          趋势
-        </span>
-      </template>
-      <vab-chart
-        class="trend-echart"
-        :init-options="initOptions"
-        :option="option"
-        theme="vab-echarts-theme"
-      />
-    </el-card>
-  </div>
+  <vab-card class="trend" shadow="hover" skeleton>
+    <template #header>
+      <span>
+        <vab-icon icon="line-chart-fill" />
+        趋势
+      </span>
+    </template>
+    <vab-chart
+      class="trend-echart"
+      :init-options="initOptions"
+      :option="option"
+      theme="vab-echarts-theme"
+    />
+  </vab-card>
 </template>
 
 <script>

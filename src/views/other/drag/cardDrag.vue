@@ -15,10 +15,10 @@
       >
         <template #item="{ element: item }">
           <el-col :lg="3" :md="3" :sm="6" :xl="3" :xs="12">
-            <el-card class="icon-panel" shadow="hover">
+            <vab-card class="icon-panel" shadow="hover">
               <vab-icon :icon="item.icon" :style="{ color: item.color }" />
               <p>按住拖拽</p>
-            </el-card>
+            </vab-card>
           </el-col>
         </template>
       </vab-draggable>

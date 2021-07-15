@@ -1,20 +1,18 @@
 <template>
-  <div class="rank">
-    <el-card class="rank-card" shadow="hover">
-      <template #header>
-        <span>
-          <vab-icon icon="align-top" />
-          消費排行
-        </span>
-      </template>
-      <vab-chart
-        class="rank-echart"
-        :init-options="initOptions"
-        :option="option"
-        theme="vab-echarts-theme"
-      />
-    </el-card>
-  </div>
+  <vab-card class="rank" shadow="hover" skeleton>
+    <template #header>
+      <span>
+        <vab-icon icon="align-top" />
+        消費排行
+      </span>
+    </template>
+    <vab-chart
+      class="rank-echart"
+      :init-options="initOptions"
+      :option="option"
+      theme="vab-echarts-theme"
+    />
+  </vab-card>
 </template>
 
 <script>

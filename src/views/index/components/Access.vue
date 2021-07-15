@@ -1,5 +1,5 @@
 <template>
-  <el-card class="access" shadow="hover">
+  <vab-card class="access" shadow="hover" skeleton>
     <template #header>
       <vab-icon icon="line-chart-line" />
       访问量
@@ -24,7 +24,7 @@
         />
       </span>
     </div>
-  </el-card>
+  </vab-card>
 </template>
 
 <script>

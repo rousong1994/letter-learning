@@ -47,7 +47,7 @@
         :xl="6"
         :xs="24"
       >
-        <el-card
+        <vab-card
           :body-style="{ padding: '0px', position: 'static' }"
           shadow="hover"
         >
@@ -60,7 +60,7 @@
           <div class="card-title">{{ item.title }}</div>
           <div class="card-description">{{ item.description }}</div>
           <div class="card-datetime">{{ item.datetime }}</div>
-        </el-card>
+        </vab-card>
       </el-col>
     </el-row>
     <el-pagination

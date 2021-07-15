@@ -28,9 +28,9 @@
         :xl="2"
         :xs="6"
       >
-        <el-card shadow="hover" @click="handleCopyIcon(item, $event)">
+        <vab-card shadow="hover" @click="handleCopyIcon(item, $event)">
           <vab-icon :icon="item" />
-        </el-card>
+        </vab-card>
         <div class="icon-text" @click="handleCopyText(item, $event)">
           {{ item }}
         </div>

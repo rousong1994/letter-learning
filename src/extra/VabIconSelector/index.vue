@@ -18,9 +18,9 @@
     </el-col>
 
     <el-col v-for="(item, index) in queryIcon" :key="index" :span="6">
-      <el-card shadow="hover" @click="handleIcon(item)">
+      <vab-card shadow="hover" @click="handleIcon(item)">
         <vab-icon :icon="item" />
-      </el-card>
+      </vab-card>
     </el-col>
     <el-col :span="24">
       <el-pagination

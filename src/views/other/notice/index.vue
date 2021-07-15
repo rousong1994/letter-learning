@@ -2,7 +2,7 @@
   <div class="notice-container">
     <el-row :gutter="20">
       <el-col :lg="8" :md="12" :sm="24" :xl="8" :xs="24">
-        <el-card shadow="hover">
+        <vab-card shadow="hover">
           <template #header>
             <span>Alert 警告</span>
           </template>
@@ -10,10 +10,10 @@
           <el-alert show-icon title="消息提示的文案" type="info" />
           <el-alert show-icon title="警告提示的文案" type="warning" />
           <el-alert show-icon title="错误提示的文案" type="error" />
-        </el-card>
+        </vab-card>
       </el-col>
       <el-col :lg="8" :md="12" :sm="24" :xl="8" :xs="24">
-        <el-card shadow="hover">
+        <vab-card shadow="hover">
           <template #header>
             <span>element-plus风格 Message 消息提示</span>
           </template>
@@ -21,8 +21,8 @@
           <el-button plain type="success" @click="open2">成功</el-button>
           <el-button plain type="warning" @click="open3">警告</el-button>
           <el-button plain type="danger" @click="open4">错误</el-button>
-        </el-card>
-        <el-card shadow="hover">
+        </vab-card>
+        <vab-card shadow="hover">
           <template #header>
             <span>hey-ui风格 消息提示</span>
           </template>
@@ -30,10 +30,10 @@
           <el-button plain type="success" @click="open6">成功</el-button>
           <el-button plain type="warning" @click="open7">警告</el-button>
           <el-button plain type="danger" @click="open8">错误</el-button>
-        </el-card>
+        </vab-card>
       </el-col>
       <el-col :lg="8" :md="12" :sm="24" :xl="8" :xs="24">
-        <el-card shadow="hover">
+        <vab-card shadow="hover">
           <template #header>
             <span>Notification Message 消息提示</span>
           </template>
@@ -41,7 +41,7 @@
           <el-button plain type="primary" @click="open10">成功</el-button>
           <el-button plain type="warning" @click="open11">警告</el-button>
           <el-button plain type="danger" @click="open12">错误</el-button>
-        </el-card>
+        </vab-card>
       </el-col>
     </el-row>
   </div>

@@ -2,7 +2,7 @@
   <div class="menu-management-container">
     <el-row :gutter="20">
       <el-col :lg="4" :md="8" :sm="24" :xl="4" :xs="24">
-        <el-card shadow="hover">
+        <vab-card shadow="hover">
           <el-tree
             :data="data"
             :default-expanded-keys="['root']"
@@ -10,10 +10,10 @@
             :props="defaultProps"
             @node-click="handleNodeClick"
           />
-        </el-card>
+        </vab-card>
       </el-col>
       <el-col :lg="20" :md="16" :sm="24" :xl="20" :xs="24">
-        <el-card shadow="hover">
+        <vab-card shadow="hover">
           <vab-query-form>
             <vab-query-form-top-panel :span="12">
               <el-button icon="el-icon-plus" type="primary" @click="handleEdit">
@@ -103,7 +103,7 @@
               />
             </template>
           </el-table>
-        </el-card>
+        </vab-card>
       </el-col>
     </el-row>
     <edit ref="editRef" @fetch-data="fetchData" />

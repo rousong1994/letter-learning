@@ -1,5 +1,5 @@
 <template>
-  <el-card shadow="hover">
+  <vab-card shadow="hover" skeleton :skeleton-rows="6" style="height: 383px">
     <template #header>
       <vab-icon icon="road-map-line" />
       中国地图
@@ -13,7 +13,7 @@
       style="height: 283px"
       theme="vab-echarts-theme"
     />
-  </el-card>
+  </vab-card>
 </template>
 
 <script>

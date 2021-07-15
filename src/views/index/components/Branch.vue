@@ -1,20 +1,18 @@
 <template>
-  <div class="branch">
-    <el-card class="branch-card" shadow="hover">
-      <template #header>
-        <span>
-          <vab-icon icon="donut-chart-fill" />
-          分布
-        </span>
-      </template>
-      <vab-chart
-        class="branch-echart"
-        :init-options="initOptions"
-        :option="option"
-        theme="vab-echarts-theme"
-      />
-    </el-card>
-  </div>
+  <vab-card class="branch" shadow="hover" skeleton>
+    <template #header>
+      <span>
+        <vab-icon icon="donut-chart-fill" />
+        分布
+      </span>
+    </template>
+    <vab-chart
+      class="branch-echart"
+      :init-options="initOptions"
+      :option="option"
+      theme="vab-echarts-theme"
+    />
+  </vab-card>
 </template>
 
 <script>

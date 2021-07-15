@@ -2,7 +2,7 @@
   <div class="dynamic-meta-container">
     <el-row :gutter="20">
       <el-col :lg="8" :md="12" :sm="24" :xl="8" :xs="24">
-        <el-card shadow="hover">
+        <vab-card shadow="hover">
           <template #header>
             <span>动态标题</span>
           </template>
@@ -12,10 +12,10 @@
           <el-button @click="handleMeta('DynamicMeta', { title: '动态Meta' })">
             还原为默认标题
           </el-button>
-        </el-card>
+        </vab-card>
       </el-col>
       <el-col :lg="8" :md="12" :sm="24" :xl="8" :xs="24">
-        <el-card shadow="hover">
+        <vab-card shadow="hover">
           <template #header>
             <span>动态徽章</span>
           </template>
@@ -26,10 +26,10 @@
           <el-button @click="resetBadge('DynamicMeta', { badge: false })">
             移除徽章
           </el-button>
-        </el-card>
+        </vab-card>
       </el-col>
       <el-col :lg="8" :md="12" :sm="24" :xl="8" :xs="24">
-        <el-card shadow="hover">
+        <vab-card shadow="hover">
           <template #header>
             <span>动态图标</span>
           </template>
@@ -47,10 +47,10 @@
             </template>
             <vab-icon-selector @handle-icon="handleIcon" />
           </el-popover>
-        </el-card>
+        </vab-card>
       </el-col>
       <el-col :lg="8" :md="12" :sm="24" :xl="8" :xs="24">
-        <el-card shadow="hover">
+        <vab-card shadow="hover">
           <template #header>
             <span>动态高亮菜单</span>
           </template>
@@ -63,7 +63,7 @@
           <el-button @click="handleActiveMenu('/other/dynamicMeta')">
             还原默认高亮菜单
           </el-button>
-        </el-card>
+        </vab-card>
       </el-col>
     </el-row>
   </div>

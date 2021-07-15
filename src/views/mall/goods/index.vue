@@ -30,7 +30,7 @@
         :xl="6"
         :xs="24"
       >
-        <el-card
+        <vab-card
           :body-style="{ padding: '0px' }"
           shadow="hover"
           @click="handleBuy"
@@ -68,7 +68,7 @@
               </a>
             </div>
           </div>
-        </el-card>
+        </vab-card>
       </el-col>
     </el-row>
     <el-pagination

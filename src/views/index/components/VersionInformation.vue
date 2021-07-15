@@ -1,5 +1,5 @@
 <template>
-  <el-card class="version-information" shadow="hover">
+  <vab-card class="version-information" shadow="hover">
     <template #header>
       <vab-icon icon="information-line" />
       信息
@@ -73,7 +73,7 @@
         </tr>
       </table>
     </el-scrollbar>
-  </el-card>
+  </vab-card>
 </template>
 
 <script>
