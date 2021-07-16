@@ -7,7 +7,7 @@ import {
   createWebHistory,
 } from 'vue-router'
 import Layout from '@/vab/layouts'
-import { isHashRouterMode, publicPath } from '@/config'
+import { authentication, isHashRouterMode, publicPath } from '@/config'
 
 export const constantRoutes = [
   {
@@ -887,7 +887,9 @@ export function resetRouter(routes = constantRoutes) {
 }
 
 export function setupRouter(app) {
+  if (authentication == 'intelligence') addRouter(asyncRoutes)
   app.use(router)
+
   return router
 }
 
