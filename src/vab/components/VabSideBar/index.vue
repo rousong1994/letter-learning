@@ -10,7 +10,6 @@
         layout === 'float'
       "
     />
-
     <el-menu
       :active-text-color="variables['menu-color-active']"
       :background-color="variables['menu-background']"
@@ -37,7 +36,7 @@
   import { computed, ref, watch, watchEffect } from 'vue'
   import { useStore } from 'vuex'
   import { useRoute } from 'vue-router'
-  import { handleActivePath } from '@/utils/routes'
+  import { handleActivePath, handleMatched } from '@/utils/routes'
   import { defaultOpeneds, uniqueOpened } from '@/config'
   import variables from '@/vab/styles/variables/variables.scss'
 
@@ -55,7 +54,7 @@
 
       const extra = computed(() => store.getters['settings/extra'])
       const routes = computed(() => store.getters['routes/routes'])
-      const _activeMenu = computed(() => store.getters['routes/activeMenu'])
+      const activeName = computed(() => store.getters['routes/activeName'])
       const collapse = computed(() => store.getters['settings/collapse'])
 
       const activeMenu = ref(null)
@@ -79,12 +78,11 @@
       watchEffect(() => (activeMenu.value = handleActivePath(route)))
 
       watch(
-        () => _activeMenu.value,
-        () => {
-          activeMenu.value = _activeMenu.value
-        },
-        {
-          deep: true,
+        () => activeName.value,
+        (val) => {
+          const matched = handleMatched(routes.value, val)
+          extra.value.first = matched[0].name
+          activeMenu.value = matched[matched.length - 1].path
         }
       )
 

@@ -63,7 +63,7 @@
   import { useStore } from 'vuex'
   import { useRoute, useRouter } from 'vue-router'
   import { translateTitle } from '@/utils/i18n'
-  import { handleActivePath } from '@/utils/routes'
+  import { handleActivePath, handleMatched } from '@/utils/routes'
   import { defaultOpeneds, openFirstMenu, uniqueOpened } from '@/config'
   import variables from '@/vab/styles/variables/variables.scss'
 
@@ -75,17 +75,19 @@
       const router = useRouter()
 
       const routes = computed(() => store.getters['routes/routes'])
-      const _activeMenu = computed(() => store.getters['routes/activeMenu'])
+      const activeName = computed(() => store.getters['routes/activeName'])
       const extra = computed(() => store.getters['settings/extra'])
       const theme = computed(() => store.getters['settings/theme'])
       const collapse = computed(() => store.getters['settings/collapse'])
 
-      const activeMenu = ref(null)
       const handleRoutes = computed(() =>
         routes.value.filter(
           (_route) => _route.meta && _route.meta.hidden !== true
         )
       )
+
+      const activeMenu = ref(null)
+
       const handlePartialRoutes = computed(() => {
         const activeMenu = handleActiveMenu()
         return activeMenu ? activeMenu.children : []
@@ -118,12 +120,11 @@
       )
 
       watch(
-        () => _activeMenu.value,
-        () => {
-          activeMenu.value = _activeMenu.value
-        },
-        {
-          deep: true,
+        () => activeName.value,
+        (val) => {
+          const matched = handleMatched(routes.value, val)
+          extra.value.first = matched[0].name
+          activeMenu.value = matched[matched.length - 1].path
         }
       )
 

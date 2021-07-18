@@ -10,11 +10,11 @@ import { gp } from '@vab'
 
 const state = () => ({
   routes: [],
-  activeMenu: '',
+  activeName: '',
 })
 const getters = {
   routes: (state) => state.routes,
-  activeMenu: (state) => state.activeMenu,
+  activeName: (state) => state.activeName,
 }
 const mutations = {
   /**
@@ -42,12 +42,12 @@ const mutations = {
     state.routes = handleRoutes(state.routes)
   },
   /**
-   * @description 修改 activeMenu
+   * @description 修改 activeName
    * @param {*} state
-   * @param activeMenu 当前激活菜单
+   * @param activeName 当前激活菜单
    */
-  changeActiveMenu(state, activeMenu) {
-    state.activeMenu = activeMenu
+  changeActiveName(state, activeName) {
+    state.activeName = activeName
   },
 }
 const actions = {
@@ -94,12 +94,12 @@ const actions = {
     commit('changeMenuMeta', options)
   },
   /**
-   * @description 修改 activeMenu
+   * @description 修改 activeName
    * @param {*} { commit }
-   * @param activeMenu 当前激活菜单
+   * @param activeName 当前激活菜单
    */
-  changeActiveMenu({ commit }, activeMenu) {
-    commit('changeActiveMenu', activeMenu)
+  changeActiveName({ commit }, activeName) {
+    commit('changeActiveName', activeName)
   },
 }
 export default { state, getters, mutations, actions }

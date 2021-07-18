@@ -54,13 +54,13 @@
           <template #header>
             <span>动态高亮菜单</span>
           </template>
-          <el-button @click="handleActiveMenu('/other/tabs')">
-            修改高亮菜单至多标签组件
+          <el-button @click="handleActiveName('Role')">
+            修改高亮菜单至角色权限
           </el-button>
-          <el-button @click="handleActiveMenu('/other/notice')">
+          <el-button @click="handleActiveName('Notice')">
             修改高亮菜单至通知组件
           </el-button>
-          <el-button @click="handleActiveMenu('/other/dynamicMeta')">
+          <el-button @click="handleActiveName('DynamicMeta')">
             还原默认高亮菜单
           </el-button>
         </vab-card>
@@ -106,14 +106,14 @@
         proxy.changeMenuMeta({ name: 'DynamicMeta', meta: { icon: item } })
         proxy.changeTabsMeta({ name: 'DynamicMeta', meta: { icon: item } })
       }
-      const handleActiveMenu = (activeMenu) => {
-        proxy.changeActiveMenu(activeMenu)
+      const handleActiveName = (activeMenu) => {
+        proxy.changeActiveName(activeMenu)
       }
 
       return {
         ...toRefs(state),
         ...mapActions({
-          changeActiveMenu: 'routes/changeActiveMenu',
+          changeActiveName: 'routes/changeActiveName',
           changeMenuMeta: 'routes/changeMenuMeta',
           changeTabsMeta: 'tabs/changeTabsMeta',
         }),
@@ -121,7 +121,7 @@
         resetBadge,
         handleMeta,
         handleIcon,
-        handleActiveMenu,
+        handleActiveName,
       }
     },
   }

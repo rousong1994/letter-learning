@@ -435,7 +435,7 @@ export const asyncRoutes = [
       },
       {
         path: 'tabs',
-        name: 'tabs',
+        name: 'Tabs',
         component: () => import('@/views/other/tabs'),
         meta: {
           title: '多标签',

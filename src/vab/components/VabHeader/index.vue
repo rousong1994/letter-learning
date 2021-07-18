@@ -47,7 +47,7 @@
   import { ref, computed, watch, watchEffect } from 'vue'
   import { useStore } from 'vuex'
   import { useRoute } from 'vue-router'
-  import { handleActivePath } from '@/utils/routes'
+  import { handleActivePath, handleMatched } from '@/utils/routes'
   import variables from '@/vab/styles/variables/variables.scss'
 
   export default {
@@ -63,7 +63,7 @@
       const route = useRoute()
 
       const routes = computed(() => store.getters['routes/routes'])
-      const _activeMenu = computed(() => store.getters['routes/activeMenu'])
+      const activeName = computed(() => store.getters['routes/activeName'])
 
       const activeMenu = ref(null)
       const menuTrigger = ref('hover')
@@ -81,12 +81,10 @@
       watchEffect(() => (activeMenu.value = handleActivePath(route)))
 
       watch(
-        () => _activeMenu.value,
-        () => {
-          activeMenu.value = _activeMenu.value
-        },
-        {
-          deep: true,
+        () => activeName.value,
+        (val) => {
+          const matched = handleMatched(routes.value, val)
+          activeMenu.value = matched[matched.length - 1].path
         }
       )
 
