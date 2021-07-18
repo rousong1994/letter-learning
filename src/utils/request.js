@@ -153,7 +153,7 @@ const handleData = async ({ config, data, status, statusText }) => {
   // 是否显示高亮错误(与errorHandler钩子触发逻辑一致)
   if (needErrorLog()) {
     gp.$baseMessage(errMsg, 'error', 'vab-hey-message-error')
-    addErrorLog({ message: errMsg, stack: data })
+    addErrorLog({ message: errMsg, stack: data, isRequest: true })
   }
   return Promise.reject(data)
 }
