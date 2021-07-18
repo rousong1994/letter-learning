@@ -43,6 +43,7 @@
       const store = useStore()
       const route = useRoute()
       const router = useRouter()
+
       const state = reactive({
         jumpTime: 5,
         oops: '抱歉!',

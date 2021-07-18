@@ -34,7 +34,7 @@
         store.dispatch('tabs/delVisitedRoute', path)
 
       const state = reactive({
-        route: {},
+        route: { query: { title: '加载中' } },
         form: {
           text: '',
         },

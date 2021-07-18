@@ -18,6 +18,7 @@
     name: 'Test1',
     setup() {
       const { proxy } = getCurrentInstance()
+
       const state = reactive({
         route: {},
       })

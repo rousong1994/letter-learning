@@ -88,7 +88,7 @@
           type="primary"
           @click="handleDetailStayTable"
         >
-          打开详情页后停留在本页（不常用）
+          停留在本页后台打开详情页后（不常用）
         </el-button>
         <el-badge class="item" value="New">
           <el-button
@@ -233,6 +233,7 @@
 
 <script>
   import {
+    computed,
     getCurrentInstance,
     onBeforeMount,
     onBeforeUnmount,
@@ -240,8 +241,10 @@
     reactive,
     toRefs,
   } from 'vue'
+  import { mapActions, useStore } from 'vuex'
   import { useRouter } from 'vue-router'
   import { doDelete, getList } from '@/api/table'
+  import { handleMatched, handleTabs } from '@/utils/routes'
   import TableEdit from './components/TableEdit'
 
   export default {
@@ -250,7 +253,10 @@
       TableEdit,
     },
     setup() {
+      const store = useStore()
       const router = useRouter()
+
+      const routes = computed(() => store.getters['routes/routes'])
 
       const { proxy } = getCurrentInstance()
 
@@ -354,28 +360,25 @@
           }
         }
       }
-      const handleDetailStayTable = () => {
-        if (state.selectRows.length === 1) {
-          const loading = proxy.$baseLoading()
-          router
-            .push({
-              path: '/vab/table/detail',
-              query: state.selectRows[0],
-            })
-            .then(() => {
-              setTimeout(() => {
-                router.push('/vab/table/comprehensiveTable')
-              }, 500)
-              setTimeout(() => {
-                loading.close()
-              }, 1500)
-            })
-        } else {
-          proxy.$baseMessage(
-            '请选择一行进行详情页跳转并停留到表格页',
-            'error',
-            'vab-hey-message-error'
+      const handleDetailStayTable = async () => {
+        for (let i = 0; i < state.selectRows.length; i++) {
+          const matched = handleMatched(routes.value, 'Detail')
+          const tab = handleTabs(
+            {
+              ...matched[matched.length - 1],
+              query: state.selectRows[i],
+            },
+            true
           )
+          if (tab) {
+            await proxy.addVisitedRoute(tab)
+            proxy.changeTabsMeta({
+              title: '详情页',
+              meta: {
+                title: `${tab.query.title} 详情页`,
+              },
+            })
+          }
         }
       }
       const handleDetail = (row) => {
@@ -448,6 +451,10 @@
 
       return {
         ...toRefs(state),
+        ...mapActions({
+          addVisitedRoute: 'tabs/addVisitedRoute',
+          changeTabsMeta: 'tabs/changeTabsMeta',
+        }),
         handleSizeChange,
         handleCurrentChange,
         queryData,

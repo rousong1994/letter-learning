@@ -80,6 +80,7 @@
     components: { VabIconSelector },
     setup() {
       const { proxy } = getCurrentInstance()
+
       const state = reactive({
         badge: 0,
         icon: proxy.$route.meta.icon,
