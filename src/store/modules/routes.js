@@ -44,7 +44,7 @@ const mutations = {
   /**
    * @description 修改 activeMenu
    * @param {*} state
-   * @param value
+   * @param activeMenu 当前激活菜单
    */
   changeActiveMenu(state, activeMenu) {
     state.activeMenu = activeMenu
@@ -96,7 +96,7 @@ const actions = {
   /**
    * @description 修改 activeMenu
    * @param {*} { commit }
-   * @param value
+   * @param activeMenu 当前激活菜单
    */
   changeActiveMenu({ commit }, activeMenu) {
     commit('changeActiveMenu', activeMenu)

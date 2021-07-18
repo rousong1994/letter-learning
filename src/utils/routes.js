@@ -49,14 +49,14 @@ export function filterRoutes(routes, rolesControl, baseUrl = '/') {
           : route.path
       if (route.children) {
         route.children = filterRoutes(route.children, rolesControl, route.path)
-        route.childrenPathList = route.children.flatMap(
-          (_) => _.childrenPathList
+        route.childrenNameList = route.children.flatMap(
+          (_) => _.childrenNameList
         )
         if (!route.redirect)
           route.redirect = route.children[0].redirect
             ? route.children[0].redirect
             : route.children[0].path
-      } else route.childrenPathList = [route.path]
+      } else route.childrenNameList = [route.name]
       return route
     })
 }
@@ -75,6 +75,20 @@ export function handleActivePath(route, isTabsBar = false) {
   if (isTabsBar) return meta.dynamicNewTab ? fullPath : rawPath
   if (meta.activeMenu) return meta.activeMenu
   return fullPath ? fullPath : rawPath
+}
+
+/**
+ * 根据path路径获取matched
+ * @param routes 菜单routes
+ * @param name 路由名
+ * @returns {*} matched
+ */
+export function handleMatched(routes, name) {
+  return routes
+    .filter((route) => route.childrenNameList.indexOf(name) + 1)
+    .flatMap((route) =>
+      route.children ? [route, ...handleMatched(route.children, name)] : [route]
+    )
 }
 
 /**
