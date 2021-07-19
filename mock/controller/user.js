@@ -64,6 +64,7 @@ module.exports = [
       return {
         code: 200,
         msg: '模拟注册成功',
+        data: { token: tokens['editor'] },
       }
     },
   },
