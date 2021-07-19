@@ -76,7 +76,7 @@
 </template>
 
 <script>
-  import { reactive, toRefs } from 'vue'
+  import { onMounted, reactive, toRefs } from 'vue'
   import VabMagnifier from '@/extra/VabMagnifier'
   import { getList } from '@/api/table'
 
@@ -110,8 +110,9 @@
         state.queryForm.pageNo = 1
         fetchData()
       }
-
-      fetchData()
+      onMounted(() => {
+        fetchData()
+      })
 
       return {
         ...toRefs(state),

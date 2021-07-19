@@ -236,6 +236,7 @@
     getCurrentInstance,
     onBeforeMount,
     onBeforeUnmount,
+    onMounted,
     reactive,
     toRefs,
   } from 'vue'
@@ -441,8 +442,9 @@
       onBeforeUnmount(() => {
         window.removeEventListener('resize', handleHeight)
       })
-
-      fetchData()
+      onMounted(() => {
+        fetchData()
+      })
 
       return {
         ...toRefs(state),

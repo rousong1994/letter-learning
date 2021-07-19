@@ -30,11 +30,7 @@
         :xl="6"
         :xs="24"
       >
-        <vab-card
-          :body-style="{ padding: '0px' }"
-          shadow="hover"
-          @click="handleBuy"
-        >
+        <vab-card :body-style="{ padding: '0px' }" shadow="hover">
           <div class="goods-card-body">
             <div class="goods-tag-group">
               <el-tag hit>{{ item.company }}</el-tag>
@@ -84,7 +80,7 @@
 </template>
 
 <script>
-  import { reactive, toRefs } from 'vue'
+  import { onMounted, reactive, toRefs } from 'vue'
   import { getList } from '@/api/goods'
 
   export default {
@@ -119,9 +115,9 @@
         state.queryForm.pageNo = 1
         fetchData()
       }
-
-      fetchData()
-
+      onMounted(() => {
+        fetchData()
+      })
       return {
         ...toRefs(state),
         handleSizeChange,

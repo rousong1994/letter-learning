@@ -57,7 +57,7 @@
 </template>
 
 <script>
-  import { reactive, toRefs } from 'vue'
+  import { onMounted, reactive, toRefs } from 'vue'
   import { getList } from '@/api/table'
 
   export default {
@@ -92,8 +92,9 @@
         state.queryForm.pageNo = 1
         fetchData()
       }
-
-      fetchData()
+      onMounted(() => {
+        fetchData()
+      })
 
       return {
         ...toRefs(state),

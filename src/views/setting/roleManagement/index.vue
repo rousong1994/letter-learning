@@ -83,7 +83,7 @@
 </template>
 
 <script>
-  import { getCurrentInstance, reactive, toRefs } from 'vue'
+  import { getCurrentInstance, onMounted, reactive, toRefs } from 'vue'
   import { doDelete, getList } from '@/api/roleManagement'
   import Edit from './components/RoleManagementEdit'
 
@@ -158,8 +158,9 @@
         state.total = total
         state.listLoading = false
       }
-
-      fetchData()
+      onMounted(() => {
+        fetchData()
+      })
 
       return {
         ...toRefs(state),

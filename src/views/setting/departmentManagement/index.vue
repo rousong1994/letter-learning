@@ -78,7 +78,7 @@
 </template>
 
 <script>
-  import { getCurrentInstance, reactive, toRefs } from 'vue'
+  import { getCurrentInstance, onMounted, reactive, toRefs } from 'vue'
   import { doDelete, getList } from '@/api/departmentManagement'
   import Edit from './components/DepartmentManagementEdit'
 
@@ -153,8 +153,9 @@
         state.total = total
         state.listLoading = false
       }
-
-      fetchData()
+      onMounted(() => {
+        fetchData()
+      })
 
       return {
         ...toRefs(state),

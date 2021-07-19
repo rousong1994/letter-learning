@@ -114,7 +114,7 @@
 </template>
 
 <script>
-  import { reactive, toRefs } from 'vue'
+  import { onMounted, reactive, toRefs } from 'vue'
   import { getList } from '@/api/table'
 
   export default {
@@ -165,8 +165,9 @@
         row.edit = false
         row.originalTitle = row.title
       }
-
-      fetchData()
+      onMounted(() => {
+        fetchData()
+      })
 
       return {
         ...toRefs(state),

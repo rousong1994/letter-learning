@@ -53,7 +53,7 @@
 </template>
 
 <script>
-  import { reactive, toRefs } from 'vue'
+  import { onMounted, reactive, toRefs } from 'vue'
   import { getIconList } from '@/api/remixIcon'
   import clip from '@/utils/clipboard'
 
@@ -92,8 +92,9 @@
       const handleCopyIcon = (item, event) => {
         clip(`<vab-icon icon="${item}" />`, event)
       }
-
-      fetchData()
+      onMounted(() => {
+        fetchData()
+      })
 
       return {
         ...toRefs(state),
