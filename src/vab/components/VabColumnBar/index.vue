@@ -59,8 +59,8 @@
 </template>
 
 <script>
-  import { computed, ref, watch, watchEffect } from 'vue'
-  import { useStore } from 'vuex'
+  import { computed, getCurrentInstance, ref, watch, watchEffect } from 'vue'
+  import { mapActions, useStore } from 'vuex'
   import { useRoute, useRouter } from 'vue-router'
   import { translateTitle } from '@/utils/i18n'
   import { handleActivePath, handleMatched } from '@/utils/routes'
@@ -79,6 +79,8 @@
       const extra = computed(() => store.getters['settings/extra'])
       const theme = computed(() => store.getters['settings/theme'])
       const collapse = computed(() => store.getters['settings/collapse'])
+
+      const { proxy } = getCurrentInstance()
 
       const handleRoutes = computed(() =>
         routes.value.filter(
@@ -102,7 +104,7 @@
       const handleTabClick = (handler) => {
         if (handler !== true && openFirstMenu) {
           router.push(handleActiveMenu())
-          store.dispatch('settings/openSideBar')
+          proxy.openSideBar()
         }
       }
 
@@ -129,6 +131,9 @@
       )
 
       return {
+        ...mapActions({
+          openSideBar: 'settings/openSideBar',
+        }),
         extra,
         theme,
         collapse,
