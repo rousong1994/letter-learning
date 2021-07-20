@@ -172,6 +172,8 @@
                 }
 
                 > .el-submenu__title {
+                  display: flex;
+                  align-items: flex-start;
                   height: $base-top-bar-height;
                   line-height: $base-top-bar-height;
                 }
