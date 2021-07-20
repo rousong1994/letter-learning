@@ -302,7 +302,7 @@
             await fetchData()
           })
         } else {
-          if (this.selectRows.length > 0) {
+          if (state.selectRows.length > 0) {
             const ids = state.selectRows.map((item) => item.id).join()
             proxy.$baseConfirm('你确定要删除选中项吗', null, async () => {
               const { msg } = await doDelete({ ids: ids })
