@@ -474,7 +474,7 @@
               height: $base-tag-item-height + 4;
               padding: 0 30px 0 30px;
               margin-top: #{math.div(
-                  $base-tabs-height - $base-tag-item-height - 4,
+                  $base-tabs-height - $base-tag-item-height - 4.1,
                   2
                 )};
               margin-right: -18px;
