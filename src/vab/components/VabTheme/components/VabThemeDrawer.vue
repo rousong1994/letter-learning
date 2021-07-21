@@ -16,20 +16,18 @@
           </el-divider>
           <el-form-item>
             <template #label>
-              <label class="el-form-item__label">
-                {{ translateTitle('布局') }}
-                <el-tooltip
-                  :content="
-                    translateTitle(
-                      '布局配置仅在电脑视窗下生效，手机视窗时将默认锁定为纵向布局'
-                    )
-                  "
-                  effect="dark"
-                  placement="top"
-                >
-                  <vab-icon icon="question-line" />
-                </el-tooltip>
-              </label>
+              {{ translateTitle('布局') }}
+              <el-tooltip
+                :content="
+                  translateTitle(
+                    '布局配置仅在电脑视窗下生效，手机视窗时将默认锁定为纵向布局'
+                  )
+                "
+                effect="dark"
+                placement="top"
+              >
+                <vab-icon icon="question-line" />
+              </el-tooltip>
             </template>
             <el-select
               v-model="theme.layout"
@@ -97,16 +95,14 @@
           </el-form-item>
           <el-form-item>
             <template #label>
-              <label class="el-form-item__label">
-                {{ translateTitle('标签图标') }}
-                <el-tooltip
-                  :content="translateTitle('标签开启时生效')"
-                  effect="dark"
-                  placement="top"
-                >
-                  <vab-icon icon="question-line" />
-                </el-tooltip>
-              </label>
+              {{ translateTitle('标签图标') }}
+              <el-tooltip
+                :content="translateTitle('标签开启时生效')"
+                effect="dark"
+                placement="top"
+              >
+                <vab-icon icon="question-line" />
+              </el-tooltip>
             </template>
             <el-switch
               v-model="theme.showTabsBarIcon"
@@ -115,16 +111,14 @@
           </el-form-item>
           <el-form-item>
             <template #label>
-              <label class="el-form-item__label">
-                {{ translateTitle('标签风格') }}
-                <el-tooltip
-                  :content="translateTitle('标签开启时生效')"
-                  effect="dark"
-                  placement="top"
-                >
-                  <vab-icon icon="question-line" />
-                </el-tooltip>
-              </label>
+              {{ translateTitle('标签风格') }}
+              <el-tooltip
+                :content="translateTitle('标签开启时生效')"
+                effect="dark"
+                placement="top"
+              >
+                <vab-icon icon="question-line" />
+              </el-tooltip>
             </template>
             <el-select v-model="theme.tabsBarStyle" :disabled="!theme.showTabs">
               <el-option
@@ -146,16 +140,14 @@
           </el-form-item>
           <el-form-item>
             <template #label>
-              <label class="el-form-item__label">
-                {{ translateTitle('分栏风格') }}
-                <el-tooltip
-                  :content="translateTitle('分栏布局时生效')"
-                  effect="dark"
-                  placement="top"
-                >
-                  <vab-icon icon="question-line" />
-                </el-tooltip>
-              </label>
+              {{ translateTitle('分栏风格') }}
+              <el-tooltip
+                :content="translateTitle('分栏布局时生效')"
+                effect="dark"
+                placement="top"
+              >
+                <vab-icon icon="question-line" />
+              </el-tooltip>
             </template>
             <el-select
               v-model="theme.columnStyle"
