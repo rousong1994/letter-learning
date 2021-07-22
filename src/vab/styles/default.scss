@@ -1265,13 +1265,13 @@ $--background-color-base: $base-color-background;
 }
 
 .el-tabs--card > .el-tabs__header .el-tabs__nav {
-  border: 1px solid $--border-color-light;
+  // border: 1px solid $--border-color-light;
   border-bottom: none;
 }
 
 .el-tabs--card > .el-tabs__header .el-tabs__item {
   border-bottom: 1px solid transparent;
-  border-left: 1px solid $--border-color-light;
+  // border-left: 1px solid $--border-color-light;
 }
 
 .el-tabs--card > .el-tabs__header .el-tabs__item:first-child {

@@ -1,14 +1,10 @@
 /**
- * @description 绿荫草场主题
+ * @description 蓝-黑
  */
 
-.vab-theme-green {
-  $base-menu-background: #20222a;
+.vab-theme-blue-black {
+  $base-menu-background: #282c34;
 
-  $base-color-blue: #41b584;
-  $base-color-green: #67c23a;
-  $base-color-yellow: #e6a23c;
-  $base-color-red: #f56c6c;
   @import '../default.scss';
 
   @mixin container {
@@ -129,7 +125,6 @@
       .el-submenu__title {
         background-color: transparent !important;
       }
-
       > .el-submenu__title {
         background-color: $base-color-blue !important;
       }
@@ -327,62 +322,5 @@
 
   .remix-icon-container .el-card__body::after {
     background-color: $base-color-blue !important;
-  }
-
-  /*由于element-plus
-bug使用popper-append-to-body=false会导致多级路由无法显示，故所有菜单必须生成至body下，样式必须放到body下*/
-  @mixin menuDefalut {
-    color: $base-color-white !important;
-  }
-
-  @mixin menuActiveHover {
-    &:hover,
-    &.is-active {
-      i {
-        color: $base-color-white !important;
-      }
-
-      color: $base-color-white !important;
-      background: $base-color-blue !important;
-
-      .el-submenu__title {
-        i {
-          color: $base-color-white !important;
-        }
-
-        color: $base-color-white !important;
-        background: $base-color-blue !important;
-      }
-    }
-  }
-
-  .el-menu {
-    border-right: 0 !important;
-  }
-
-  .el-menu--collapse.el-menu li.el-submenu.is-active > .el-submenu__title {
-    background-color: $base-color-blue !important;
-  }
-
-  .el-popper {
-    .el-menu--horizontal,
-    .el-menu--vertical {
-      @include menuDefalut;
-
-      .el-menu.el-menu--popup {
-        @include menuDefalut;
-      }
-
-      .el-menu-item,
-      .el-submenu {
-        @include menuDefalut;
-        @include menuActiveHover;
-
-        .el-submenu__title {
-          @include menuDefalut;
-          @include menuActiveHover;
-        }
-      }
-    }
   }
 }

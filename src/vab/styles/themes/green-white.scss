@@ -1,11 +1,13 @@
 /**
- * @description 碰触纯白主题
+ * @description 绿-白
  */
 
-body.vab-theme-white {
+body.vab-theme-green-white {
   $base-menu-background: #fff;
-  $base-color-blue: #1890ff;
+  $base-color-blue: #41b584;
   $base-color-blue-light: mix($base-color-white, $base-color-blue, 90%);
+
+  @import '../default.scss';
 
   @mixin container {
     color: #515a6e !important;
@@ -68,7 +70,7 @@ body.vab-theme-white {
         @include container-column;
       }
 
-      .el-tabs__item.is-active {
+      .el-tabs__header .el-tabs__item.is-active {
         color: $base-color-white !important;
         background: $base-color-blue !important;
       }
@@ -90,9 +92,12 @@ body.vab-theme-white {
 
     &-card {
       .el-tabs {
-        .el-tabs__item {
+        .el-tabs__header .el-tabs__item {
           &.is-active {
             background: transparent !important;
+            .vab-column-grid {
+              background: $base-color-blue !important;
+            }
           }
         }
       }
@@ -147,7 +152,6 @@ body.vab-theme-white {
       .el-submenu__title {
         background-color: transparent !important;
       }
-
       > .el-submenu__title {
         color: $base-color-blue !important;
         background-color: $base-color-blue-light !important;
@@ -197,57 +201,69 @@ body.vab-theme-white {
     }
   }
 
-  /*由于element-plus
- bug使用popper-append-to-body=false会导致多级路由无法显示，故所有菜单必须生成至body下，样式必须放到body下*/
-
-  .el-menu--collapse.el-menu li.el-submenu.is-active > .el-submenu__title {
-    color: $base-color-blue !important;
-    background-color: $base-color-blue-light !important;
-  }
-
-  @mixin menuDefalut {
-    color: $base-color-black !important;
-    background: $base-color-white !important;
-  }
-
-  @mixin menuActiveHover {
-    &:hover,
-    &.is-active {
-      i {
-        color: $base-color-blue !important;
-      }
-
-      color: $base-color-blue !important;
-      background-color: $base-color-blue-light !important;
-
-      .el-submenu__title {
-        i {
-          color: $base-color-blue !important;
+  .vab-tabs {
+    &-more {
+      &-active,
+      &:hover {
+        .vab-tabs-more-icon {
+          .box:before,
+          .box:after {
+            background: $base-color-blue !important;
+          }
         }
-
-        color: $base-color-blue !important;
-        background-color: $base-color-blue-light !important;
       }
     }
-  }
 
-  .el-popper {
-    .el-menu--horizontal,
-    .el-menu--vertical {
-      @include menuDefalut;
+    .vab-tabs-content-card {
+      .el-tabs__header {
+        .el-tabs__item {
+          &.is-active {
+            color: $base-color-blue !important;
+            background: $base-color-blue-light-9 !important;
+            border: 1px solid $base-color-blue !important;
+          }
 
-      .el-menu.el-menu--popup {
-        @include menuDefalut;
+          &:hover {
+            border: 1px solid $base-color-blue !important;
+          }
+        }
       }
+    }
 
-      .el-menu-item,
-      .el-submenu {
-        @include menuDefalut;
-        @include menuActiveHover;
+    .vab-tabs-content-smart {
+      .el-tabs__header {
+        .el-tabs__item {
+          &.is-active {
+            background: $base-color-blue-light-9 !important;
+          }
 
-        .el-submenu__title {
-          @include menuDefalut;
-          @include menuActiveHover;
+          &:after {
+            background-color: $base-color-blue !important;
+          }
+
+          &:hover {
+            background: $base-color-blue-light-9 !important;
+          }
+        }
+      }
+    }
+
+    .vab-tabs-content-smooth {
+      .el-tabs__header {
+        .el-tabs__item {
+          &.is-active {
+            color: $base-color-blue !important;
+            background: $base-color-blue-light-9 !important;
+
+            &:hover {
+              color: $base-color-blue !important;
+              background: $base-color-blue-light-9 !important;
+            }
+          }
+
+          &:hover {
+            color: $base-color-black !important;
+          }
         }
       }
     }

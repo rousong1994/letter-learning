@@ -9,7 +9,7 @@
   >
     <el-scrollbar class="theme-scrollbar">
       <div class="el-drawer__body">
-        <el-form label-position="left" :model="theme">
+        <el-form ref="form" label-position="left" :model="theme">
           <el-divider content-position="left">
             <vab-icon icon="settings-3-line" />
             {{ translateTitle('常用设置') }}
@@ -69,24 +69,40 @@
           <el-form-item :label="translateTitle('主题')">
             <el-select v-model="theme.themeName" @change="setTheme">
               <el-option
-                key="default"
-                :label="translateTitle('默认')"
-                value="default"
+                key="blue-black"
+                :label="translateTitle('蓝黑')"
+                value="blue-black"
+              />
+              <el-option
+                key="blue-white"
+                :label="translateTitle('蓝白')"
+                value="blue-white"
+              />
+              <el-option
+                key="green-black"
+                :label="translateTitle('绿黑')"
+                value="green-black"
+              />
+              <el-option
+                key="green-white"
+                :label="translateTitle('绿白')"
+                value="green-white"
+              />
+              <!-- 红黑、红白主题完成群文档任务免费获取 -->
+              <el-option
+                key="red-black"
+                :label="translateTitle('红黑（非内置）')"
+                value="red-black"
+              />
+              <el-option
+                key="red-white"
+                :label="translateTitle('红白（非内置）')"
+                value="red-white"
               />
               <el-option
                 key="ocean"
-                :label="translateTitle('海洋之心')"
+                :label="translateTitle('渐变')"
                 value="ocean"
-              />
-              <el-option
-                key="green"
-                :label="translateTitle('绿荫草场')"
-                value="green"
-              />
-              <el-option
-                key="white"
-                :label="translateTitle('碰触纯白')"
-                value="white"
               />
             </el-select>
           </el-form-item>
@@ -262,7 +278,15 @@
         const loading = proxy.$baseColorfullLoading(0)
         // 随机换肤重置移除主题，防止代码更新影响样式
         await resetTheme()
-        const themeNameArray = ['default', 'ocean', 'green', 'white']
+        const themeNameArray = [
+          'blue-black',
+          'blue-white',
+          'ocean',
+          'green-black',
+          'green-white',
+          'red-black',
+          'red-white',
+        ]
         theme.value.themeName = _.shuffle(
           _.pull(themeNameArray, [theme.value.themeName])
         )[0]
