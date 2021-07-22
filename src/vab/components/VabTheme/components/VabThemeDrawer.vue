@@ -91,12 +91,12 @@
               <!-- 红黑、红白主题完成群文档任务免费获取 -->
               <el-option
                 key="red-black"
-                :label="translateTitle('红黑（非内置）')"
+                :label="translateTitle('红黑')"
                 value="red-black"
               />
               <el-option
                 key="red-white"
-                :label="translateTitle('红白（非内置）')"
+                :label="translateTitle('红白')"
                 value="red-white"
               />
               <el-option
