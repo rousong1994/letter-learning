@@ -1,11 +1,13 @@
 /**
- * @description 碰触纯白主题
+ * @description 蓝-白
  */
 
 body.vab-theme-white {
   $base-menu-background: #fff;
   $base-color-blue: #1890ff;
   $base-color-blue-light: mix($base-color-white, $base-color-blue, 90%);
+
+  @import '../default.scss';
 
   @mixin container {
     color: #515a6e !important;
