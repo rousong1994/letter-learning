@@ -23,7 +23,9 @@
       shadow="hover"
       @click="randomTheme"
     >
-      <vab-icon :icon="item.icon" :style="{ color: item.color }" />
+      <el-badge type="error" value="点我">
+        <vab-icon :icon="item.icon" :style="{ color: item.color }" />
+      </el-badge>
       <p>{{ item.title }}</p>
     </vab-card>
     <vab-card
