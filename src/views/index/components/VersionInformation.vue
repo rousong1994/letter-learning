@@ -48,7 +48,7 @@
                 </a>
               </template>
             </el-popover>
-            <el-popover trigger="hover" :width="400">
+            <!-- <el-popover trigger="hover" :width="400">
               <div style="text-align: center">
                 <el-image
                   :src="require('@/assets/skm2.jpg')"
@@ -62,7 +62,7 @@
               <template #reference>
                 <el-button type="primary">开源版技术支持</el-button>
               </template>
-            </el-popover>
+            </el-popover> -->
             <a
               href="https://github.com/chuzhixin/vue-admin-beautiful/"
               target="_blank"
