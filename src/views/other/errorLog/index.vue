@@ -9,9 +9,9 @@
 
 <script>
   import ErrorTest from './components/ErrorTest'
-  import { ref } from 'vue'
+  import { defineComponent, ref } from 'vue'
 
-  export default {
+  export default defineComponent({
     name: 'ErrorLog',
     components: { ErrorTest },
     setup() {
@@ -31,5 +31,5 @@
         handleError,
       }
     },
-  }
+  })
 </script>

@@ -21,8 +21,9 @@
 </template>
 
 <script>
-  export default {
-    components: {},
+  import { defineComponent } from 'vue'
+
+  export default defineComponent({
     data() {
       return {
         activeName: 'first',
@@ -86,7 +87,7 @@
         ],
       }
     },
-  }
+  })
 </script>
 
 <style lang="scss" scoped>

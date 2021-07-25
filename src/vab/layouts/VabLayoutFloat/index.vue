@@ -24,9 +24,10 @@
 </template>
 
 <script>
+  import { defineComponent } from 'vue'
   import { mapActions } from 'vuex'
 
-  export default {
+  export default defineComponent({
     name: 'VabLayoutFloat',
     props: {
       fixedHeader: {
@@ -55,7 +56,7 @@
         openSideBar: 'settings/openSideBar',
       }),
     },
-  }
+  })
 </script>
 
 <!--由于element-plus

@@ -72,11 +72,11 @@
 </template>
 
 <script>
-  import { getCurrentInstance, reactive, toRefs } from 'vue'
+  import { defineComponent, getCurrentInstance, reactive, toRefs } from 'vue'
   import VabIconSelector from '@/extra/VabIconSelector'
   import { doEdit } from '@/api/menuManagement'
 
-  export default {
+  export default defineComponent({
     name: 'MenuManagementEdit',
     components: { VabIconSelector },
     emits: ['fetch-data'],
@@ -150,5 +150,5 @@
         save,
       }
     },
-  }
+  })
 </script>

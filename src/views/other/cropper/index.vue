@@ -7,9 +7,9 @@
 
 <script>
   import VabCropper from '@/extra/VabCropper'
-  import { ref } from 'vue'
+  import { defineComponent, ref } from 'vue'
 
-  export default {
+  export default defineComponent({
     name: 'Cropper',
     components: { VabCropper },
     setup() {
@@ -23,5 +23,5 @@
         openDialog,
       }
     },
-  }
+  })
 </script>

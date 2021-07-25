@@ -42,10 +42,10 @@
 </template>
 
 <script>
-  import { getCurrentInstance, reactive, toRefs } from 'vue'
+  import { defineComponent, getCurrentInstance, reactive, toRefs } from 'vue'
   import { doEdit, getList } from '@/api/departmentManagement'
 
-  export default {
+  export default defineComponent({
     name: 'DepartmentManagementEdit',
     emits: ['fetch-data'],
     setup(props, { emit }) {
@@ -121,5 +121,5 @@
         save,
       }
     },
-  }
+  })
 </script>

@@ -32,10 +32,11 @@
 </template>
 
 <script>
+  import { defineComponent } from 'vue'
   import { VabPlayerHls, VabPlayerMp4 } from '@/extra/VabPlayer.js'
   import { uuid } from '@/utils'
 
-  export default {
+  export default defineComponent({
     name: 'Player',
     components: {
       VabPlayerMp4,
@@ -119,7 +120,7 @@
         })
       },
     },
-  }
+  })
 </script>
 
 <style lang="scss" scoped>

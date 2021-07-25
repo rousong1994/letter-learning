@@ -57,10 +57,10 @@
 </template>
 
 <script>
-  import { onMounted, reactive, toRefs } from 'vue'
+  import { defineComponent, onMounted, reactive, toRefs } from 'vue'
   import { getList } from '@/api/table'
 
-  export default {
+  export default defineComponent({
     name: 'List',
     setup() {
       const state = reactive({
@@ -103,7 +103,7 @@
         queryData,
       }
     },
-  }
+  })
 </script>
 
 <style lang="scss" scoped>

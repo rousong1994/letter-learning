@@ -23,7 +23,7 @@
       shadow="hover"
       @click="randomTheme"
     >
-      <el-badge type="error" value="点我">
+      <el-badge type="danger" value="点我">
         <vab-icon :icon="item.icon" :style="{ color: item.color }" />
       </el-badge>
       <p>{{ item.title }}</p>
@@ -47,9 +47,9 @@
 </template>
 
 <script>
-  import { getCurrentInstance } from 'vue'
+  import { defineComponent, getCurrentInstance } from 'vue'
 
-  export default {
+  export default defineComponent({
     setup() {
       const { proxy } = getCurrentInstance()
 
@@ -126,7 +126,7 @@
         randomTheme,
       }
     },
-  }
+  })
 </script>
 
 <style lang="scss" scoped>

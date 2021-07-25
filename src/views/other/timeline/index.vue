@@ -84,7 +84,9 @@
 </template>
 
 <script>
-  export default {
+  import { defineComponent } from 'vue'
+
+  export default defineComponent({
     name: 'Timeline',
     data() {
       return {
@@ -130,7 +132,7 @@
     created() {},
     mounted() {},
     methods: {},
-  }
+  })
 </script>
 
 <style lang="scss" scoped>

@@ -92,10 +92,10 @@
 </template>
 
 <script>
-  import { onMounted, reactive, toRefs } from 'vue'
+  import { defineComponent, onMounted, reactive, toRefs } from 'vue'
   import { getList } from '@/api/systemLog'
 
-  export default {
+  export default defineComponent({
     name: 'SystemLog',
     setup() {
       const state = reactive({
@@ -144,5 +144,5 @@
         queryData,
       }
     },
-  }
+  })
 </script>

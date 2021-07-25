@@ -29,7 +29,9 @@
 </template>
 
 <script>
-  export default {
+  import { defineComponent } from 'vue'
+
+  export default defineComponent({
     setup() {
       const list = [
         {
@@ -57,7 +59,7 @@
         handleOpenWindow,
       }
     },
-  }
+  })
 </script>
 
 <style lang="scss" scoped>

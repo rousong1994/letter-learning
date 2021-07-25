@@ -59,7 +59,14 @@
 </template>
 
 <script>
-  import { computed, getCurrentInstance, ref, watch, watchEffect } from 'vue'
+  import {
+    computed,
+    defineComponent,
+    getCurrentInstance,
+    ref,
+    watch,
+    watchEffect,
+  } from 'vue'
   import { mapActions, useStore } from 'vuex'
   import { useRoute, useRouter } from 'vue-router'
   import { translateTitle } from '@/utils/i18n'
@@ -67,7 +74,7 @@
   import { defaultOpeneds, openFirstMenu, uniqueOpened } from '@/config'
   import variables from '@/vab/styles/variables/variables.scss'
 
-  export default {
+  export default defineComponent({
     name: 'VabColumnBar',
     setup() {
       const store = useStore()
@@ -148,7 +155,7 @@
         handlePartialRoutes,
       }
     },
-  }
+  })
 </script>
 
 <style lang="scss" scoped>

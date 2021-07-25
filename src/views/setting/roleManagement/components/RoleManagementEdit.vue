@@ -18,10 +18,10 @@
 </template>
 
 <script>
-  import { getCurrentInstance, reactive, toRefs } from 'vue'
+  import { defineComponent, getCurrentInstance, reactive, toRefs } from 'vue'
   import { doEdit } from '@/api/roleManagement'
 
-  export default {
+  export default defineComponent({
     name: 'RoleManagementEdit',
     emits: ['fetch-data'],
     setup(props, { emit }) {
@@ -68,5 +68,5 @@
         save,
       }
     },
-  }
+  })
 </script>

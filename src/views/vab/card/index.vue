@@ -76,11 +76,11 @@
 </template>
 
 <script>
-  import { onMounted, reactive, toRefs } from 'vue'
+  import { defineComponent, onMounted, reactive, toRefs } from 'vue'
   import VabMagnifier from '@/extra/VabMagnifier'
   import { getList } from '@/api/table'
 
-  export default {
+  export default defineComponent({
     name: 'Card',
     components: { VabMagnifier },
     setup() {
@@ -121,7 +121,7 @@
         queryData,
       }
     },
-  }
+  })
 </script>
 
 <style lang="scss" scoped>

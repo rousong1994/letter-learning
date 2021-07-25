@@ -26,14 +26,14 @@
 </template>
 
 <script>
-  import { computed } from 'vue'
+  import { computed, defineComponent } from 'vue'
   import { useStore } from 'vuex'
   import { useRoute, useRouter } from 'vue-router'
   import { isExternal } from '@/utils/validate'
   import { translateTitle } from '@/utils/i18n'
   import { isHashRouterMode } from '@/config'
 
-  export default {
+  export default defineComponent({
     name: 'VabMenuItem',
     props: {
       itemOrMenu: {
@@ -75,7 +75,7 @@
         translateTitle,
       }
     },
-  }
+  })
 </script>
 
 <style lang="scss" scoped>

@@ -1,6 +1,6 @@
 <template>
   <el-card :body-style="bodyStyle" class="vab-card" :shadow="shadow">
-    <template #header v-if="$slots.header || header">
+    <template v-if="$slots.header || header" #header>
       <slot name="header">{{ header }}</slot>
     </template>
     <el-skeleton
@@ -19,9 +19,9 @@
 
 <script>
   import { onBeforeRouteLeave } from 'vue-router'
-  import { reactive, toRefs } from 'vue'
+  import { defineComponent, reactive, toRefs } from 'vue'
 
-  export default {
+  export default defineComponent({
     name: 'VabCard',
     props: {
       header: {
@@ -64,7 +64,7 @@
         ...toRefs(state),
       }
     },
-  }
+  })
 </script>
 
 <style lang="scss" scoped>

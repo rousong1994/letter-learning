@@ -30,10 +30,10 @@
 </template>
 
 <script>
-  import { computed } from 'vue'
+  import { computed, defineComponent } from 'vue'
   import { useStore } from 'vuex'
 
-  export default {
+  export default defineComponent({
     name: 'VabMenu',
     props: {
       item: {
@@ -64,7 +64,7 @@
         menuComponent,
       }
     },
-  }
+  })
 </script>
 
 <style lang="scss" scoped>

@@ -35,9 +35,15 @@
 <script>
   import { useStore } from 'vuex'
   import { onBeforeRouteLeave, useRoute, useRouter } from 'vue-router'
-  import { computed, onBeforeMount, reactive, toRefs } from 'vue'
+  import {
+    computed,
+    defineComponent,
+    onBeforeMount,
+    reactive,
+    toRefs,
+  } from 'vue'
 
-  export default {
+  export default defineComponent({
     name: 'Page404',
     setup() {
       const store = useStore()
@@ -84,7 +90,7 @@
         timeChange,
       }
     },
-  }
+  })
 </script>
 
 <style lang="scss" scoped>

@@ -39,6 +39,7 @@ const mutations = {
         return route
       })
     }
+
     state.routes = handleRoutes(state.routes)
   },
   /**

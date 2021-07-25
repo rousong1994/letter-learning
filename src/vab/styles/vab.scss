@@ -63,7 +63,7 @@ html {
             background: $base-color-white;
             transition: $base-transition;
 
-            > [class*='-container']  {
+            > [class*='-container'] {
               min-height: $base-keep-alive-height;
               padding: $base-padding;
               background: $base-color-white;

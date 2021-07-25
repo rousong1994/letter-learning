@@ -7,13 +7,12 @@ import {
   requestTimeout,
   statusName,
   successCode,
-  /* tokenName, */
 } from '@/config'
 import store from '@/store'
 import qs from 'qs'
 import router from '@/router'
 import { isArray } from '@/utils/validate'
-import { needErrorLog, addErrorLog } from '@/vab/plugins/errorLog'
+import { addErrorLog, needErrorLog } from '@/vab/plugins/errorLog'
 import { refreshToken } from '@/api/refreshToken'
 import { gp } from '@vab'
 

@@ -116,13 +116,20 @@
 </template>
 
 <script>
-  import { computed, getCurrentInstance, ref, watch, watchEffect } from 'vue'
+  import {
+    computed,
+    defineComponent,
+    getCurrentInstance,
+    ref,
+    watch,
+    watchEffect,
+  } from 'vue'
   import { useStore } from 'vuex'
   import { useRoute, useRouter } from 'vue-router'
   import { translateTitle } from '@/utils/i18n'
   import { handleActivePath, handleTabs } from '@/utils/routes'
 
-  export default {
+  export default defineComponent({
     name: 'VabTabs',
     props: {
       layout: {
@@ -322,7 +329,7 @@
         handleVisibleChange,
       }
     },
-  }
+  })
 </script>
 
 <style lang="scss" scoped>

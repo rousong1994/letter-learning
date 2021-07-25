@@ -44,8 +44,9 @@
   import 'vab-cropper/lib/vab-cropper.css'
   import VabCropperBeta from 'vab-cropper'
   import { mapActions } from 'vuex'
+  import { defineComponent } from 'vue'
 
-  export default {
+  export default defineComponent({
     name: 'VabCropper',
     components: { VabCropperBeta },
     data() {
@@ -89,7 +90,7 @@
         this.dialogVisible = false
       },
     },
-  }
+  })
 </script>
 
 <style lang="scss" scoped>

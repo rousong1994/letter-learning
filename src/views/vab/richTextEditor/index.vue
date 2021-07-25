@@ -42,11 +42,11 @@
 </template>
 
 <script>
-  import { getCurrentInstance, reactive, toRefs } from 'vue'
+  import { defineComponent, getCurrentInstance, reactive, toRefs } from 'vue'
   import VabQuill from '@/extra/VabQuill'
   import VabUpload from '@/extra/VabUpload'
 
-  export default {
+  export default defineComponent({
     name: 'RichTextEditor',
     components: { VabQuill, VabUpload },
     setup() {
@@ -162,7 +162,7 @@
         handleAddImg,
       }
     },
-  }
+  })
 </script>
 
 <style lang="scss" scoped>

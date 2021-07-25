@@ -12,13 +12,13 @@
 </template>
 
 <script>
-  import { computed } from 'vue'
+  import { computed, defineComponent } from 'vue'
   import { useStore } from 'vuex'
   import { useRoute } from 'vue-router'
   import { translateTitle } from '@/utils/i18n'
   import { handleMatched } from '@/utils/routes'
 
-  export default {
+  export default defineComponent({
     name: 'VabBreadcrumb',
     setup() {
       const store = useStore()
@@ -34,7 +34,7 @@
         translateTitle,
       }
     },
-  }
+  })
 </script>
 
 <style lang="scss" scoped>

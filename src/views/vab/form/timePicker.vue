@@ -55,9 +55,9 @@
 </template>
 
 <script>
-  import { toRefs, reactive } from 'vue'
+  import { defineComponent, reactive, toRefs } from 'vue'
 
-  export default {
+  export default defineComponent({
     name: 'Timepicker',
     setup() {
       const state = reactive({
@@ -71,7 +71,7 @@
         ...toRefs(state),
       }
     },
-  }
+  })
 </script>
 
 <style lang="scss" scoped>

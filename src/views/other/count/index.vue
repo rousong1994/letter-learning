@@ -37,9 +37,9 @@
 
 <script>
   import VabCount from '@/extra/VabCount'
-  import { reactive, toRefs } from 'vue'
+  import { defineComponent, reactive, toRefs } from 'vue'
 
-  export default {
+  export default defineComponent({
     name: 'Count',
     components: { VabCount },
     setup() {
@@ -67,7 +67,7 @@
         handleChange,
       }
     },
-  }
+  })
 </script>
 
 <style lang="scss" scoped>

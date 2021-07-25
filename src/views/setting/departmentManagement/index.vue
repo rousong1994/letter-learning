@@ -78,11 +78,17 @@
 </template>
 
 <script>
-  import { getCurrentInstance, onMounted, reactive, toRefs } from 'vue'
+  import {
+    defineComponent,
+    getCurrentInstance,
+    onMounted,
+    reactive,
+    toRefs,
+  } from 'vue'
   import { doDelete, getList } from '@/api/departmentManagement'
   import Edit from './components/DepartmentManagementEdit'
 
-  export default {
+  export default defineComponent({
     name: 'DepartmentManagement',
     components: { Edit },
     setup() {
@@ -168,5 +174,5 @@
         fetchData,
       }
     },
-  }
+  })
 </script>

@@ -162,11 +162,17 @@
 </template>
 
 <script>
-  import { computed, getCurrentInstance, reactive, toRefs } from 'vue'
+  import {
+    computed,
+    defineComponent,
+    getCurrentInstance,
+    reactive,
+    toRefs,
+  } from 'vue'
   import { useStore } from 'vuex'
   import VabCropper from '@/extra/VabCropper'
 
-  export default {
+  export default defineComponent({
     name: 'PersonalCenter',
     components: { VabCropper },
     setup() {
@@ -204,7 +210,7 @@
         onSubmit,
       }
     },
-  }
+  })
 </script>
 
 <style lang="scss" scoped>

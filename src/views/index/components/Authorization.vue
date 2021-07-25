@@ -32,9 +32,15 @@
   import VabChart from '@/extra/VabChart'
   import VabCount from '@/extra/VabCount'
   import _ from 'lodash'
-  import { onBeforeMount, onBeforeUnmount, reactive, toRefs } from 'vue'
+  import {
+    defineComponent,
+    onBeforeMount,
+    onBeforeUnmount,
+    reactive,
+    toRefs,
+  } from 'vue'
 
-  export default {
+  export default defineComponent({
     components: {
       VabChart,
       VabCount,
@@ -127,5 +133,5 @@
         ...toRefs(state),
       }
     },
-  }
+  })
 </script>

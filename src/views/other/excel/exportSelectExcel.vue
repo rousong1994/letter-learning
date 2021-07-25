@@ -53,9 +53,10 @@
 </template>
 
 <script>
+  import { defineComponent } from 'vue'
   import { getList } from '@/api/table'
 
-  export default {
+  export default defineComponent({
     name: 'ExportSelectExcel',
     data() {
       return {
@@ -105,5 +106,5 @@
         return jsonData.map((v) => filterVal.map((j) => v[j]))
       },
     },
-  }
+  })
 </script>

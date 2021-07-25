@@ -44,13 +44,13 @@
 </template>
 
 <script>
-  import { ref, computed, watch, watchEffect } from 'vue'
+  import { computed, defineComponent, ref, watch, watchEffect } from 'vue'
   import { useStore } from 'vuex'
   import { useRoute } from 'vue-router'
   import { handleActivePath, handleMatched } from '@/utils/routes'
   import variables from '@/vab/styles/variables/variables.scss'
 
-  export default {
+  export default defineComponent({
     name: 'VabHeader',
     props: {
       layout: {
@@ -95,7 +95,7 @@
         handleRoutes,
       }
     },
-  }
+  })
 </script>
 
 <style lang="scss" scoped>

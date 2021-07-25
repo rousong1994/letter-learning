@@ -77,9 +77,10 @@
 </template>
 
 <script>
+  import { defineComponent } from 'vue'
   import { dependencies, devDependencies } from '~/package.json'
 
-  export default {
+  export default defineComponent({
     setup() {
       return {
         updateTime: process.env.VUE_APP_UPDATE_TIME,
@@ -87,7 +88,7 @@
         devDependencies,
       }
     },
-  }
+  })
 </script>
 
 <style lang="scss" scoped>

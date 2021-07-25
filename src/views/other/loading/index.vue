@@ -44,9 +44,9 @@
 </template>
 
 <script>
-  import { getCurrentInstance } from 'vue'
+  import { defineComponent, getCurrentInstance } from 'vue'
 
-  export default {
+  export default defineComponent({
     name: 'Loading',
     setup() {
       const { proxy } = getCurrentInstance()
@@ -67,7 +67,7 @@
         handleColorfullLoading,
       }
     },
-  }
+  })
 </script>
 
 <style lang="scss" scoped>

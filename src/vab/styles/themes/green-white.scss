@@ -95,6 +95,7 @@ body.vab-theme-green-white {
         .el-tabs__header .el-tabs__item {
           &.is-active {
             background: transparent !important;
+
             .vab-column-grid {
               background: $base-color-blue !important;
             }
@@ -152,6 +153,7 @@ body.vab-theme-green-white {
       .el-submenu__title {
         background-color: transparent !important;
       }
+
       > .el-submenu__title {
         color: $base-color-blue !important;
         background-color: $base-color-blue-light !important;
@@ -268,6 +270,7 @@ body.vab-theme-green-white {
       }
     }
   }
+
   /*由于element-plus
  bug使用popper-append-to-body=false会导致多级路由无法显示，故所有菜单必须生成至body下，样式必须放到body下*/
   .el-menu {
@@ -309,6 +312,7 @@ body.vab-theme-green-white {
       .el-submenu__title {
         color: $base-color-black !important;
         background: $base-color-white !important;
+
         i {
           color: inherit;
         }

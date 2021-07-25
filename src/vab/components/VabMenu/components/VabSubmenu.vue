@@ -21,9 +21,10 @@
 </template>
 
 <script>
+  import { defineComponent } from 'vue'
   import { translateTitle } from '@/utils/i18n'
 
-  export default {
+  export default defineComponent({
     name: 'VabSubmenu',
     props: {
       itemOrMenu: {
@@ -38,5 +39,5 @@
         translateTitle,
       }
     },
-  }
+  })
 </script>

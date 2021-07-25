@@ -18,12 +18,13 @@
 </template>
 
 <script>
+  import { defineComponent } from 'vue'
   import Trend from './components/Trend'
   import Branch from './components/Branch'
   import Rank from './components/Rank'
   import Tabs from './components/Tabs'
 
-  export default {
+  export default defineComponent({
     name: 'Dashboard',
     components: { Trend, Branch, Rank, Tabs },
     data() {
@@ -32,7 +33,7 @@
     created() {},
     mounted() {},
     methods: {},
-  }
+  })
 </script>
 
 <style lang="scss" scoped>

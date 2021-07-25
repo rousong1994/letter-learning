@@ -11,6 +11,7 @@
 <script>
   import {
     computed,
+    defineComponent,
     getCurrentInstance,
     nextTick,
     onBeforeMount,
@@ -22,7 +23,7 @@
   import { useRoute } from 'vue-router'
   import { keepAliveMaxNum } from '@/config'
 
-  export default {
+  export default defineComponent({
     name: 'VabRouterView',
     setup() {
       const store = useStore()
@@ -74,5 +75,5 @@
         keepAliveNameList,
       }
     },
-  }
+  })
 </script>

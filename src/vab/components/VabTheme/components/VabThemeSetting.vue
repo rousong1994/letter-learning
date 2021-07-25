@@ -36,12 +36,12 @@
 </template>
 
 <script>
-  import { computed, getCurrentInstance } from 'vue'
+  import { computed, defineComponent, getCurrentInstance } from 'vue'
   import { useStore } from 'vuex'
   import { useRoute } from 'vue-router'
   import { translateTitle } from '@/utils/i18n'
 
-  export default {
+  export default defineComponent({
     name: 'VabThemeSetting',
     setup() {
       const store = useStore()
@@ -162,7 +162,7 @@
         theme: computed(() => store.getters['settings/theme']),
       }
     },
-  }
+  })
 </script>
 
 <style lang="scss" scoped>

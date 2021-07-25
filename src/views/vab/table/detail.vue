@@ -16,12 +16,12 @@
 </template>
 
 <script>
-  import { nextTick, reactive, toRefs } from 'vue'
+  import { defineComponent, nextTick, reactive, toRefs } from 'vue'
   import { useStore } from 'vuex'
   import { useRoute, useRouter } from 'vue-router'
   import { handleActivePath } from '@/utils/routes'
 
-  export default {
+  export default defineComponent({
     name: 'Detail',
     setup() {
       const store = useStore()
@@ -69,5 +69,5 @@
         goBack,
       }
     },
-  }
+  })
 </script>

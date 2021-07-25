@@ -44,9 +44,9 @@
 </template>
 
 <script>
-  import { reactive, toRefs } from 'vue'
+  import { defineComponent, reactive, toRefs } from 'vue'
 
-  export default {
+  export default defineComponent({
     name: 'Checkbox',
     setup() {
       const cityOptions = ['上海', '北京', '广州', '深圳']
@@ -67,7 +67,7 @@
         ...toRefs(state),
       }
     },
-  }
+  })
 </script>
 
 <style lang="scss" scoped>

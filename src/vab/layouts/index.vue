@@ -16,9 +16,14 @@
 
 <script>
   import { useStore } from 'vuex'
-  import { computed, onBeforeMount, onBeforeUnmount } from 'vue'
+  import {
+    computed,
+    defineComponent,
+    onBeforeMount,
+    onBeforeUnmount,
+  } from 'vue'
 
-  export default {
+  export default defineComponent({
     name: 'Layouts',
     setup() {
       const store = useStore()
@@ -75,7 +80,7 @@
         toggleDevice,
       }
     },
-  }
+  })
 </script>
 
 <style lang="scss" scoped>

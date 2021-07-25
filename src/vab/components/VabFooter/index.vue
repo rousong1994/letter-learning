@@ -8,8 +8,9 @@
 
 <script>
   import { title } from '@/config'
+  import { defineComponent } from 'vue'
 
-  export default {
+  export default defineComponent({
     name: 'VabFooter',
     setup() {
       return {
@@ -17,7 +18,7 @@
         fullYear: new Date().getFullYear(),
       }
     },
-  }
+  })
 </script>
 
 <style lang="scss" scoped>

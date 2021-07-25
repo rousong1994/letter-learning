@@ -21,10 +21,10 @@
 </template>
 
 <script>
-  import { getCurrentInstance, reactive, toRefs } from 'vue'
+  import { defineComponent, getCurrentInstance, reactive, toRefs } from 'vue'
   import { doEdit } from '@/api/table'
 
-  export default {
+  export default defineComponent({
     name: 'TableEdit',
     emits: ['fetch-data'],
     setup(props, { emit }) {
@@ -79,5 +79,5 @@
         save,
       }
     },
-  }
+  })
 </script>

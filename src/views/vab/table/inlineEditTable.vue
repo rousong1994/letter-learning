@@ -114,10 +114,10 @@
 </template>
 
 <script>
-  import { onMounted, reactive, toRefs } from 'vue'
+  import { defineComponent, onMounted, reactive, toRefs } from 'vue'
   import { getList } from '@/api/table'
 
-  export default {
+  export default defineComponent({
     name: 'InlineEditTable',
     setup() {
       const state = reactive({
@@ -178,5 +178,5 @@
         confirmEdit,
       }
     },
-  }
+  })
 </script>

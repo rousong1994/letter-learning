@@ -236,6 +236,7 @@
 <script>
   import {
     computed,
+    defineComponent,
     getCurrentInstance,
     onBeforeMount,
     onUnmounted,
@@ -245,7 +246,7 @@
   import { translateTitle } from '@/utils/i18n'
   import _ from 'lodash'
 
-  export default {
+  export default defineComponent({
     name: 'VabThemeDrawer',
     setup() {
       const store = useStore()
@@ -354,7 +355,7 @@
         setTheme,
       }
     },
-  }
+  })
 </script>
 
 <style lang="scss" scoped>

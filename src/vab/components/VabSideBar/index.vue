@@ -33,14 +33,14 @@
 </template>
 
 <script>
-  import { computed, ref, watch, watchEffect } from 'vue'
+  import { computed, defineComponent, ref, watch, watchEffect } from 'vue'
   import { useStore } from 'vuex'
   import { useRoute } from 'vue-router'
   import { handleActivePath, handleMatched } from '@/utils/routes'
   import { defaultOpeneds, uniqueOpened } from '@/config'
   import variables from '@/vab/styles/variables/variables.scss'
 
-  export default {
+  export default defineComponent({
     name: 'VabSideBar',
     props: {
       layout: {
@@ -96,7 +96,7 @@
         defaultOpeneds,
       }
     },
-  }
+  })
 </script>
 
 <style lang="scss" scoped>

@@ -17,12 +17,12 @@
 </template>
 
 <script>
-  import { reactive, toRefs } from 'vue'
+  import { defineComponent, reactive, toRefs } from 'vue'
   import axios from 'axios'
   import VabChart from '@/extra/VabChart'
   import _ from 'lodash'
 
-  export default {
+  export default defineComponent({
     components: {
       VabChart,
     },
@@ -120,5 +120,5 @@
         ...toRefs(state),
       }
     },
-  }
+  })
 </script>

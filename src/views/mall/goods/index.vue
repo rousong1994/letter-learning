@@ -80,10 +80,10 @@
 </template>
 
 <script>
-  import { onMounted, reactive, toRefs } from 'vue'
+  import { defineComponent, onMounted, reactive, toRefs } from 'vue'
   import { getList } from '@/api/goods'
 
-  export default {
+  export default defineComponent({
     name: 'Goods',
     setup() {
       const state = reactive({
@@ -125,7 +125,7 @@
         queryData,
       }
     },
-  }
+  })
 </script>
 
 <style lang="scss" scoped>

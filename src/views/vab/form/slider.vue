@@ -46,9 +46,9 @@
 </template>
 
 <script>
-  import { reactive, toRefs } from 'vue'
+  import { defineComponent, reactive, toRefs } from 'vue'
 
-  export default {
+  export default defineComponent({
     name: 'Slider',
     setup() {
       const state = reactive({
@@ -72,7 +72,7 @@
         formatTooltip,
       }
     },
-  }
+  })
 </script>
 
 <style lang="scss" scoped>

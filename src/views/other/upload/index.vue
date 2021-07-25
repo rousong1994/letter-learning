@@ -13,9 +13,9 @@
 
 <script>
   import VabUpload from '@/extra/VabUpload'
-  import { ref } from 'vue'
+  import { defineComponent, ref } from 'vue'
 
-  export default {
+  export default defineComponent({
     name: 'Upload',
     components: {
       VabUpload,
@@ -31,5 +31,5 @@
         handleShow,
       }
     },
-  }
+  })
 </script>

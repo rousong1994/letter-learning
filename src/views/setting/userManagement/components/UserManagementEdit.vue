@@ -30,10 +30,10 @@
 </template>
 
 <script>
-  import { getCurrentInstance, reactive, toRefs } from 'vue'
+  import { defineComponent, getCurrentInstance, reactive, toRefs } from 'vue'
   import { doEdit } from '@/api/userManagement'
 
-  export default {
+  export default defineComponent({
     name: 'UserManagementEdit',
     emits: ['fetch-data'],
     setup(props, { emit }) {
@@ -92,5 +92,5 @@
         save,
       }
     },
-  }
+  })
 </script>

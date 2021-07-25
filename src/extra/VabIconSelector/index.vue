@@ -38,8 +38,9 @@
 
 <script>
   import { getIconList } from '@/api/remixIcon'
+  import { defineComponent } from 'vue'
 
-  export default {
+  export default defineComponent({
     name: 'VabIconSelector',
     emits: ['handle-icon'],
     data() {
@@ -86,7 +87,7 @@
         this.$emit('handle-icon', item)
       },
     },
-  }
+  })
 </script>
 
 <style lang="scss">

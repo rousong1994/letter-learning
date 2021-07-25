@@ -234,6 +234,7 @@
 <script>
   import {
     computed,
+    defineComponent,
     getCurrentInstance,
     onBeforeMount,
     onBeforeUnmount,
@@ -247,7 +248,7 @@
   import { handleMatched, handleTabs } from '@/utils/routes'
   import TableEdit from './components/TableEdit'
 
-  export default {
+  export default defineComponent({
     name: 'ComprehensiveTable',
     components: {
       TableEdit,
@@ -475,5 +476,5 @@
         fetchData,
       }
     },
-  }
+  })
 </script>

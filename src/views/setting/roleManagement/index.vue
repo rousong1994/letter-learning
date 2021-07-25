@@ -83,11 +83,17 @@
 </template>
 
 <script>
-  import { getCurrentInstance, onMounted, reactive, toRefs } from 'vue'
+  import {
+    defineComponent,
+    getCurrentInstance,
+    onMounted,
+    reactive,
+    toRefs,
+  } from 'vue'
   import { doDelete, getList } from '@/api/roleManagement'
   import Edit from './components/RoleManagementEdit'
 
-  export default {
+  export default defineComponent({
     name: 'RoleManagement',
     components: { Edit },
     setup() {
@@ -173,5 +179,5 @@
         fetchData,
       }
     },
-  }
+  })
 </script>

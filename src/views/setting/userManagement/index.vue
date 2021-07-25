@@ -104,11 +104,17 @@
 </template>
 
 <script>
-  import { getCurrentInstance, onMounted, reactive, toRefs } from 'vue'
+  import {
+    defineComponent,
+    getCurrentInstance,
+    onMounted,
+    reactive,
+    toRefs,
+  } from 'vue'
   import { doDelete, getList } from '@/api/userManagement'
   import Edit from './components/UserManagementEdit'
 
-  export default {
+  export default defineComponent({
     name: 'UserManagement',
     components: { Edit },
     setup() {
@@ -194,5 +200,5 @@
         fetchData,
       }
     },
-  }
+  })
 </script>

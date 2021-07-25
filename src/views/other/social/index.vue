@@ -8,9 +8,10 @@
 </template>
 
 <script>
+  import { defineComponent } from 'vue'
   import { login } from '@/utils/social'
 
-  export default {
+  export default defineComponent({
     name: 'Social',
     data() {
       return {
@@ -54,5 +55,5 @@
           })
       },
     },
-  }
+  })
 </script>

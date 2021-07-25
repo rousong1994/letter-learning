@@ -47,13 +47,13 @@
 </template>
 
 <script>
-  import { computed, watch } from 'vue'
+  import { computed, defineComponent, watch } from 'vue'
   import { useStore } from 'vuex'
   import { useRoute, useRouter } from 'vue-router'
   import { translateTitle } from '@/utils/i18n'
   import { openFirstMenu } from '@/config'
 
-  export default {
+  export default defineComponent({
     name: 'VabNav',
     props: {
       layout: {
@@ -100,7 +100,7 @@
         translateTitle,
       }
     },
-  }
+  })
 </script>
 
 <style lang="scss" scoped>

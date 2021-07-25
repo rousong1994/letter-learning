@@ -17,12 +17,12 @@
 </template>
 
 <script>
-  import { computed, reactive, toRefs } from 'vue'
+  import { computed, defineComponent, reactive, toRefs } from 'vue'
   import { useStore } from 'vuex'
   import { getList } from '@/api/description'
   import VabAvatarList from '@/extra/VabAvatarList'
 
-  export default {
+  export default defineComponent({
     components: { VabAvatarList },
     setup() {
       const store = useStore()
@@ -75,7 +75,7 @@
         handleTips,
       }
     },
-  }
+  })
 </script>
 
 <style lang="scss" scoped>

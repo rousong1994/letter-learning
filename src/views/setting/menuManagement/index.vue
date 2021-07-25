@@ -111,12 +111,12 @@
 </template>
 
 <script>
-  import { getCurrentInstance, reactive, toRefs } from 'vue'
+  import { defineComponent, getCurrentInstance, reactive, toRefs } from 'vue'
   import { getRouterList as getList } from '@/api/router'
   import { doDelete, getTree } from '@/api/menuManagement'
   import Edit from './components/MenuManagementEdit'
 
-  export default {
+  export default defineComponent({
     name: 'MenuManagement',
     components: { Edit },
     setup() {
@@ -175,7 +175,7 @@
         handleNodeClick,
       }
     },
-  }
+  })
 </script>
 
 <style lang="scss" scoped>

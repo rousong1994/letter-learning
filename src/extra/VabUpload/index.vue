@@ -72,8 +72,9 @@
 <script>
   import _ from 'lodash'
   import { mapGetters } from 'vuex'
+  import { defineComponent } from 'vue'
 
-  export default {
+  export default defineComponent({
     name: 'VabUpload',
     props: {
       url: {
@@ -211,7 +212,7 @@
         this.dialogFormVisible = false
       },
     },
-  }
+  })
 </script>
 
 <style lang="scss" scoped>

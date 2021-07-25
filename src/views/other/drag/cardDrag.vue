@@ -8,10 +8,10 @@
     <el-row :gutter="20">
       <vab-draggable
         v-model="iconList"
+        v-bind="dragOptions"
         :component-data="{ tag: '', name: 'flip-list', type: 'transition' }"
         item-key="icon"
         tag="transition-group"
-        v-bind="dragOptions"
       >
         <template #item="{ element: item }">
           <el-col :lg="3" :md="3" :sm="6" :xl="3" :xs="12">
@@ -27,12 +27,12 @@
 </template>
 
 <script>
+  import { computed, defineComponent, reactive, toRefs } from 'vue'
+  import _ from 'lodash'
   import { getIconList } from '@/api/remixIcon'
   import VabDraggable from 'vuedraggable'
-  import _ from 'lodash'
-  import { computed, reactive, toRefs } from 'vue'
 
-  export default {
+  export default defineComponent({
     name: 'CardDrag',
     components: {
       VabDraggable,
@@ -85,7 +85,7 @@
         dragOptions,
       }
     },
-  }
+  })
 </script>
 
 <style lang="scss" scoped>

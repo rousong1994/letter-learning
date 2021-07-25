@@ -168,6 +168,7 @@
 <script>
   import {
     computed,
+    defineComponent,
     getCurrentInstance,
     onMounted,
     reactive,
@@ -177,7 +178,7 @@
   import TableEdit from './components/TableEdit'
   import VabDraggable from 'vuedraggable'
 
-  export default {
+  export default defineComponent({
     name: 'CustomTable',
     components: {
       TableEdit,
@@ -333,7 +334,7 @@
         handleDelete,
       }
     },
-  }
+  })
 </script>
 
 <style lang="scss" scoped>

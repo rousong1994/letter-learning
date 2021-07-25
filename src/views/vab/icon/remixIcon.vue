@@ -53,11 +53,11 @@
 </template>
 
 <script>
-  import { onMounted, reactive, toRefs } from 'vue'
+  import { defineComponent, onMounted, reactive, toRefs } from 'vue'
   import { getIconList } from '@/api/remixIcon'
   import clip from '@/utils/clipboard'
 
-  export default {
+  export default defineComponent({
     name: 'RemixIcon',
     setup() {
       const state = reactive({
@@ -105,7 +105,7 @@
         handleCopyIcon,
       }
     },
-  }
+  })
 </script>
 
 <style lang="scss" scoped>

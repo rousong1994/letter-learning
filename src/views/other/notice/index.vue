@@ -48,9 +48,9 @@
 </template>
 
 <script>
-  import { getCurrentInstance } from 'vue'
+  import { defineComponent, getCurrentInstance } from 'vue'
 
-  export default {
+  export default defineComponent({
     name: 'Notice',
     setup() {
       const { proxy } = getCurrentInstance()
@@ -138,7 +138,7 @@
         open12,
       }
     },
-  }
+  })
 </script>
 
 <style lang="scss" scoped>

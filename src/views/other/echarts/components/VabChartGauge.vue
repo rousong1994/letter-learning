@@ -14,9 +14,10 @@
 </template>
 
 <script>
+  import { defineComponent } from 'vue'
   import VabChart from '@/extra/VabChart'
 
-  export default {
+  export default defineComponent({
     name: 'VabChartGauge',
     components: {
       VabChart,
@@ -65,5 +66,5 @@
         },
       }
     },
-  }
+  })
 </script>

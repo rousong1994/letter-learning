@@ -90,11 +90,12 @@
 </template>
 
 <script>
+  import { defineComponent } from 'vue'
   import VabChart from '@/extra/VabChart'
   import VabCount from '@/extra/VabCount'
   import _ from 'lodash'
 
-  export default {
+  export default defineComponent({
     components: { VabCount, VabChart },
     setup() {
       const colorList = ['#9E87FF', '#73DDFF', '#fe9a8b', '#F56948', '#9E87FF']
@@ -260,7 +261,7 @@
         },
       }
     },
-  }
+  })
 </script>
 
 <style lang="scss" scoped>

@@ -234,7 +234,13 @@
 </template>
 
 <script>
-  import { computed, getCurrentInstance, reactive, toRefs } from 'vue'
+  import {
+    computed,
+    defineComponent,
+    getCurrentInstance,
+    reactive,
+    toRefs,
+  } from 'vue'
   import { useStore } from 'vuex'
   import {
     authentication,
@@ -246,7 +252,7 @@
   import { filterRoutes } from '@/utils/routes'
   import { expireToken } from '@/api/refreshToken'
 
-  export default {
+  export default defineComponent({
     name: 'Roles',
     setup() {
       const store = useStore()
@@ -302,7 +308,7 @@
         handleRefreshToken,
       }
     },
-  }
+  })
 </script>
 
 <style lang="scss" scoped>

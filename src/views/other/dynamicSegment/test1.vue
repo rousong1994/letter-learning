@@ -11,10 +11,16 @@
 </template>
 
 <script>
-  import { getCurrentInstance, nextTick, reactive, toRefs } from 'vue'
+  import {
+    defineComponent,
+    getCurrentInstance,
+    nextTick,
+    reactive,
+    toRefs,
+  } from 'vue'
   import { mapActions } from 'vuex'
 
-  export default {
+  export default defineComponent({
     name: 'Test1',
     setup() {
       const { proxy } = getCurrentInstance()
@@ -51,5 +57,5 @@
         handleParams,
       }
     },
-  }
+  })
 </script>

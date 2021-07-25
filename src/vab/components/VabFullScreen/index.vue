@@ -9,6 +9,7 @@
 <script>
   import {
     computed,
+    defineComponent,
     getCurrentInstance,
     onBeforeUnmount,
     onMounted,
@@ -17,7 +18,7 @@
   import { useStore } from 'vuex'
   import screenfull from 'screenfull'
 
-  export default {
+  export default defineComponent({
     name: 'VabFullScreen',
     setup() {
       const store = useStore()
@@ -52,5 +53,5 @@
         theme: computed(() => store.getters['settings/theme']),
       }
     },
-  }
+  })
 </script>
