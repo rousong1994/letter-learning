@@ -30,8 +30,8 @@
 </template>
 
 <script>
-  import { useStore } from 'vuex'
   import { computed, defineComponent } from 'vue'
+  import { useStore } from 'vuex'
 
   export default defineComponent({
     name: 'VabLayoutColumn',

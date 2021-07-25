@@ -18,8 +18,8 @@
 </template>
 
 <script>
-  import { onBeforeRouteLeave } from 'vue-router'
   import { defineComponent, reactive, toRefs } from 'vue'
+  import { onBeforeRouteLeave } from 'vue-router'
 
   export default defineComponent({
     name: 'VabCard',

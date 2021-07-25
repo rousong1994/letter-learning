@@ -15,13 +15,13 @@
 </template>
 
 <script>
-  import { useStore } from 'vuex'
   import {
     computed,
     defineComponent,
     onBeforeMount,
     onBeforeUnmount,
   } from 'vue'
+  import { useStore } from 'vuex'
 
   export default defineComponent({
     name: 'Layouts',

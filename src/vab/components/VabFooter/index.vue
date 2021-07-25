@@ -7,8 +7,8 @@
 </template>
 
 <script>
-  import { title } from '@/config'
   import { defineComponent } from 'vue'
+  import { title } from '@/config'
 
   export default defineComponent({
     name: 'VabFooter',

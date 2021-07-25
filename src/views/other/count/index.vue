@@ -36,8 +36,8 @@
 </template>
 
 <script>
-  import VabCount from '@/extra/VabCount'
   import { defineComponent, reactive, toRefs } from 'vue'
+  import VabCount from '@/extra/VabCount'
 
   export default defineComponent({
     name: 'Count',

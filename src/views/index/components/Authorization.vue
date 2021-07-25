@@ -29,9 +29,6 @@
 </template>
 
 <script>
-  import VabChart from '@/extra/VabChart'
-  import VabCount from '@/extra/VabCount'
-  import _ from 'lodash'
   import {
     defineComponent,
     onBeforeMount,
@@ -39,6 +36,9 @@
     reactive,
     toRefs,
   } from 'vue'
+  import _ from 'lodash'
+  import VabChart from '@/extra/VabChart'
+  import VabCount from '@/extra/VabCount'
 
   export default defineComponent({
     components: {

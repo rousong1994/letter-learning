@@ -37,8 +37,8 @@
 </template>
 
 <script>
-  import { getIconList } from '@/api/remixIcon'
   import { defineComponent } from 'vue'
+  import { getIconList } from '@/api/remixIcon'
 
   export default defineComponent({
     name: 'VabIconSelector',

@@ -91,9 +91,9 @@
 
 <script>
   import { defineComponent } from 'vue'
+  import _ from 'lodash'
   import VabChart from '@/extra/VabChart'
   import VabCount from '@/extra/VabCount'
-  import _ from 'lodash'
 
   export default defineComponent({
     components: { VabCount, VabChart },

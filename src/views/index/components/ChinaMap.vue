@@ -18,9 +18,9 @@
 
 <script>
   import { defineComponent, reactive, toRefs } from 'vue'
+  import _ from 'lodash'
   import axios from 'axios'
   import VabChart from '@/extra/VabChart'
-  import _ from 'lodash'
 
   export default defineComponent({
     components: {
