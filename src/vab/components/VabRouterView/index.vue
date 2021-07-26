@@ -22,6 +22,7 @@
   import { useStore } from 'vuex'
   import { useRoute } from 'vue-router'
   import { keepAliveMaxNum } from '@/config'
+  import VabProgress from 'nprogress'
 
   export default defineComponent({
     name: 'VabRouterView',
@@ -29,12 +30,13 @@
       const store = useStore()
       const route = useRoute()
 
+      const theme = computed(() => store.getters['settings/theme'])
       const visitedRoutes = computed(() => store.getters['tabs/visitedRoutes'])
 
       const { proxy } = getCurrentInstance()
 
-      const routerKey = ref(null)
-      const keepAliveNameList = ref([])
+      const routerKey = ref()
+      const keepAliveNameList = ref()
 
       const updateKeepAliveNameList = (refreshRouteName = null) => {
         keepAliveNameList.value = [
@@ -57,14 +59,19 @@
 
       onBeforeMount(() => {
         proxy.$sub('reload-router-view', () => {
+          if (theme.value.showProgressBar) VabProgress.start()
           routerKey.value = null
           updateKeepAliveNameList(route.name)
           nextTick(() => {
             routerKey.value = route.fullPath
             updateKeepAliveNameList()
           })
+          setTimeout(() => {
+            if (theme.value.showProgressBar) VabProgress.done()
+          }, 200)
         })
       })
+
       onUnmounted(() => {
         proxy.$unsub('reload-router-view')
       })

@@ -23,7 +23,7 @@
       shadow="hover"
       @click="randomTheme"
     >
-      <el-badge type="danger" value="点我">
+      <el-badge value="点我">
         <vab-icon :icon="item.icon" :style="{ color: item.color }" />
       </el-badge>
       <p>{{ item.title }}</p>

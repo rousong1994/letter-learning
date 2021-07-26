@@ -30,6 +30,7 @@
       const state = reactive({
         route: {},
       })
+
       const handleParams = () => {
         const route = proxy.$route
         nextTick(() => {

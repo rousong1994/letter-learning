@@ -95,7 +95,7 @@
         )
       )
 
-      const activeMenu = ref(null)
+      const activeMenu = ref()
 
       const handlePartialRoutes = computed(() => {
         const activeMenu = handleActiveMenu()

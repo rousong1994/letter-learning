@@ -887,9 +887,8 @@ export function resetRouter(routes = constantRoutes) {
 }
 
 export function setupRouter(app) {
-  if (authentication == 'intelligence') addRouter(asyncRoutes)
+  if (authentication === 'intelligence') addRouter(asyncRoutes)
   app.use(router)
-
   return router
 }
 

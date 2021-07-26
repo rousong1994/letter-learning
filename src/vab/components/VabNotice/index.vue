@@ -62,8 +62,8 @@
       const { proxy } = getCurrentInstance()
 
       const activeName = ref('notice')
-      const notices = ref([])
-      const badge = ref(null)
+      const notices = ref()
+      const badge = ref()
 
       const fetchData = async () => {
         const {

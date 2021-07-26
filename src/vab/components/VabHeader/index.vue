@@ -65,7 +65,7 @@
       const routes = computed(() => store.getters['routes/routes'])
       const activeName = computed(() => store.getters['routes/activeName'])
 
-      const activeMenu = ref(null)
+      const activeMenu = ref()
       const menuTrigger = ref('hover')
 
       const handleRoutes = computed(() =>

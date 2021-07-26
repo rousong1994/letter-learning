@@ -57,7 +57,7 @@
       const activeName = computed(() => store.getters['routes/activeName'])
       const collapse = computed(() => store.getters['settings/collapse'])
 
-      const activeMenu = ref(null)
+      const activeMenu = ref()
       const handleRoutes = computed(() =>
         props.layout === 'comprehensive'
           ? handlePartialRoutes()

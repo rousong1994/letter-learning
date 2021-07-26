@@ -164,7 +164,7 @@
       const tabActive = ref('')
       const active = ref(false)
 
-      const hoverRoute = ref(null)
+      const hoverRoute = ref()
       const visible = ref(false)
       const top = ref(0)
       const left = ref(0)
