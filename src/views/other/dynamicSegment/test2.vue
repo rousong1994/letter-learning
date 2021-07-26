@@ -6,7 +6,7 @@
       title="取值方式：this.query"
       type="success"
     />
-    {{ route }}
+    <vab-json-viewer copyable :expand-depth="5" sort :value="route" />
   </div>
 </template>
 
@@ -19,9 +19,11 @@
     toRefs,
   } from 'vue'
   import { mapActions } from 'vuex'
+  import VabJsonViewer from '@/extra/VabJsonViewer'
 
   export default defineComponent({
     name: 'Test2',
+    components: { VabJsonViewer },
     setup() {
       const { proxy } = getCurrentInstance()
 
