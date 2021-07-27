@@ -51,7 +51,7 @@
         switch (command) {
           case 'logout':
             await logout()
-            await router.push(toLoginRoute(route.path))
+            await router.push(toLoginRoute(route.fullPath))
             break
           case 'personalCenter':
             await router.push('/setting/personalCenter')
