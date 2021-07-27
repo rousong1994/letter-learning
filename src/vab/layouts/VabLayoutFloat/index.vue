@@ -106,21 +106,3 @@ bug使用popper-append-to-body=false会导致多级路由无法显示，故所�
     }
   }
 </style>
-
-<!--由于element-plus
-bug使用popper-append-to-body=false会导致多级路由无法显示，故所有菜单必须生成至body下，样式必须放到body下-->
-<style lang="scss">
-  .el-menu--collapse.el-menu li.el-submenu.is-active {
-    .el-submenu__title {
-      background-color: transparent !important;
-    }
-
-    > .el-submenu__title {
-      background-color: $base-color-blue !important;
-    }
-  }
-
-  .vab-menu-children-height {
-    height: auto !important;
-  }
-</style>

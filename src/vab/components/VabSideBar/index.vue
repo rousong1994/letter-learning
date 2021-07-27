@@ -103,12 +103,12 @@
   @mixin active {
     &:hover {
       color: $base-color-white;
-      background-color: $base-menu-background-active !important;
+      background-color: $base-menu-background-active;
     }
 
     &.is-active {
       color: $base-color-white;
-      background-color: $base-menu-background-active !important;
+      background-color: $base-menu-background-active;
     }
   }
 
@@ -195,19 +195,19 @@ bug使用popper-append-to-body=false会导致多级路由无法显示，故所�
     &:hover,
     &.is-active {
       i {
-        color: $base-color-white !important;
+        color: $base-color-white;
       }
 
-      color: $base-color-white !important;
-      background: $base-color-blue !important;
+      color: $base-color-white;
+      background: $base-color-blue;
 
       .el-submenu__title {
         i {
-          color: $base-color-white !important;
+          color: $base-color-white;
         }
 
-        color: $base-color-white !important;
-        background: $base-color-blue !important;
+        color: $base-color-white;
+        background: $base-color-blue;
       }
     }
   }

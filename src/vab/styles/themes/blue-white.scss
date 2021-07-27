@@ -325,13 +325,17 @@ body.vab-theme-blue-white {
 
   /*由于element-plus
  bug使用popper-append-to-body=false会导致多级路由无法显示，故所有菜单必须生成至body下，样式必须放到body下*/
+
   .el-menu {
     border-right: 0;
   }
-
+  .el-popper .el-menu--vertical .el-submenu.is-active .el-submenu__title,
   .el-menu--collapse.el-menu li.el-submenu.is-active > .el-submenu__title {
     color: $base-color-blue !important;
     background-color: $base-color-blue-light !important;
+    i {
+      color: $base-color-blue !important;
+    }
   }
 
   .el-popper {
