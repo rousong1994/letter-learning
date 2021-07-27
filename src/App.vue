@@ -1,5 +1,7 @@
 <template>
-  <router-view />
+  <vab-config-provider>
+    <router-view />
+  </vab-config-provider>
 </template>
 
 <script>
