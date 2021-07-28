@@ -189,7 +189,7 @@
           if (valid)
             try {
               state.loading = true
-              await login(state.form)
+              await login(state.form).catch(() => {})
               await router.push(handleRoute())
             } finally {
               state.loading = false

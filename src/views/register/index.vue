@@ -212,7 +212,7 @@
             const {
               msg,
               data: { token },
-            } = await register(state.form)
+            } = await register(state.form).catch(() => {})
             //proxy.$baseMessage(msg, 'success', 'vab-hey-message-success')
             proxy.$baseConfirm(
               `${msg}，点击确定模拟进入拥有【editor】角色的首页`,

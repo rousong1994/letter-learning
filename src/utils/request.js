@@ -142,7 +142,7 @@ const handleData = async ({ config, data, status, statusText }) => {
   }
   // 异常处理
   // 若data.msg存在，覆盖默认提醒消息
-  const errMsg = `${config.url} 后端接口 ${code} 异常：${
+  const errMsg = `${
     data && data[messageName]
       ? data[messageName]
       : CODE_MESSAGE[code]
@@ -150,10 +150,9 @@ const handleData = async ({ config, data, status, statusText }) => {
       : statusText
   }`
   // 是否显示高亮错误(与errorHandler钩子触发逻辑一致)
-  if (needErrorLog()) {
-    gp.$baseMessage(errMsg, 'error', 'vab-hey-message-error')
+  gp.$baseMessage(errMsg, 'error', 'vab-hey-message-error')
+  if (needErrorLog())
     addErrorLog({ message: errMsg, stack: data, isRequest: true })
-  }
   return Promise.reject(data)
 }
 
