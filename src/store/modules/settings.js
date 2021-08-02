@@ -98,6 +98,7 @@ const mutations = {
     document.getElementsByTagName(
       'body'
     )[0].className = `vab-theme-${state.theme.themeName}`
+    document.getElementsByTagName('html')[0].className = ''
   },
 }
 const actions = {
