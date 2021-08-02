@@ -53,6 +53,9 @@ html.vab-background > body > #app {
     .logo-container-column {
       .logo {
         @include container;
+        .vab-icon {
+          @include transparent;
+        }
       }
     }
     .el-tabs {
@@ -60,7 +63,8 @@ html.vab-background > body > #app {
         @include container;
       }
 
-      .el-tabs__nav {
+      .el-tabs__nav,
+      .el-tabs__item {
         @include transparent;
       }
     }
