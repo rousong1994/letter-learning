@@ -79,5 +79,14 @@ html.vab-background > body > #app {
         }
       }
     }
+    &.vab-column-bar-container-card {
+      .el-tabs {
+        .el-tabs__item {
+          &.is-active {
+            background: transparent !important;
+          }
+        }
+      }
+    }
   }
 }
