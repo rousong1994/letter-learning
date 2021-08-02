@@ -42,6 +42,7 @@ html.vab-background > body > #app {
     .logo-container-comprehensive,
     .logo-container-float {
       @include transparent;
+
       .logo .vab-icon,
       .title {
         @include transparent;
@@ -53,6 +54,7 @@ html.vab-background > body > #app {
     .logo-container-column {
       .logo {
         @include container;
+
         .vab-icon {
           @include transparent;
         }
@@ -66,6 +68,11 @@ html.vab-background > body > #app {
       .el-tabs__nav,
       .el-tabs__item {
         @include transparent;
+
+        &.is-active {
+          color: $base-color-white !important;
+          background-color: rgba(0, 0, 0, 0.3) !important;
+        }
       }
     }
   }
