@@ -1,6 +1,6 @@
 <template>
   <el-drawer
-    v-model:visible="drawerVisible"
+    v-model="drawerVisible"
     append-to-body
     custom-class="vab-drawer"
     direction="rtl"
@@ -123,7 +123,9 @@
             </template>
             <el-radio-group
               v-model="theme.background"
-              :disabled="theme.layout === 'float'"
+              :disabled="
+                theme.layout === 'float' || theme.layout === 'horizontal'
+              "
               @change="setTheme"
             >
               <el-radio-button class="none" label="none" />
@@ -360,7 +362,7 @@
         if (theme.value.background && theme.value.background !== 'none') {
           document.getElementsByTagName(
             'html'
-          )[0].className = `${this.theme.background}`
+          )[0].className = `${theme.value.background}`
         } else {
           document.getElementsByTagName('html')[0].className = ``
         }
