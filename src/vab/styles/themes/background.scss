@@ -36,6 +36,10 @@ html.vab-background > body > #app {
       .el-submenu__title {
         @include transparent;
         @include active;
+        i,
+        svg {
+          @include transparent;
+        }
       }
     }
     .logo-container-vertical,
