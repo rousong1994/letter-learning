@@ -1,6 +1,6 @@
 <template>
   <el-drawer
-    v-model="drawerVisible"
+    v-model:visible="drawerVisible"
     append-to-body
     custom-class="vab-drawer"
     direction="rtl"
@@ -105,6 +105,30 @@
                 value="ocean"
               />
             </el-select>
+          </el-form-item>
+          <el-form-item class="vab-item-custom">
+            <template #label>
+              {{ translateTitle('菜单背景') }}
+              <el-tooltip
+                :content="
+                  translateTitle(
+                    '支持纵向布局、分栏布局、综合布局、常规布局，不支持横向布局、浮动布局'
+                  )
+                "
+                effect="dark"
+                placement="top"
+              >
+                <vab-icon icon="question-line" />
+              </el-tooltip>
+            </template>
+            <el-radio-group
+              v-model="theme.background"
+              :disabled="theme.layout === 'float'"
+              @change="setTheme"
+            >
+              <el-radio-button class="none" label="none" />
+              <el-radio-button class="vab-background" label="vab-background" />
+            </el-radio-group>
           </el-form-item>
           <el-form-item :label="translateTitle('标签')">
             <el-switch v-model="theme.showTabs" />
@@ -295,6 +319,10 @@
         theme.value.columnStyle = _.shuffle(
           _.pull(columnStyleArray, [theme.value.columnStyle])
         )[0]
+        const backgroundArray = ['none', 'vab-background']
+        theme.value.background = _.shuffle(
+          _.pull(backgroundArray, [theme.value.background])
+        )
         const tabsBarStyleArray = ['card', 'smart', 'smooth']
         theme.value.tabsBarStyle = _.shuffle(
           _.pull(tabsBarStyleArray, [theme.value.tabsBarStyle])
@@ -327,6 +355,15 @@
         document.getElementsByTagName(
           'body'
         )[0].className = `vab-theme-${theme.value.themeName}`
+
+        //修改背景图
+        if (theme.value.background && theme.value.background !== 'none') {
+          document.getElementsByTagName(
+            'html'
+          )[0].className = `${this.theme.background}`
+        } else {
+          document.getElementsByTagName('html')[0].className = ``
+        }
       }
 
       onBeforeMount(() => {
@@ -390,6 +427,63 @@
 
         .el-form-item__content {
           flex: 0 0 auto;
+        }
+        @font-face {
+          font-family: 'remixicon';
+          src: url('~remixicon/fonts/remixicon.eot?t=1590207869815'); /* IE9*/
+          src: url('~remixicon/fonts/remixicon.eot?t=1590207869815#iefix')
+              format('embedded-opentype'),
+            url('~remixicon/fonts/remixicon.woff2?t=1590207869815')
+              format('woff2'),
+            url('~remixicon/fonts/remixicon.woff?t=1590207869815')
+              format('woff'),
+            url('~remixicon/fonts/remixicon.ttf?t=1590207869815')
+              format('truetype'),
+            url('~remixicon/fonts/remixicon.svg?t=1590207869815#remixicon')
+              format('svg');
+          font-display: swap;
+        }
+        &.vab-item-custom {
+          display: block !important;
+          .el-form-item__content {
+            margin-top: 37px;
+          }
+        }
+        .el-radio-button {
+          display: block;
+          float: left;
+          width: 80px;
+          height: 80px;
+          margin: 10px;
+          cursor: pointer;
+          border-radius: 5px;
+          &.is-disabled {
+            cursor: not-allowed;
+            opacity: 0.6;
+          }
+          &.is-active {
+            box-shadow: 0 0 2px 2px #1890ff;
+          }
+          .el-radio-button__orig-radio,
+          .el-radio-button__inner {
+            display: none;
+          }
+          &.none {
+            font-family: 'remixicon', sans-serif !important;
+            font-size: 16px;
+            font-weight: 580;
+            line-height: 80px;
+            text-align: center;
+            background: #f7f7f7 none;
+            background-size: cover;
+            &:before {
+              content: '\eace';
+            }
+          }
+          &.vab-background {
+            background: url(~@/assets/theme_images/background-1.png);
+            background-size: cover;
+          }
         }
       }
 

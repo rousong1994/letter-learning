@@ -6,6 +6,8 @@ module.exports = {
   layout: 'column',
   // 主题名称：默认blue-black、blue-white、green-black、green-white、渐变ocean、red-white、red-black
   themeName: 'blue-black',
+  // 菜单背景 none、vab-background
+  background: 'none',
   // 分栏风格(仅针对分栏布局column时生效)：横向风格horizontal、纵向风格vertical、卡片风格card、箭头风格arrow
   columnStyle: 'card',
   // 是否固定头部固定

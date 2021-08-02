@@ -3,6 +3,7 @@
  */
 import { isJson } from '@/utils/validate'
 import {
+  background,
   collapse as _collapse,
   columnStyle,
   fixedHeader,
@@ -25,10 +26,10 @@ import {
 } from '@/config'
 
 const defaultTheme = {
-  layout,
-  themeName,
+  background,
   columnStyle,
   fixedHeader,
+  layout,
   showProgressBar,
   showTabs,
   tabsBarStyle,
@@ -40,6 +41,7 @@ const defaultTheme = {
   showNotice,
   showFullScreen,
   showThemeSetting,
+  themeName,
 }
 const getLocalStorage = (key) => {
   const value = localStorage.getItem(key)
