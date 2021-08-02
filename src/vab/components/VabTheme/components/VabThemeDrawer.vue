@@ -448,7 +448,7 @@
         &.vab-item-custom {
           display: block !important;
           .el-form-item__content {
-            margin-top: 37px;
+            margin-top: 0;
           }
         }
         .el-radio-button {
