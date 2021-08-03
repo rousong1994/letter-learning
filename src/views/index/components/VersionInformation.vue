@@ -28,7 +28,7 @@
         <tr>
           <td>授权渠道</td>
           <td colspan="3">
-            <el-popover trigger="hover" :width="400">
+            <!-- <el-popover trigger="hover" :width="400">
               <div style="text-align: center">
                 <el-image
                   :src="require('@/assets/skm1.jpg')"
@@ -39,15 +39,15 @@
                   element-plus，拥有完整的登录鉴权和前后端多种配置的动态路由流程，仅限自己及团队使用，源码不得二次出售转卖，恶意分享取消使用资格
                 </p>
               </div>
-              <template #reference>
-                <a
-                  href="http://vue-admin-beautiful.com/authorization"
-                  target="_blank"
-                >
-                  <el-button type="primary">购买源码 ￥799</el-button>
-                </a>
-              </template>
-            </el-popover>
+              <template #reference> -->
+            <a
+              href="http://vue-admin-beautiful.com/authorization"
+              target="_blank"
+            >
+              <el-button type="primary">购买源码 ￥799</el-button>
+            </a>
+            <!--  </template>
+            </el-popover> -->
             <!-- <el-popover trigger="hover" :width="400">
               <div style="text-align: center">
                 <el-image
