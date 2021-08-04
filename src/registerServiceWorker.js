@@ -19,19 +19,21 @@ if (process.env.NODE_ENV === 'production') {
     updatefound() {
       console.log('New content is downloading.')
       gp.$baseNotify(
-        '检测到项目更新，正在下载中请稍后...',
+        '检测到新版本，正在下载中，请稍后...',
         '温馨提示',
         'success',
-        'bottom-right'
+        'bottom-right',
+        8000
       )
     },
     updated() {
       console.log('New content is available; please refresh.')
       gp.$baseNotify(
-        '检测到项目更新完成，10S后刷新项目',
+        '更新版本完成，10S后刷新项目',
         '温馨提示',
         'success',
-        'bottom-right'
+        'bottom-right',
+        8000
       )
       setTimeout(() => {
         window.location.reload()
