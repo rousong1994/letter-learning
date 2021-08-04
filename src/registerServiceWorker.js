@@ -1,9 +1,8 @@
 /* eslint-disable no-console */
-import { getCurrentInstance } from 'vue'
+import { gp } from '@vab'
 import { register } from 'register-service-worker'
 
 if (process.env.NODE_ENV === 'production') {
-  const { proxy } = getCurrentInstance()
   register(`${process.env.BASE_URL}service-worker.js`, {
     ready() {
       console.log(
@@ -19,11 +18,11 @@ if (process.env.NODE_ENV === 'production') {
     },
     updatefound() {
       console.log('New content is downloading.')
-      proxy.$baseNotify('检测到项目更新，正在下载中请稍后...')
+      gp.$baseNotify('检测到项目更新，正在下载中请稍后...')
     },
     updated() {
       console.log('New content is available; please refresh.')
-      proxy.$baseNotify('检测到项目更新完成，6S后刷新项目')
+      gp.$baseNotify('检测到项目更新完成，6S后刷新项目')
       setTimeout(() => {
         window.location.reload()
       }, 6000)
