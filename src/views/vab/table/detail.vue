@@ -12,7 +12,6 @@
         <el-input v-model="form.text" />
       </el-form-item>
     </el-form>
-    <vab-json-viewer copyable :expand-depth="5" sort :value="route" />
     <el-descriptions border :column="3" title="详情">
       <template #extra>
         <el-button size="small" type="primary">操作</el-button>
@@ -46,6 +45,8 @@
         江苏省苏州市吴中区吴中大道 1188 号
       </el-descriptions-item>
     </el-descriptions>
+
+    <vab-json-viewer copyable :expand-depth="5" sort :value="route" />
   </div>
 </template>
 
