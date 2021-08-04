@@ -28,14 +28,14 @@ if (process.env.NODE_ENV === 'production') {
     updated() {
       console.log('New content is available; please refresh.')
       gp.$baseNotify(
-        '检测到项目更新完成，6S后刷新项目',
+        '检测到项目更新完成，10S后刷新项目',
         '温馨提示',
         'success',
         'bottom-right'
       )
       setTimeout(() => {
         window.location.reload()
-      }, 6000)
+      }, 10000)
     },
     offline() {
       console.log(
