@@ -21,14 +21,14 @@
     "use:taobao": "nrm use taobao"
   },
   "dependencies": {
-    "@logicflow/core": "^0.6.6",
-    "@logicflow/extension": "^0.6.6",
+    "@logicflow/core": "^0.6.7",
+    "@logicflow/extension": "^0.6.7",
     "axios": "^0.21.1",
     "clipboard": "^2.0.8",
     "core-js": "^3.16.0",
     "dayjs": "^1.10.6",
     "echarts": "^5.1.2",
-    "element-plus": "^1.0.2-beta.67",
+    "element-plus": "^1.0.2-beta.68",
     "file-saver": "^2.0.5",
     "js-cookie": "^3.0.0",
     "jsencrypt": "^3.2.1",
