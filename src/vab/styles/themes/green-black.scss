@@ -6,6 +6,7 @@
   $base-menu-background: #282c34;
 
   $base-color-blue: #41b584;
+  $base-color-blue-light: mix($base-color-white, $base-color-blue, 90%);
   $base-color-green: #67c23a;
   $base-color-yellow: #e6a23c;
   $base-color-red: #f56c6c;
@@ -69,7 +70,11 @@
         }
 
         color: $base-color-blue !important;
-        background-color: $base-color-blue-light-9 !important;
+        background-color: mix(
+          $base-color-white,
+          $base-color-blue,
+          90%
+        ) !important;
       }
     }
   }
@@ -199,7 +204,11 @@
         .el-tabs__item {
           &.is-active {
             color: $base-color-blue !important;
-            background: $base-color-blue-light-9 !important;
+            background: mix(
+              $base-color-white,
+              $base-color-blue,
+              90%
+            ) !important;
             border: 1px solid $base-color-blue !important;
           }
 
@@ -214,7 +223,11 @@
       .el-tabs__header {
         .el-tabs__item {
           &.is-active {
-            background: $base-color-blue-light-9 !important;
+            background: mix(
+              $base-color-white,
+              $base-color-blue,
+              90%
+            ) !important;
           }
 
           &:after {
@@ -222,7 +235,11 @@
           }
 
           &:hover {
-            background: $base-color-blue-light-9 !important;
+            background: mix(
+              $base-color-white,
+              $base-color-blue,
+              90%
+            ) !important;
           }
         }
       }
@@ -233,11 +250,19 @@
         .el-tabs__item {
           &.is-active {
             color: $base-color-blue !important;
-            background: $base-color-blue-light-9 !important;
+            background: mix(
+              $base-color-white,
+              $base-color-blue,
+              90%
+            ) !important;
 
             &:hover {
               color: $base-color-blue !important;
-              background: $base-color-blue-light-9 !important;
+              background: mix(
+                $base-color-white,
+                $base-color-blue,
+                90%
+              ) !important;
             }
           }
 
@@ -289,7 +314,7 @@
 
         .el-step__icon.is-text {
           color: $base-color-blue !important;
-          background: mix($base-color-white, $base-color-blue, 90%) !important;
+          background: $base-color-blue-light !important;
         }
       }
 
