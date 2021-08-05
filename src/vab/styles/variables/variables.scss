@@ -100,4 +100,8 @@ $base-transition-time: 0.3s;
   menu-background: $base-menu-background;
   // 分栏菜单背景色变量导出
   column-second-menu-background: $base-column-second-menu-background;
+  // 导出圆角
+  vab-border-radius: $base-border-radius;
+  // 导出默认字体大小
+  vab-font-size-default: $base-font-size-default;
 }

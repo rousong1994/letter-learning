@@ -207,6 +207,8 @@ html {
 
     /* el-button按钮 */
     .el-button {
+      border-radius: var(--el-border-radius-base) !important;
+
       [class*='ri-'] {
         margin-right: 3px;
         font-size: 12px;
@@ -452,6 +454,7 @@ html {
     /* el-card卡片 */
     .el-card {
       margin-bottom: var(--vab-margin);
+      border-radius: var(--el-border-radius-base);
 
       &__body {
         padding: var(--vab-padding);
