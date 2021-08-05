@@ -125,7 +125,13 @@
 </template>
 
 <script>
-  import { defineComponent, getCurrentInstance, reactive, toRefs } from 'vue'
+  import {
+    defineComponent,
+    getCurrentInstance,
+    onMounted,
+    reactive,
+    toRefs,
+  } from 'vue'
   import { getList } from '@/api/router'
   import { doDelete, getTree } from '@/api/menuManagement'
   import Edit from './components/MenuManagementEdit'
@@ -179,7 +185,9 @@
         const { list } = data
         state.data = list
       })
-      fetchData()
+      onMounted(() => {
+        fetchData()
+      })
 
       return {
         ...toRefs(state),

@@ -40,7 +40,13 @@
 </template>
 
 <script>
-  import { defineComponent, getCurrentInstance, reactive, toRefs } from 'vue'
+  import {
+    defineComponent,
+    getCurrentInstance,
+    onMounted,
+    reactive,
+    toRefs,
+  } from 'vue'
   import { doEdit } from '@/api/roleManagement'
   import { getList } from '@/api/router'
 
@@ -51,6 +57,7 @@
       const { proxy } = getCurrentInstance()
 
       const state = reactive({
+        formRef: null,
         form: {},
         rules: {
           role: [{ required: true, trigger: 'blur', message: '请输入角色码' }],
@@ -90,7 +97,9 @@
           }
         })
       }
-      fetchData()
+      onMounted(() => {
+        fetchData()
+      })
       return {
         ...toRefs(state),
         showEdit,
