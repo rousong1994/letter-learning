@@ -28,7 +28,13 @@
 </template>
 
 <script>
-  import { defineComponent, onMount, onUnmount, reactive, toRefs } from 'vue'
+  import {
+    defineComponent,
+    onUnmounted,
+    onMounted,
+    reactive,
+    toRefs,
+  } from 'vue'
   import _ from 'lodash'
   import VabChart from '@/extra/VabChart'
   import VabCount from '@/extra/VabCount'
@@ -105,7 +111,7 @@
         },
       })
 
-      onMount(() => {
+      onMounted(() => {
         const base = +new Date(2020, 1, 1)
         const oneDay = 24 * 3600 * 1000
         const date = []
@@ -138,7 +144,7 @@
         }, 6000)
       })
 
-      onUnmount(() => {
+      onUnmounted(() => {
         state.timer = null
         clearInterval(state.timer)
       })
