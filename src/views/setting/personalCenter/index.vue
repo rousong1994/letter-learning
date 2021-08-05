@@ -23,7 +23,7 @@
             <ul class="personal-center-user-info-list">
               <li>
                 <vab-icon icon="user-3-line" />
-                前端小白白
+                前端小白
               </li>
               <li>
                 <vab-icon icon="magic-line" />
@@ -91,7 +91,7 @@
                 <div class="personal-center-item-content">
                   <div>绑定QQ</div>
                   <div class="personal-center-item-content-second">
-                    1204505056
+                    当前未绑定
                   </div>
                 </div>
                 <el-link type="primary">更换绑定</el-link>
@@ -102,7 +102,7 @@
                 <div class="personal-center-item-content">
                   <div>绑定微信</div>
                   <div class="personal-center-item-content-second">
-                    当前未绑定绑定微信账号
+                    当前未绑定
                   </div>
                 </div>
                 <el-link type="primary">更换绑定</el-link>
@@ -113,7 +113,7 @@
                 <div class="personal-center-item-content">
                   <div>绑定支付宝</div>
                   <div class="personal-center-item-content-second">
-                    当前未绑定绑定支付宝账号
+                    当前未绑定
                   </div>
                 </div>
                 <el-link type="primary">更换绑定</el-link>
@@ -124,7 +124,7 @@
                 <div class="personal-center-item-content">
                   <div>绑定微博</div>
                   <div class="personal-center-item-content-second">
-                    当前未绑定绑定微博账号
+                    当前未绑定
                   </div>
                 </div>
                 <el-link type="primary">更换绑定</el-link>
@@ -135,7 +135,7 @@
                 <div class="personal-center-item-content">
                   <div>绑定Github</div>
                   <div class="personal-center-item-content-second">
-                    当前未绑定绑定Github账号
+                    当前未绑定
                   </div>
                 </div>
                 <el-link type="primary">更换绑定</el-link>
@@ -146,7 +146,7 @@
                 <div class="personal-center-item-content">
                   <div>绑定Paypal</div>
                   <div class="personal-center-item-content-second">
-                    当前未绑定绑定Paypal账号
+                    当前未绑定
                   </div>
                 </div>
                 <el-link type="primary">更换绑定</el-link>
@@ -253,7 +253,7 @@
         list-style: none;
 
         h5 {
-          margin: -20px 0 5px 0;
+          margin: 0 0 5px 0;
         }
 
         :deep() {
@@ -270,6 +270,9 @@
 
     #{$base}-item {
       display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 68px;
 
       i {
         font-size: 40px;
