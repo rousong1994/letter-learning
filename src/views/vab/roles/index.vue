@@ -248,7 +248,7 @@
     rolesControl,
     tokenTableName,
   } from '@/config'
-  import { getRouterList } from '@/api/router'
+  import { getList } from '@/api/router'
   import { filterRoutes } from '@/utils/routes'
   import { expireToken } from '@/api/refreshToken'
 
@@ -276,7 +276,7 @@
       const fetchData = async () => {
         const {
           data: { list },
-        } = await getRouterList()
+        } = await getList()
         state.tableData = filterRoutes([...list])
       }
       const handleChangeRole = async () => {

@@ -45,6 +45,9 @@
       <el-form-item label="badge">
         <el-input v-model="form.meta.badge" />
       </el-form-item>
+      <el-form-item label="dot">
+        <el-switch v-model="form.dot" />
+      </el-form-item>
       <el-form-item label="隐藏">
         <el-switch v-model="form.hidden" />
       </el-form-item>
@@ -100,7 +103,6 @@
             { required: true, trigger: 'blur', message: '请输入component' },
           ],
           title: [{ required: true, trigger: 'blur', message: '请输入标题' }],
-          icon: [{ required: true, trigger: 'blur', message: '请选择图标' }],
         },
         title: '',
         dialogFormVisible: false,

@@ -352,7 +352,6 @@ export const asyncRoutes = [
       },
     ],
   },
-
   {
     path: '/other',
     name: 'Other',
