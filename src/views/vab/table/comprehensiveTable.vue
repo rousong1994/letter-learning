@@ -408,12 +408,12 @@
       }
       const handleAlert = () => {
         proxy.$baseAlert('11')
-        proxy.$baseAlert('11', '自定义标题', () => {
-          /* 可以写回调; */
-        })
-        proxy.$baseAlert('11', null, () => {
-          /* 可以写回调; */
-        })
+        // proxy.$baseAlert('11', '自定义标题', () => {
+        //   /* 可以写回调; */
+        // })
+        // proxy.$baseAlert('11', null, () => {
+        //   /* 可以写回调; */
+        // })
       }
       const handleConfirm = () => {
         proxy.$baseConfirm(
