@@ -195,12 +195,8 @@ html {
       display: flex;
       align-items: center;
       justify-content: center;
-      min-height: calc(var(--vab-keep-alive-height) - 250px);
-
-      .el-image__inner {
-        width: 22.5%;
-      }
     }
+
     /* el-descriptions */
     .el-descriptions {
       &__title {
