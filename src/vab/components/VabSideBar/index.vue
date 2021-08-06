@@ -102,13 +102,13 @@
 <style lang="scss" scoped>
   @mixin active {
     &:hover {
-      color: $base-color-white;
-      background-color: $base-menu-background-active;
+      color: var(--el-color-white);
+      background-color: var(--vab-menu-active);
     }
 
     &.is-active {
-      color: $base-color-white;
-      background-color: $base-menu-background-active;
+      color: var(--el-color-white);
+      background-color: var(--vab-menu-active);
     }
   }
 
@@ -121,7 +121,7 @@
     width: $base-left-menu-width;
     height: 100vh;
     overflow: hidden;
-    background: $base-menu-background;
+    background: var(--vab-menu-background);
     box-shadow: $base-box-shadow;
     transition: $base-transition;
 
@@ -195,19 +195,19 @@ bug使用popper-append-to-body=false会导致多级路由无法显示，故所�
     &:hover,
     &.is-active {
       i {
-        color: $base-color-white;
+        color: var(--el-color-white);
       }
 
-      color: $base-color-white;
-      background: $base-color-blue;
+      color: var(--el-color-white);
+      background: var(--el-color-primary);
 
       .el-submenu__title {
         i {
-          color: $base-color-white;
+          color: var(--el-color-white);
         }
 
-        color: $base-color-white;
-        background: $base-color-blue;
+        color: var(--el-color-white);
+        background: var(--el-color-primary);
       }
     }
   }

@@ -46,12 +46,12 @@
     cursor: pointer;
 
     * {
-      color: var(--vab-color-white);
+      color: var(--el-color-white);
     }
 
     :deep() {
       .el-card__header {
-        color: var(--vab-color-white);
+        color: var(--el-color-white);
         border-bottom: 0;
       }
       .el-card__body {

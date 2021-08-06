@@ -6,24 +6,6 @@
 @import './normalize.scss';
 @import './transition.scss';
 
-/* 2021年8月4日TODO 此后将逐步采用css3 var变量，修改主题，工作量巨大请耐心等待 */
-:root {
-  --vab-color-black: #{$base-color-black};
-  --vab-color-blue: #{$base-color-blue};
-  --vab-color-green: #{$base-color-green};
-  --vab-color-white: #{$base-color-white};
-  --vab-color-yellow: #{$base-color-yellow};
-  --vab-color-orange: #{$base-color-orange};
-  --vab-color-red: #{$base-color-red};
-  --vab-color-grey: #{$base-color-grey};
-
-  --vab-transition: #{$base-transition};
-  --vab-padding: #{$base-padding};
-  --vab-margin: #{$base-margin};
-  --vab-keep-alive-height: #{$base-keep-alive-height};
-  --vab-z-index: #{$base-z-index};
-}
-
 @mixin base-scrollbar {
   &::-webkit-scrollbar {
     width: 8px;
@@ -58,7 +40,7 @@ html {
     overflow: hidden;
     font-family: 'PingFang SC', Arial, 'Microsoft YaHei', sans-serif;
     font-size: $base-font-size-default;
-    color: var(--vab-color-black);
+    color: var(--el-color-black);
     background: $base-color-background;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -78,13 +60,13 @@ html {
           transition: var(--vab-transition);
 
           > section {
-            background: var(--vab-color-white);
+            background: var(--el-color-white);
             transition: var(--vab-transition);
 
             > [class*='-container'] {
               min-height: var(--vab-keep-alive-height);
               padding: var(--vab-padding);
-              background: var(--vab-color-white);
+              background: var(--el-color-white);
               transition: var(--vab-transition);
             }
           }
@@ -100,7 +82,7 @@ html {
 
     /*a标签 */
     a {
-      color: var(--vab-color-blue);
+      color: var(--el-color-primary);
       text-decoration: none;
     }
 
@@ -174,18 +156,18 @@ html {
       }
 
       &-success {
-        background: var(--vab-color-green);
+        background: var(--el-color-green);
 
         span {
-          background: var(--vab-color-green);
+          background: var(--el-color-green);
         }
       }
 
       &-error {
-        background: var(--vab-color-red);
+        background: var(--el-color-red);
 
         span {
-          background: var(--vab-color-red);
+          background: var(--el-color-red);
         }
       }
     }
@@ -201,7 +183,7 @@ html {
     .el-descriptions {
       &__title {
         padding-left: 10px;
-        border-left: 5px solid var(--vab-color-blue);
+        border-left: 5px solid var(--el-color-primary);
       }
     }
 
@@ -300,8 +282,12 @@ html {
     }
 
     /* el-tag */
-    .el-tag + .el-tag {
-      margin-left: 10px;
+    .el-tag {
+      border-radius: var(--el-border-radius-base);
+
+      & + .el-tag {
+        margin-left: 10px;
+      }
     }
 
     /*  .el-page-header */
@@ -314,42 +300,42 @@ html {
       margin: 0 0 var(--vab-margin) 0;
 
       &--success.is-light {
-        color: var(--vab-color-green);
-        background-color: mix($base-color-white, $base-color-green, 90%);
-        border: 1px solid var(--vab-color-green);
+        color: var(--el-color-green);
+        background-color: var(--el-color-success-lighter);
+        border: 1px solid var(--el-color-green);
 
         i {
-          color: var(--vab-color-green);
+          color: var(--el-color-green);
         }
       }
 
       &--info.is-light {
-        color: var(--vab-color-blue);
-        background-color: mix($base-color-white, $base-color-blue, 90%);
-        border: 1px solid var(--vab-color-blue);
+        color: var(--el-color-primary);
+        background-color: var(--el-color-primary-light-9);
+        border: 1px solid var(--el-color-primary);
 
         i {
-          color: var(--vab-color-blue);
+          color: var(--el-color-primary);
         }
       }
 
       &--warning.is-light {
-        color: var(--vab-color-yellow);
-        background-color: mix($base-color-white, $base-color-yellow, 90%);
-        border: 1px solid var(--vab-color-yellow);
+        color: var(--el-color-yellow);
+        background-color: var(--el-color-warning-lighter);
+        border: 1px solid var(--el-color-yellow);
 
         i {
-          color: var(--vab-color-yellow);
+          color: var(--el-color-yellow);
         }
       }
 
       &--error.is-light {
-        color: var(--vab-color-red);
-        background-color: mix($base-color-white, $base-color-red, 90%);
-        border: 1px solid var(--vab-color-red);
+        color: var(--el-color-red);
+        background-color: var(--el-color-error-lighter);
+        border: 1px solid var(--el-color-red);
 
         i {
-          color: var(--vab-color-red);
+          color: var(--el-color-red);
         }
       }
     }
@@ -388,12 +374,12 @@ html {
       z-index: $base-z-index + 3;
 
       .bar {
-        background: var(--vab-color-blue);
+        background: var(--el-color-primary);
       }
 
       .peg {
-        box-shadow: 0 0 10px var(--vab-color-blue),
-          0 0 5px var(--vab-color-blue);
+        box-shadow: 0 0 10px var(--el-color-primary),
+          0 0 5px var(--el-color-primary);
       }
     }
 
@@ -430,7 +416,7 @@ html {
     .el-pagination {
       margin: var(--vab-margin) 0 0 0;
       font-weight: normal;
-      color: var(--vab-color-black);
+      color: var(--el-color-black);
       text-align: center;
       i {
         margin: auto !important;
@@ -466,8 +452,8 @@ html {
       @mixin vab-hey-message {
         min-width: 246px;
         padding: 15px;
-        background-color: var(--vab-color-white);
-        border-color: var(--vab-color-white);
+        background-color: var(--el-color-white);
+        border-color: var(--el-color-white);
         box-shadow: 0 5px 10px rgba(0, 0, 0, 0.15);
 
         .el-message__content {
@@ -496,7 +482,7 @@ html {
         @include vab-hey-message;
 
         i {
-          color: var(--vab-color-green);
+          color: var(--el-color-green);
         }
       }
 
@@ -504,7 +490,7 @@ html {
         @include vab-hey-message;
 
         i {
-          color: var(--vab-color-yellow);
+          color: var(--el-color-yellow);
         }
       }
 
@@ -512,7 +498,7 @@ html {
         @include vab-hey-message;
 
         i {
-          color: var(--vab-color-red);
+          color: var(--el-color-red);
         }
       }
     }

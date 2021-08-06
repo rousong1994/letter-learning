@@ -79,7 +79,7 @@ bug使用popper-append-to-body=false会导致多级路由无法显示，故所�
         }
 
         > .el-submenu__title {
-          background-color: $base-color-blue !important;
+          background-color: var(--el-color-primary) !important;
         }
       }
 

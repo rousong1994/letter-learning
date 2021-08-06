@@ -104,7 +104,7 @@
     align-items: center;
     justify-items: flex-end;
     height: $base-top-bar-height;
-    background: $base-menu-background;
+    background: var(--vab-menu-background);
 
     .vab-main {
       padding: 0 $base-padding 0 $base-padding;
@@ -180,7 +180,7 @@
 
             [class*='ri-'] {
               margin-left: 0;
-              color: rgba($base-color-white, 0.9);
+              color: var(--el-color-white);
               cursor: pointer;
             }
 
@@ -201,31 +201,31 @@
 
             .el-menu-item {
               &.is-active {
-                background: $base-color-blue !important;
+                background: var(--el-color-primary) !important;
               }
             }
           }
 
           .user-name {
-            color: rgba($base-color-white, 0.9);
+            color: var(--el-color-white);
           }
 
           .user-name + i {
-            color: rgba($base-color-white, 0.9);
+            color: var(--el-color-white);
           }
 
           [class*='ri-'] {
             margin-left: $base-margin;
-            color: rgba($base-color-white, 0.9);
+            color: var(--el-color-white);
             cursor: pointer;
           }
 
           button {
             svg {
               margin-right: 0;
-              color: rgba($base-color-white, 0.9);
+              color: var(--el-color-white);
               cursor: pointer;
-              fill: rgba($base-color-white, 0.9);
+              fill: var(--el-color-white);
             }
           }
         }
@@ -241,19 +241,19 @@ bug使用popper-append-to-body=false会导致多级路由无法显示，故所�
     &:hover,
     &.is-active {
       i {
-        color: $base-color-white !important;
+        color: var(--el-color-white) !important;
       }
 
-      color: $base-color-white !important;
-      background: $base-color-blue !important;
+      color: var(--el-color-white) !important;
+      background: var(--el-color-primary) !important;
 
       .el-submenu__title {
         i {
-          color: $base-color-white !important;
+          color: var(--el-color-white) !important;
         }
 
-        color: $base-color-white !important;
-        background: $base-color-blue !important;
+        color: var(--el-color-white) !important;
+        background: var(--el-color-primary) !important;
       }
     }
   }

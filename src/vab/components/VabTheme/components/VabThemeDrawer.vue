@@ -382,7 +382,7 @@
             --el-color-info-lighter: ${variables['vab-color-info-lighter']};
             --el-border-radius-base: ${variables['vab-border-radius-base']};
             `
-        document.querySelector(':root').setAttribute('style', style)
+        document.getElementsByTagName('body')[0].setAttribute('style', style)
 
         //修改背景图
         if (theme.value.background && theme.value.background !== 'none') {
@@ -523,7 +523,7 @@
         left: 0;
         z-index: $base-z-index + 1;
         padding: math.div($base-padding, 2);
-        background: $base-color-white;
+        background: var(--el-color-white);
         border-top: 1px solid $base-border-color;
       }
     }
