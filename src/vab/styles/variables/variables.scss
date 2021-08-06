@@ -105,25 +105,20 @@ $base-transition-time: 0.3s;
 }
 
 :root {
-  --el-color-black: #{$base-color-black};
-  --el-color-primary: #{$base-color-blue};
-  --el-color-green: #{$base-color-green};
-  --el-color-white: #{$base-color-white};
-  --el-color-yellow: #{$base-color-yellow};
-  --el-color-orange: #{$base-color-orange};
-  --el-color-red: #{$base-color-red};
-  --el-color-grey: #{$base-color-grey};
   --vab-transition: #{$base-transition};
   --vab-padding: #{$base-padding};
   --vab-margin: #{$base-margin};
   --vab-keep-alive-height: #{$base-keep-alive-height};
-  --vab-z-index: #{$base-z-index};
   --vab-menu-active: #{$base-menu-active};
   --vab-menu-background: #{$base-menu-background};
   --vab-column-first-menu-background: #{$base-column-first-menu-background};
   --vab-column-second-menu-active: #{$base-column-second-menu-active};
   --vab-column-second-menu-background: #{$base-column-second-menu-background};
-  --el-color-primary: $base-color-blue;
+
+  --el-color-black: #{$base-color-black};
+  --el-color-white: #{$base-color-white};
+  --el-color-grey: #{$base-color-grey};
+  --el-color-primary: #{$base-color-blue};
   --el-color-primary-light-1: mix(
     #{$base-color-white},
     #{$base-color-blue},
@@ -169,7 +164,7 @@ $base-transition-time: 0.3s;
     #{$base-color-blue},
     90%
   );
-  --el-color-success: $base-color-green;
+  --el-color-success: #{$base-color-green};
   --el-color-success-light: mix(
     #{$base-color-white},
     #{$base-color-green},
@@ -180,7 +175,7 @@ $base-transition-time: 0.3s;
     #{$base-color-green},
     90%
   );
-  --el-color-warning: $base-color-yellow;
+  --el-color-warning: #{$base-color-yellow};
   --el-color-warning-light: mix(
     #{$base-color-white},
     #{$base-color-yellow},
@@ -191,10 +186,10 @@ $base-transition-time: 0.3s;
     #{$base-color-yellow},
     90%
   );
-  --el-color-danger: $base-color-red;
+  --el-color-danger: #{$base-color-red};
   --el-color-danger-light: mix(#{$base-color-white}, #{$base-color-red}, 80%);
   --el-color-danger-lighter: mix(#{$base-color-white}, #{$base-color-red}, 90%);
-  --el-color-error: $base-color-red;
+  --el-color-error: #{$base-color-red};
   --el-color-error-light: mix(#{$base-color-white}, #{$base-color-red}, 80%);
   --el-color-error-lighter: mix(#{$base-color-white}, #{$base-color-red}, 90%);
   --el-color-info: #909399;
