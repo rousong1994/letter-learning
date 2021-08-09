@@ -502,7 +502,7 @@
                 &:hover {
                   padding: 0 30px 0 30px;
                   color: var(--el-color-primary);
-                  background: var(--el-color-primary);
+                  background: var(--el-color-primary-light-9);
                   mask: url('~@/assets/tabs_images/vab-tab.png');
                   mask-size: 100% 100%;
                 }
