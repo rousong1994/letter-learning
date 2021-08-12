@@ -27,10 +27,10 @@
       <el-form-item label="重定向" prop="redirect">
         <el-input v-model="form.redirect" />
       </el-form-item>
-      <el-form-item label="标题" prop="title">
+      <el-form-item label="标题" prop="meta.title">
         <el-input v-model="form.meta.title" />
       </el-form-item>
-      <el-form-item label="图标" prop="icon">
+      <el-form-item label="图标">
         <el-popover
           popper-class="icon-selector-popper"
           trigger="hover"
@@ -90,7 +90,7 @@
         formRef: null,
         form: {
           meta: {
-            icon: '',
+            title: '',
           },
         },
         rules: {
@@ -102,7 +102,9 @@
           component: [
             { required: true, trigger: 'blur', message: '请输入component' },
           ],
-          title: [{ required: true, trigger: 'blur', message: '请输入标题' }],
+          'meta.title': [
+            { required: true, trigger: 'blur', message: '请输入标题' },
+          ],
         },
         title: '',
         dialogFormVisible: false,
