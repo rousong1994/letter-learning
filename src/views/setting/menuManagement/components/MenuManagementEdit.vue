@@ -46,13 +46,13 @@
         <el-input v-model="form.meta.badge" />
       </el-form-item>
       <el-form-item label="dot">
-        <el-switch v-model="form.dot" />
+        <el-switch v-model="form.meta.dot" />
       </el-form-item>
       <el-form-item label="隐藏">
-        <el-switch v-model="form.hidden" />
+        <el-switch v-model="form.meta.hidden" />
       </el-form-item>
       <el-form-item label="始终显示当前节点">
-        <el-switch v-model="form.alwaysShow" />
+        <el-switch v-model="form.meta.levelHidden" />
       </el-form-item>
       <el-form-item label="自定义svg图标">
         <el-switch v-model="form.meta.isCustomSvg" />
@@ -91,6 +91,15 @@
         form: {
           meta: {
             title: '',
+            icon: '',
+            badge: '',
+            dot: '',
+            hidden: '',
+            levelHidden: '',
+            isCustomSvg: '',
+            noClosable: '',
+            noKeepAlive: '',
+            tabHidden: '',
           },
         },
         rules: {
