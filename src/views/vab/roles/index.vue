@@ -73,25 +73,25 @@
           v-permissions="{ ability: ['roles.READ'], mode: 'except' }"
           type="danger"
         >
-          未拥有["READ"]权限点的按钮
+          未拥有["roles.READ"]权限点的按钮
         </el-button>
         <el-button v-permissions="{ ability: ['roles.WRITE'] }" type="primary">
-          拥有["WRITE"]权限点的按钮
+          拥有["roles.WRITE"]权限点的按钮
         </el-button>
         <el-button
           v-permissions="{ ability: ['roles.WRITE'], mode: 'except' }"
           type="danger"
         >
-          未拥有["WRITE"]权限点的按钮
+          未拥有["roles.WRITE"]权限点的按钮
         </el-button>
         <el-button v-permissions="{ ability: ['roles.DELETE'] }" type="primary">
-          拥有["DELETE"]权限点的按钮
+          拥有["roles.DELETE"]权限点的按钮
         </el-button>
         <el-button
           v-permissions="{ ability: ['roles.DELETE'], mode: 'except' }"
           type="danger"
         >
-          未拥有["DELETE"]权限点的按钮
+          未拥有["roles.DELETE"]权限点的按钮
         </el-button>
       </el-form-item>
       <el-form-item label="按钮级角色&权限点">
@@ -99,7 +99,7 @@
           v-permissions="{ role: ['admin'], ability: ['roles.DELETE'] }"
           type="primary"
         >
-          拥有["admin"]角色或者["DELETE"]权限点的按钮
+          拥有["admin"]角色或者["roles.DELETE"]权限点的按钮
         </el-button>
         <el-button
           v-permissions="{
@@ -109,7 +109,7 @@
           }"
           type="primary"
         >
-          同时拥有editor和["roles.READ"]权限点的按钮
+          拥有["editor"]角色和["roles.READ"]权限点的按钮
         </el-button>
         <el-button
           v-permissions="{
@@ -119,7 +119,7 @@
           }"
           type="danger"
         >
-          没有admin和["DELETE"]权限点的按钮
+          没有["admin"]和["roles.DELETE"]权限点的按钮
         </el-button>
       </el-form-item>
     </el-form>
