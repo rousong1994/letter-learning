@@ -141,10 +141,7 @@
               <vab-icon icon="question-line" />
             </el-tooltip>
           </template>
-          <el-switch
-            v-model="theme.showTabsBarIcon"
-            :disabled="!theme.showTabs"
-          />
+          <el-switch v-model="theme.showTabsIcon" :disabled="!theme.showTabs" />
         </el-form-item>
         <el-form-item>
           <template #label>
@@ -319,9 +316,9 @@
         theme.value.tabsBarStyle = _.shuffle(
           _.pull(tabsBarStyleArray, [theme.value.tabsBarStyle])
         )[0]
-        const showTabsBarIconArray = [true, false]
-        theme.value.showTabsBarIcon = _.shuffle(
-          _.pull(showTabsBarIconArray, [theme.value.showTabsBarIcon])
+        const showTabsIconArray = [true, false]
+        theme.value.showTabsIcon = _.shuffle(
+          _.pull(showTabsIconArray, [theme.value.showTabsIcon])
         )[0]
         if (device.value === 'desktop') {
           const layoutArray = [

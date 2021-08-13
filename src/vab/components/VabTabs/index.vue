@@ -22,7 +22,7 @@
             style="display: inline-block"
             @contextmenu.prevent="openMenu($event, item)"
           >
-            <template v-if="theme.showTabsBarIcon">
+            <template v-if="theme.showTabsIcon">
               <vab-icon
                 v-if="item.meta && item.meta.icon"
                 :icon="item.meta.icon"
