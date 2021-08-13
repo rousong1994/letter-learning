@@ -64,30 +64,31 @@
           拥有["test"]角色的按钮
         </el-button>
       </el-form-item>
+      <!--  注意其中roles-代表组件name，这样可以区分到具体页面 -->
       <el-form-item label="按钮级权限点">
-        <el-button v-permissions="{ ability: ['READ'] }" type="primary">
-          拥有["READ"]权限点的按钮
+        <el-button v-permissions="{ ability: ['roles.READ'] }" type="primary">
+          拥有["roles.READ"]权限点的按钮
         </el-button>
         <el-button
-          v-permissions="{ ability: ['READ'], mode: 'except' }"
+          v-permissions="{ ability: ['roles.READ'], mode: 'except' }"
           type="danger"
         >
           未拥有["READ"]权限点的按钮
         </el-button>
-        <el-button v-permissions="{ ability: ['WRITE'] }" type="primary">
+        <el-button v-permissions="{ ability: ['roles.WRITE'] }" type="primary">
           拥有["WRITE"]权限点的按钮
         </el-button>
         <el-button
-          v-permissions="{ ability: ['WRITE'], mode: 'except' }"
+          v-permissions="{ ability: ['roles.WRITE'], mode: 'except' }"
           type="danger"
         >
           未拥有["WRITE"]权限点的按钮
         </el-button>
-        <el-button v-permissions="{ ability: ['DELETE'] }" type="primary">
+        <el-button v-permissions="{ ability: ['roles.DELETE'] }" type="primary">
           拥有["DELETE"]权限点的按钮
         </el-button>
         <el-button
-          v-permissions="{ ability: ['DELETE'], mode: 'except' }"
+          v-permissions="{ ability: ['roles.DELETE'], mode: 'except' }"
           type="danger"
         >
           未拥有["DELETE"]权限点的按钮
@@ -95,21 +96,25 @@
       </el-form-item>
       <el-form-item label="按钮级角色&权限点">
         <el-button
-          v-permissions="{ role: ['admin'], ability: ['DELETE'] }"
+          v-permissions="{ role: ['admin'], ability: ['roles.DELETE'] }"
           type="primary"
         >
           拥有["admin"]角色或者["DELETE"]权限点的按钮
         </el-button>
         <el-button
-          v-permissions="{ role: ['editor'], ability: ['READ'], mode: 'allOf' }"
+          v-permissions="{
+            role: ['editor'],
+            ability: ['roles.READ'],
+            mode: 'allOf',
+          }"
           type="primary"
         >
-          同时拥有editor和["READ"]权限点的按钮
+          同时拥有editor和["roles.READ"]权限点的按钮
         </el-button>
         <el-button
           v-permissions="{
             role: ['admin'],
-            ability: ['DELETE'],
+            ability: ['roles.DELETE'],
             mode: 'except',
           }"
           type="danger"

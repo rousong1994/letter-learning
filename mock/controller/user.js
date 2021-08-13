@@ -79,17 +79,24 @@ module.exports = [
       let username = 'admin'
       if (authorization.includes('admin-token')) {
         roles = ['admin']
-        ability = ['READ', 'WRITE', 'DELETE']
+        ability = [
+          'READ',
+          'WRITE',
+          'DELETE',
+          'roles.READ',
+          'roles.WRITE',
+          'roles.DELETE',
+        ]
         username = 'admin'
       }
       if (authorization.includes('editor-token')) {
         roles = ['editor']
-        ability = ['READ', 'WRITE']
+        ability = ['READ', 'WRITE', 'roles.READ', 'roles.WRITE']
         username = 'editor'
       }
       if (authorization.includes('test-token')) {
         roles = ['admin', 'editor']
-        ability = ['READ']
+        ability = ['READ', 'roles.READ']
         username = 'test'
       }
       return {
