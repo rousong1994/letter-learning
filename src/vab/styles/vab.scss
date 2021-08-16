@@ -156,18 +156,18 @@ html {
       }
 
       &-success {
-        background: var(--el-color-green);
+        background: var(--el-color-success);
 
         span {
-          background: var(--el-color-green);
+          background: var(--el-color-success);
         }
       }
 
       &-error {
-        background: var(--el-color-red);
+        background: var(--el-color-error);
 
         span {
-          background: var(--el-color-red);
+          background: var(--el-color-error);
         }
       }
     }
@@ -300,12 +300,12 @@ html {
       margin: 0 0 var(--vab-margin) 0;
 
       &--success.is-light {
-        color: var(--el-color-green);
+        color: var(--el-color-success);
         background-color: var(--el-color-success-lighter);
-        border: 1px solid var(--el-color-green);
+        border: 1px solid var(--el-color-success);
 
         i {
-          color: var(--el-color-green);
+          color: var(--el-color-success);
         }
       }
 
@@ -320,22 +320,22 @@ html {
       }
 
       &--warning.is-light {
-        color: var(--el-color-yellow);
+        color: var(--el-color-warning);
         background-color: var(--el-color-warning-lighter);
-        border: 1px solid var(--el-color-yellow);
+        border: 1px solid var(--el-color-warning);
 
         i {
-          color: var(--el-color-yellow);
+          color: var(--el-color-warning);
         }
       }
 
       &--error.is-light {
-        color: var(--el-color-red);
+        color: var(--el-color-error);
         background-color: var(--el-color-error-lighter);
-        border: 1px solid var(--el-color-red);
+        border: 1px solid var(--el-color-error);
 
         i {
-          color: var(--el-color-red);
+          color: var(--el-color-error);
         }
       }
     }
@@ -482,7 +482,7 @@ html {
         @include vab-hey-message;
 
         i {
-          color: var(--el-color-green);
+          color: var(--el-color-success);
         }
       }
 
@@ -490,7 +490,7 @@ html {
         @include vab-hey-message;
 
         i {
-          color: var(--el-color-yellow);
+          color: var(--el-color-warning);
         }
       }
 
@@ -498,7 +498,7 @@ html {
         @include vab-hey-message;
 
         i {
-          color: var(--el-color-red);
+          color: var(--el-color-error);
         }
       }
     }

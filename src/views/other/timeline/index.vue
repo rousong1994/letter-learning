@@ -201,19 +201,19 @@
 
       &-error {
         color: var(--el-color-white);
-        background: var(--el-color-red);
+        background: var(--el-color-error);
 
         &:after {
-          border-color: var(--el-color-red) transparent transparent;
+          border-color: var(--el-color-error) transparent transparent;
         }
       }
 
       &-warning {
         color: var(--el-color-white);
-        background: var(--el-color-yellow);
+        background: var(--el-color-warning);
 
         &:after {
-          border-color: var(--el-color-yellow) transparent transparent;
+          border-color: var(--el-color-warning) transparent transparent;
         }
       }
     }

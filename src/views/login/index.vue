@@ -357,7 +357,7 @@
           left: 18px;
           font-size: $base-font-size-small;
           line-height: 18px;
-          color: var(--el-color-red);
+          color: var(--el-color-error);
         }
       }
 
