@@ -12,6 +12,7 @@
       <el-form-item label="菜单">
         <div class="vab-tree-border">
           <el-tree
+            ref="tree"
             :data="list"
             :default-checked-keys="[
               '/',
@@ -30,6 +31,17 @@
             </template>
           </el-tree>
         </div>
+      </el-form-item>
+      <el-form-item label="按钮权限">
+        <el-checkbox-group v-model="form.btnRolesCheckedList">
+          <el-checkbox
+            v-for="item in btnRoles"
+            :key="item.value"
+            :label="item.value"
+          >
+            {{ item.lable }}
+          </el-checkbox>
+        </el-checkbox-group>
       </el-form-item>
     </el-form>
     <template #footer>
@@ -58,13 +70,30 @@
 
       const state = reactive({
         formRef: null,
-        form: {},
+        form: {
+          btnRolesCheckedList: [],
+        },
         rules: {
           role: [{ required: true, trigger: 'blur', message: '请输入角色码' }],
         },
         title: '',
         dialogFormVisible: false,
         list: [],
+        /* btnRoles demo */
+        btnRoles: [
+          {
+            lable: '读',
+            value: 'read:system',
+          },
+          {
+            lable: '写',
+            value: 'write:system',
+          },
+          {
+            lable: '删',
+            value: 'delete:system',
+          },
+        ],
       })
 
       const showEdit = (row) => {
@@ -90,7 +119,12 @@
       const save = () => {
         state['formRef'].validate(async (valid) => {
           if (valid) {
-            const { msg } = await doEdit(state.form)
+            const tree = this.$refs.tree.getCheckedKeys()
+            const treeObject = { 'treeArray:': tree }
+            const { msg } = await doEdit({
+              ...this.form,
+              ...treeObject,
+            })
             proxy.$baseMessage(msg, 'success', 'vab-hey-message-success')
             emit('fetch-data')
             close()
@@ -113,7 +147,9 @@
 
 <style lang="scss" scoped>
   .vab-tree-border {
+    height: 200px;
     padding: $base-padding;
+    overflow-y: auto;
     border: 1px solid #dcdfe6;
     border-radius: $base-border-radius;
   }
