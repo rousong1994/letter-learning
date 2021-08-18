@@ -239,7 +239,7 @@
     reactive,
     toRefs,
   } from 'vue'
-  import { mapActions, useStore } from 'vuex'
+  import { useStore } from 'vuex'
   import { useRouter } from 'vue-router'
   import { doDelete, getList } from '@/api/table'
   import { handleMatched, handleTabs } from '@/utils/routes'
@@ -253,9 +253,11 @@
     setup() {
       const store = useStore()
       const router = useRouter()
-
       const routes = computed(() => store.getters['routes/routes'])
-
+      const changeTabsMeta = (options) =>
+        store.dispatch('tabs/changeTabsMeta', options)
+      const addVisitedRoute = (options) =>
+        store.dispatch('tabs/addVisitedRoute', options)
       const { proxy } = getCurrentInstance()
 
       const state = reactive({
@@ -369,8 +371,8 @@
             true
           )
           if (tab) {
-            await proxy.addVisitedRoute(tab)
-            proxy.changeTabsMeta({
+            await addVisitedRoute(tab)
+            changeTabsMeta({
               title: '详情页',
               meta: {
                 title: `${tab.query.title} 详情页`,
@@ -449,10 +451,6 @@
 
       return {
         ...toRefs(state),
-        ...mapActions({
-          addVisitedRoute: 'tabs/addVisitedRoute',
-          changeTabsMeta: 'tabs/changeTabsMeta',
-        }),
         handleSizeChange,
         handleCurrentChange,
         queryData,
