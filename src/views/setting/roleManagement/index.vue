@@ -145,7 +145,7 @@
         }
       }
       const handleSizeChange = (val) => {
-        this.queryForm.pageSize = val
+        state.queryForm.pageSize = val
         fetchData()
       }
       const handleCurrentChange = (val) => {
