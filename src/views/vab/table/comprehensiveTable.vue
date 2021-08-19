@@ -238,9 +238,10 @@
     onMounted,
     reactive,
     toRefs,
+    watch,
   } from 'vue'
   import { useStore } from 'vuex'
-  import { useRouter } from 'vue-router'
+  import { useRouter, useRoute } from 'vue-router'
   import { doDelete, getList } from '@/api/table'
   import { handleMatched, handleTabs } from '@/utils/routes'
   import TableEdit from './components/TableEdit'
@@ -253,6 +254,7 @@
     setup() {
       const store = useStore()
       const router = useRouter()
+      const route = useRoute()
       const routes = computed(() => store.getters['routes/routes'])
       const changeTabsMeta = (options) =>
         store.dispatch('tabs/changeTabsMeta', options)
@@ -277,6 +279,13 @@
           pageSize: 10,
         },
       })
+
+      watch(
+        () => route.path,
+        (value) => {
+          if (value === '/vab/table/comprehensiveTable') fetchData()
+        }
+      )
 
       const fetchData = async () => {
         state.listLoading = true
