@@ -150,20 +150,21 @@ export function setup(app) {
    * @param {string|VNode} title 标题
    * @param {'success'|'warning'|'info'|'error'} type 主题样式,如果不在可选值内将被忽略
    * @param {'top-right'|'top-left'|'bottom-right'|'bottom-left'} position 自定义弹出位置
+   * @param duration 显示时间,毫秒
    */
   app.config.globalProperties.$baseNotify = (
     message,
     title,
     type = 'success',
     position = 'top-right',
-    duration
+    duration = messageDuration
   ) => {
     ElNotification({
-      duration: duration || messageDuration,
-      message,
-      position,
       title,
+      message,
       type,
+      duration,
+      position,
     })
   }
 
