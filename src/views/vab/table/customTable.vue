@@ -122,6 +122,7 @@
         :key="index"
         align="center"
         :label="item.label"
+        :prop="item.prop"
         :sortable="item.sortable"
         width="auto"
       >
