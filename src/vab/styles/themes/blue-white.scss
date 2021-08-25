@@ -78,9 +78,9 @@ body.vab-theme-blue-white {
 
     .el-menu {
       .el-menu-item.is-active,
-      .el-submenu__title.is-active,
+      .el-sub-menu__title.is-active,
       .el-menu-item:hover,
-      .el-submenu__title:hover {
+      .el-sub-menu__title:hover {
         i {
           color: $base-color-blue !important;
         }
@@ -124,7 +124,7 @@ body.vab-theme-blue-white {
     .el-menu {
       @include container;
 
-      .el-submenu__title {
+      .el-sub-menu__title {
         @include container;
       }
 
@@ -145,12 +145,12 @@ body.vab-theme-blue-white {
   }
 
   .vab-layout-float {
-    .el-scrollbar__view .el-menu--collapse.el-menu li.el-submenu.is-active {
-      .el-submenu__title {
+    .el-scrollbar__view .el-menu--collapse.el-menu li.el-sub-menu.is-active {
+      .el-sub-menu__title {
         background-color: transparent !important;
       }
 
-      > .el-submenu__title {
+      > .el-sub-menu__title {
         color: $base-color-blue !important;
         background-color: $base-color-blue-light !important;
       }
@@ -190,7 +190,7 @@ body.vab-theme-blue-white {
             }
           }
 
-          .el-submenu,
+          .el-sub-menu,
           .el-menu-item {
             @include active;
           }
@@ -293,8 +293,8 @@ body.vab-theme-blue-white {
   .el-menu {
     border-right: 0;
   }
-  .el-popper .el-menu--vertical .el-submenu.is-active .el-submenu__title,
-  .el-menu--collapse.el-menu li.el-submenu.is-active > .el-submenu__title {
+  .el-popper .el-menu--vertical .el-sub-menu.is-active .el-sub-menu__title,
+  .el-menu--collapse.el-menu li.el-sub-menu.is-active > .el-sub-menu__title {
     color: $base-color-blue !important;
     background-color: $base-color-blue-light !important;
     i {
@@ -311,11 +311,11 @@ body.vab-theme-blue-white {
       }
 
       .el-menu-item,
-      .el-submenu {
+      .el-sub-menu {
         color: $base-color-black !important;
         background: $base-color-white !important;
 
-        .el-submenu__title {
+        .el-sub-menu__title {
           color: $base-color-black !important;
           background: $base-color-white !important;
         }
@@ -329,7 +329,7 @@ body.vab-theme-blue-white {
       }
 
       .el-menu-item,
-      .el-submenu__title {
+      .el-sub-menu__title {
         color: $base-color-black !important;
         background: $base-color-white !important;
 
@@ -360,9 +360,9 @@ body.vab-theme-blue-white {
 
   .el-menu {
     .el-menu-item.is-active,
-    .el-submenu__title.is-active,
+    .el-sub-menu__title.is-active,
     .el-menu-item:hover,
-    .el-submenu__title:hover {
+    .el-sub-menu__title:hover {
       i {
         color: $base-color-blue !important;
       }

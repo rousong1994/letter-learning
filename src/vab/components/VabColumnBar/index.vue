@@ -252,7 +252,7 @@
           width: $base-left-menu-width - $base-left-menu-width-min - 20;
         }
 
-        .el-submenu .el-submenu__title,
+        .el-sub-menu .el-sub-menu__title,
         .el-menu-item {
           min-width: 180px;
           border-radius: 5px;
@@ -292,7 +292,7 @@
           width: $base-left-menu-width - $base-left-menu-width-min - 20;
         }
 
-        .el-submenu .el-submenu__title,
+        .el-sub-menu .el-sub-menu__title,
         .el-menu-item {
           min-width: 180px;
           border-radius: 5px;
@@ -400,7 +400,7 @@
         }
 
         .el-menu-item,
-        .el-submenu__title {
+        .el-sub-menu__title {
           height: $base-menu-item-height;
           overflow: hidden;
           line-height: $base-menu-item-height;

@@ -117,9 +117,9 @@
 
         :deep() {
           > .el-menu--horizontal.el-menu
-            > .el-submenu
-            > .el-submenu__title
-            > .el-submenu__icon-arrow {
+            > .el-sub-menu
+            > .el-sub-menu__title
+            > .el-sub-menu__icon-arrow {
             float: right;
             margin-top: #{math.div($base-top-bar-height - 11, 2)} !important;
           }
@@ -153,23 +153,23 @@
               border-bottom: 0 solid transparent !important;
 
               .el-menu-item,
-              .el-submenu__title {
+              .el-sub-menu__title {
                 height: #{math.div($base-top-bar-height, 1.3)};
                 padding: 0 $base-padding;
                 line-height: #{math.div($base-top-bar-height, 1.3)};
               }
 
               > .el-menu-item,
-              > .el-submenu {
+              > .el-sub-menu {
                 height: $base-top-bar-height;
                 line-height: $base-top-bar-height;
 
-                .el-submenu__icon-arrow {
+                .el-sub-menu__icon-arrow {
                   float: right;
                   margin-top: #{math.div($base-menu-item-height - 16, 2)};
                 }
 
-                > .el-submenu__title {
+                > .el-sub-menu__title {
                   display: flex;
                   align-items: flex-start;
                   height: $base-top-bar-height;
@@ -184,7 +184,7 @@
               cursor: pointer;
             }
 
-            .el-submenu,
+            .el-sub-menu,
             .el-menu-item {
               i {
                 color: inherit;
@@ -193,7 +193,7 @@
               &.is-active {
                 border-bottom: 0 solid transparent;
 
-                .el-submenu__title {
+                .el-sub-menu__title {
                   border-bottom: 0 solid transparent;
                 }
               }
@@ -247,7 +247,7 @@ bug使用popper-append-to-body=false会导致多级路由无法显示，故所�
       color: var(--el-color-white) !important;
       background: var(--el-color-primary) !important;
 
-      .el-submenu__title {
+      .el-sub-menu__title {
         i {
           color: var(--el-color-white) !important;
         }
@@ -270,7 +270,7 @@ bug使用popper-append-to-body=false会导致多级路由无法显示，故所�
       }
 
       .el-menu-item,
-      .el-submenu {
+      .el-sub-menu {
         height: #{math.div($base-top-bar-height, 1.3)};
         line-height: #{math.div($base-top-bar-height, 1.3)};
         @include menuActiveHover;
@@ -279,11 +279,11 @@ bug使用popper-append-to-body=false会导致多级路由无法显示，故所�
           color: inherit;
         }
 
-        .el-submenu__icon-arrow {
+        .el-sub-menu__icon-arrow {
           float: right;
         }
 
-        .el-submenu__title {
+        .el-sub-menu__title {
           height: #{math.div($base-top-bar-height, 1.3)};
           line-height: #{math.div($base-top-bar-height, 1.3)};
           @include menuActiveHover;
