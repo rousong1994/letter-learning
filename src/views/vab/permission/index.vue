@@ -298,7 +298,7 @@
         proxy.$baseLoading(0, '正在切换账号请稍后...')
         await localStorage.setItem(
           tokenTableName,
-          `${this.form.account}-token-${Random.guid()}-${new Date().getTime()}`
+          `${state.form.account}-token-${Random.guid()}-${new Date().getTime()}`
         )
         await location.reload()
       }
