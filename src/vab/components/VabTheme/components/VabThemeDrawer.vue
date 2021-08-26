@@ -280,6 +280,7 @@
 
       const setDefaultTheme = async () => {
         await resetTheme()
+        await setTheme()
         drawerVisible.value = false
       }
 
