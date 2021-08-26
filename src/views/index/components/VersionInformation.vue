@@ -9,7 +9,19 @@
       <table class="table">
         <tr>
           <td>vue</td>
-          <td>{{ dependencies['vue'] }}</td>
+          <td>
+            {{ dependencies['vue'] }}
+            <el-popover
+              content="已升级至最新版本"
+              placement="top-start"
+              trigger="hover"
+              :width="200"
+            >
+              <template #reference>
+                <vab-icon icon="arrow-up-line" />
+              </template>
+            </el-popover>
+          </td>
           <td>@vue/cli</td>
           <td>{{ devDependencies['@vue/cli-service'] }}</td>
         </tr>
@@ -23,7 +35,19 @@
           <td>vue-i18n</td>
           <td>{{ dependencies['vue-i18n'] }}</td>
           <td>element-plus</td>
-          <td>{{ dependencies['element-plus'] }}</td>
+          <td>
+            {{ dependencies['element-plus'] }}
+            <el-popover
+              content="已升级至最新版本"
+              placement="top-start"
+              trigger="hover"
+              :width="200"
+            >
+              <template #reference>
+                <vab-icon icon="arrow-up-line" />
+              </template>
+            </el-popover>
+          </td>
         </tr>
         <tr>
           <td>授权渠道</td>
@@ -108,6 +132,12 @@
         text-overflow: ellipsis;
         white-space: nowrap;
         border: 1px solid #e6e6e6;
+
+        i {
+          color: var(--el-color-success);
+          vertical-align: -3px;
+          cursor: pointer;
+        }
 
         &:nth-child(odd) {
           width: 20%;
