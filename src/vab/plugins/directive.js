@@ -1,4 +1,4 @@
-import { hasPermission } from '@/utils/hasAccess'
+import { hasPermission } from '@/utils/permission'
 
 export function setup(app) {
   /**
