@@ -60,6 +60,7 @@ export const asyncRoutes = [
     meta: {
       title: '首页',
       icon: 'home-2-line',
+      breadcrumbHidden: true,
     },
     children: [
       {
