@@ -52,7 +52,6 @@
 </template>
 
 <script>
-  /* eslint-disable */
   import {
     defineComponent,
     getCurrentInstance,
