@@ -1,6 +1,6 @@
 /* eslint-disable no-console */
-import { gp } from '@vab'
 import { register } from 'register-service-worker'
+import { gp } from '@vab'
 
 if (process.env.NODE_ENV === 'production') {
   register(`${process.env.BASE_URL}service-worker.js`, {
