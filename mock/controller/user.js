@@ -91,7 +91,7 @@ module.exports = [
         }
 
       const username = authorization.replace('Bearer ', '').split('-token-')[0]
-      const roles = username2role[username]
+      const roles = username2role[username] || []
       const permissions = [
         ...new Set(roles.flatMap((role) => role2permission[role])),
       ]
