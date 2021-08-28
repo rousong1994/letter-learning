@@ -12,7 +12,7 @@
       <el-form-item label="菜单">
         <div class="vab-tree-border">
           <el-tree
-            ref="tree"
+            ref="treeRef"
             :data="list"
             :default-checked-keys="[
               '/',
@@ -52,6 +52,7 @@
 </template>
 
 <script>
+  /* eslint-disable */
   import {
     defineComponent,
     getCurrentInstance,
@@ -70,6 +71,7 @@
 
       const state = reactive({
         formRef: null,
+        treeRef: null,
         form: {
           btnRolesCheckedList: [],
         },
@@ -107,7 +109,9 @@
       }
       const close = () => {
         state['formRef'].resetFields()
-        state.form = {}
+        state.form = {
+          btnRolesCheckedList: [],
+        }
         state.dialogFormVisible = false
       }
       const fetchData = async () => {
@@ -119,10 +123,10 @@
       const save = () => {
         state['formRef'].validate(async (valid) => {
           if (valid) {
-            const tree = this.$refs.tree.getCheckedKeys()
+            const tree = state['treeRef'].getCheckedKeys()
             const treeObject = { 'treeArray:': tree }
             const { msg } = await doEdit({
-              ...this.form,
+              ...state.form,
               ...treeObject,
             })
             proxy.$baseMessage(msg, 'success', 'vab-hey-message-success')
