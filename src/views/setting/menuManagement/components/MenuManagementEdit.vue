@@ -123,7 +123,7 @@
         state.form.meta.icon = item
       }
       const showEdit = (row) => {
-        if (!row.name) {
+        if (!row) {
           state.title = '添加'
         } else {
           state.title = '编辑'
