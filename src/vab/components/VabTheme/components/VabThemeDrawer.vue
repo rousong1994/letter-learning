@@ -467,6 +467,7 @@
 
           &.vab-item-custom {
             display: block !important;
+            height: 130px;
           }
 
           .el-radio-button {
