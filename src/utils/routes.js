@@ -38,8 +38,8 @@ export function convertRouter(asyncRoutes) {
 export function filterRoutes(routes, rolesControl, baseUrl = '/') {
   return routes
     .filter((route) =>
-      rolesControl && route.meta && route.meta.permission
-        ? hasPermission(route.meta.permission)
+      rolesControl && route.meta && route.meta.guard
+        ? hasPermission(route.meta.guard)
         : true
     )
     .map((route) => {
