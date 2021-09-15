@@ -54,7 +54,7 @@
 
       // 更新KeepAlive缓存页面
       watchEffect(() => {
-        routerKey.value = handleActivePath(this.$route, true)
+        routerKey.value = handleActivePath(route, true)
         updateKeepAliveNameList()
       })
 
