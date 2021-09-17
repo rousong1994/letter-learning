@@ -18,12 +18,12 @@
     },
     setup(props) {
       const type = computed(() => {
-        if (props.isExternal) return 'a'
+        if (isExternal(props.to)) return 'a'
         return 'router-link'
       })
 
       const linkProps = (to) =>
-        isExternal(props.icon)
+        isExternal(props.to)
           ? {
               href: to,
               target: '_blank',
