@@ -116,6 +116,10 @@
         height: $base-top-bar-height;
 
         :deep() {
+          .el-icon-more {
+            margin-top: #{math.div($base-top-bar-height - 20, 2)} !important;
+          }
+
           > .el-menu--horizontal.el-menu
             > .el-sub-menu
             > .el-sub-menu__title
@@ -126,9 +130,8 @@
 
           > .el-menu--horizontal.el-menu > .el-menu-item {
             .el-tag {
-              margin-top: calc(
-                #{math.div($base-top-bar-height, 2)} - 7.5px
-              ) !important;
+              position: relative !important;
+              margin-top: 0 !important;
               margin-left: 5px;
             }
 
@@ -267,6 +270,16 @@ bug使用popper-append-to-body=false会导致多级路由无法显示，故所�
         .el-tag {
           display: none;
         }
+      }
+      .el-tag {
+        position: absolute;
+        right: 20px;
+        margin-top: 0 !important;
+      }
+      .vab-dot {
+        position: absolute;
+        right: 20px;
+        margin-top: 0 !important;
       }
 
       .el-menu-item,
