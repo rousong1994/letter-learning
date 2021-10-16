@@ -93,13 +93,13 @@
             title: '',
             icon: '',
             badge: '',
-            dot: '',
-            hidden: '',
-            levelHidden: '',
-            isCustomSvg: '',
-            noClosable: '',
-            noKeepAlive: '',
-            tabHidden: '',
+            dot: false,
+            hidden: false,
+            levelHidden: false,
+            isCustomSvg: false,
+            noClosable: false,
+            noKeepAlive: false,
+            tabHidden: false,
           },
         },
         rules: {
@@ -123,7 +123,7 @@
         state.form.meta.icon = item
       }
       const showEdit = (row) => {
-        if (!row.name) {
+        if (!row) {
           state.title = '添加'
         } else {
           state.title = '编辑'
