@@ -59,15 +59,8 @@
 </template>
 
 <script>
-  import {
-    computed,
-    defineComponent,
-    getCurrentInstance,
-    ref,
-    watch,
-    watchEffect,
-  } from 'vue'
-  import { mapActions, useStore } from 'vuex'
+  import { computed, defineComponent, ref, watch, watchEffect } from 'vue'
+  import { useStore } from 'vuex'
   import { useRoute, useRouter } from 'vue-router'
   import { translateTitle } from '@/utils/i18n'
   import { handleActivePath, handleMatched } from '@/utils/routes'
@@ -87,8 +80,6 @@
       const theme = computed(() => store.getters['settings/theme'])
       const collapse = computed(() => store.getters['settings/collapse'])
 
-      const { proxy } = getCurrentInstance()
-
       const handleRoutes = computed(() =>
         routes.value.filter(
           (_route) => _route.meta && _route.meta.hidden !== true
@@ -105,13 +96,14 @@
         const activeMenu = handleActiveMenu()
         return activeMenu ? activeMenu.meta.title : ''
       })
-
+      const foldSideBar = () => store.dispatch('settings/foldSideBar')
+      const openSideBar = () => store.dispatch('settings/openSideBar')
       const handleActiveMenu = () =>
         routes.value.find((_route) => _route.name === extra.value.first)
       const handleTabClick = (handler) => {
         if (handler !== true && openFirstMenu) {
           router.push(handleActiveMenu())
-          proxy.openSideBar()
+          openSideBar()
         }
       }
 
@@ -122,11 +114,13 @@
         (name) => {
           extra.value.first = name
           handleTabClick(true)
-          if (proxy.theme.layout === 'column' && route.meta.noColumn) {
-            proxy.foldSideBar()
-            document.querySelector('.fold-unfold').style = 'display:none'
+          if (theme.value.layout === 'column' && route.meta.noColumn) {
+            foldSideBar()
+            if (document.querySelector('.fold-unfold'))
+              document.querySelector('.fold-unfold').style = 'display:none'
           } else {
-            document.querySelector('.fold-unfold').style = ''
+            if (document.querySelector('.fold-unfold'))
+              document.querySelector('.fold-unfold').style = ''
           }
         },
         {
@@ -144,10 +138,8 @@
       )
 
       return {
-        ...mapActions({
-          openSideBar: 'settings/openSideBar',
-          foldSideBar: 'settings/foldSideBar',
-        }),
+        openSideBar,
+        foldSideBar,
         extra,
         theme,
         collapse,
