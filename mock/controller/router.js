@@ -701,6 +701,28 @@ const List = [
     ],
   },
   {
+    path: '/noColumn',
+    name: 'NoColumn',
+    component: 'Layout',
+    meta: {
+      title: '无分栏',
+      icon: 'delete-column',
+      guard: ['Admin'],
+    },
+    children: [
+      {
+        path: 'deleteColumn',
+        name: 'DeleteColumn',
+        component: '@/views/noColumn/deleteColumn',
+        meta: {
+          title: '无分栏',
+          icon: 'delete-column',
+          noColumn: true,
+        },
+      },
+    ],
+  },
+  {
     path: '/setting',
     name: 'PersonnelManagement',
     component: 'Layout',

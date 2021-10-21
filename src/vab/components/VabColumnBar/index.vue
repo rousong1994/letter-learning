@@ -122,6 +122,12 @@
         (name) => {
           extra.value.first = name
           handleTabClick(true)
+          if (proxy.theme.layout === 'column' && route.meta.noColumn) {
+            proxy.foldSideBar()
+            document.querySelector('.fold-unfold').style = 'display:none'
+          } else {
+            document.querySelector('.fold-unfold').style = ''
+          }
         },
         {
           immediate: true,
@@ -140,6 +146,7 @@
       return {
         ...mapActions({
           openSideBar: 'settings/openSideBar',
+          foldSideBar: 'settings/foldSideBar',
         }),
         extra,
         theme,
