@@ -4,7 +4,7 @@
     append-to-body
     custom-class="vab-drawer"
     direction="rtl"
-    size="280px"
+    size="285px"
     :title="translateTitle('主题配置')"
   >
     <el-scrollbar>
