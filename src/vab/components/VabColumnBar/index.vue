@@ -101,9 +101,20 @@
       const handleActiveMenu = () =>
         routes.value.find((_route) => _route.name === extra.value.first)
       const handleTabClick = (handler) => {
+        handleNocolumn()
         if (handler !== true && openFirstMenu) {
           router.push(handleActiveMenu())
+        }
+      }
+      const handleNocolumn = () => {
+        if (theme.value.layout === 'column' && route.meta.noColumn) {
+          foldSideBar()
+          if (document.querySelector('.fold-unfold'))
+            document.querySelector('.fold-unfold').style = 'display:none'
+        } else {
           openSideBar()
+          if (document.querySelector('.fold-unfold'))
+            document.querySelector('.fold-unfold').style = ''
         }
       }
 
@@ -112,16 +123,9 @@
       watch(
         () => route.matched[0].name,
         (name) => {
+          handleNocolumn()
           extra.value.first = name
           handleTabClick(true)
-          if (theme.value.layout === 'column' && route.meta.noColumn) {
-            foldSideBar()
-            if (document.querySelector('.fold-unfold'))
-              document.querySelector('.fold-unfold').style = 'display:none'
-          } else {
-            if (document.querySelector('.fold-unfold'))
-              document.querySelector('.fold-unfold').style = ''
-          }
         },
         {
           immediate: true,
@@ -149,6 +153,7 @@
         uniqueOpened,
         defaultOpeneds,
         handleTabClick,
+        handleNocolumn,
         translateTitle,
         handleGroupTitle,
         handlePartialRoutes,

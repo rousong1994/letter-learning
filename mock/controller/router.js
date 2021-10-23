@@ -708,6 +708,7 @@ const List = [
       title: '无分栏',
       icon: 'delete-column',
       guard: ['Admin'],
+      breadcrumbHidden: true,
     },
     children: [
       {
