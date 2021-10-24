@@ -20,6 +20,7 @@ import {
   showTabsIcon,
   showTheme,
   showThemeSetting,
+  showPageTransition,
   tabsBarStyle,
   themeName,
   title,
@@ -41,6 +42,7 @@ const defaultTheme = {
   showNotice,
   showFullScreen,
   showThemeSetting,
+  showPageTransition,
   themeName,
 }
 const getLocalStorage = (key) => {

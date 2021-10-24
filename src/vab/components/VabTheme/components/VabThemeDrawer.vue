@@ -233,6 +233,9 @@
         <el-form-item :label="translateTitle('全屏')">
           <el-switch v-model="theme.showFullScreen" />
         </el-form-item>
+        <el-form-item :label="translateTitle('页面动画')">
+          <el-switch v-model="theme.showPageTransition" />
+        </el-form-item>
       </el-form>
     </el-scrollbar>
     <div class="el-drawer__footer">
