@@ -63,6 +63,7 @@
   import {
     computed,
     defineComponent,
+    nextTick,
     reactive,
     toRefs,
     watch,
@@ -113,9 +114,7 @@
       const handleTabClick = (handler) => {
         if (handler !== true && openFirstMenu) router.push(handleActiveMenu())
         state.menushow = false
-        setTimeout(() => {
-          state.menushow = true
-        }, 0)
+        nextTick(() => (state.menushow = true))
         handleNoColumn()
       }
       const handleNoColumn = () => {
@@ -130,9 +129,7 @@
         }
       }
 
-      watchEffect(() => {
-        state.activeMenu = handleActivePath(route)
-      })
+      watchEffect(() => (state.activeMenu = handleActivePath(route)))
 
       watch(
         () => route.matched[0].name,
