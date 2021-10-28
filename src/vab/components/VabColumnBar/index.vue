@@ -42,6 +42,7 @@
     </el-tabs>
 
     <el-menu
+      v-if="menushow"
       :background-color="variables['column-second-menu-background']"
       :default-active="activeMenu"
       :default-openeds="defaultOpeneds"
@@ -59,7 +60,14 @@
 </template>
 
 <script>
-  import { computed, defineComponent, ref, watch, watchEffect } from 'vue'
+  import {
+    computed,
+    defineComponent,
+    reactive,
+    toRefs,
+    watch,
+    watchEffect,
+  } from 'vue'
   import { useStore } from 'vuex'
   import { useRoute, useRouter } from 'vue-router'
   import { translateTitle } from '@/utils/i18n'
@@ -79,15 +87,11 @@
       const extra = computed(() => store.getters['settings/extra'])
       const theme = computed(() => store.getters['settings/theme'])
       const collapse = computed(() => store.getters['settings/collapse'])
-
       const handleRoutes = computed(() =>
         routes.value.filter(
           (_route) => _route.meta && _route.meta.hidden !== true
         )
       )
-
-      const activeMenu = ref()
-
       const handlePartialRoutes = computed(() => {
         const activeMenu = handleActiveMenu()
         return activeMenu ? activeMenu.children : []
@@ -96,17 +100,25 @@
         const activeMenu = handleActiveMenu()
         return activeMenu ? activeMenu.meta.title : ''
       })
+
+      const state = reactive({
+        activeMenu: '',
+        menushow: true,
+      })
+
       const foldSideBar = () => store.dispatch('settings/foldSideBar')
       const openSideBar = () => store.dispatch('settings/openSideBar')
       const handleActiveMenu = () =>
         routes.value.find((_route) => _route.name === extra.value.first)
       const handleTabClick = (handler) => {
-        handleNocolumn()
-        if (handler !== true && openFirstMenu) {
-          router.push(handleActiveMenu())
-        }
+        if (handler !== true && openFirstMenu) router.push(handleActiveMenu())
+        state.menushow = false
+        setTimeout(() => {
+          state.menushow = true
+        }, 0)
+        handleNoColumn()
       }
-      const handleNocolumn = () => {
+      const handleNoColumn = () => {
         if (theme.value.layout === 'column' && route.meta.noColumn) {
           foldSideBar()
           if (document.querySelector('.fold-unfold'))
@@ -118,14 +130,20 @@
         }
       }
 
-      watchEffect(() => (activeMenu.value = handleActivePath(route)))
+      watchEffect(() => {
+        state.activeMenu = handleActivePath(route)
+      })
 
       watch(
         () => route.matched[0].name,
         (name) => {
-          handleNocolumn()
-          extra.value.first = name
-          handleTabClick(true)
+          state.activeMenu = handleActivePath(route)
+          const firstMenu = name
+          if (extra.value.first !== firstMenu) {
+            extra.value.first = firstMenu
+            handleTabClick(true)
+          }
+          handleNoColumn()
         },
         {
           immediate: true,
@@ -137,23 +155,23 @@
         (val) => {
           const matched = handleMatched(routes.value, val)
           extra.value.first = matched[0].name
-          activeMenu.value = matched[matched.length - 1].path
+          state.activeMenu = matched[matched.length - 1].path
         }
       )
 
       return {
+        ...toRefs(state),
         openSideBar,
         foldSideBar,
         extra,
         theme,
         collapse,
         variables,
-        activeMenu,
         handleRoutes,
         uniqueOpened,
         defaultOpeneds,
         handleTabClick,
-        handleNocolumn,
+        handleNoColumn,
         translateTitle,
         handleGroupTitle,
         handlePartialRoutes,
