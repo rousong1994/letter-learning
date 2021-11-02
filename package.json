@@ -81,7 +81,7 @@
     "stylelint-config-prettier": "^9.0.3",
     "stylelint-config-recess-order": "^2.5.0",
     "svg-sprite-loader": "^6.0.11",
-    "vab-templates-vue3": "^0.0.1",
+    "vab-templates-vue3": "^0.0.2",
     "vue-eslint-parser": "^8.0.0",
     "webpackbar": "^5.0.0-3"
   },
