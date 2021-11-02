@@ -23,6 +23,7 @@ export default {
     综合表格: 'Comprehensive table',
     行内编辑表格: 'Inline edit table',
     自定义表格: 'Custom table',
+    描述: 'Description',
     表单: 'Form',
     综合表单: 'Comprehensive form',
     分步表单: 'Step form',

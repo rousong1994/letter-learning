@@ -159,6 +159,17 @@ const List = [
         },
       },
       {
+        path: 'description',
+        name: 'Description',
+        component: '@/views/vab/description',
+        meta: {
+          title: '描述',
+          guard: ['Admin'],
+          icon: 'slideshow-line',
+          badge: 'New',
+        },
+      },
+      {
         path: 'form',
         name: 'Form',
         meta: {
