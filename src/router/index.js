@@ -848,6 +848,32 @@ export const asyncRoutes = [
     ],
   },
   {
+    path: '//github.com/chuzhixin/vue-admin-beautiful?utm_source=gold_browser_extension',
+    name: 'Github',
+    component: Layout,
+    meta: {
+      title: '外链',
+      icon: 'external-link-line',
+      guard: ['Admin'],
+      target: '_blank',
+      breadcrumbHidden: true,
+      noColumn: true,
+    },
+    children: [
+      {
+        path: '//github.com/chuzhixin/vue-admin-beautiful?utm_source=gold_browser_extension',
+        name: 'GithubExternalLink',
+        component: () => import('@/views/Github/GithubExternalLink/index'),
+        meta: {
+          title: '外链',
+          icon: 'external-link-line',
+          noColumn: true,
+          target: '_blank',
+        },
+      },
+    ],
+  },
+  {
     path: '/error',
     name: 'Error',
     component: Layout,
