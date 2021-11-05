@@ -156,7 +156,7 @@
           })
         } else {
           if (state.selectRows.length > 0) {
-            const ids = this.selectRows.map((item) => item.id).join()
+            const ids = state.selectRows.map((item) => item.id).join()
             proxy.$baseConfirm('你确定要删除选中项吗', null, async () => {
               const { msg } = await doDelete({ ids })
               proxy.$baseMessage(msg, 'success', 'vab-hey-message-success')
