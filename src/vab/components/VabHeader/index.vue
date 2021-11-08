@@ -122,15 +122,22 @@
           }
 
           > .el-menu--horizontal.el-menu {
-            > .el-sub-menu > .el-sub-menu__title > .el-sub-menu__icon-arrow {
-              float: right;
-              margin-top: #{math.div($base-header-height - 11, 2)} !important;
+            > .el-sub-menu > .el-sub-menu__title {
+              padding-right: 0;
+              > .el-sub-menu__icon-arrow {
+                //margin-top: #{math.div($base-header-height - 11, 2)} !important;
+                margin-top: -5px !important;
+                position: relative !important;
+                margin-left: 30px;
+                margin-right: 0;
+              }
             }
             > .el-menu-item {
               .el-tag {
                 position: relative !important;
                 margin-top: 0 !important;
-                margin-left: 5px;
+                margin-left: 25px;
+                margin-right: -20px;
               }
 
               .vab-dot {
