@@ -21,6 +21,7 @@
     "use:taobao": "nrm use taobao"
   },
   "dependencies": {
+    "@element-plus/icons": "^0.0.11",
     "@logicflow/core": "^0.7.4",
     "@logicflow/extension": "^0.7.4",
     "axios": "^0.24.0",

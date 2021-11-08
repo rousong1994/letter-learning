@@ -23,7 +23,7 @@
             <el-input v-model="form.title" />
           </el-form-item>
           <el-button
-            icon="el-icon-search"
+            :icon="Search"
             native-type="submit"
             type="primary"
             @click="handleClick"
@@ -40,6 +40,7 @@
   import { defineComponent, reactive, toRefs } from 'vue'
   import { useRouter } from 'vue-router'
   import { isExternal } from '@/utils/validate'
+  import { Search } from '@element-plus/icons'
 
   export default defineComponent({
     name: 'IframeSearch',
@@ -88,6 +89,7 @@
       return {
         ...toRefs(state),
         handleClick,
+        Search,
       }
     },
   })

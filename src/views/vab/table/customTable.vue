@@ -16,18 +16,18 @@
           </el-form-item>
           <el-form-item>
             <el-button
-              icon="el-icon-search"
+              :icon="Search"
               native-type="submit"
               type="primary"
               @click="handleQuery"
             >
               查询
             </el-button>
-            <el-button icon="el-icon-plus" type="primary" @click="handleAdd">
+            <el-button :icon="Plus" type="primary" @click="handleAdd">
               添加
             </el-button>
             <el-button
-              icon="el-icon-delete"
+              :icon="Delete"
               type="danger"
               @click="handleDelete($event)"
             >
@@ -84,7 +84,7 @@
           </el-checkbox-group>
           <template #reference>
             <el-button
-              icon="el-icon-setting"
+              :icon="Setting"
               style="margin: 0 0 10px 0 !important"
               type="primary"
             >
@@ -179,6 +179,7 @@
   import { doDelete, getList } from '@/api/table'
   import TableEdit from './components/TableEdit'
   import VabDraggable from 'vuedraggable'
+  import { Delete, Plus, Search, Setting } from '@element-plus/icons'
 
   export default defineComponent({
     name: 'CustomTable',
@@ -334,6 +335,10 @@
         handleAdd,
         handleEdit,
         handleDelete,
+        Delete,
+        Plus,
+        Search,
+        Setting,
       }
     },
   })
