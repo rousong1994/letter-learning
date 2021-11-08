@@ -32,8 +32,11 @@ module.exports = {
         svg: 'always',
         math: 'always',
       },
-    ], // 多字组件名称
+    ],
+    // 多字组件名称
     'vue/multi-word-component-names': 'off',
+    'vue/first-attribute-linebreak': 'off',
+    'vue/no-reserved-props': 'off',
     // Vue.js风格指南(https://cn.vuejs.org/v2/style-guide/)
     // Vue组件排序
     'vue/order-in-components': [
