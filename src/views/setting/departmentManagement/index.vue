@@ -45,7 +45,7 @@
         prop="createTime"
         show-overflow-tooltip
       />
-      <el-table-column label="操作" width="85">
+      <el-table-column label="操作" width="95">
         <template #default="{ row }">
           <el-button type="text" @click="handleEdit(row)">编辑</el-button>
           <el-button

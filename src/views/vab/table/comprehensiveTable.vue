@@ -198,7 +198,7 @@
         align="center"
         label="操作"
         show-overflow-tooltip
-        width="130"
+        width="170"
       >
         <template #default="{ row }">
           <el-button type="text" @click="handleDetail(row)">详情</el-button>
