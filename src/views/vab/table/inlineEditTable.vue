@@ -113,7 +113,7 @@
 <script>
   import { defineComponent, onMounted, reactive, toRefs } from 'vue'
   import { getList } from '@/api/table'
-  import { Search } from '@element-plus/icons'
+  import { Edit, Search } from '@element-plus/icons'
 
   export default defineComponent({
     name: 'InlineEditTable',
@@ -174,6 +174,7 @@
         queryData,
         cancelEdit,
         confirmEdit,
+        Edit,
         Search,
       }
     },

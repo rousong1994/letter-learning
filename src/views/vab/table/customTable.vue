@@ -19,7 +19,7 @@
               :icon="Search"
               native-type="submit"
               type="primary"
-              @click="handleQuery"
+              @click="queryData"
             >
               查询
             </el-button>
@@ -68,7 +68,11 @@
         </el-popover>
         <el-popover popper-class="custom-table-checkbox" trigger="hover">
           <el-checkbox-group v-model="checkList">
-            <vab-draggable v-bind="dragOptions" :list="columns">
+            <vab-draggable
+              v-bind="dragOptions"
+              item-key="{ element }"
+              :list="columns"
+            >
               <template #item="{ element }">
                 <div>
                   <vab-icon icon="drag-drop-line" />
@@ -281,6 +285,7 @@
         state.queryForm.pageNo = 1
         fetchData()
       }
+
       const clickFullScreen = () => {
         state.isFullscreen = !state.isFullscreen
         handleHeight()
@@ -335,6 +340,7 @@
         handleAdd,
         handleEdit,
         handleDelete,
+        fetchData,
         Delete,
         Plus,
         Search,
