@@ -30,13 +30,13 @@
       </template>
       <el-input
         v-model="input5"
-        placeholder="请选择日期"
-        suffix-icon="el-icon-date"
+        placeholder="请输入内容"
+        :suffix-icon="Search"
       />
       <el-input
         v-model="input6"
         placeholder="请输入内容"
-        prefix-:icon="Search"
+        :prefix-icon="Search"
       />
     </vab-card>
     <vab-card shadow="hover">
