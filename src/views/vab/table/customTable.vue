@@ -53,7 +53,7 @@
           />
           表格全屏
         </el-button>
-        <el-popover popper-class="custom-table-checkbox" trigger="hover">
+        <el-popover popper-class="custom-table-radio" trigger="hover">
           <el-radio-group v-model="lineHeight">
             <el-radio label="medium">大</el-radio>
             <el-radio label="small">中</el-radio>
@@ -374,5 +374,8 @@
     .el-checkbox {
       margin: 5px 0 5px 8px;
     }
+  }
+  .custom-table-radio {
+    width: 240px !important;
   }
 </style>
