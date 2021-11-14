@@ -188,6 +188,15 @@ export const asyncRoutes = [
               title: '自定义表格',
             },
           },
+          {
+            path: 'dynamicTable',
+            name: 'DynamicTable',
+            component: () => import('@/views/vab/table/dynamicTable'),
+            meta: {
+              title: '动态表格',
+              badge: 'New',
+            },
+          },
         ],
       },
       {
