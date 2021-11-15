@@ -537,16 +537,16 @@ export const asyncRoutes = [
           },
         ],
       },
-      {
-        path: 'loading',
-        name: 'Loading',
-        component: () => import('@/views/other/loading'),
-        meta: {
-          title: '加载',
-          guard: ['Admin'],
-          icon: 'loader-line',
-        },
-      },
+      // {
+      //   path: 'loading',
+      //   name: 'Loading',
+      //   component: () => import('@/views/other/loading'),
+      //   meta: {
+      //     title: '加载',
+      //     guard: ['Admin'],
+      //     icon: 'loader-line',
+      //   },
+      // },
       {
         path: 'player',
         name: 'Player',

@@ -117,7 +117,7 @@
         height: $base-header-height;
 
         :deep() {
-          .el-icon-more {
+          .el-sub-menu__icon-more {
             margin-top: #{math.div($base-header-height - 20, 2)} !important;
           }
 

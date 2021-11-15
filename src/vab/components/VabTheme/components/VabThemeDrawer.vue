@@ -304,7 +304,7 @@
       }
 
       const randomTheme = async () => {
-        const loading = proxy.$baseColorfullLoading(0)
+        const loading = proxy.$baseLoading(0)
         // 随机换肤重置移除主题，防止代码更新影响样式
         await resetTheme()
         const themeNameArray = [
