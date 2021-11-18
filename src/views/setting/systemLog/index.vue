@@ -19,10 +19,8 @@
             <el-date-picker
               v-model="queryForm.searchDate"
               end-placeholder="结束日期"
-              format="yyyy-MM-dd"
               start-placeholder="开始日期"
               type="daterange"
-              value-format="yyyy-MM-dd"
             />
           </el-form-item>
           <el-form-item>

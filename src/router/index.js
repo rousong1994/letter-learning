@@ -846,6 +846,16 @@ export const asyncRoutes = [
         },
       },
       {
+        path: 'taskManagement',
+        name: 'TaskManagement',
+        component: () => import('@/views/setting/taskManagement'),
+        meta: {
+          title: '任务管理',
+          icon: 'task-line',
+          badge: 'New',
+        },
+      },
+      {
         path: 'systemLog',
         name: 'SystemLog',
         component: () => import('@/views/setting/systemLog'),

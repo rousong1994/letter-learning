@@ -799,6 +799,16 @@ const List = [
         },
       },
       {
+        path: 'taskManagement',
+        name: 'TaskManagement',
+        component: '@/views/setting/taskManagement',
+        meta: {
+          title: '任务管理',
+          icon: 'task-line',
+          badge: 'New',
+        },
+      },
+      {
         path: 'systemLog',
         name: 'SystemLog',
         component: '@/views/setting/systemLog',

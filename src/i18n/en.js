@@ -10,6 +10,7 @@ export default {
     角色管理: 'Role management',
     部门管理: 'Department management',
     菜单管理: 'Menu management',
+    任务管理: 'Task management',
     系统日志: 'System log',
     组件: 'Part',
     其他: 'Other',
