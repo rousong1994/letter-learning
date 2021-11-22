@@ -30,6 +30,7 @@
               </template>
             </el-menu>
             <vab-error-log />
+            <vab-lock />
             <vab-search />
             <vab-notice />
             <vab-full-screen />
