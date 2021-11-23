@@ -3,10 +3,23 @@
 
   <transition mode="out-in" name="fade-transform">
     <div v-if="lock" class="vab-scren-lock">
+      <div
+        class="vab-scren-lock-background"
+        :style="{
+          background: `fixed url(${background}) center`,
+          backgroundSize: '100% 100%',
+          filter: 'blur(15px)',
+        }"
+      ></div>
+
       <div class="vab-scren-lock-content">
         <div class="vab-scren-lock-content-title">
+          <el-avatar :size="200" :src="avatar" />
           <vab-icon :icon="lockIcon ? 'lock-line' : 'lock-unlock-line'" />
-          屏幕已锁定
+
+          {{ title }} 屏幕已锁定
+
+          {{ time }}
         </div>
         <div class="vab-scren-lock-content-form">
           <el-form ref="formRef" :model="form" :rules="rules" @submit.prevent>
@@ -34,14 +47,16 @@
             </el-form-item>
           </el-form>
         </div>
+        <span @click="redomBackground">切换壁纸</span>
       </div>
     </div>
   </transition>
 </template>
 
 <script>
-  import { computed, defineComponent, reactive, toRefs } from 'vue'
+  import { computed, defineComponent, onMounted, reactive, toRefs } from 'vue'
   import { useStore } from 'vuex'
+  import dayjs from 'dayjs'
 
   export default defineComponent({
     name: 'VabLock',
@@ -62,7 +77,11 @@
         }
       }
       const state = reactive({
+        background: `https://gitee.com/chu1204505056/image/raw/master/vab-image-lock/${Math.round(
+          Math.random() * 31
+        )}.jpg`,
         formRef: '',
+        time: '',
         form: {
           password: '123456',
         },
@@ -78,16 +97,33 @@
             setTimeout(() => {
               store.dispatch('settings/unLock')
               state.lockIcon = true
+              redomBackground()
             }, 500)
           }
         })
       }
 
+      const redomBackground = () => {
+        state.background = ''
+        state.background = `https://gitee.com/chu1204505056/image/raw/master/vab-image-lock/${Math.round(
+          Math.random() * 31
+        )}.jpg`
+      }
+
+      onMounted(() => {
+        setInterval(() => {
+          state.time = dayjs().format('HH:mm:ss')
+        }, 1000)
+      })
+
       return {
         ...toRefs(state),
+        avatar: computed(() => store.getters['user/avatar']),
         lock: computed(() => store.getters['settings/lock']),
+        title: computed(() => store.getters['settings/title']),
         handleLock: () => store.dispatch('settings/lock'),
         handleUnLock,
+        redomBackground,
       }
     },
   })
@@ -110,10 +146,29 @@
     font-weight: bold;
     flex-wrap: wrap;
 
+    &-background {
+      position: absolute;
+      z-index: $base-z-index -1;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+    }
+
     &-content {
+      z-index: $base-z-index;
+      text-align: center;
+      color: var(--el-color-grey);
+
+      > span {
+        cursor: pointer;
+        font-size: $base-font-size-small;
+      }
+
       &-title {
         text-align: center;
         line-height: 40px;
+        color: var(--el-color-grey);
         .ri-lock-line,
         .ri-lock-unlock-line {
           font-size: 40px;
@@ -132,6 +187,10 @@
           }
           .el-input__suffix {
             right: 0;
+            .el-button {
+              border-top-left-radius: 0;
+              border-bottom-left-radius: 0;
+            }
           }
         }
       }
