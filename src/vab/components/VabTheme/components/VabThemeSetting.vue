@@ -56,7 +56,7 @@
         proxy.$pub('random-theme')
       }
       const buy = () => {
-        window.open('http://vue-admin-beautiful.com/authorization')
+        window.open('https://vue-admin-beautiful.com/authorization')
       }
       const getCode = () => {
         proxy
