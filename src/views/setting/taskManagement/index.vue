@@ -231,16 +231,16 @@
 
       &-image {
         display: block;
-        margin: 0 auto 20px auto;
         width: 150px;
+        margin: 0 auto 20px auto;
       }
       &-bottom {
-        border-top: 1px solid #ebeef5;
-        text-align: right;
-        padding-top: 20px;
         display: flex;
-        justify-content: space-between;
         align-items: center;
+        justify-content: space-between;
+        padding-top: 20px;
+        text-align: right;
+        border-top: 1px solid #ebeef5;
 
         .el-button--mini.is-circle {
           i {
@@ -251,21 +251,23 @@
       }
     }
     .task-add {
-      min-height: 255px;
-      max-height: 255px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
+      min-height: 255px;
+      max-height: 255px;
+      color: var(--el-color-primary);
       text-align: center;
       cursor: pointer;
-      color: var(--el-color-primary);
+
       i {
         font-size: 30px;
       }
+
       p {
-        font-size: 12px;
         margin-top: 20px;
+        font-size: 12px;
       }
     }
   }

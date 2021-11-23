@@ -126,19 +126,19 @@
             > .el-sub-menu > .el-sub-menu__title {
               padding-right: 0;
               > .el-sub-menu__icon-arrow {
+                position: relative !important;
                 //margin-top: #{math.div($base-header-height - 11, 2)} !important;
                 margin-top: -5px !important;
-                position: relative !important;
-                margin-left: 30px;
                 margin-right: 0;
+                margin-left: 30px;
               }
             }
             > .el-menu-item {
               .el-tag {
                 position: relative !important;
                 margin-top: 0 !important;
-                margin-left: 25px;
                 margin-right: -20px;
+                margin-left: 25px;
               }
 
               .vab-dot {
@@ -156,10 +156,10 @@
 
           .el-menu {
             &.el-menu--horizontal {
-              width: 100%;
               display: flex;
               align-items: center;
               justify-content: flex-end;
+              width: 100%;
               height: $base-header-height;
               border-bottom: 0 solid transparent !important;
 

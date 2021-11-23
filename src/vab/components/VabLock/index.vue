@@ -131,49 +131,49 @@
 
 <style lang="scss" scoped>
   .vab-scren-lock {
-    background-color: rgba(255, 255, 255, 0.5);
-    backdrop-filter: blur(10px);
     position: fixed;
     top: 0;
-    left: 0;
     right: 0;
     bottom: 0;
+    left: 0;
     z-index: $base-z-index;
     display: flex;
-    justify-content: center;
-    align-items: center;
-    transition: $base-transition;
-    font-weight: bold;
     flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    background-color: rgba(255, 255, 255, 0.5);
+    transition: $base-transition;
+    backdrop-filter: blur(10px);
 
     &-background {
       position: absolute;
-      z-index: $base-z-index -1;
       top: 0;
-      left: 0;
       right: 0;
       bottom: 0;
+      left: 0;
+      z-index: $base-z-index -1;
     }
 
     &-content {
       z-index: $base-z-index;
-      text-align: center;
       color: var(--el-color-grey);
+      text-align: center;
 
       > span {
-        cursor: pointer;
         font-size: $base-font-size-small;
+        cursor: pointer;
       }
 
       &-title {
-        text-align: center;
         line-height: 40px;
         color: var(--el-color-grey);
+        text-align: center;
         .ri-lock-line,
         .ri-lock-unlock-line {
-          font-size: 40px;
           display: block;
           margin: auto !important;
+          font-size: 40px;
           transition: $base-transition;
         }
       }
@@ -181,9 +181,9 @@
       &-form {
         :deep() {
           .el-input__inner {
+            width: 280px;
             height: 40px;
             line-height: 40px;
-            width: 280px;
           }
           .el-input__suffix {
             right: 0;
