@@ -5,6 +5,7 @@ export default {
     工作台: 'Workbench',
     更新日志: 'Change log',
     配置: 'Settings',
+    无分栏: 'No column',
     个人中心: 'User center',
     用户管理: 'User management',
     角色管理: 'Role management',
