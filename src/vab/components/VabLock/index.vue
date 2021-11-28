@@ -152,7 +152,7 @@
       right: 0;
       bottom: 0;
       left: 0;
-      z-index: $base-z-index -1;
+      z-index: $base-z-index - 1;
     }
 
     &-content {
@@ -169,11 +169,13 @@
         line-height: 40px;
         color: var(--el-color-grey);
         text-align: center;
+
         .ri-lock-line,
         .ri-lock-unlock-line {
           display: block;
           margin: auto !important;
           font-size: 40px;
+          color: var(--el-color-grey);
           transition: $base-transition;
         }
       }
@@ -185,8 +187,10 @@
             height: 40px;
             line-height: 40px;
           }
+
           .el-input__suffix {
             right: 0;
+
             .el-button {
               border-top-left-radius: 0;
               border-bottom-left-radius: 0;
