@@ -431,6 +431,17 @@ const List = [
         },
       },
       {
+        path: 'dynamicAnchor',
+        name: 'DynamicAnchor',
+        component: '@/views/other/dynamicAnchor',
+        meta: {
+          title: '动态锚点',
+          guard: ['Admin'],
+          icon: 'anchor-line',
+          badge: 'New',
+        },
+      },
+      {
         path: 'dynamicMeta',
         name: 'DynamicMeta',
         component: '@/views/other/dynamicMeta',

@@ -464,6 +464,17 @@ export const asyncRoutes = [
         },
       },
       {
+        path: 'dynamicAnchor',
+        name: 'DynamicAnchor',
+        component: () => import('@/views/other/dynamicAnchor'),
+        meta: {
+          title: '动态锚点',
+          guard: ['Admin'],
+          icon: 'anchor-line',
+          badge: 'New',
+        },
+      },
+      {
         path: 'dynamicMeta',
         name: 'DynamicMeta',
         component: () => import('@/views/other/dynamicMeta'),
