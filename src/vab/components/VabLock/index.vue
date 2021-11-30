@@ -69,6 +69,10 @@
     },
     setup() {
       const store = useStore()
+      const avatar = computed(() => store.getters['user/avatar'])
+      const lock = computed(() => store.getters['settings/lock'])
+      const title = computed(() => store.getters['settings/title'])
+
       const validatePass = (rule, value, callback) => {
         if (value === '' || value !== '123456') {
           callback(new Error('请输入正确的密码'))
@@ -90,14 +94,26 @@
         },
         lockIcon: true,
       })
+
+      const handleLock = () => {
+        store.dispatch('settings/lock')
+        if (document.getElementsByClassName('vab-side-bar'))
+          document.getElementsByClassName('vab-side-bar')[0].style.display =
+            'none'
+      }
+
       const handleUnLock = () => {
         state['formRef'].validate(async (valid) => {
           if (valid) {
             state.lockIcon = false
-            setTimeout(() => {
-              store.dispatch('settings/unLock')
+            setTimeout(async () => {
+              await store.dispatch('settings/unLock')
               state.lockIcon = true
-              redomBackground()
+              await redomBackground()
+              if (document.getElementsByClassName('vab-side-bar'))
+                document.getElementsByClassName(
+                  'vab-side-bar'
+                )[0].style.display = ''
             }, 500)
           }
         })
@@ -114,14 +130,20 @@
         setInterval(() => {
           state.time = dayjs().format('HH:mm:ss')
         }, 1000)
+
+        if (lock.value) {
+          if (document.getElementsByClassName('vab-side-bar'))
+            document.getElementsByClassName('vab-side-bar')[0].style.display =
+              'none'
+        }
       })
 
       return {
         ...toRefs(state),
-        avatar: computed(() => store.getters['user/avatar']),
-        lock: computed(() => store.getters['settings/lock']),
-        title: computed(() => store.getters['settings/title']),
-        handleLock: () => store.dispatch('settings/lock'),
+        avatar,
+        lock,
+        title,
+        handleLock,
         handleUnLock,
         redomBackground,
       }
