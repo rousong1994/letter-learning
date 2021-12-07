@@ -226,6 +226,7 @@
 <script>
   import {
     computed,
+    defineAsyncComponent,
     defineComponent,
     getCurrentInstance,
     onBeforeMount,
@@ -239,13 +240,12 @@
   import { useRouter, useRoute } from 'vue-router'
   import { doDelete, getList } from '@/api/table'
   import { handleMatched, handleTabs } from '@/utils/routes'
-  import Edit from './components/TableEdit'
   import { Delete, Plus, Search } from '@element-plus/icons'
 
   export default defineComponent({
     name: 'ComprehensiveTable',
     components: {
-      Edit,
+      Edit: defineAsyncComponent(() => import('./components/TableEdit')),
     },
     setup() {
       const store = useStore()

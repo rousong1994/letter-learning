@@ -100,6 +100,7 @@
 
 <script>
   import {
+    defineAsyncComponent,
     defineComponent,
     getCurrentInstance,
     onMounted,
@@ -107,12 +108,15 @@
     toRefs,
   } from 'vue'
   import { doDelete, getList } from '@/api/roleManagement'
-  import Edit from './components/RoleManagementEdit'
   import { Delete, Plus, Search } from '@element-plus/icons'
 
   export default defineComponent({
     name: 'RoleManagement',
-    components: { Edit },
+    components: {
+      Edit: defineAsyncComponent(() =>
+        import('./components/RoleManagementEdit')
+      ),
+    },
     setup() {
       const { proxy } = getCurrentInstance()
 

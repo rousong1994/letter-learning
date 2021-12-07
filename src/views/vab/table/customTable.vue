@@ -174,6 +174,7 @@
 <script>
   import {
     computed,
+    defineAsyncComponent,
     defineComponent,
     getCurrentInstance,
     onMounted,
@@ -181,14 +182,13 @@
     toRefs,
   } from 'vue'
   import { doDelete, getList } from '@/api/table'
-  import Edit from './components/TableEdit'
   import VabDraggable from 'vuedraggable'
   import { Delete, Plus, Search, Setting } from '@element-plus/icons'
 
   export default defineComponent({
     name: 'CustomTable',
     components: {
-      Edit,
+      Edit: defineAsyncComponent(() => import('./components/TableEdit')),
       VabDraggable,
     },
     setup() {
