@@ -219,7 +219,7 @@
       @current-change="handleCurrentChange"
       @size-change="handleSizeChange"
     />
-    <table-edit ref="editRef" @fetch-data="fetchData" />
+    <edit ref="editRef" @fetch-data="fetchData" />
   </div>
 </template>
 
@@ -239,13 +239,13 @@
   import { useRouter, useRoute } from 'vue-router'
   import { doDelete, getList } from '@/api/table'
   import { handleMatched, handleTabs } from '@/utils/routes'
-  import TableEdit from './components/TableEdit'
+  import Edit from './components/TableEdit'
   import { Delete, Plus, Search } from '@element-plus/icons'
 
   export default defineComponent({
     name: 'ComprehensiveTable',
     components: {
-      TableEdit,
+      Edit,
     },
     setup() {
       const store = useStore()

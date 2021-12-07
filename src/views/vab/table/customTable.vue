@@ -167,7 +167,7 @@
       @current-change="handleCurrentChange"
       @size-change="handleSizeChange"
     />
-    <table-edit ref="editRef" @fetch-data="fetchData" />
+    <edit ref="editRef" @fetch-data="fetchData" />
   </div>
 </template>
 
@@ -181,14 +181,14 @@
     toRefs,
   } from 'vue'
   import { doDelete, getList } from '@/api/table'
-  import TableEdit from './components/TableEdit'
+  import Edit from './components/TableEdit'
   import VabDraggable from 'vuedraggable'
   import { Delete, Plus, Search, Setting } from '@element-plus/icons'
 
   export default defineComponent({
     name: 'CustomTable',
     components: {
-      TableEdit,
+      Edit,
       VabDraggable,
     },
     setup() {
