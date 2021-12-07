@@ -1,8 +1,8 @@
 <template>
   <router-view v-slot="{ Component }">
     <transition
-      :mode="theme.showPageTransition ? 'out-in' : ''"
-      :name="theme.showPageTransition ? 'fade-transform' : ''"
+      mode="out-in"
+      :name="theme.showPageTransition ? 'fade-transform' : 'no-transform'"
     >
       <keep-alive :include="keepAliveNameList" :max="keepAliveMaxNum">
         <component :is="Component" :key="routerKey" />
