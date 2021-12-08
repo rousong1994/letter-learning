@@ -8,6 +8,7 @@
   import JsonFunction from './types/json-function.vue'
   import JsonDate from './types/json-date.vue'
   import { h } from 'vue'
+
   export default {
     name: 'JsonBox',
     inject: ['expandDepth'],

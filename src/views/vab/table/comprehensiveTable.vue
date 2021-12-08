@@ -237,7 +237,7 @@
     watch,
   } from 'vue'
   import { useStore } from 'vuex'
-  import { useRouter, useRoute } from 'vue-router'
+  import { useRoute, useRouter } from 'vue-router'
   import { doDelete, getList } from '@/api/table'
   import { handleMatched, handleTabs } from '@/utils/routes'
   import { Delete, Plus, Search } from '@element-plus/icons'

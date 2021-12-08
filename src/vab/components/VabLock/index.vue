@@ -2,9 +2,9 @@
   <vab-icon icon="lock-line" @click="handleLock" />
 
   <transition mode="out-in" name="fade-transform">
-    <div v-if="lock" class="vab-scren-lock">
+    <div v-if="lock" class="vab-screen-lock">
       <div
-        class="vab-scren-lock-background"
+        class="vab-screen-lock-background"
         :style="{
           background: `fixed url(${background}) center`,
           backgroundSize: '100% 100%',
@@ -12,8 +12,8 @@
         }"
       ></div>
 
-      <div class="vab-scren-lock-content">
-        <div class="vab-scren-lock-content-title">
+      <div class="vab-screen-lock-content">
+        <div class="vab-screen-lock-content-title">
           <el-avatar :size="200" :src="avatar" />
           <vab-icon :icon="lockIcon ? 'lock-line' : 'lock-unlock-line'" />
 
@@ -21,7 +21,7 @@
 
           {{ time }}
         </div>
-        <div class="vab-scren-lock-content-form">
+        <div class="vab-screen-lock-content-form">
           <el-form ref="formRef" :model="form" :rules="rules" @submit.prevent>
             <el-form-item label="" :label-width="0" prop="password">
               <el-input
@@ -152,7 +152,7 @@
 </script>
 
 <style lang="scss" scoped>
-  .vab-scren-lock {
+  .vab-screen-lock {
     position: fixed;
     top: 0;
     right: 0;
