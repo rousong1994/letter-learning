@@ -139,15 +139,19 @@
   .jv-node {
     position: relative;
   }
+
   .jv-node:after {
     content: ',';
   }
+
   .jv-node:last-of-type:after {
     content: '';
   }
+
   .jv-node.toggle {
     margin-left: 13px !important;
   }
+
   .jv-node .jv-node {
     margin-left: 25px;
   }
