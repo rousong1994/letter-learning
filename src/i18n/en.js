@@ -51,6 +51,8 @@ export default {
     时间线: 'Timeline',
     数字自增长: 'Count',
     多标签: 'Tabs',
+    分享: 'Share',
+    动态锚点: 'Dynamic anchor',
     动态Meta: 'Dynamic meta',
     动态路径参数: 'Dynamic segment',
     列表: 'List',

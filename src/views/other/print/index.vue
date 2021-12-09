@@ -1,5 +1,5 @@
 <template>
-  <div ref="print-container" class="print-container">
+  <div class="print-container">
     <el-button type="primary" @click="print('imageRef')">
       <vab-icon icon="printer-line" />
       打印图片

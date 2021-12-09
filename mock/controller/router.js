@@ -431,6 +431,17 @@ const List = [
         },
       },
       {
+        path: 'share',
+        name: 'Share',
+        component: '@/views/other/share',
+        meta: {
+          title: '分享',
+          guard: ['Admin'],
+          icon: 'share-line',
+          dot: true,
+        },
+      },
+      {
         path: 'dynamicAnchor',
         name: 'DynamicAnchor',
         component: '@/views/other/dynamicAnchor',
