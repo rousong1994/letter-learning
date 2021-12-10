@@ -517,6 +517,15 @@ const List = [
         },
         children: [
           {
+            path: 'dialogDrag',
+            name: 'DialogDrag',
+            component: '@/views/other/drag/dialogDrag',
+            meta: {
+              title: '弹窗拖拽',
+              dot: true,
+            },
+          },
+          {
             path: 'cardDrag',
             name: 'CardDrag',
             component: '@/views/other/drag/cardDrag',
@@ -857,7 +866,7 @@ const List = [
       {
         path: '//github.com/chuzhixin/vue-admin-beautiful?utm_source=gold_browser_extension',
         name: 'GithubExternalLink',
-        component: '@/views/Github/GithubExternalLink/index',
+        component: '@/views/github/githubExternalLink/index',
         meta: {
           title: '外链',
           icon: 'external-link-line',

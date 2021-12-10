@@ -550,6 +550,15 @@ export const asyncRoutes = [
         },
         children: [
           {
+            path: 'dialogDrag',
+            name: 'DialogDrag',
+            component: () => import('@/views/other/drag/dialogDrag'),
+            meta: {
+              title: '弹窗拖拽',
+              dot: true,
+            },
+          },
+          {
             path: 'cardDrag',
             name: 'CardDrag',
             component: () => import('@/views/other/drag/cardDrag'),
@@ -904,7 +913,7 @@ export const asyncRoutes = [
       {
         path: '//github.com/chuzhixin/vue-admin-beautiful?utm_source=gold_browser_extension',
         name: 'GithubExternalLink',
-        component: () => import('@/views/Github/GithubExternalLink/index'),
+        component: () => import('@/views/github/githubExternalLink/index'),
         meta: {
           title: '外链',
           icon: 'external-link-line',
