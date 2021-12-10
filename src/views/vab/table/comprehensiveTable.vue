@@ -196,6 +196,7 @@
       />
       <el-table-column
         align="center"
+        fixed="right"
         label="操作"
         show-overflow-tooltip
         width="170"
@@ -229,15 +230,15 @@
     defineAsyncComponent,
     defineComponent,
     getCurrentInstance,
+    onActivated,
     onBeforeMount,
     onBeforeUnmount,
     onMounted,
     reactive,
     toRefs,
-    watch,
   } from 'vue'
   import { useStore } from 'vuex'
-  import { useRoute, useRouter } from 'vue-router'
+  import { useRouter } from 'vue-router'
   import { doDelete, getList } from '@/api/table'
   import { handleMatched, handleTabs } from '@/utils/routes'
   import { Delete, Plus, Search } from '@element-plus/icons'
@@ -250,7 +251,6 @@
     setup() {
       const store = useStore()
       const router = useRouter()
-      const route = useRoute()
       const routes = computed(() => store.getters['routes/routes'])
       const changeTabsMeta = (options) =>
         store.dispatch('tabs/changeTabsMeta', options)
@@ -276,12 +276,10 @@
         },
       })
 
-      watch(
-        () => route.path,
-        (value) => {
-          if (value === '/vab/table/comprehensiveTable') fetchData()
-        }
-      )
+      onActivated(() => {
+        state['tableSortRef'].doLayout()
+        fetchData()
+      })
 
       const fetchData = async () => {
         state.listLoading = true
