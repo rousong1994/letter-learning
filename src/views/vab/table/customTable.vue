@@ -375,6 +375,7 @@
       margin: 5px 0 5px 8px;
     }
   }
+
   .custom-table-radio {
     width: 240px !important;
   }

@@ -297,10 +297,12 @@ body.vab-theme-purple-white {
   .el-menu {
     border-right: 0;
   }
+
   .el-popper .el-menu--vertical .el-sub-menu.is-active .el-sub-menu__title,
   .el-menu--collapse.el-menu li.el-sub-menu.is-active > .el-sub-menu__title {
     color: $base-color-blue !important;
     background-color: $base-color-blue-light !important;
+
     i {
       color: $base-color-blue !important;
     }

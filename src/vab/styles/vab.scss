@@ -190,9 +190,11 @@ html {
     /* el-button按钮 */
     .el-button {
       border-radius: var(--el-border-radius-base);
+
       &.is-round {
         border-radius: var(--el-border-radius-round);
       }
+
       &.is-circle {
         border-radius: var(--el-border-radius-circle);
       }
@@ -202,6 +204,7 @@ html {
         font-size: 12px;
         vertical-align: -1.8px;
       }
+
       .el-icon {
         font-size: 12px;
       }
@@ -517,6 +520,7 @@ html {
     .vab-table-expand {
       padding: var(--vab-padding);
       line-height: 30px;
+
       &-title {
         display: inline-block;
         width: 80px;

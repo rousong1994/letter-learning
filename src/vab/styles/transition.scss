@@ -7,6 +7,7 @@
   &-enter-active {
     transition: $base-transition;
   }
+
   &-enter,
   &-leave-to {
     opacity: 0;
@@ -18,6 +19,7 @@
   &-enter-active {
     transition: none;
   }
+
   &-enter,
   &-leave-to {
     opacity: 0;
