@@ -27,7 +27,7 @@
             :text="form.url"
           />
         </el-popover>
-        <el-popover
+        <!-- <el-popover
           placement="bottom-start"
           title=""
           trigger="hover"
@@ -44,7 +44,7 @@
             :gif-bg-src="require('vue-qr/src/assets/dog.gif')"
             :text="form.url"
           />
-        </el-popover>
+        </el-popover> -->
       </el-form-item>
     </el-form>
   </div>
