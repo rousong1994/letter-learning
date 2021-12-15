@@ -50,7 +50,7 @@
                 (item) =>
                   !item.meta.noKeepAlive && item.name !== refreshRouteName
               )
-              .flatMap((item) => item.matched)
+              .flatMap((item) => item.name)
           ),
         ]
       }
