@@ -42,7 +42,6 @@
     </el-tabs>
 
     <el-menu
-      v-if="menushow"
       :background-color="variables['column-second-menu-background']"
       :default-active="activeMenu"
       :default-openeds="defaultOpeneds"
@@ -63,26 +62,23 @@
   import {
     computed,
     defineComponent,
-    nextTick,
     reactive,
     toRefs,
     watch,
     watchEffect,
   } from 'vue'
   import { useStore } from 'vuex'
-  import { useRoute, useRouter } from 'vue-router'
+  import { useRoute } from 'vue-router'
   import { translateTitle } from '@/utils/i18n'
   import { handleActivePath, handleMatched } from '@/utils/routes'
   import { defaultOpeneds, openFirstMenu, uniqueOpened } from '@/config'
   import variables from '@/vab/styles/variables/variables.scss'
-  import { isExternal } from '@/utils/validate'
 
   export default defineComponent({
     name: 'VabColumnBar',
     setup() {
       const store = useStore()
       const route = useRoute()
-      const router = useRouter()
 
       const routes = computed(() => store.getters['routes/routes'])
       const activeName = computed(() => store.getters['routes/activeName'])
@@ -105,7 +101,6 @@
 
       const state = reactive({
         activeMenu: '',
-        menushow: true,
       })
 
       const foldSideBar = () => store.dispatch('settings/foldSideBar')
@@ -113,16 +108,11 @@
       const handleActiveMenu = () =>
         routes.value.find((_route) => _route.name === extra.value.first)
       const handleTabClick = (handler) => {
-        if (handler !== true && openFirstMenu) router.push(handleActiveMenu())
-        if (isExternal(handleActiveMenu().path)) {
-          window.open(handleActiveMenu().path)
-          setTimeout(() => {
-            router.push('/')
-          }, 1000)
-        }
-        state.menushow = false
-        nextTick(() => (state.menushow = true))
         handleNoColumn()
+        if (handler !== true && openFirstMenu) {
+          const { redirect } = handleActiveMenu()
+          this.$router.push(redirect ? redirect : handleActiveMenu())
+        }
       }
       const handleNoColumn = () => {
         if (theme.value.layout === 'column' && route.meta.noColumn) {
