@@ -715,10 +715,14 @@ export const asyncRoutes = [
             },
           },
           {
-            path: 'view?url=https%3A%2Fwww.so.com&title=360%E6%90%9C%E7%B4%A2',
+            path: 'view?url=https%3A%2Fwww.so.com&title=360%E6%90%9C%E7%B4%A2&icon=search-2-line',
             name: 'Search360Iframe',
-            component: () => import('@/views/other/iframe/view'),
-            meta: { title: '360搜索', icon: 'file-excel-2-line' },
+            meta: { title: '360搜索', icon: 'search-2-line' },
+          },
+          {
+            path: 'view?url=https%3A%2Fwww.bilibili.com&title=%E5%93%94%E5%93%A9%E5%93%94%E5%93%A9&icon=bilibili-line',
+            name: 'BiliBiliIframe',
+            meta: { title: '哔哩哔哩', icon: 'bilibili-line' },
           },
           {
             path: 'search',
