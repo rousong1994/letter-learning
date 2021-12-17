@@ -68,7 +68,7 @@
     watchEffect,
   } from 'vue'
   import { useStore } from 'vuex'
-  import { useRoute } from 'vue-router'
+  import { useRoute, useRouter } from 'vue-router'
   import { translateTitle } from '@/utils/i18n'
   import { handleActivePath, handleMatched } from '@/utils/routes'
   import { defaultOpeneds, openFirstMenu, uniqueOpened } from '@/config'
@@ -79,6 +79,7 @@
     setup() {
       const store = useStore()
       const route = useRoute()
+      const router = useRouter()
 
       const routes = computed(() => store.getters['routes/routes'])
       const activeName = computed(() => store.getters['routes/activeName'])
@@ -111,7 +112,7 @@
         handleNoColumn()
         if (handler !== true && openFirstMenu) {
           const { redirect } = handleActiveMenu()
-          this.$router.push(redirect ? redirect : handleActiveMenu())
+          router.push(redirect ? redirect : handleActiveMenu())
         }
       }
       const handleNoColumn = () => {

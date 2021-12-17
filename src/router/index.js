@@ -715,17 +715,11 @@ export const asyncRoutes = [
             },
           },
           {
-            path: 'view?url=https://www.so.com',
-            name: 'baiduIframe',
+            path: 'view?url=https%3A%2Fwww.so.com&title=360%E6%90%9C%E7%B4%A2',
+            name: 'Search360Iframe',
             component: () => import('@/views/other/iframe/view'),
-            meta: { title: '360搜索', icon: 'search-line' },
+            meta: { title: '360搜索', icon: 'file-excel-2-line' },
           },
-          // {
-          //   path: 'view?url=https%3A%2Fgitee.com%2Fchu1204505056%2Fvue-admin-beautiful&title=Gitee',
-          //   name: 'githubIframe',
-          //   component: () => import('@/views/other/iframe/view'),
-          //   meta: { title: 'Gitee', icon: 'github-fill' },
-          // },
           {
             path: 'search',
             name: 'IframeSearch',

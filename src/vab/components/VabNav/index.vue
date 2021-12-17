@@ -51,7 +51,7 @@
 <script>
   import { computed, defineComponent, watch } from 'vue'
   import { useStore } from 'vuex'
-  import { useRoute } from 'vue-router'
+  import { useRoute, useRouter } from 'vue-router'
   import { translateTitle } from '@/utils/i18n'
   import { openFirstMenu } from '@/config'
 
@@ -66,6 +66,7 @@
     setup() {
       const store = useStore()
       const route = useRoute()
+      const router = useRouter()
 
       const extra = computed(() => store.getters['settings/extra'])
       const routes = computed(() => store.getters['routes/routes'])
@@ -81,7 +82,7 @@
       const handleTabClick = (handler) => {
         if (handler !== true && openFirstMenu) {
           const { redirect } = handleActiveMenu()
-          this.$router.push(redirect ? redirect : handleActiveMenu())
+          router.push(redirect ? redirect : handleActiveMenu())
         }
       }
 

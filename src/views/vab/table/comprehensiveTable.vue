@@ -366,16 +366,13 @@
       const handleDetailStayTable = async () => {
         for (let i = 0; i < state.selectRows.length; i++) {
           const matched = handleMatched(routes.value, 'Detail')
-          const tab = handleTabs(
-            {
-              ...matched[matched.length - 1],
-              query: state.selectRows[i],
-            },
-            true
-          )
+          const tab = handleTabs({
+            ...matched[matched.length - 1],
+            query: state.selectRows[i],
+          })
           if (tab) {
             await addVisitedRoute(tab)
-            changeTabsMeta({
+            await changeTabsMeta({
               title: '详情页',
               meta: {
                 title: `${tab.query.title} 详情页`,
