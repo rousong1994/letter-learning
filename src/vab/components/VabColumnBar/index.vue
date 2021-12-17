@@ -42,6 +42,7 @@
     </el-tabs>
 
     <el-menu
+      v-if="menushow"
       :background-color="variables['column-second-menu-background']"
       :default-active="activeMenu"
       :default-openeds="defaultOpeneds"
@@ -62,6 +63,7 @@
   import {
     computed,
     defineComponent,
+    nextTick,
     reactive,
     toRefs,
     watch,
@@ -73,6 +75,7 @@
   import { handleActivePath, handleMatched } from '@/utils/routes'
   import { defaultOpeneds, openFirstMenu, uniqueOpened } from '@/config'
   import variables from '@/vab/styles/variables/variables.scss'
+  import { isExternal } from '@/utils/validate'
 
   export default defineComponent({
     name: 'VabColumnBar',
@@ -102,6 +105,7 @@
 
       const state = reactive({
         activeMenu: '',
+        menushow: true,
       })
 
       const foldSideBar = () => store.dispatch('settings/foldSideBar')
@@ -109,11 +113,17 @@
       const handleActiveMenu = () =>
         routes.value.find((_route) => _route.name === extra.value.first)
       const handleTabClick = (handler) => {
-        handleNoColumn()
-        if (handler !== true && openFirstMenu) {
-          const { redirect } = handleActiveMenu()
-          router.push(redirect ? redirect : handleActiveMenu())
+        if (handler !== true && openFirstMenu && handleActiveMenu())
+          router.push(handleActiveMenu())
+        if (handleActiveMenu() && isExternal(handleActiveMenu().path)) {
+          window.open(handleActiveMenu().path)
+          setTimeout(() => {
+            router.push('/')
+          }, 1000)
         }
+        state.menushow = false
+        nextTick(() => (state.menushow = true))
+        handleNoColumn()
       }
       const handleNoColumn = () => {
         if (theme.value.layout === 'column' && route.meta.noColumn) {
