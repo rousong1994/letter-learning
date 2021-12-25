@@ -80,6 +80,10 @@ html {
       @include base-scrollbar;
     }
 
+    [class*='ri-'] {
+      vertical-align: -3px !important;
+    }
+
     /*a标签 */
     a {
       color: var(--el-color-primary);
