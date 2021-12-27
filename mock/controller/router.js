@@ -174,8 +174,18 @@ const List = [
         meta: {
           title: '描述',
           guard: ['Admin'],
+          icon: 'calendar-check-line',
+        },
+      },
+      {
+        path: 'calendar',
+        name: 'Calendar',
+        component: '@/views/vab/calendar',
+        meta: {
+          title: '日历',
+          guard: ['Admin'],
           icon: 'slideshow-line',
-          badge: 'New',
+          dot: true,
         },
       },
       {

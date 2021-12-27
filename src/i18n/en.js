@@ -27,6 +27,7 @@ export default {
     自定义表格: 'Custom table',
     动态表格: 'Dynamic table',
     描述: 'Description',
+    日历: 'Calendar',
     表单: 'Form',
     综合表单: 'Comprehensive form',
     分步表单: 'Step form',

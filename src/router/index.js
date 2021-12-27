@@ -227,7 +227,17 @@ export const asyncRoutes = [
           title: '描述',
           guard: ['Admin'],
           icon: 'slideshow-line',
-          badge: 'New',
+        },
+      },
+      {
+        path: 'calendar',
+        name: 'Calendar',
+        component: () => import('@/views/vab/calendar'),
+        meta: {
+          title: '日历',
+          guard: ['Admin'],
+          icon: 'calendar-check-line',
+          dot: true,
         },
       },
       {
