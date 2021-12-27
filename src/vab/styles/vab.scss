@@ -459,6 +459,16 @@ html {
       margin-bottom: var(--vab-margin);
       border-radius: var(--el-border-radius-base);
 
+      &__header {
+        position: relative;
+
+        .card-header-tag {
+          position: absolute;
+          top: 15px;
+          right: 20px;
+        }
+      }
+
       &__body {
         padding: var(--vab-padding);
       }
