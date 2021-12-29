@@ -57,9 +57,9 @@
             {{
               item === 'read:system'
                 ? '读'
-                : 'write:system'
+                : item === 'write:system'
                 ? '写'
-                : 'delete:system'
+                : item === 'delete:system'
                 ? '删'
                 : '无'
             }}
