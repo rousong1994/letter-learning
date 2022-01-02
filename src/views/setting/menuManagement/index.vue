@@ -140,7 +140,7 @@
   } from 'vue'
   import { getList } from '@/api/router'
   import { doDelete, getTree } from '@/api/menuManagement'
-  import { Plus } from '@element-plus/icons'
+  import { Plus } from '@element-plus/icons-vue'
 
   export default defineComponent({
     name: 'MenuManagement',

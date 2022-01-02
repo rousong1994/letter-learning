@@ -6,7 +6,7 @@ import './styles/vab.scss'
 // 加载VabIcon
 import VabIcon from 'vab-icons'
 import 'vab-icons/lib/vab-icons.css'
-import * as ElIconModules from '@element-plus/icons'
+import * as ElIconModules from '@element-plus/icons-vue'
 
 export function setupVab(app) {
   app.component('VabIcon', VabIcon)

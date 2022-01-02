@@ -241,7 +241,7 @@
   import { useRouter } from 'vue-router'
   import { doDelete, getList } from '@/api/table'
   import { handleMatched, handleTabs } from '@/utils/routes'
-  import { Delete, Plus, Search } from '@element-plus/icons'
+  import { Delete, Plus, Search } from '@element-plus/icons-vue'
 
   export default defineComponent({
     name: 'ComprehensiveTable',

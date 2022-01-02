@@ -138,7 +138,7 @@
     Search,
     Share,
     Star,
-  } from '@element-plus/icons'
+  } from '@element-plus/icons-vue'
 
   export default defineComponent({
     name: 'Button',

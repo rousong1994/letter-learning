@@ -46,7 +46,7 @@
     toRefs,
     watch,
   } from 'vue'
-  import { Delete, Plus } from '@element-plus/icons'
+  import { Delete, Plus } from '@element-plus/icons-vue'
   import Sortable from 'sortablejs'
 
   export default defineComponent({

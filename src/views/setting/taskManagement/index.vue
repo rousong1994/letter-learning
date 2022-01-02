@@ -103,7 +103,7 @@
     toRefs,
   } from 'vue'
   import { getList } from '@/api/taskManagement'
-  import { Search } from '@element-plus/icons'
+  import { Search } from '@element-plus/icons-vue'
 
   export default defineComponent({
     name: 'TaskManagement',

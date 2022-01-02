@@ -56,7 +56,7 @@
   import { defineComponent, onMounted, reactive, toRefs } from 'vue'
   import { getIconList } from '@/api/remixIcon'
   import clip from '@/utils/clipboard'
-  import { Search } from '@element-plus/icons'
+  import { Search } from '@element-plus/icons-vue'
 
   export default defineComponent({
     name: 'RemixIcon',

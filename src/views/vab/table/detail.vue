@@ -72,7 +72,7 @@
   import { useRoute, useRouter } from 'vue-router'
   import { handleActivePath } from '@/utils/routes'
   import VabJsonViewer from '@/extra/VabJsonViewer'
-  import { Refresh } from '@element-plus/icons'
+  import { Refresh } from '@element-plus/icons-vue'
 
   export default defineComponent({
     name: 'Detail',

@@ -89,7 +89,7 @@
   } from 'vue'
   import { doDelete, getList } from '@/api/departmentManagement'
 
-  import { Delete, Plus, Search } from '@element-plus/icons'
+  import { Delete, Plus, Search } from '@element-plus/icons-vue'
 
   export default defineComponent({
     name: 'DepartmentManagement',

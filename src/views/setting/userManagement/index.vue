@@ -110,7 +110,7 @@
     toRefs,
   } from 'vue'
   import { doDelete, getList } from '@/api/userManagement'
-  import { Delete, Plus, Search } from '@element-plus/icons'
+  import { Delete, Plus, Search } from '@element-plus/icons-vue'
 
   export default defineComponent({
     name: 'UserManagement',

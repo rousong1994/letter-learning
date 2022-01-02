@@ -177,7 +177,7 @@
   } from 'vue'
   import { doDelete, getList } from '@/api/table'
   import VabDraggable from 'vuedraggable'
-  import { Delete, Plus, Search, Setting } from '@element-plus/icons'
+  import { Delete, Plus, Search, Setting } from '@element-plus/icons-vue'
 
   export default defineComponent({
     name: 'CustomTable',
