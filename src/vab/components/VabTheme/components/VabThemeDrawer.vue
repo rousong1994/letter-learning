@@ -393,9 +393,11 @@
     }
 
     .el-drawer__body {
+      padding-right: 0;
+
       .el-scrollbar__wrap {
         height: calc(100vh - 80px);
-        padding: $base-padding;
+        padding-right: $base-padding;
 
         .el-divider--horizontal {
           margin: $base-margin * 2 0 $base-margin * 2 0;
@@ -478,7 +480,7 @@
           }
         }
 
-        .el-form-item--small.el-form-item {
+        .el-form-item {
           .el-input__inner {
             width: 115px;
           }

@@ -218,6 +218,8 @@
             right: 0;
 
             .el-button {
+              height: 40px;
+              line-height: 40px;
               border-top-left-radius: 0;
               border-bottom-left-radius: 0;
               i {
