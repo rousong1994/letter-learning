@@ -2,7 +2,12 @@
   <div class="dynamic-table-container">
     <el-form ref="formRef" :model="form">
       <el-form-item :label-width="0" prop="list">
-        <vab-form-table v-model="form.list" drag :row-template="rowTemplate">
+        <vab-form-table
+          v-model="form.list"
+          drag
+          :row-template="rowTemplate"
+          style="width: 100%"
+        >
           <el-table-column align="center" label="标题" prop="title">
             <template #default="{ row }">
               <el-input v-model="row.title" />
