@@ -430,7 +430,10 @@ html {
 
     /* el-pagination分页 */
     .el-pagination {
+      display: block;
       margin: var(--vab-margin) 0 0 0;
+      margin-right: auto;
+      margin-left: auto;
       font-weight: normal;
       color: var(--el-color-black);
       text-align: center;
