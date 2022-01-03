@@ -282,6 +282,7 @@
         .el-sub-menu .el-sub-menu__title,
         .el-menu-item {
           min-width: 180px;
+          margin-bottom: 5px;
           border-radius: 5px;
         }
       }
@@ -322,6 +323,7 @@
         .el-sub-menu .el-sub-menu__title,
         .el-menu-item {
           min-width: 180px;
+          margin-bottom: 5px;
           border-radius: 5px;
         }
       }
@@ -429,6 +431,7 @@
         .el-menu-item,
         .el-sub-menu__title {
           height: $base-menu-item-height;
+
           overflow: hidden;
           line-height: $base-menu-item-height;
           text-overflow: ellipsis;
