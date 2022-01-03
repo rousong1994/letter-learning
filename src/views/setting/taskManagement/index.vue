@@ -68,15 +68,10 @@
               @confirm="handlePlay(item.status)"
             >
               <template #reference>
-                <el-button
-                  v-if="item.status == 1"
-                  circle
-                  size="mini"
-                  type="warning"
-                >
+                <el-button v-if="item.status == 1" circle type="warning">
                   <vab-icon icon="pause-line" />
                 </el-button>
-                <el-button v-else circle size="mini" type="primary">
+                <el-button v-else circle type="primary">
                   <vab-icon icon="play-line" />
                 </el-button>
               </template>

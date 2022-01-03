@@ -10,7 +10,6 @@
           class="register-form"
           :model="form"
           :rules="registerRules"
-          size="mini"
         >
           <div class="title-tips">{{ translateTitle('注册') }}</div>
           <el-form-item prop="username">

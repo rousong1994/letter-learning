@@ -22,7 +22,6 @@
           <el-button
             :icon="Delete"
             plain
-            size="mini"
             type="danger"
             @click="handleDelete(row, $index)"
           >
