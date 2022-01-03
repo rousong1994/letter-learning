@@ -1,5 +1,10 @@
 <template>
-  <el-config-provider :locale="messages[locale]">
+  <el-config-provider
+    :button="{
+      autoInsertSpace: true,
+    }"
+    :locale="messages[locale]"
+  >
     <router-view />
   </el-config-provider>
 </template>
