@@ -1,6 +1,6 @@
 import { ElMessageBox } from 'element-plus'
 import { title } from '@/config'
-import { dependencies } from '../../../package.json'
+import { dependencies, version } from '../../../package.json'
 
 export function setup(app) {
   if (!!window.ActiveXObject || 'ActiveXObject' in window) {
@@ -20,7 +20,7 @@ export function setup(app) {
   if (process.env.NODE_ENV !== 'development') {
     // eslint-disable-next-line no-console
     console.log(
-      ` %c ${title}  %c 基于admin-plus构建 `,
+      ` %c ${title}  %c 基于admin-plus ${version} 构建 `,
       'color: #fadfa3; background: #030307; padding:5px 0;',
       'background: #fadfa3; padding:5px 0;'
     )
