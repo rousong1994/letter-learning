@@ -7,7 +7,7 @@
       effect="dark"
       placement="top-start"
     >
-      <el-avatar :src="item.avatar" />
+      <el-avatar size="default" :src="item.avatar" />
     </el-tooltip>
   </div>
 </template>
