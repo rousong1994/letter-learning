@@ -199,7 +199,7 @@
         border: true,
         height: proxy.$baseTableHeight(1),
         stripe: false,
-        lineHeight: 'medium',
+        lineHeight: 'small',
         checkList: ['标题', '作者', '评级', '点击量', '时间'],
         columns: [
           {
