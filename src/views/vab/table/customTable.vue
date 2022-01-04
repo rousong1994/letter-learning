@@ -54,9 +54,9 @@
         </el-button>
         <el-popover popper-class="custom-table-radio" trigger="hover">
           <el-radio-group v-model="lineHeight">
-            <el-radio label="medium">大</el-radio>
-            <el-radio label="small">中</el-radio>
-            <el-radio label="mini">小</el-radio>
+            <el-radio label="large">大</el-radio>
+            <el-radio label="default">中</el-radio>
+            <el-radio label="small">小</el-radio>
           </el-radio-group>
           <template #reference>
             <el-button style="margin: 0 10px 10px 0 !important" type="text">
