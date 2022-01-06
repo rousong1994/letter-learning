@@ -164,7 +164,7 @@
       })
 
       const handleEdit = (row) => {
-        if (row.path && row.component) {
+        if (row.path) {
           state['editRef'].showEdit(row)
         } else {
           state['editRef'].showEdit()
