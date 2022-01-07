@@ -42,7 +42,7 @@
     </el-tabs>
 
     <el-menu
-      v-if="menushow"
+      v-if="menuShow"
       :background-color="variables['column-second-menu-background']"
       :default-active="activeMenu"
       :default-openeds="defaultOpeneds"
@@ -105,7 +105,7 @@
 
       const state = reactive({
         activeMenu: '',
-        menushow: true,
+        menuShow: true,
       })
 
       const foldSideBar = () => store.dispatch('settings/foldSideBar')
@@ -121,8 +121,6 @@
             router.push('/')
           }, 1000)
         }
-        state.menushow = false
-        nextTick(() => (state.menushow = true))
         handleNoColumn()
       }
       const handleNoColumn = () => {
@@ -137,7 +135,11 @@
         }
       }
 
-      watchEffect(() => (state.activeMenu = handleActivePath(route)))
+      watchEffect(() => {
+        state.activeMenu = handleActivePath(route)
+        state.menuShow = false
+        nextTick(() => (state.menuShow = true))
+      })
 
       watch(
         () => route.matched[0].name,

@@ -11,6 +11,7 @@
       "
     />
     <el-menu
+      v-if="menuShow"
       :active-text-color="variables['menu-color-active']"
       :background-color="variables['menu-background']"
       :collapse="collapse"
@@ -33,7 +34,16 @@
 </template>
 
 <script>
-  import { computed, defineComponent, ref, watch, watchEffect } from 'vue'
+  import {
+    computed,
+    defineComponent,
+    nextTick,
+    reactive,
+    ref,
+    toRefs,
+    watch,
+    watchEffect,
+  } from 'vue'
   import { useStore } from 'vuex'
   import { useRoute } from 'vue-router'
   import { handleActivePath, handleMatched } from '@/utils/routes'
@@ -49,6 +59,10 @@
       },
     },
     setup(props) {
+      const state = reactive({
+        menuShow: true,
+      })
+
       const store = useStore()
       const route = useRoute()
 
@@ -75,7 +89,11 @@
         return activeMenu ? activeMenu.children : []
       }
 
-      watchEffect(() => (activeMenu.value = handleActivePath(route)))
+      watchEffect(() => {
+        state.menuShow = false
+        nextTick(() => (state.menuShow = true))
+        activeMenu.value = handleActivePath(route)
+      })
 
       watch(
         () => activeName.value,
@@ -87,6 +105,7 @@
       )
 
       return {
+        ...toRefs(state),
         routes,
         collapse,
         variables,
