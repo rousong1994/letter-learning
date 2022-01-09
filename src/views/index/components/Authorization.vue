@@ -41,6 +41,7 @@
   import VabCount from '@/extra/VabCount'
 
   export default defineComponent({
+    name: 'Authorization',
     components: {
       VabChart,
       VabCount,
@@ -122,7 +123,7 @@
             state.n--
           } else {
             state.option.series[0].type = _.sample(
-              _.pull(['line', 'bar', 'scatter'], [state.option.series[0].type])
+              _.pull(['bar', 'line', 'scatter'], state.option.series[0].type)
             )
             state.n = 5
           }
