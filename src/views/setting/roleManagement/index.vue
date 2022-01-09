@@ -55,13 +55,11 @@
         <template #default="{ row }">
           <el-tag v-for="(item, index) in row.btnRolesCheckedList" :key="index">
             {{
-              item === 'read:system'
-                ? '读'
-                : item === 'write:system'
-                ? '写'
-                : item === 'delete:system'
-                ? '删'
-                : '无'
+              {
+                'read:system': '读',
+                'write:system': '写',
+                'delete:system': '删',
+              }[item]
             }}
           </el-tag>
         </template>
