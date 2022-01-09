@@ -46,7 +46,8 @@
     defineComponent,
     getCurrentInstance,
     nextTick,
-    ref,
+    reactive,
+    toRefs,
   } from 'vue'
   import { useStore } from 'vuex'
   import { translateTitle } from '@/utils/i18n'
@@ -60,17 +61,18 @@
       const theme = computed(() => store.getters['settings/theme'])
 
       const { proxy } = getCurrentInstance()
-
-      const activeName = ref('notice')
-      const notices = ref()
-      const badge = ref()
+      const state = reactive({
+        activeName: 'notice',
+        notices: '',
+        badge: undefined,
+      })
 
       const fetchData = async () => {
         const {
           data: { list, total },
         } = await getList()
-        notices.value = list
-        badge.value = total === 0 ? null : total
+        state.notices = list
+        state.badge = total === 0 ? undefined : total
       }
 
       nextTick(() => {
@@ -82,17 +84,15 @@
       }
 
       const handleClearNotice = () => {
-        badge.value = null
-        notices.value = []
+        state.badge = undefined
+        state.notices = []
         proxy.$baseMessage('清空消息成功', 'success', 'vab-hey-message-success')
       }
 
       return {
-        badge,
+        ...toRefs(state),
         theme,
-        notices,
         fetchData,
-        activeName,
         handleClick,
         translateTitle,
         handleClearNotice,
