@@ -16,11 +16,7 @@
         <vab-card shadow="hover">
           <vab-query-form>
             <vab-query-form-top-panel :span="12">
-              <el-button
-                :icon="Plus"
-                type="primary"
-                @click="handleEdit($event)"
-              >
+              <el-button :icon="Plus" type="primary" @click="handleEdit()">
                 添加
               </el-button>
             </vab-query-form-top-panel>
@@ -160,7 +156,7 @@
       })
 
       const handleEdit = (row) => {
-        if (row.path) {
+        if (row && row.path) {
           state['editRef'].showEdit(row)
         } else {
           state['editRef'].showEdit()
