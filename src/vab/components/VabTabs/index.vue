@@ -40,6 +40,7 @@
     </el-tabs>
 
     <el-dropdown
+      placement="bottom-end"
       popper-class="vab-tabs-more-dropdown"
       @command="handleCommand"
       @visible-change="handleVisibleChange"
@@ -336,7 +337,12 @@
 </script>
 <style lang="scss">
   .vab-tabs-more-dropdown {
-    width: 110px;
+    width: 115px;
+    &[data-popper-placement='bottom-end'] {
+      .el-popper__arrow {
+        left: 95px !important;
+      }
+    }
   }
 </style>
 
@@ -538,7 +544,11 @@
 
     &-more {
       position: relative;
+      right: -60px;
       box-sizing: border-box;
+      display: block;
+      width: 80px;
+      text-align: left;
 
       &-active,
       &:hover {
