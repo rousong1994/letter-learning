@@ -182,7 +182,6 @@
           ? (state.passwordType = '')
           : (state.passwordType = 'password')
         nextTick(() => {
-          console.log(state['passwordRef'])
           state['passwordRef'].focus()
         })
       }
