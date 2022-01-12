@@ -76,7 +76,7 @@
         align="center"
         label="操作"
         show-overflow-tooltip
-        width="95"
+        width="110"
       >
         <template #default="{ row }">
           <el-button type="text" @click="handleEdit(row)">编辑</el-button>

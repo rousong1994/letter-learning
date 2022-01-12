@@ -36,7 +36,7 @@
         align="center"
         label="序号"
         show-overflow-tooltip
-        width="95"
+        width="110"
       >
         <template #default="{ $index }">
           {{ $index + 1 }}
