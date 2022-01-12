@@ -135,6 +135,7 @@
 
       const state = reactive({
         formRef: null,
+        passwordRef: null,
         form: {
           username: '',
           password: '',
@@ -181,6 +182,7 @@
           ? (state.passwordType = '')
           : (state.passwordType = 'password')
         nextTick(() => {
+          console.log(state['passwordRef'])
           state['passwordRef'].focus()
         })
       }
