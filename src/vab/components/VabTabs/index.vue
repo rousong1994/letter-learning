@@ -39,7 +39,11 @@
       </el-tab-pane>
     </el-tabs>
 
-    <el-dropdown @command="handleCommand" @visible-change="handleVisibleChange">
+    <el-dropdown
+      popper-class="vab-tabs-more-dropdown"
+      @command="handleCommand"
+      @visible-change="handleVisibleChange"
+    >
       <span class="vab-tabs-more" :class="{ 'vab-tabs-more-active': active }">
         <span class="vab-tabs-more-icon">
           <i class="box box-t"></i>
@@ -330,6 +334,11 @@
     },
   })
 </script>
+<style lang="scss">
+  .vab-tabs-more-dropdown {
+    width: 110px;
+  }
+</style>
 
 <style lang="scss" scoped>
   .vab-tabs {
