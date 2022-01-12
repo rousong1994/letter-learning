@@ -102,14 +102,10 @@
                 {{ row.meta && row.meta.dot ? '是' : '否' }}
               </template>
             </el-table-column>
-            <el-table-column label="操作" show-overflow-tooltip width="185">
+            <el-table-column label="操作" show-overflow-tooltip width="110">
               <template #default="{ row }">
-                <el-button type="primary" @click="handleEdit(row)">
-                  <vab-icon icon="edit-2-line" />
-                  编辑
-                </el-button>
-                <el-button type="danger" @click="handleDelete(row)">
-                  <vab-icon icon="delete-bin-6-line" />
+                <el-button type="text" @click="handleEdit(row)">编辑</el-button>
+                <el-button type="text" @click="handleDelete(row)">
                   删除
                 </el-button>
               </template>
