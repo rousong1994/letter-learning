@@ -19,7 +19,9 @@
               '/vab',
               '/other',
               '/mall',
+              '/noColumn',
               '/setting',
+              '//github.com/chuzhixin/vue-admin-beautiful?utm_source=gold_browser_extension',
               '/error',
             ]"
             :default-expanded-keys="[]"
@@ -150,7 +152,8 @@
 
 <style lang="scss" scoped>
   .vab-tree-border {
-    height: 200px;
+    width: 100%;
+    height: 250px;
     padding: $base-padding;
     overflow-y: auto;
     border: 1px solid #dcdfe6;
