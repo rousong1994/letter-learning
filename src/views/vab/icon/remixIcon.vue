@@ -2,7 +2,7 @@
   <div class="remix-icon-container">
     <el-row :gutter="20">
       <el-col :span="24">
-        <el-form :inline="true" label-width="80px" @submit.prevent>
+        <el-form inline label-width="80px" @submit.prevent>
           <el-form-item label="图标名称">
             <el-input v-model="queryForm.title" />
           </el-form-item>
@@ -113,6 +113,11 @@
 <style lang="scss" scoped>
   .remix-icon-container {
     :deep() {
+      .el-form--inline {
+        .el-form-item {
+          margin-right: 10px;
+        }
+      }
       .el-card__body {
         position: relative;
         display: flex;
