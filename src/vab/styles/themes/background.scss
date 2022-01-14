@@ -96,6 +96,9 @@ body.vab-background > #app {
           .el-tabs__item {
             &.is-active {
               background: transparent !important;
+              .vab-column-grid {
+                background-color: rgba(0, 0, 0, 0.3) !important;
+              }
             }
           }
         }
