@@ -8,7 +8,7 @@
         :style="{
           background: `fixed url(${background}) center`,
           backgroundSize: '100% 100%',
-          filter: 'blur(15px)',
+          filter: 'blur(10px)',
         }"
       ></div>
 
@@ -232,6 +232,13 @@
             }
           }
         }
+      }
+    }
+
+    @media (max-width: 576px) {
+      .vab-screen-lock-content {
+        width: auto !important;
+        margin: 5vw;
       }
     }
   }
