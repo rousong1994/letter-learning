@@ -72,7 +72,7 @@
         })
       }
       const handlePrev = () => {
-        emit('change-step', 1)
+        emit('change-step', 0)
       }
 
       return {
