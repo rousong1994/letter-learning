@@ -102,7 +102,10 @@
                   0,
                   0,
                   1,
-                  ['#88D1FF', '#1890FF'].map((color, offset) => ({
+                  [
+                    'var(--el-color-primary-light-6)',
+                    'var(--el-color-primary)',
+                  ].map((color, offset) => ({
                     color,
                     offset,
                   }))

@@ -120,6 +120,11 @@
     &-blue {
       color: #fff;
       background: var(--el-color-primary);
+      background: linear-gradient(
+        90deg,
+        var(--el-color-primary-light-4),
+        var(--el-color-primary)
+      );
       .bottom {
         .ri-arrow-up-line {
           color: #fff;

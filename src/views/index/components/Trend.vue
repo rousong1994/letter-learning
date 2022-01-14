@@ -77,7 +77,6 @@
               smooth: true,
               yAxisIndex: 0,
               showSymbol: false,
-              lineStyle: {},
               areaStyle: {
                 opacity: 0.8,
               },
@@ -93,7 +92,6 @@
               smooth: true,
               yAxisIndex: 0,
               showSymbol: false,
-              lineStyle: {},
               areaStyle: {
                 opacity: 0.8,
               },
