@@ -331,7 +331,7 @@
         const backgroundArray = ['none', 'vab-background']
         theme.value.background = _.shuffle(
           _.pull(backgroundArray, [theme.value.background])
-        )
+        )[0]
         const tabsBarStyleArray = ['card', 'smart', 'smooth']
         theme.value.tabsBarStyle = _.shuffle(
           _.pull(tabsBarStyleArray, [theme.value.tabsBarStyle])
