@@ -143,7 +143,7 @@
       <el-table-column align="center" label="头像">
         <template #default="{ row }">
           <el-image
-            v-if="imgShow"
+            append-to-body
             :preview-src-list="imageList"
             :src="row.img"
           />
@@ -263,7 +263,6 @@
         tableSortRef: null,
         fold: false,
         height: proxy.$baseTableHeight(3) - 30,
-        imgShow: true,
         list: [],
         imageList: [],
         listLoading: true,
