@@ -13,14 +13,14 @@
           <el-step description="确认转账信息" title="第2步" />
           <el-step description="完成" title="第3步" />
         </el-steps>
-        <step1 v-if="active === 1" @change-step="handleSetStep" />
+        <step1 v-if="active === 0" @change-step="handleSetStep" />
         <step2
-          v-if="active === 2"
+          v-if="active === 1"
           :info-data="form"
           @change-step="handleSetStep"
         />
         <step3
-          v-if="active === 3"
+          v-if="active === 2"
           :info-data="form"
           @change-step="handleSetStep"
         />
@@ -36,11 +36,11 @@
   import Step3 from './components/Step3'
 
   export default defineComponent({
-    name: 'Pay',
+    name: 'StepForm',
     components: { Step1, Step2, Step3 },
     setup() {
       const state = reactive({
-        active: 1,
+        active: 0,
         form: {},
       })
 
@@ -68,7 +68,6 @@
             color: var(--el-color-white);
             background: var(--el-color-primary);
           }
-
           .el-step__line {
             height: 1px;
             background: var(--el-color-primary);
@@ -87,6 +86,7 @@
 
           .el-step__line {
             height: 1px;
+            background: var(--el-color-primary);
           }
         }
 
@@ -105,7 +105,6 @@
 
           .el-step__line {
             height: 1px;
-            background: var(--el-color-primary);
           }
         }
       }
