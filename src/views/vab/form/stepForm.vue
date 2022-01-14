@@ -63,17 +63,6 @@
       .el-steps {
         margin: $base-margin auto $base-margin * 2 auto;
 
-        .el-step__head.is-finish {
-          .el-step__icon.is-text {
-            color: var(--el-color-white);
-            background: var(--el-color-primary);
-          }
-          .el-step__line {
-            height: 1px;
-            background: var(--el-color-primary);
-          }
-        }
-
         .el-step__head.is-process {
           color: var(--el-color-primary);
           border-color: var(--el-color-primary);
@@ -96,6 +85,17 @@
 
         .el-step__description.is-process {
           color: var(--el-color-primary);
+        }
+
+        .el-step__head.is-finish {
+          .el-step__icon.is-text {
+            color: var(--el-color-white);
+            background: var(--el-color-primary);
+          }
+          .el-step__line {
+            height: 1px;
+            background: var(--el-color-primary);
+          }
         }
 
         .el-step__head.is-wait {
