@@ -104,7 +104,7 @@
         loading: false,
         dialogVisible: false,
         dialogImageUrl: '',
-        action: 'https://vab-unicloud-3a9da9.service.tcloudbase.com/upload',
+        action: '',
         headers: {},
         fileList: [],
         picture: 'picture',

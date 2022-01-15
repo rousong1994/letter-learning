@@ -66,6 +66,7 @@ export default {
     视频播放器: 'Player',
     编辑器: 'Editor',
     富文本编辑器: 'Rich text editor',
+    腾讯文档: 'Wang editor',
     上传: 'Upload',
     错误日志模拟: 'Log',
     Excel: 'Excel',

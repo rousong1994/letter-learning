@@ -241,6 +241,36 @@ export const asyncRoutes = [
         },
       },
       {
+        path: 'editor',
+        name: 'Editor',
+        meta: {
+          title: '编辑器',
+          guard: ['Admin'],
+          icon: 'edit-2-line',
+        },
+        children: [
+          {
+            path: 'richTextEditor',
+            name: 'RichTextEditor',
+            component: () => import('@/views/vab/editor/richTextEditor'),
+            meta: {
+              title: '富文本编辑器',
+              guard: ['Admin'],
+            },
+          },
+          {
+            path: 'wangEditor',
+            name: 'WangEditor',
+            component: () => import('@/views/vab/editor/wangEditor'),
+            meta: {
+              title: '腾讯文档',
+              guard: ['Admin'],
+              dot: true,
+            },
+          },
+        ],
+      },
+      {
         path: 'form',
         name: 'Form',
         meta: {
@@ -370,16 +400,6 @@ export const asyncRoutes = [
             },
           },
         ],
-      },
-      {
-        path: 'richTextEditor',
-        name: 'RichTextEditor',
-        component: () => import('@/views/vab/richTextEditor'),
-        meta: {
-          title: '富文本编辑器',
-          guard: ['Admin'],
-          icon: 'edit-2-line',
-        },
       },
     ],
   },
