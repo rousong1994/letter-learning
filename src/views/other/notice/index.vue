@@ -225,7 +225,7 @@
         proxy.$baseAlert('这是一条确认消息')
       }
       const open15 = () => {
-        proxy.$pub('vabUpdate')
+        proxy.$pub('vab-update')
       }
 
       return {

@@ -29,6 +29,17 @@
       <p>{{ item.title }}</p>
     </vab-card>
     <vab-card
+      v-else-if="item.click && item.click === 'handleUpdate'"
+      class="icon-panel"
+      shadow="hover"
+      @click="handleUpdate"
+    >
+      <el-badge value="New">
+        <vab-icon :icon="item.icon" :style="{ color: item.color }" />
+      </el-badge>
+      <p>{{ item.title }}</p>
+    </vab-card>
+    <vab-card
       v-else-if="item.click && item.click === 'handleMore'"
       class="icon-panel"
       shadow="hover"
@@ -70,6 +81,13 @@
           color: '#69c0ff',
         },
         {
+          click: 'handleUpdate',
+          icon: 'upload-cloud-2-line',
+          title: '网站升级',
+          link: '',
+          color: '#ffd666',
+        },
+        {
           icon: 'baidu-line',
           title: '百度一下',
           link: 'https://www.baidu.com/s?ie=utf-8&f=8&rsv_bp=1&tn=baidu&wd=GitHub-chuzhixin%2Fvue-admin-beautiful%3A%F0%9F%9A%80vue-admi&oq=GitHub-chuzhixin%252Fvue-admin-beautiful%253A%25F0%259F%259A%2580vue-admi...&rsv_pq=a66fa3b80007fbd4&rsv_t=e8e0KMl6if8HMAuFVY8LMAEV2XLPQ%2F%2F29GPh2qVDUL20gxXFWjHTwkD%2BNhE&rqlang=cn&rsv_enter=0&rsv_dl=tb&rsv_btype=t&inputT=1163&rsv_sug3=104&rsv_sug4=1821&bs=GitHub-chuzhixin%2Fvue-admin-beautiful%3A%F0%9F%9A%80vue-admi...',
@@ -100,21 +118,20 @@
           link: '',
           color: '#ff85c0',
         },
-        {
-          click: 'handleMore',
-          icon: 'gift-line',
-          title: '礼物',
-          link: '',
-          color: '#ffd666',
-        },
       ]
 
       const changeTheme = () => {
         proxy.$pub('theme')
       }
+
+      const handleUpdate = () => {
+        proxy.$pub('vab-update')
+      }
+
       const handleMore = () => {
         proxy.$baseAlert('敬请期待！')
       }
+
       const randomTheme = () => {
         proxy.$pub('random-theme')
       }
@@ -122,6 +139,7 @@
       return {
         iconList,
         changeTheme,
+        handleUpdate,
         handleMore,
         randomTheme,
       }

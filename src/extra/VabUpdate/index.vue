@@ -47,7 +47,7 @@
       })
 
       onBeforeMount(() => {
-        proxy.$sub('vabUpdate', () => {
+        proxy.$sub('vab-update', () => {
           state.dialogVisible = true
           setTimeout(() => {
             save()
@@ -161,7 +161,7 @@
             var(--el-color-primary)
           );
           border: 0;
-          border-radius: 20px;
+          border-radius: 40px;
         }
       }
     }
