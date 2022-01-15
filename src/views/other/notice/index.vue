@@ -66,7 +66,7 @@
         </vab-card>
       </el-col>
 
-      <el-col :lg="8" :md="12" :sm="24" :xl="8" :xs="24">
+      <el-col :lg="6" :md="12" :sm="24" :xl="6" :xs="24">
         <vab-card shadow="hover">
           <template #header>
             <span>Alert 警告</span>
@@ -77,7 +77,7 @@
           <el-alert show-icon title="错误提示的文案" type="error" />
         </vab-card>
       </el-col>
-      <el-col :lg="8" :md="12" :sm="24" :xl="8" :xs="24">
+      <el-col :lg="6" :md="12" :sm="24" :xl="6" :xs="24">
         <vab-card shadow="hover">
           <template #header>
             <span>element-plus风格 Message 消息提示</span>
@@ -97,27 +97,58 @@
           <el-button plain type="danger" @click="open8">错误</el-button>
         </vab-card>
       </el-col>
-      <el-col :lg="8" :md="12" :sm="24" :xl="8" :xs="24">
+      <el-col :lg="6" :md="12" :sm="24" :xl="6" :xs="24">
         <vab-card shadow="hover">
           <template #header>
-            <span>Notification Message 消息提示</span>
+            <span>Notification 消息提示</span>
           </template>
           <el-button plain type="info" @click="open9">消息</el-button>
-          <el-button plain type="primary" @click="open10">成功</el-button>
+          <el-button plain type="success" @click="open10">成功</el-button>
           <el-button plain type="warning" @click="open11">警告</el-button>
           <el-button plain type="danger" @click="open12">错误</el-button>
         </vab-card>
+        <vab-card shadow="hover">
+          <template #header>
+            <span>Message Box消息提示</span>
+          </template>
+          <el-button plain type="primary" @click="open13">消息提示</el-button>
+          <el-button plain type="primary" @click="open14">确认消息</el-button>
+        </vab-card>
+      </el-col>
+
+      <el-col :lg="6" :md="12" :sm="24" :xl="6" :xs="24">
+        <vab-card shadow="hover">
+          <template #header>
+            <span>更新提示</span>
+          </template>
+          <el-button plain @click="open15">更新提示</el-button>
+        </vab-card>
       </el-col>
     </el-row>
+    <vab-update ref="vabUpdateRef" />
   </div>
 </template>
 
 <script>
-  import { defineComponent, getCurrentInstance } from 'vue'
+  import {
+    defineAsyncComponent,
+    defineComponent,
+    getCurrentInstance,
+    reactive,
+    toRefs,
+  } from 'vue'
 
   export default defineComponent({
     name: 'Notice',
+    components: {
+      VabUpdate: defineAsyncComponent(() => import('@/extra/VabUpdate')),
+    },
     setup() {
+      const state = reactive({
+        vabUpdateRef: '',
+        data: [],
+        toggleIndex: 0,
+      })
       const { proxy } = getCurrentInstance()
       const open1 = () => {
         proxy.$baseMessage('这是一条消息提示', 'info')
@@ -187,8 +218,18 @@
           'bottom-right'
         )
       }
+      const open13 = () => {
+        proxy.$baseAlert('这是一条消息提示')
+      }
+      const open14 = () => {
+        proxy.$baseAlert('这是一条确认消息')
+      }
+      const open15 = () => {
+        proxy.$pub('vabUpdate')
+      }
 
       return {
+        ...toRefs(state),
         open1,
         open2,
         open3,
@@ -201,6 +242,9 @@
         open10,
         open11,
         open12,
+        open13,
+        open14,
+        open15,
       }
     },
   })
