@@ -1,6 +1,6 @@
 import App from './App.vue'
 import { createApp } from 'vue'
-import { setupVab } from '@/vab'
+import { setupVab } from '@vab/setup'
 import { setupStore } from '@/store'
 import { setupRouter } from '@/router'
 import './registerServiceWorker'

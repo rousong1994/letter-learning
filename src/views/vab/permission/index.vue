@@ -249,14 +249,6 @@
 
 <script>
   import {
-    computed,
-    defineComponent,
-    getCurrentInstance,
-    reactive,
-    toRefs,
-  } from 'vue'
-  import { useStore } from 'vuex'
-  import {
     authentication,
     loginInterception,
     rolesControl,

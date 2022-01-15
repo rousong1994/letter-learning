@@ -42,7 +42,6 @@
 </template>
 
 <script>
-  import { defineComponent, getCurrentInstance, reactive, toRefs } from 'vue'
   import VabQuill from '@/extra/VabQuill'
   import VabUpload from '@/extra/VabUpload'
 

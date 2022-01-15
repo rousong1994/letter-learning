@@ -6,9 +6,6 @@
 </template>
 
 <script>
-  import { defineComponent, nextTick, onMounted, reactive, toRefs } from 'vue'
-  import { useStore } from 'vuex'
-  import { useRoute } from 'vue-router'
   import VabJsonViewer from '@/extra/VabJsonViewer'
 
   export default defineComponent({

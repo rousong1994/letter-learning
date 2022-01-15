@@ -16,7 +16,6 @@
 </template>
 
 <script>
-  import { defineComponent, reactive, toRefs } from 'vue'
   import VabChart from '@/extra/VabChart'
 
   export default defineComponent({

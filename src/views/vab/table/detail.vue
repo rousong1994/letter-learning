@@ -61,15 +61,6 @@
 </template>
 
 <script>
-  import {
-    defineComponent,
-    getCurrentInstance,
-    onMounted,
-    reactive,
-    toRefs,
-  } from 'vue'
-  import { useStore } from 'vuex'
-  import { useRoute, useRouter } from 'vue-router'
   import { handleActivePath } from '@/utils/routes'
   import VabJsonViewer from '@/extra/VabJsonViewer'
   import { Refresh } from '@element-plus/icons-vue'

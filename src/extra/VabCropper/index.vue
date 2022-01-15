@@ -41,8 +41,6 @@
 </template>
 
 <script>
-  import { defineComponent } from 'vue'
-  import { mapActions } from 'vuex'
   import VabCropperBeta from 'vab-cropper'
   import 'vab-cropper/lib/vab-cropper.css'
 

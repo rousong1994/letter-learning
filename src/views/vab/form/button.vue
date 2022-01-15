@@ -123,7 +123,6 @@
 </template>
 
 <script>
-  import { defineComponent } from 'vue'
   import {
     ArrowLeft,
     ArrowRight,

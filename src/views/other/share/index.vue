@@ -51,7 +51,6 @@
 </template>
 
 <script>
-  import { defineComponent, onMounted, reactive, toRefs } from 'vue'
   import VabQrCode from '@/extra/VabQrCode'
   import clip from '@/utils/clipboard'
 

@@ -28,13 +28,6 @@
 </template>
 
 <script>
-  import {
-    defineComponent,
-    onMounted,
-    onUnmounted,
-    reactive,
-    toRefs,
-  } from 'vue'
   import _ from 'lodash'
   import VabChart from '@/extra/VabChart'
   import VabCount from '@/extra/VabCount'

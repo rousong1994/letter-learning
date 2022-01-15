@@ -101,7 +101,6 @@
 </template>
 
 <script>
-  import { defineComponent, onMounted, reactive, toRefs } from 'vue'
   import { getList } from '@/api/table'
   import { Edit, Search } from '@element-plus/icons-vue'
 

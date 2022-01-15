@@ -30,7 +30,6 @@
 </template>
 
 <script>
-  import { defineComponent, getCurrentInstance, reactive, toRefs } from 'vue'
   import { doEdit } from '@/api/userManagement'
 
   export default defineComponent({

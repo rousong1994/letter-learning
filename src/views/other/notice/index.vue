@@ -130,14 +130,6 @@
 </template>
 
 <script>
-  import {
-    defineAsyncComponent,
-    defineComponent,
-    getCurrentInstance,
-    reactive,
-    toRefs,
-  } from 'vue'
-
   export default defineComponent({
     name: 'Notice',
     components: {

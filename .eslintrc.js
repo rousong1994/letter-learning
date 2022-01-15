@@ -4,8 +4,9 @@ module.exports = {
     node: true,
   },
   extends: [
-    'plugin:vue/vue3-recommended',
+    'vue-global-api',
     'eslint:recommended',
+    'plugin:vue/vue3-recommended',
     '@vue/prettier',
   ],
   parser: 'vue-eslint-parser',
@@ -17,7 +18,7 @@ module.exports = {
     },
   },
   rules: {
-    //'no-undef': 2,
+    'no-undef': 'off',
     'no-console': 'off',
     'no-debugger': 'off',
     'vue/no-v-html': 'off',

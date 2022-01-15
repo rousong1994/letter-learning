@@ -17,7 +17,6 @@
 </template>
 
 <script>
-  import { defineComponent, onMounted, reactive, toRefs } from 'vue'
   import _ from 'lodash'
   import axios from 'axios'
   import VabChart from '@/extra/VabChart'

@@ -113,12 +113,12 @@ const mutations = {
     document.getElementsByTagName(
       'body'
     )[0].className = `vab-theme-${state.theme.themeName}`
-    let variables = require('@/vab/styles/variables/vab-blue-variables.scss')
+    let variables = require('@vab/styles/variables/vab-blue-variables.scss')
 
     const index = state.theme.themeName.indexOf('-')
     const themeName = state.theme.themeName.substring(0, index)
     if (themeName) {
-      variables = require(`@/vab/styles/variables/vab-${themeName}-variables.scss`)
+      variables = require(`@vab/styles/variables/vab-${themeName}-variables.scss`)
     }
     const style = `
             --el-color-black:${variables['vab-color-black']};

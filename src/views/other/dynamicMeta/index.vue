@@ -67,8 +67,6 @@
 </template>
 
 <script>
-  import { defineComponent, getCurrentInstance, reactive, toRefs } from 'vue'
-  import { mapActions } from 'vuex'
   import getPageTitle from '@/utils/pageTitle'
   import VabIconSelector from '@/extra/VabIconSelector'
 

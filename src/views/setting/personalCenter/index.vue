@@ -162,14 +162,6 @@
 </template>
 
 <script>
-  import {
-    computed,
-    defineComponent,
-    getCurrentInstance,
-    reactive,
-    toRefs,
-  } from 'vue'
-  import { useStore } from 'vuex'
   import VabCropper from '@/extra/VabCropper'
 
   export default defineComponent({

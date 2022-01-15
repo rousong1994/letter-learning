@@ -11,8 +11,6 @@
 </template>
 
 <script>
-  import { defineComponent } from 'vue'
-  import { mapActions, mapGetters } from 'vuex'
   import { handleActivePath } from '@/utils/routes'
 
   export default defineComponent({

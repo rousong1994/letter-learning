@@ -13,7 +13,7 @@ export function convertRouter(asyncRoutes) {
   return asyncRoutes.map((route) => {
     if (route.component) {
       if (route.component === 'Layout') {
-        route.component = () => import('@/vab/layouts')
+        route.component = () => import('@vab/layouts')
       } else {
         const index = route.component.indexOf('views')
         const path =

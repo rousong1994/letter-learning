@@ -30,7 +30,6 @@
 </template>
 
 <script>
-  import { defineComponent, reactive, toRefs } from 'vue'
   import dayjs from 'dayjs'
   import { solar2lunar } from '@/extra/VabCalendar'
 

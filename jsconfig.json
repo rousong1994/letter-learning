@@ -1,12 +1,13 @@
 {
   "compilerOptions": {
-    "target": "es6",
-    "module": "es6",
+    "baseUrl": ".",
+    "target": "ESNext",
+    "module": "ESNext",
     "allowSyntheticDefaultImports": true,
-    "baseUrl": "./",
     "paths": {
       "@/*": ["src/*"],
-      "@vab": ["src/vab/plugins/vab"]
+      "@vab/*": ["library/*"],
+      "@gp": ["library/plugins/vab"]
     }
   },
   "exclude": ["node_modules"]

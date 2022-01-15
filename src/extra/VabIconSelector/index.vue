@@ -37,7 +37,6 @@
 </template>
 
 <script>
-  import { defineComponent } from 'vue'
   import { getIconList } from '@/api/remixIcon'
 
   export default defineComponent({

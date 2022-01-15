@@ -166,15 +166,6 @@
 </template>
 
 <script>
-  import {
-    computed,
-    defineAsyncComponent,
-    defineComponent,
-    getCurrentInstance,
-    onMounted,
-    reactive,
-    toRefs,
-  } from 'vue'
   import { doDelete, getList } from '@/api/table'
   import VabDraggable from 'vuedraggable'
   import { Delete, Plus, Search, Setting } from '@element-plus/icons-vue'

@@ -8,9 +8,7 @@
 </template>
 
 <script>
-  import { defineComponent, getCurrentInstance, ref } from 'vue'
   import { login } from '@/utils/social'
-  import { useStore } from 'vuex'
 
   export default defineComponent({
     name: 'Social',

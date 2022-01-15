@@ -9,7 +9,6 @@
 
 <script>
   import ErrorTest from './components/ErrorTest'
-  import { defineComponent, getCurrentInstance, reactive, toRefs } from 'vue'
 
   export default defineComponent({
     name: 'ErrorLog',

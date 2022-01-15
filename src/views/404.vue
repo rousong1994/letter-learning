@@ -33,15 +33,7 @@
 </template>
 
 <script>
-  import {
-    computed,
-    defineComponent,
-    onBeforeMount,
-    reactive,
-    toRefs,
-  } from 'vue'
-  import { useStore } from 'vuex'
-  import { onBeforeRouteLeave, useRoute, useRouter } from 'vue-router'
+  import { onBeforeRouteLeave } from 'vue-router'
 
   export default defineComponent({
     name: 'Page404',

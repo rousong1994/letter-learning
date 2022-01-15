@@ -101,14 +101,6 @@
 </template>
 
 <script>
-  import {
-    defineAsyncComponent,
-    defineComponent,
-    getCurrentInstance,
-    onMounted,
-    reactive,
-    toRefs,
-  } from 'vue'
   import { doDelete, getList } from '@/api/userManagement'
   import { Delete, Plus, Search } from '@element-plus/icons-vue'
 

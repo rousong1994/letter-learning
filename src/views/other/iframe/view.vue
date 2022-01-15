@@ -5,9 +5,6 @@
 </template>
 
 <script>
-  import { defineComponent } from 'vue'
-  import { mapActions } from 'vuex'
-
   export default defineComponent({
     name: 'Iframe',
     data() {

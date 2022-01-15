@@ -93,19 +93,9 @@
 </template>
 
 <script>
-  import {
-    computed,
-    defineComponent,
-    nextTick,
-    onBeforeMount,
-    reactive,
-    toRefs,
-    watchEffect,
-  } from 'vue'
-  import { useStore } from 'vuex'
-  import { onBeforeRouteLeave, useRoute, useRouter } from 'vue-router'
   import { translateTitle } from '@/utils/i18n'
   import { isPassword } from '@/utils/validate'
+  import { onBeforeRouteLeave } from 'vue-router'
 
   export default defineComponent({
     name: 'Login',

@@ -9,7 +9,7 @@
         <p class="page-header-tip-description" v-html="description"></p>
       </div>
       <div class="page-header-avatar-list">
-        <vab-avatar-list :avatar-list="avatatList" />
+        <vab-avatar-list :avatar-list="avatarList" />
         <p>participants</p>
       </div>
     </vab-card>
@@ -17,8 +17,6 @@
 </template>
 
 <script>
-  import { computed, defineComponent, onMounted, reactive, toRefs } from 'vue'
-  import { useStore } from 'vuex'
   import { getList } from '@/api/description'
   import VabAvatarList from '@/extra/VabAvatarList'
 
@@ -31,7 +29,7 @@
 
       const state = reactive({
         description: '',
-        avatatList: [
+        avatarList: [
           {
             avatar: 'https://i.gtimg.cn/club/item/face/img/2/15922_100.gif',
             username: 'good luck',

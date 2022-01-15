@@ -79,16 +79,7 @@
 </template>
 
 <script>
-  import {
-    defineAsyncComponent,
-    defineComponent,
-    getCurrentInstance,
-    onMounted,
-    reactive,
-    toRefs,
-  } from 'vue'
   import { doDelete, getList } from '@/api/departmentManagement'
-
   import { Delete, Plus, Search } from '@element-plus/icons-vue'
 
   export default defineComponent({

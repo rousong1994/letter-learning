@@ -6,7 +6,7 @@ import { getList } from '@/api/router'
 import { convertRouter, filterRoutes } from '@/utils/routes'
 import { authentication, rolesControl } from '@/config'
 import { isArray } from '@/utils/validate'
-import { gp } from '@vab'
+import { gp } from '@gp'
 
 const state = () => ({
   routes: [],

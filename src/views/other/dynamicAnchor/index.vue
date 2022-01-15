@@ -11,7 +11,6 @@
 </template>
 
 <script>
-  import { defineComponent, reactive, toRefs } from 'vue'
   import VabAnchor from '@/extra/VabAnchor'
 
   export default defineComponent({

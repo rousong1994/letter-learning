@@ -1,5 +1,5 @@
 import Clipboard from 'clipboard'
-import { gp } from '@vab'
+import { gp } from '@gp'
 
 function clipboardSuccess(text) {
   gp.$baseMessage(`拷贝${text}成功`, 'success', 'vab-hey-message-success')

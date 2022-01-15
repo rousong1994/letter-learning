@@ -93,18 +93,9 @@
 </template>
 
 <script>
-  import {
-    defineComponent,
-    getCurrentInstance,
-    onBeforeUnmount,
-    reactive,
-    toRefs,
-  } from 'vue'
-  import { useRouter } from 'vue-router'
   import { translateTitle } from '@/utils/i18n'
   import { isPassword, isPhone } from '@/utils/validate'
   import { register } from '@/api/user'
-  import { mapActions } from 'vuex'
 
   export default defineComponent({
     name: 'Register',

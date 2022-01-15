@@ -6,7 +6,8 @@ import {
   createWebHashHistory,
   createWebHistory,
 } from 'vue-router'
-import Layout from '@/vab/layouts'
+import Layout from '@vab/layouts'
+import { setupPermissions } from './permissions'
 import { authentication, isHashRouterMode, publicPath } from '@/config'
 
 export const constantRoutes = [
@@ -1026,6 +1027,7 @@ export function resetRouter(routes = constantRoutes) {
 
 export function setupRouter(app) {
   if (authentication === 'intelligence') addRouter(asyncRoutes)
+  setupPermissions(router)
   app.use(router)
   return router
 }

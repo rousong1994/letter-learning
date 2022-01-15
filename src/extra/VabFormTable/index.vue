@@ -37,14 +37,6 @@
 </template>
 
 <script>
-  import {
-    defineComponent,
-    nextTick,
-    onMounted,
-    reactive,
-    toRefs,
-    watch,
-  } from 'vue'
   import { Delete, Plus } from '@element-plus/icons-vue'
   import Sortable from 'sortablejs'
 

@@ -101,7 +101,6 @@
 </template>
 
 <script>
-  import { defineComponent } from 'vue'
   import { dependencies, devDependencies } from '~/package.json'
 
   export default defineComponent({

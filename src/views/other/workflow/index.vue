@@ -38,7 +38,6 @@
 </template>
 
 <script>
-  import { defineComponent } from 'vue'
   import { getList } from '@/api/workflow'
   import LogicFlow from '@logicflow/core'
   import { Menu, Snapshot } from '@logicflow/extension'

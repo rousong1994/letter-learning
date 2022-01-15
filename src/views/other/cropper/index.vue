@@ -6,7 +6,6 @@
 </template>
 
 <script>
-  import { defineComponent, ref } from 'vue'
   import VabCropper from '@/extra/VabCropper'
 
   export default defineComponent({

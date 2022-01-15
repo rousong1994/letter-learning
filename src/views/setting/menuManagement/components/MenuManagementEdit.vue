@@ -75,7 +75,6 @@
 </template>
 
 <script>
-  import { defineComponent, getCurrentInstance, reactive, toRefs } from 'vue'
   import VabIconSelector from '@/extra/VabIconSelector'
   import { doEdit } from '@/api/menuManagement'
 

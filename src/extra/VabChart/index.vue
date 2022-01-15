@@ -3,10 +3,9 @@
 </template>
 
 <script>
-  import { defineComponent, watchEffect } from 'vue'
   import * as echarts from 'echarts'
-  import theme from './theme/vab-echarts-theme.json'
   import debounce from 'lodash/debounce'
+  import theme from './theme/vab-echarts-theme.json'
   import { addListener, removeListener } from 'resize-detector'
 
   const INIT_TRIGGERS = ['theme', 'initOptions', 'autoResize']

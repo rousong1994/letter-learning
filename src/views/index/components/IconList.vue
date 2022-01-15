@@ -58,8 +58,6 @@
 </template>
 
 <script>
-  import { defineComponent, getCurrentInstance } from 'vue'
-
   export default defineComponent({
     setup() {
       const { proxy } = getCurrentInstance()

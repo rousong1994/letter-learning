@@ -14,8 +14,6 @@
 </template>
 
 <script>
-  import { defineComponent, reactive, toRefs } from 'vue'
-
   import VabDialog from '@/extra/VabDialog'
 
   export default defineComponent({

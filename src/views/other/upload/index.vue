@@ -13,7 +13,6 @@
 
 <script>
   import VabUpload from '@/extra/VabUpload'
-  import { defineComponent, ref } from 'vue'
 
   export default defineComponent({
     name: 'Upload',

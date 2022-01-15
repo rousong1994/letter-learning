@@ -225,20 +225,6 @@
 </template>
 
 <script>
-  import {
-    computed,
-    defineAsyncComponent,
-    defineComponent,
-    getCurrentInstance,
-    onActivated,
-    onBeforeMount,
-    onBeforeUnmount,
-    onMounted,
-    reactive,
-    toRefs,
-  } from 'vue'
-  import { useStore } from 'vuex'
-  import { useRouter } from 'vue-router'
   import { doDelete, getList } from '@/api/table'
   import { handleMatched, handleTabs } from '@/utils/routes'
   import { Delete, Plus, Search } from '@element-plus/icons-vue'

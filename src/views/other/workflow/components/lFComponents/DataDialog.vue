@@ -5,7 +5,6 @@
 </template>
 
 <script>
-  import { defineComponent } from 'vue'
   import VabJsonViewer from '@/extra/VabJsonViewer'
 
   export default defineComponent({

@@ -80,7 +80,6 @@
 </template>
 
 <script>
-  import { defineComponent, onMounted, reactive, toRefs } from 'vue'
   import { getList } from '@/api/goods'
   import { Search } from '@element-plus/icons-vue'
 

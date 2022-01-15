@@ -21,7 +21,6 @@
 </template>
 
 <script>
-  import { defineComponent, getCurrentInstance, reactive, toRefs } from 'vue'
   import { doEdit } from '@/api/table'
 
   export default defineComponent({

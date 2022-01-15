@@ -44,8 +44,6 @@
 </template>
 
 <script>
-  import { defineComponent, onMounted, reactive, toRefs, watch } from 'vue'
-
   export default defineComponent({
     name: 'VabDialog',
     props: {

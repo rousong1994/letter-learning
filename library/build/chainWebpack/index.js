@@ -1,0 +1,20 @@
+const { createGzip } = require('./gzip')
+const { createBanner } = require('./banner')
+const { createBuild7z } = require('./build7z')
+const { createSvgSprite } = require('./svgSprite')
+const { createOptimization } = require('./optimization')
+const { createImageCompression } = require('./imageCompression')
+const { imageCompression, buildGzip, build7z } = require('../../../src/config')
+
+module.exports = {
+  createChainWebpack: (env, config) => {
+    config.resolve.symlinks(true)
+    createBanner(config)
+    createSvgSprite(config)
+    if (build7z) createBuild7z(config)
+    if (buildGzip) createGzip(config)
+    if (imageCompression) createImageCompression(config)
+    if (env === 'production') createOptimization(config)
+    if (env === 'development') config.devtool('source-map')
+  },
+}

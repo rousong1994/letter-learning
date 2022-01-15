@@ -3,7 +3,6 @@
 </template>
 
 <script>
-  import { defineComponent, getCurrentInstance, onBeforeUnmount } from 'vue'
   import { callback } from '@/utils/social'
 
   export default defineComponent({

@@ -24,7 +24,6 @@
 </template>
 
 <script>
-  import { defineComponent, reactive, toRefs } from 'vue'
   import VabIconSelector from '@/extra/VabIconSelector'
 
   export default defineComponent({

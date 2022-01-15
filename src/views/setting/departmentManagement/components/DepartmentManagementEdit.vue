@@ -42,7 +42,6 @@
 </template>
 
 <script>
-  import { defineComponent, getCurrentInstance, reactive, toRefs } from 'vue'
   import { doEdit, getList } from '@/api/departmentManagement'
 
   export default defineComponent({

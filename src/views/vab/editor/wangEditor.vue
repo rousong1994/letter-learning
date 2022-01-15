@@ -32,14 +32,6 @@
 
 <script>
   import {
-    computed,
-    defineComponent,
-    getCurrentInstance,
-    onBeforeUnmount,
-    reactive,
-    toRefs,
-  } from 'vue'
-  import {
     Editor,
     Toolbar,
     getEditor,

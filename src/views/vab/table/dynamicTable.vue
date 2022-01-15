@@ -60,13 +60,6 @@
 </template>
 
 <script>
-  import {
-    defineComponent,
-    getCurrentInstance,
-    onMounted,
-    reactive,
-    toRefs,
-  } from 'vue'
   import { Delete, Plus, Search } from '@element-plus/icons-vue'
   import VabFormTable from '@/extra/VabFormTable'
   import { doEdit, getList } from '@/api/table'
