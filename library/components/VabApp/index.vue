@@ -6,6 +6,7 @@
     :locale="messages[locale]"
   >
     <router-view />
+    <vab-update ref="vabUpdateRef" />
   </el-config-provider>
 </template>
 
@@ -14,6 +15,9 @@
 
   export default defineComponent({
     name: 'VabApp',
+    components: {
+      VabUpdate: defineAsyncComponent(() => import('@/extra/VabUpdate')),
+    },
     setup() {
       const locale = toRef(i18n.global, 'locale')
       const messages = toRef(i18n.global, 'messages')
