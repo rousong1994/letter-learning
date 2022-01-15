@@ -51,7 +51,7 @@
           state.dialogVisible = true
           setTimeout(() => {
             save()
-          }, 3 * 1000)
+          }, 1000 * 3)
         })
       })
 
@@ -130,23 +130,11 @@
 <style lang="scss">
   .vab-update {
     &.el-dialog {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      display: flex;
-      flex-direction: column;
-      max-width: calc(100% - 30px);
-      max-height: calc(100% - 30px);
-      margin: 0 !important;
+      margin-top: 30vh !important;
       border-radius: 15px;
-      transform: translate(-50%, -50%);
 
       .el-dialog__body {
-        flex: 1 1 auto;
-        max-height: 100%;
-        margin: 20px 40px 0 40px;
-        overflow-x: hidden;
-        overflow-y: auto;
+        margin: 0 40px 0 40px;
       }
 
       .el-dialog__footer {
@@ -161,7 +149,7 @@
             var(--el-color-primary)
           );
           border: 0;
-          border-radius: 40px;
+          border-radius: 20px;
         }
       }
     }
