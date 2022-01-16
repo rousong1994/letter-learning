@@ -1,7 +1,6 @@
 /**
  * @description 全局样式
  */
-@import './root.scss';
 @import './loading.scss';
 @import './normalize.scss';
 @import './transition.scss';
@@ -23,10 +22,10 @@
 
 .vab-layout-header,
 [class*='-bar-container'] {
-  transition: var(--vab-transition);
+  transition: $base-transition;
 
   * {
-    transition: var(--vab-transition);
+    transition: $base-transition;
   }
 }
 
@@ -51,23 +50,23 @@ html {
       @include base-scrollbar;
 
       .vab-main {
-        transition: var(--vab-transition);
+        transition: $base-transition;
 
         .vab-app-main {
           width: 100%;
-          padding: var(--vab-padding);
+          padding: $base-padding;
           overflow: hidden;
-          transition: var(--vab-transition);
+          transition: $base-transition;
 
           > section {
             background: var(--el-color-white);
-            transition: var(--vab-transition);
+            transition: $base-transition;
 
             > [class*='-container'] {
-              min-height: var(--vab-keep-alive-height);
-              padding: var(--vab-padding);
+              min-height: $base-keep-alive-height;
+              padding: $base-padding;
               background: var(--el-color-white);
-              transition: var(--vab-transition);
+              transition: $base-transition;
             }
           }
         }
@@ -120,7 +119,7 @@ html {
 
     /* vab-dropdown下拉动画 */
     .vab-dropdown {
-      transition: var(--vab-transition);
+      transition: $base-transition;
 
       &-active {
         transform: rotateZ(180deg);
@@ -308,12 +307,12 @@ html {
 
     /*  .el-page-header */
     .el-page-header {
-      margin: 0 0 var(--vab-margin) 0;
+      margin: 0 0 $base-margin 0;
     }
 
     /* el-alert */
     .el-alert {
-      margin: 0 0 var(--vab-margin) 0;
+      margin: 0 0 $base-margin 0;
 
       &--success.is-light {
         color: var(--el-color-success);
@@ -431,7 +430,7 @@ html {
     /* el-pagination分页 */
     .el-pagination {
       display: block;
-      margin: var(--vab-margin) 0 0 0;
+      margin: $base-margin 0 0 0;
       margin-right: auto;
       margin-left: auto;
       font-weight: normal;
@@ -459,7 +458,7 @@ html {
     }
     /* el-card卡片 */
     .el-card {
-      margin-bottom: var(--vab-margin);
+      margin-bottom: $base-margin;
       border-radius: var(--el-border-radius-base);
 
       &__header {
@@ -473,7 +472,7 @@ html {
       }
 
       &__body {
-        padding: var(--vab-padding);
+        padding: $base-padding;
       }
     }
 
@@ -487,7 +486,7 @@ html {
         box-shadow: 0 5px 10px rgba(0, 0, 0, 0.15);
 
         .el-message__content {
-          padding-right: var(--vab-padding);
+          padding-right: $base-padding;
           color: #34495e;
         }
 
@@ -535,7 +534,7 @@ html {
 
     /* vab-table-expand */
     .vab-table-expand {
-      padding: var(--vab-padding);
+      padding: $base-padding;
       line-height: 30px;
 
       &-title {

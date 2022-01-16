@@ -3,9 +3,8 @@
  */
 
 body.vab-theme-ocean {
-  $base-color-blue-active: #399efd;
   $base-color-blue: #1890ff;
-  $base-color-blue-light: mix($base-color-white, $base-color-blue, 90%);
+  $base-color-blue-active: #399efd;
 
   @mixin container {
     background: linear-gradient(to right, #006cff, #399efd) !important;
@@ -24,7 +23,7 @@ body.vab-theme-ocean {
   }
 
   .logo-container-horizontal {
-    background: $base-color-blue !important;
+    background: var(--el-color-primary) !important;
   }
 
   .logo-container-vertical,
@@ -56,11 +55,11 @@ body.vab-theme-ocean {
       .el-menu-item:hover,
       .el-sub-menu__title:hover {
         i {
-          color: $base-color-blue !important;
+          color: var(--el-color-primary) !important;
         }
 
-        color: $base-color-blue !important;
-        background-color: $base-color-blue-light !important;
+        color: var(--el-color-primary) !important;
+        background-color: var(--el-color-primary-light-9) !important;
       }
     }
 
@@ -77,24 +76,24 @@ body.vab-theme-ocean {
 
   .vab-layout-horizontal {
     .vab-header {
-      background: $base-color-blue !important;
+      background: var(--el-color-primary) !important;
     }
 
     .el-menu {
-      background: $base-color-blue !important;
+      background: var(--el-color-primary) !important;
 
       .el-sub-menu__title {
-        background: $base-color-blue !important;
+        background: var(--el-color-primary) !important;
       }
 
       .el-menu-item {
-        background: $base-color-blue !important;
+        background: var(--el-color-primary) !important;
       }
     }
 
     .vab-side-bar,
     .comprehensive-bar-container {
-      background: $base-color-blue !important;
+      background: var(--el-color-primary) !important;
 
       .el-menu-item {
         @include active;
@@ -134,22 +133,22 @@ body.vab-theme-ocean {
       }
 
       > .el-sub-menu__title {
-        background-color: $base-color-blue !important;
+        background-color: var(--el-color-primary) !important;
       }
     }
   }
 
   .vab-header {
-    background-color: $base-color-blue !important;
+    background-color: var(--el-color-primary) !important;
 
     .vab-main {
       .el-menu.el-menu {
-        background-color: $base-color-blue !important;
+        background-color: var(--el-color-primary) !important;
 
         &--horizontal {
           .el-sub-menu,
           .el-menu-item {
-            background-color: $base-color-blue !important;
+            background-color: var(--el-color-primary) !important;
 
             &.is-active {
               color: $base-color-white !important;
@@ -162,7 +161,7 @@ body.vab-theme-ocean {
           > .el-menu-item:hover,
           > .el-sub-menu__title:hover {
             color: $base-color-white !important;
-            background-color: $base-color-blue !important;
+            background-color: var(--el-color-primary) !important;
 
             i {
               color: $base-color-white !important;
@@ -182,7 +181,7 @@ body.vab-theme-ocean {
 bug使用popper-append-to-body=false会导致多级路由无法显示，故所有菜单必须生成至body下，样式必须放到body下*/
   @mixin menuDefalut {
     color: $base-color-white !important;
-    background: $base-color-blue !important;
+    background: var(--el-color-primary) !important;
   }
 
   @mixin menuActiveHover {

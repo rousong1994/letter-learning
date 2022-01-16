@@ -10,8 +10,8 @@ import 'vab-icons/lib/vab-icons.css'
 export function setupVab(app) {
   app.component('VabIcon', VabIcon)
 
-  // 加载主题
-  const Themes = require.context('./styles/themes', false, /\.scss$/)
+  // 加载背景
+  const Themes = require.context('./styles/background', false, /\.scss$/)
   Themes.keys().map(Themes)
 
   // 加载插件

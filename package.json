@@ -26,6 +26,7 @@
     "@element-plus/icons-vue": "^0.2.4",
     "@logicflow/core": "^1.0.6",
     "@logicflow/extension": "^1.0.6",
+    "@vueuse/core": "^7.5.3",
     "@wangeditor/editor": "^0.13.6",
     "@wangeditor/editor-for-vue": "^5.1.8-6",
     "axios": "^0.24.0",

@@ -180,7 +180,7 @@
   @mixin active {
     &:hover {
       color: var(--el-color-primary);
-      background-color: var(--vab-column-second-menu-active) !important;
+      background-color: $base-column-second-menu-active !important;
 
       i,
       svg {
@@ -190,7 +190,7 @@
 
     &.is-active {
       color: var(--el-color-primary);
-      background-color: var(--vab-column-second-menu-active) !important;
+      background-color: $base-column-second-menu-active !important;
     }
   }
 
@@ -202,7 +202,7 @@
     width: $base-left-menu-width;
     height: 100vh;
     overflow: hidden;
-    background: var(--vab-column-second-menu-background);
+    background: $base-column-second-menu-background;
     box-shadow: $base-box-shadow;
 
     :deep() {
@@ -372,7 +372,7 @@
 
           .el-tabs__nav-wrap.is-left {
             margin-right: 0 !important;
-            background: var(--vab-column-first-menu-background);
+            background: $base-column-first-menu-background;
 
             .el-tabs__nav-scroll {
               height: 100%;
@@ -388,7 +388,7 @@
 
         .el-tabs__nav {
           height: calc(100vh - #{$base-logo-height});
-          background: var(--vab-column-first-menu-background);
+          background: $base-column-first-menu-background;
         }
 
         .el-tabs__item {

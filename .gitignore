@@ -42,8 +42,5 @@ public/video
 *.zip
 *.7z
 *.rar
-library/styles/themes/red-black.scss
-library/styles/themes/red-white.scss
 library/build/vuePlugins/unplugin/auto-imports.d.ts
 library/build/vuePlugins/unplugin/components.d.ts
-

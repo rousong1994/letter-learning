@@ -1,34 +1,23 @@
 /**
- * @description 绿-黑
+ * @description 蓝-黑
  */
 
-.vab-theme-green-black {
+.vab-theme-black {
   $base-menu-background: #282c34;
-
-  $base-color-blue: #41b584;
-  $base-color-blue-light: mix($base-color-white, $base-color-blue, 90%);
-  $base-color-green: #67c23a;
-  $base-color-yellow: #e6a23c;
-  $base-color-red: #f56c6c;
-  @import '../default.scss';
 
   @mixin container {
     background: $base-menu-background !important;
   }
 
-  @mixin container-common {
-    background: $base-menu-background !important;
-  }
-
   @mixin active {
     &:hover {
-      color: $base-color-white !important;
-      background-color: $base-color-blue !important;
+      color: var(--el-color-white) !important;
+      background-color: var(--el-color-primary) !important;
     }
 
     &.is-active {
-      color: $base-color-white !important;
-      background-color: $base-color-blue !important;
+      color: var(--el-color-white) !important;
+      background-color: var(--el-color-primary) !important;
     }
   }
 
@@ -56,7 +45,7 @@
       }
 
       .el-tabs__item.is-active {
-        background: $base-color-blue !important;
+        background: var(--el-color-primary) !important;
       }
     }
 
@@ -66,15 +55,11 @@
       .el-menu-item:hover,
       .el-sub-menu__title:hover {
         i {
-          color: $base-color-blue !important;
+          color: var(--el-color-primary) !important;
         }
 
-        color: $base-color-blue !important;
-        background-color: mix(
-          $base-color-white,
-          $base-color-blue,
-          90%
-        ) !important;
+        color: var(--el-color-primary) !important;
+        background-color: var(--el-color-primary-light-9) !important;
       }
     }
   }
@@ -85,7 +70,7 @@
         background: transparent !important;
 
         .vab-column-grid {
-          background: $base-color-blue !important;
+          background: var(--el-color-primary) !important;
         }
       }
     }
@@ -103,10 +88,11 @@
     }
   }
 
+  .vab-layout-float,
+  .vab-layout-common,
   .vab-layout-vertical,
   .vab-layout-horizontal,
-  .vab-layout-comprehensive,
-  .vab-layout-float {
+  .vab-layout-comprehensive {
     .el-menu {
       @include container;
 
@@ -136,29 +122,7 @@
       }
 
       > .el-sub-menu__title {
-        background-color: $base-color-blue !important;
-      }
-    }
-  }
-
-  .vab-layout-common {
-    .el-menu {
-      @include container-common;
-
-      .el-sub-menu__title {
-        @include container-common;
-      }
-
-      .el-menu-item {
-        @include container-common;
-      }
-    }
-
-    .vab-side-bar {
-      @include container-common;
-
-      .el-menu-item {
-        @include active;
+        background-color: var(--el-color-primary) !important;
       }
     }
   }
@@ -177,7 +141,7 @@
               @include active;
 
               &.is-active {
-                background-color: $base-color-blue !important;
+                background-color: var(--el-color-primary) !important;
               }
             }
           }
@@ -193,7 +157,7 @@
         .vab-tabs-more-icon {
           .box:before,
           .box:after {
-            background: $base-color-blue !important;
+            background: var(--el-color-primary) !important;
           }
         }
       }
@@ -203,17 +167,13 @@
       .el-tabs__header {
         .el-tabs__item {
           &.is-active {
-            color: $base-color-blue !important;
-            background: mix(
-              $base-color-white,
-              $base-color-blue,
-              90%
-            ) !important;
-            border: 1px solid $base-color-blue !important;
+            color: var(--el-color-primary) !important;
+            background: var(--el-color-primary-light-9) !important;
+            border: 1px solid var(--el-color-primary) !important;
           }
 
           &:hover {
-            border: 1px solid $base-color-blue !important;
+            border: 1px solid var(--el-color-primary) !important;
           }
         }
       }
@@ -223,23 +183,15 @@
       .el-tabs__header {
         .el-tabs__item {
           &.is-active {
-            background: mix(
-              $base-color-white,
-              $base-color-blue,
-              90%
-            ) !important;
+            background: var(--el-color-primary-light-9) !important;
           }
 
           &:after {
-            background-color: $base-color-blue !important;
+            background-color: var(--el-color-primary) !important;
           }
 
           &:hover {
-            background: mix(
-              $base-color-white,
-              $base-color-blue,
-              90%
-            ) !important;
+            background: var(--el-color-primary-light-9) !important;
           }
         }
       }
@@ -249,25 +201,17 @@
       .el-tabs__header {
         .el-tabs__item {
           &.is-active {
-            color: $base-color-blue !important;
-            background: mix(
-              $base-color-white,
-              $base-color-blue,
-              90%
-            ) !important;
+            color: var(--el-color-primary) !important;
+            background: var(--el-color-primary-light-9) !important;
 
             &:hover {
-              color: $base-color-blue !important;
-              background: mix(
-                $base-color-white,
-                $base-color-blue,
-                90%
-              ) !important;
+              color: var(--el-color-primary) !important;
+              background: var(--el-color-primary-light-9) !important;
             }
           }
 
           &:hover {
-            color: $base-color-black !important;
+            color: var(--el-color-black) !important;
           }
         }
       }
@@ -277,47 +221,47 @@
   .vab-nav {
     .el-tabs__item.is-active,
     .el-tabs__item:hover {
-      color: $base-color-blue !important;
+      color: var(--el-color-primary) !important;
     }
 
     .el-tabs__active-bar {
-      background-color: $base-color-blue !important;
+      background-color: var(--el-color-primary) !important;
     }
   }
 
   #nprogress {
     .bar {
-      background: $base-color-blue !important;
+      background: var(--el-color-primary) !important;
     }
 
     .peg {
-      box-shadow: 0 0 10px $base-color-blue, 0 0 5px $base-color-blue !important;
+      box-shadow: 0 0 10px var(--el-color-primary), 0 0 5px var(--el-color-primary) !important;
     }
   }
 
   /*由于element-plus
 bug使用popper-append-to-body=false会导致多级路由无法显示，故所有菜单必须生成至body下，样式必须放到body下*/
   @mixin menuDefalut {
-    color: $base-color-white !important;
+    color: var(--el-color-white) !important;
   }
 
   @mixin menuActiveHover {
     &:hover,
     &.is-active {
       i {
-        color: $base-color-white !important;
+        color: var(--el-color-white) !important;
       }
 
-      color: $base-color-white !important;
-      background: $base-color-blue !important;
+      color: var(--el-color-white) !important;
+      background: var(--el-color-primary) !important;
 
       .el-sub-menu__title {
         i {
-          color: $base-color-white !important;
+          color: var(--el-color-white) !important;
         }
 
-        color: $base-color-white !important;
-        background: $base-color-blue !important;
+        color: var(--el-color-white) !important;
+        background: var(--el-color-primary) !important;
       }
     }
   }
@@ -327,7 +271,7 @@ bug使用popper-append-to-body=false会导致多级路由无法显示，故所�
   }
 
   .el-menu--collapse.el-menu li.el-sub-menu.is-active > .el-sub-menu__title {
-    background-color: $base-color-blue !important;
+    background-color: var(--el-color-primary) !important;
   }
 
   .el-popper {

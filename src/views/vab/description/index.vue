@@ -186,11 +186,11 @@
 
     :deep() {
       .el-descriptions {
-        padding-top: var(--vab-padding) !important;
+        padding-top: $base-padding !important;
       }
 
       .el-collapse {
-        margin-top: var(--vab-margin) !important;
+        margin-top: $base-margin !important;
       }
     }
   }

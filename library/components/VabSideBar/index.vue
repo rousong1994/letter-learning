@@ -13,7 +13,6 @@
     <el-menu
       v-if="menuShow"
       :active-text-color="variables['menu-color-active']"
-      :background-color="variables['menu-background']"
       :collapse="collapse"
       :collapse-transition="false"
       :default-active="activeMenu"
@@ -110,12 +109,12 @@
   @mixin active {
     &:hover {
       color: var(--el-color-white);
-      background-color: var(--vab-menu-active);
+      background-color: $base-menu-active;
     }
 
     &.is-active {
       color: var(--el-color-white);
-      background-color: var(--vab-menu-active);
+      background-color: $base-menu-active;
     }
   }
 
@@ -128,7 +127,7 @@
     width: $base-left-menu-width;
     height: 100vh;
     overflow: hidden;
-    background: var(--vab-menu-background);
+    background: $base-menu-background;
     box-shadow: $base-box-shadow;
     transition: $base-transition;
 
