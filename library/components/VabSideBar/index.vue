@@ -13,6 +13,7 @@
     <el-menu
       v-if="menuShow"
       :active-text-color="variables['menu-color-active']"
+      :background-color="variables['menu-background']"
       :collapse="collapse"
       :collapse-transition="false"
       :default-active="activeMenu"

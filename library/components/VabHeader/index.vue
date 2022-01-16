@@ -10,6 +10,7 @@
             <el-menu
               v-if="'horizontal' === layout"
               :active-text-color="variables['menu-color-active']"
+              :background-color="variables['menu-background']"
               :default-active="activeMenu"
               menu-trigger="hover"
               mode="horizontal"
