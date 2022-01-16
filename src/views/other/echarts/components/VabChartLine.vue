@@ -14,7 +14,7 @@
 </template>
 
 <script>
-  import VabChart from '@/extra/VabChart'
+  import VabChart from '@/plugins/VabChart'
 
   export default defineComponent({
     name: 'VabChartLine',

@@ -76,7 +76,7 @@
 </template>
 
 <script>
-  import VabMagnifier from '@/extra/VabMagnifier'
+  import VabMagnifier from '@/plugins/VabMagnifier'
   import { getList } from '@/api/table'
   import { Search } from '@element-plus/icons-vue'
 

@@ -11,7 +11,7 @@
 </template>
 
 <script>
-  import VabAnchor from '@/extra/VabAnchor'
+  import VabAnchor from '@/plugins/VabAnchor'
 
   export default defineComponent({
     name: 'DynamicAnchor',

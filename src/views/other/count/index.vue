@@ -36,7 +36,7 @@
 </template>
 
 <script>
-  import VabCount from '@/extra/VabCount'
+  import VabCount from '@/plugins/VabCount'
 
   export default defineComponent({
     name: 'Count',

@@ -75,7 +75,7 @@
 </template>
 
 <script>
-  import VabIconSelector from '@/extra/VabIconSelector'
+  import VabIconSelector from '@/plugins/VabIconSelector'
   import { doEdit } from '@/api/menuManagement'
 
   export default defineComponent({

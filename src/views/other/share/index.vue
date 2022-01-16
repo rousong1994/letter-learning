@@ -51,7 +51,7 @@
 </template>
 
 <script>
-  import VabQrCode from '@/extra/VabQrCode'
+  import VabQrCode from '@/plugins/VabQrCode'
   import clip from '@/utils/clipboard'
 
   export default defineComponent({

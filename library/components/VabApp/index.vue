@@ -16,7 +16,7 @@
   export default defineComponent({
     name: 'VabApp',
     components: {
-      VabUpdate: defineAsyncComponent(() => import('@/extra/VabUpdate')),
+      VabUpdate: defineAsyncComponent(() => import('@/plugins/VabUpdate')),
     },
     setup() {
       const locale = toRef(i18n.global, 'locale')

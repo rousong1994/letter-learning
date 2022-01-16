@@ -61,7 +61,7 @@
 
 <script>
   import { Delete, Plus, Search } from '@element-plus/icons-vue'
-  import VabFormTable from '@/extra/VabFormTable'
+  import VabFormTable from '@/plugins/VabFormTable'
   import { doEdit, getList } from '@/api/table'
 
   export default defineComponent({

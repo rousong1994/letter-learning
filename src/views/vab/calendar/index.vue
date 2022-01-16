@@ -31,7 +31,7 @@
 
 <script>
   import dayjs from 'dayjs'
-  import { solar2lunar } from '@/extra/VabCalendar'
+  import { solar2lunar } from '@/plugins/VabCalendar'
 
   export default defineComponent({
     name: 'Calendar',

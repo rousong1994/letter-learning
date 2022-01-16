@@ -42,8 +42,8 @@
 </template>
 
 <script>
-  import VabQuill from '@/extra/VabQuill'
-  import VabUpload from '@/extra/VabUpload'
+  import VabQuill from '@/plugins/VabQuill'
+  import VabUpload from '@/plugins/VabUpload'
 
   export default defineComponent({
     name: 'RichTextEditor',

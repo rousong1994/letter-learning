@@ -24,7 +24,7 @@
 
 <script>
   import _ from 'lodash'
-  import VabCount from '@/extra/VabCount'
+  import VabCount from '@/plugins/VabCount'
 
   export default defineComponent({
     name: 'TopCard',

@@ -18,7 +18,7 @@
 
 <script>
   import { getList } from '@/api/description'
-  import VabAvatarList from '@/extra/VabAvatarList'
+  import VabAvatarList from '@/plugins/VabAvatarList'
 
   export default defineComponent({
     components: { VabAvatarList },

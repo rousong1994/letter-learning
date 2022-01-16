@@ -27,7 +27,7 @@
 
 <script>
   import { ElMessageBox } from 'element-plus'
-  import VabPrint from '@/extra/VabPrint'
+  import VabPrint from '@/plugins/VabPrint'
 
   export default defineComponent({
     name: 'Print',

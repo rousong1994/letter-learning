@@ -5,7 +5,7 @@
 </template>
 
 <script>
-  import VabJsonViewer from '@/extra/VabJsonViewer'
+  import VabJsonViewer from '@/plugins/VabJsonViewer'
 
   export default defineComponent({
     components: { VabJsonViewer },
