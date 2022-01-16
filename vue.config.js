@@ -100,8 +100,7 @@ module.exports = {
     loaderOptions: {
       sass: {
         sassOptions: { outputStyle: 'expanded' },
-        additionalData(content, loaderContext) {
-          const { resourcePath, rootContext } = loaderContext
+        additionalData(content, { rootContext, resourcePath }) {
           const relativePath = relative(rootContext, resourcePath)
           if (
             relativePath.replace(/\\/g, '/') !==

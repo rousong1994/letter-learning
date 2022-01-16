@@ -4,7 +4,7 @@ const { createBuild7z } = require('./build7z')
 const { createSvgSprite } = require('./svgSprite')
 const { createOptimization } = require('./optimization')
 const { createImageCompression } = require('./imageCompression')
-const { imageCompression, buildGzip, build7z } = require('../../../src/config')
+const { build7z, buildGzip, imageCompression } = require('../../../src/config')
 
 module.exports = {
   createChainWebpack: (env, config) => {
