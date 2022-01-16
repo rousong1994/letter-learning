@@ -1,8 +1,8 @@
 /**
- * @description 蓝-黑
+ * @description 黑
  */
 
-.vab-theme-black {
+body.vab-theme-black {
   $base-menu-background: #282c34;
 
   @mixin container {
@@ -96,10 +96,7 @@
     .el-menu {
       @include container;
 
-      .el-sub-menu__title {
-        @include container;
-      }
-
+      .el-sub-menu .el-sub-menu__title,
       .el-menu-item {
         @include container;
       }
@@ -134,7 +131,7 @@
       @include container;
 
       .right-panel {
-        .el-menu.el-menu {
+        .el-menu {
           &--horizontal {
             .el-sub-menu,
             .el-menu-item {
