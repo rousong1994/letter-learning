@@ -135,6 +135,13 @@
             width: calc(100% - #{$base-left-menu-width-min});
           }
         }
+
+        &:not(.is-collapse-main) {
+          .fixed-header {
+            left: $base-left-menu-width;
+            width: $base-right-content-width;
+          }
+        }
       }
     }
 

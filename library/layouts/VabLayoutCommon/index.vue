@@ -72,13 +72,6 @@
 
 <style lang="scss" scoped>
   .vab-layout-common {
-    .vab-main {
-      .fixed-header {
-        left: $base-left-menu-width;
-        width: $base-right-content-width;
-      }
-    }
-
     :deep() {
       .vab-tabs-content {
         width: calc(

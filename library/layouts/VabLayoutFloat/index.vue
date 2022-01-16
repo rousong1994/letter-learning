@@ -65,8 +65,8 @@ bug使用popper-append-to-body=false会导致多级路由无法显示，故所�
         margin-left: $base-left-menu-width-min !important;
 
         .fixed-header {
-          left: $base-left-menu-width-min;
-          width: calc(100% - #{$base-left-menu-width-min});
+          left: $base-left-menu-width-min !important;
+          width: calc(100% - #{$base-left-menu-width-min}) !important;
         }
       }
     }

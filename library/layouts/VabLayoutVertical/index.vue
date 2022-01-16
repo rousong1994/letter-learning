@@ -71,14 +71,3 @@
     },
   })
 </script>
-
-<style lang="scss" scoped>
-  .vab-layout-vertical {
-    .vab-main:not(.is-collapse-main) {
-      .fixed-header {
-        left: $base-left-menu-width;
-        width: $base-right-content-width;
-      }
-    }
-  }
-</style>
