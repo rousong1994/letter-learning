@@ -68,7 +68,7 @@
     :deep() {
       .vab-main {
         width: 92% !important;
-        margin: auto;
+        margin: auto !important;
       }
     }
 

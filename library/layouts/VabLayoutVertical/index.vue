@@ -74,9 +74,11 @@
 
 <style lang="scss" scoped>
   .vab-layout-vertical {
-    .fixed-header {
-      left: $base-left-menu-width;
-      width: $base-right-content-width;
+    .vab-main:not(.is-collapse-main) {
+      .fixed-header {
+        left: $base-left-menu-width;
+        width: $base-right-content-width;
+      }
     }
   }
 </style>
