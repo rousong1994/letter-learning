@@ -193,6 +193,27 @@ html {
     /* el-button按钮 */
     .el-button {
       border-radius: var(--el-border-radius-base);
+      &--primary {
+        &.is-disabled {
+          &.is-plain {
+            color: var(--el-color-primary-light-5) !important;
+            background-color: var(--el-color-primary-light-9) !important;
+            border-color: var(--el-color-primary-light-8) !important;
+          }
+        }
+
+        &.is-plain {
+          --el-button-bg-color: var(--el-color-primary-light-9) !important;
+          --el-button-border-color: var(--el-color-primary-light-7) !important;
+          --el-button-text-color: var(--el-color-primary) !important;
+          --el-button-hover-text-color: var(--el-color-white);
+          --el-button-hover-bg-color: var(--el-color-primary) !important;
+          --el-button-hover-border-color: var(--el-color-primary) !important;
+          --el-button-active-bg-color: var(--el-color-primary) !important;
+          --el-button-active-text-color: var(--el-color-white);
+          --el-button-active-border-color: var(--el-color-primary) !important;
+        }
+      }
 
       &.is-round {
         border-radius: var(--el-border-radius-round);
@@ -217,10 +238,28 @@ html {
       }
     }
 
+    /* el-tag */
+    .el-tag {
+      border-radius: var(--el-border-radius-base);
+
+      &--light:not(&--success, &--info, &--danger, &--info) {
+        --el-tag-bg-color: var(--el-color-primary-light-9);
+        --el-tag-border-color: var(--el-color-primary-light-8);
+        --el-tag-text-color: var(--el-color-primary);
+        --el-tag-hover-color: var(--el-color-primary);
+      }
+
+      &--dark:not(&--success, &--info, &--danger, &--info) {
+        --el-tag-bg-color: var(--el-color-primary);
+        --el-tag-border-color: var(--el-color-primary);
+        --el-tag-hover-color: var(--el-color-primary-2);
+      }
+    }
+
     a + a,
-  /*   span + span, */
-    a + .el-button,
-    .el-button + a {
+   /*   span + span, */
+     a + .el-button,
+     .el-button + a {
       margin-left: 10px;
     }
 
@@ -294,15 +333,6 @@ html {
     /*  el-badge */
     .el-badge__content {
       border: 0;
-    }
-
-    /* el-tag */
-    .el-tag {
-      border-radius: var(--el-border-radius-base);
-
-      & + .el-tag {
-        margin-left: 10px;
-      }
     }
 
     /*  .el-page-header */
