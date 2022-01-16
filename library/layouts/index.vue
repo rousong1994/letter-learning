@@ -94,8 +94,6 @@
     height: 100%;
 
     [class*='vab-layout-'] {
-      position: relative;
-
       :deep() {
         .vab-layout-header {
           box-shadow: $base-box-shadow;
@@ -116,7 +114,6 @@
         position: fixed;
         top: 0;
         right: 0;
-        left: 0;
         z-index: $base-z-index - 1;
         width: 100%;
       }
@@ -131,14 +128,12 @@
           margin-left: $base-left-menu-width-min;
 
           .fixed-header {
-            left: $base-left-menu-width-min;
-            width: calc(100% - #{$base-left-menu-width-min});
+            width: $base-right-content-width-min;
           }
         }
 
         &:not(.is-collapse-main) {
           .fixed-header {
-            left: $base-left-menu-width;
             width: $base-right-content-width;
           }
         }
@@ -155,11 +150,9 @@
 
           .vab-main {
             .fixed-header {
-              left: 0;
               width: 100%;
             }
 
-            width: 100%;
             margin-left: 0;
           }
         }
