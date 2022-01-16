@@ -1,7 +1,7 @@
 $base-color-primary: #f34d37;
 $base-color-success: #13ce66;
 $base-color-warning: #ffba00;
-$base-color-danger: #ff6700;
+$base-color-danger: #ff4d4f;
 $base-color-error: #ff4d4f;
 
 :export {
@@ -30,6 +30,10 @@ $base-color-error: #ff4d4f;
   vab-color-error-lighter: mix($base-color-white, $base-color-error, 90%);
   vab-color-info: $base-color-text-secondary;
   vab-color-info-light: mix($base-color-white, $base-color-text-secondary, 80%);
-  vab-color-info-lighter: mix($base-color-white, $base-color-text-secondary, 90%);
+  vab-color-info-lighter: mix(
+    $base-color-white,
+    $base-color-text-secondary,
+    90%
+  );
   vab-border-radius-base: 2.5px;
 }

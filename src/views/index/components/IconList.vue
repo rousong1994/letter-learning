@@ -34,9 +34,7 @@
       shadow="hover"
       @click="handleUpdate"
     >
-      <el-badge value="New">
-        <vab-icon :icon="item.icon" :style="{ color: item.color }" />
-      </el-badge>
+      <vab-icon :icon="item.icon" :style="{ color: item.color }" />
       <p>{{ item.title }}</p>
     </vab-card>
     <vab-card
