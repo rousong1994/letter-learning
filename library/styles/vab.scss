@@ -242,14 +242,18 @@ html {
     .el-tag {
       border-radius: var(--el-border-radius-base);
 
-      &--light:not(&--success, &--info, &--danger, &--info) {
+      & + .el-tag {
+        margin-left: 10px;
+      }
+
+      &--light:not(&--success, &--info, &--warning, &--danger) {
         --el-tag-bg-color: var(--el-color-primary-light-9);
         --el-tag-border-color: var(--el-color-primary-light-8);
         --el-tag-text-color: var(--el-color-primary);
         --el-tag-hover-color: var(--el-color-primary);
       }
 
-      &--dark:not(&--success, &--info, &--danger, &--info) {
+      &--dark:not(&--success, &--info, &--warning, &--danger) {
         --el-tag-bg-color: var(--el-color-primary);
         --el-tag-border-color: var(--el-color-primary);
         --el-tag-hover-color: var(--el-color-primary-2);
