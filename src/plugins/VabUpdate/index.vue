@@ -11,7 +11,10 @@
     </div>
     <vab-icon class="vab-update-cup" icon="cup-line" />
     <h3>版本更新：</h3>
-    <p>{{ title }} V{{ version }}</p>
+    <p>
+      {{ title }}
+      <!-- V{{ version }} -->
+    </p>
     <p>更新时间：{{ updateTime }}</p>
     <template #footer>
       <el-button v-loading="loading" size="large" type="primary" @click="save">
