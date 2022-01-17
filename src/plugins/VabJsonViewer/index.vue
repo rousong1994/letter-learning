@@ -27,7 +27,6 @@
 
 <script>
   import JsonBox from './json-box.vue'
-  import Clipboard from 'clipboard'
 
   export default {
     name: 'JsonViewer',

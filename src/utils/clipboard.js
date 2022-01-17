@@ -1,4 +1,3 @@
-import Clipboard from 'clipboard'
 import { gp } from '@gp'
 
 function clipboardSuccess(text) {
@@ -12,19 +11,17 @@ function clipboardError(text) {
 /**
  * @description 复制数据
  * @param text
- * @param event
  */
-export default function handleClipboard(text, event) {
-  const clipboard = new Clipboard(event.target, {
-    text: () => text,
-  })
-  clipboard.on('success', () => {
-    clipboardSuccess(text)
-    clipboard.destroy()
-  })
-  clipboard.on('error', () => {
-    clipboardError(text)
-    clipboard.destroy()
-  })
-  clipboard.onClick(event)
+export default function handleClipboard(text) {
+  const { isSupported, copy } = useClipboard()
+  if (!isSupported) {
+    usePermission('clipboard-write')
+  }
+  copy(text)
+    .then(() => {
+      clipboardSuccess(text)
+    })
+    .catch(() => {
+      clipboardError(text)
+    })
 }

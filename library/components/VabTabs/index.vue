@@ -154,8 +154,6 @@
       const delAllVisitedRoutes = (activePath) =>
         store.dispatch('tabs/delAllVisitedRoutes', activePath)
 
-      const { proxy } = getCurrentInstance()
-
       const tabActive = ref('')
       const active = ref(false)
 
@@ -267,16 +265,11 @@
         if (latestView) await router.push(latestView)
         else await router.push('/')
       }
-      const openMenu = (e, item) => {
-        const offsetLeft = proxy.$el.getBoundingClientRect().left
-        const offsetWidth = proxy.$el.offsetWidth
-        const maxLeft = Math.round(offsetWidth)
-        const leftTemp = Math.round(e.clientX - offsetLeft)
-        if (leftTemp > maxLeft) left.value = maxLeft
-        else left.value = leftTemp
-        top.value = Math.round(e.clientY - 60)
-        hoverRoute.value = item
-        hoverRoute.value.path = item.path
+
+      const { x, y } = useMouse()
+      const openMenu = () => {
+        left.value = x.value
+        top.value = y.value
         visible.value = true
       }
       const closeMenu = () => {
@@ -526,7 +519,7 @@
     }
 
     .contextmenu {
-      position: absolute;
+      position: fixed;
       top: 0;
       left: 0;
       z-index: 10;

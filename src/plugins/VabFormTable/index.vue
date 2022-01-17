@@ -59,7 +59,7 @@
     emits: ['update:modelValue'],
     setup(props, { emit }) {
       const state = reactive({
-        tableRef: '',
+        tableRef: null,
         data: [],
         toggleIndex: 0,
       })

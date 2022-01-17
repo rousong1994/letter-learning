@@ -82,7 +82,7 @@
         background: `https://gitee.com/chu1204505056/image/raw/master/vab-image-lock/${Math.round(
           Math.random() * 31
         )}.jpg`,
-        formRef: '',
+        formRef: null,
         time: '',
         form: {
           password: '123456',

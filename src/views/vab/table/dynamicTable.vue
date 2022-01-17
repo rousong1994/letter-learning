@@ -71,7 +71,7 @@
       const { proxy } = getCurrentInstance()
 
       const state = reactive({
-        formRef: '',
+        formRef: null,
         rowTemplate: {
           title: '',
           author: '',

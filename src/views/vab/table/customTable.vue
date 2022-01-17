@@ -1,8 +1,5 @@
 <template>
-  <div
-    class="custom-table-container"
-    :class="{ 'vab-fullscreen': isFullscreen }"
-  >
+  <div ref="containerRef" class="custom-table-container">
     <vab-query-form>
       <vab-query-form-left-panel>
         <el-form
@@ -168,7 +165,7 @@
 <script>
   import { doDelete, getList } from '@/api/table'
   import VabDraggable from 'vuedraggable'
-  import { Delete, Plus, Search, Setting } from '@element-plus/icons-vue'
+  import { Plus, Delete, Search, Setting } from '@element-plus/icons-vue'
 
   export default defineComponent({
     name: 'CustomTable',
@@ -186,7 +183,6 @@
           { name: 'Joao', id: 1 },
           { name: 'Jean', id: 2 },
         ],
-        isFullscreen: false,
         border: true,
         height: proxy.$baseTableHeight(1),
         stripe: false,
@@ -271,12 +267,15 @@
         fetchData()
       }
 
+      const containerRef = ref(null)
+      const { toggle, isFullscreen } = useFullscreen(containerRef)
       const clickFullScreen = () => {
-        state.isFullscreen = !state.isFullscreen
-        handleHeight()
+        toggle().then(() => {
+          handleHeight()
+        })
       }
       const handleHeight = () => {
-        if (state.isFullscreen) state.height = proxy.$baseTableHeight(1) + 210
+        if (isFullscreen.value) state.height = proxy.$baseTableHeight(1) + 356
         else state.height = proxy.$baseTableHeight(1)
       }
       const setSelectRows = (val) => {
@@ -315,19 +314,21 @@
       return {
         ...toRefs(state),
         dragOptions,
+        containerRef,
+        isFullscreen,
         finallyColumns,
         handleSizeChange,
         handleCurrentChange,
         queryData,
-        clickFullScreen,
         handleHeight,
         setSelectRows,
+        clickFullScreen,
+        fetchData,
         handleAdd,
         handleEdit,
         handleDelete,
-        fetchData,
-        Delete,
         Plus,
+        Delete,
         Search,
         Setting,
       }

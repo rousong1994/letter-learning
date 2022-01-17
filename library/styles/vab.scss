@@ -104,19 +104,6 @@ html {
       margin-left: 3px;
     }
 
-    /* vab-fullscreen全屏 */
-    .vab-fullscreen {
-      position: fixed !important;
-      top: 0 !important;
-      left: 0 !important;
-      z-index: $base-z-index + 3 !important;
-      box-sizing: border-box !important;
-      width: 100vw !important;
-      height: 100vh !important;
-      padding-bottom: 15px !important;
-      overflow: auto !important;
-    }
-
     /* vab-dropdown下拉动画 */
     .vab-dropdown {
       transition: $base-transition;
@@ -241,22 +228,8 @@ html {
     /* el-tag */
     .el-tag {
       border-radius: var(--el-border-radius-base);
-
       & + .el-tag {
         margin-left: 10px;
-      }
-
-      &--light:not(&--success, &--info, &--warning, &--danger) {
-        --el-tag-bg-color: var(--el-color-primary-light-9);
-        --el-tag-border-color: var(--el-color-primary-light-8);
-        --el-tag-text-color: var(--el-color-primary);
-        --el-tag-hover-color: var(--el-color-primary);
-      }
-
-      &--dark:not(&--success, &--info, &--warning, &--danger) {
-        --el-tag-bg-color: var(--el-color-primary);
-        --el-tag-border-color: var(--el-color-primary);
-        --el-tag-hover-color: var(--el-color-primary-2);
       }
     }
 

@@ -133,7 +133,7 @@
     name: 'Notice',
     setup() {
       const state = reactive({
-        vabUpdateRef: '',
+        vabUpdateRef: null,
         data: [],
         toggleIndex: 0,
       })
