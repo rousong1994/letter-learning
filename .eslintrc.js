@@ -9,6 +9,7 @@ module.exports = {
     'eslint:recommended',
     'plugin:vue/vue3-recommended',
     'plugin:prettier/recommended',
+    '@vue/prettier',
   ],
   parser: 'vue-eslint-parser',
   parserOptions: {
