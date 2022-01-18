@@ -321,6 +321,10 @@ html {
     .el-alert {
       margin: 0 0 $base-margin 0;
 
+      &__closebtn {
+        position: absolute !important;
+      }
+
       &--success.is-light {
         color: var(--el-color-success);
         background-color: var(--el-color-success-lighter);
