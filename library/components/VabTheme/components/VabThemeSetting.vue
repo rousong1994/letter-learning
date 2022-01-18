@@ -56,23 +56,22 @@
         window.open('https://vue-admin-beautiful.com/authorization')
       }
       const getCode = () => {
-        proxy
-          .$prompt(
-            '请输入密码(密码在购买时获得，跳转后需登录购买时绑定的github账号)',
-            '温馨提示',
-            {
-              confirmButtonText: '确定',
-              cancelButtonText: '取消',
-            }
-          )
+        ElMessageBox.prompt(
+          '请输入密码(密码在购买时获得，跳转后需登录购买时绑定的github账号)',
+          '温馨提示',
+          {
+            confirmButtonText: '确定',
+            cancelButtonText: '取消',
+          }
+        )
           .then(({ value }) => {
             if (value !== 'vabp') {
-              // 留给没有购买VueAdminBeautifulPlus框架的人的赠言：既然你已经找到这里了，那说明你的能力很出众，也应该很喜欢这个框架吧，但是不绑定github账号依旧看不到源码的，所以加客服QQ 1204505056买一个吧
               proxy.$baseMessage(
-                '秘钥不正确！',
+                '密码不正确！',
                 'error',
                 'vab-hey-message-error'
               )
+              return
             }
             let path = route.path + '/index.vue'
             const _path = route.path
@@ -162,6 +161,9 @@
               case '/vab/editor/richTextEditor':
                 path = '/vab/editor/richTextEditor.vue'
                 break
+              case '/vab/editor/wangEditor':
+                path = '/vab/editor/wangEditor.vue'
+                break
               case '/vab/editor/markdownEditor':
                 path = '/vab/editor/markdownEditor.vue'
                 break
@@ -183,6 +185,7 @@
               `https://github.com/vue-admin-beautiful/admin-plus/blob/master/src/views${path}`
             )
           })
+          .catch(() => {})
       }
       const removeLocalStorage = () => {
         localStorage.clear()
