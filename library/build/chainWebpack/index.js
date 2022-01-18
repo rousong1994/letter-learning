@@ -11,10 +11,12 @@ module.exports = {
     config.resolve.symlinks(true)
     createBanner(config)
     createSvgSprite(config)
-    if (build7z) createBuild7z(config)
-    if (buildGzip) createGzip(config)
-    if (imageCompression) createImageCompression(config)
-    if (env === 'production') createOptimization(config)
+    if (env === 'production') {
+      if (build7z) createBuild7z(config)
+      if (buildGzip) createGzip(config)
+      if (imageCompression) createImageCompression(config)
+      createOptimization(config)
+    }
     if (env === 'development') config.devtool('source-map')
   },
 }
