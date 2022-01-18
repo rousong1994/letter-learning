@@ -2,20 +2,19 @@ module.exports = {
   root: true,
   env: {
     node: true,
+    browser: true,
   },
   extends: [
     'vue-global-api',
     'eslint:recommended',
     'plugin:vue/vue3-recommended',
-    '@vue/prettier',
+    'plugin:prettier/recommended',
   ],
   parser: 'vue-eslint-parser',
   parserOptions: {
+    parser: 'espree',
     sourceType: 'module',
     ecmaVersion: 2020,
-    ecmaFeatures: {
-      jsx: true,
-    },
   },
   rules: {
     'no-undef': 'off',

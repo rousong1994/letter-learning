@@ -1,17 +1,14 @@
 const HtmlExtensions = ['.vue', '.htm', '.html']
 
 module.exports = {
-  extends: [
-    'stylelint-config-recess-order',
-    'stylelint-config-prettier',
-  ],
+  extends: ['stylelint-config-recess-order', 'stylelint-config-prettier'],
   overrides: [
     {
       files: HtmlExtensions.flatMap((ext) => [`*${ext}`, `**/*${ext}`]),
       customSyntax: 'postcss-html',
     },
     {
-      files: ['*.js','**/*.js'],
+      files: ['*.js', '**/*.js'],
       customSyntax: 'postcss-jsx',
     },
     {
