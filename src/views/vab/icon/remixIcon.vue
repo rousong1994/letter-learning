@@ -15,6 +15,23 @@
             >
               查询
             </el-button>
+
+            <el-form-item label="文字大小">
+              <el-input-number
+                v-model="queryForm.num"
+                :max="40"
+                :min="12"
+                style="width: 120px; margin-right: 10px"
+              />
+              px
+            </el-form-item>
+            <el-form-item :label-width="0">
+              <el-checkbox
+                v-model="queryForm.colorful"
+                label="多彩图标"
+                @change="queryData"
+              />
+            </el-form-item>
           </el-form-item>
         </el-form>
       </el-col>
@@ -29,10 +46,16 @@
         :xs="6"
       >
         <vab-card shadow="hover" @click="handleCopyIcon(item, $event)">
-          <vab-icon :icon="item" />
+          <vab-icon
+            :icon="item.icon"
+            :style="{
+              color: queryForm.colorful ? item.color : 'var(--el-color-grey)',
+              fontSize: queryForm.num + 'px',
+            }"
+          />
         </vab-card>
         <div class="icon-text" @click="handleCopyText(item, $event)">
-          {{ item }}
+          {{ item.icon }}
         </div>
       </el-col>
 
@@ -63,7 +86,13 @@
       const state = reactive({
         queryIcon: [],
         total: 0,
-        queryForm: { pageNo: 1, pageSize: 72, title: '' },
+        queryForm: {
+          pageNo: 1,
+          pageSize: 72,
+          title: '',
+          colorful: false,
+          num: 28,
+        },
         layout: 'total, sizes, prev, pager, next, jumper',
       })
 
@@ -71,7 +100,10 @@
         const {
           data: { list, total },
         } = await getIconList(state.queryForm)
-        state.queryIcon = list
+        state.queryIcon = list.map((icon) => {
+          return { icon, color: randomHexColor() }
+        })
+
         state.total = total
       }
       const handleSizeChange = (val) => {
@@ -91,6 +123,16 @@
       }
       const handleCopyIcon = (item, event) => {
         clip(`<vab-icon icon="${item}" />`, event)
+      }
+      const randomHexColor = () => {
+        return _.shuffle([
+          '#1890FF',
+          '#36CBCB',
+          '#4ECB73',
+          '#FBD437',
+          '#F2637B',
+          '#975FE5',
+        ])
       }
       onMounted(() => {
         fetchData()

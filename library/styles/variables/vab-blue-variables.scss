@@ -5,6 +5,7 @@ $base-color-danger: #ff4d4f;
 $base-color-error: #ff4d4f;
 
 :export {
+  vab-color-grey: $base-color-grey;
   vab-color-black: $base-color-black;
   vab-color-primary: $base-color-primary;
   vab-color-primary-light-1: mix($base-color-white, $base-color-primary, 10%);
