@@ -10,9 +10,11 @@
     <el-table :key="toggleIndex" ref="tableRef" border :data="data">
       <el-table-column v-if="drag" align="center" label="操作" width="80">
         <template #default>
-          <el-icon class="vab-rank" style="cursor: move">
-            <rank />
-          </el-icon>
+          <vab-icon
+            class="vab-rank"
+            icon="drag-move-2-line"
+            style="cursor: move"
+          />
         </template>
       </el-table-column>
 
