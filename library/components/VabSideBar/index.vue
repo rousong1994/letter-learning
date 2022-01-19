@@ -11,7 +11,6 @@
       "
     />
     <el-menu
-      v-if="menuShow"
       :active-text-color="variables['menu-color-active']"
       :background-color="variables['menu-background']"
       :collapse="collapse"
@@ -48,7 +47,7 @@
     },
     setup(props) {
       const state = reactive({
-        menuShow: true,
+        activeMenu: '',
       })
 
       const store = useStore()
@@ -59,7 +58,6 @@
       const activeName = computed(() => store.getters['routes/activeName'])
       const collapse = computed(() => store.getters['settings/collapse'])
 
-      const activeMenu = ref()
       const handleRoutes = computed(() =>
         props.layout === 'comprehensive'
           ? handlePartialRoutes()
@@ -78,9 +76,7 @@
       }
 
       watchEffect(() => {
-        state.menuShow = false
-        nextTick(() => (state.menuShow = true))
-        activeMenu.value = handleActivePath(route)
+        state.activeMenu = handleActivePath(route)
       })
 
       watch(
@@ -88,7 +84,7 @@
         (val) => {
           const matched = handleMatched(routes.value, val)
           extra.value.first = matched[0].name
-          activeMenu.value = matched[matched.length - 1].path
+          state.activeMenu = matched[matched.length - 1].path
         }
       )
 
@@ -97,7 +93,6 @@
         routes,
         collapse,
         variables,
-        activeMenu,
         handleRoutes,
         uniqueOpened,
         defaultOpeneds,
