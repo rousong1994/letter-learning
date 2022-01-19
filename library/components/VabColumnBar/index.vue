@@ -42,6 +42,7 @@
     </el-tabs>
 
     <el-menu
+      v-if="menuShow"
       :background-color="variables['column-second-menu-background']"
       :default-active="activeMenu"
       :default-openeds="defaultOpeneds"
@@ -84,6 +85,8 @@
       )
       const handlePartialRoutes = computed(() => {
         const activeMenu = handleActiveMenu()
+        if (activeMenu && activeMenu.name) state.parentName = activeMenu.name
+
         return activeMenu ? activeMenu.children : []
       })
       const handleGroupTitle = computed(() => {
@@ -92,7 +95,9 @@
       })
 
       const state = reactive({
+        parentName: '',
         activeMenu: '',
+        menuShow: true,
       })
 
       const foldSideBar = () => store.dispatch('settings/foldSideBar')
@@ -123,6 +128,16 @@
       }
 
       watchEffect(() => {
+        const activeMenu = routes.value.find(
+          (_route) => _route.name === extra.value.first
+        )
+        if (activeMenu && activeMenu.name) {
+          if (activeMenu.name != state.parentName) {
+            state.menuShow = false
+            nextTick(() => (state.menuShow = true))
+          }
+        }
+
         state.activeMenu = handleActivePath(route)
       })
 

@@ -11,6 +11,7 @@
       "
     />
     <el-menu
+      v-if="menuShow"
       :active-text-color="variables['menu-color-active']"
       :background-color="variables['menu-background']"
       :collapse="collapse"
@@ -47,7 +48,9 @@
     },
     setup(props) {
       const state = reactive({
+        parentName: '',
         activeMenu: '',
+        menuShow: true,
       })
 
       const store = useStore()
@@ -72,10 +75,22 @@
         const activeMenu = routes.value.find(
           (_route) => _route.name === extra.value.first
         )
+        if (activeMenu && activeMenu.name) state.parentName = activeMenu.name
+
         return activeMenu ? activeMenu.children : []
       }
 
       watchEffect(() => {
+        const activeMenu = routes.value.find(
+          (_route) => _route.name === extra.value.first
+        )
+        if (activeMenu && activeMenu.name) {
+          if (activeMenu.name != state.parentName) {
+            state.menuShow = false
+            nextTick(() => (state.menuShow = true))
+          }
+        }
+
         state.activeMenu = handleActivePath(route)
       })
 
