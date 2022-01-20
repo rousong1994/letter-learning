@@ -9,7 +9,7 @@ module.exports = {
     'eslint:recommended',
     'plugin:vue/vue3-recommended',
     'plugin:prettier/recommended',
-    '@vue/prettier',
+    'prettier',
   ],
   parser: 'vue-eslint-parser',
   parserOptions: {
@@ -18,6 +18,7 @@ module.exports = {
     ecmaVersion: 2020,
   },
   rules: {
+    'prettier/prettier': 'warn',
     'no-undef': 'off',
     'no-console': 'off',
     'no-debugger': 'off',
