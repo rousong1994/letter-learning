@@ -6,7 +6,7 @@
   defineProps({
     layout: {
       type: String,
-      default: 'horizontal',
+      default: 'vertical',
     },
   })
 
