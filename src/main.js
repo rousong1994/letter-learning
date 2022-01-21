@@ -3,11 +3,10 @@ import { createApp } from 'vue'
 import { setupVab } from '@vab/setup'
 import { setupStore } from '@/store'
 import { setupRouter } from '@/router'
-import './registerServiceWorker'
 /**
  * @description 正式环境默认使用mock，正式项目记得注释后再打包
  */
-import { baseURL, pwa } from './config'
+import { baseURL } from './config'
 import { isExternal } from '@/utils/validate'
 
 const app = createApp(App)
@@ -16,8 +15,6 @@ if (process.env.NODE_ENV === 'production' && !isExternal(baseURL)) {
   const { mockXHR } = require('@/utils/static')
   mockXHR()
 }
-
-if (pwa) require('./registerServiceWorker')
 
 /**
  * @description 生产环境启用组件初始化，编译，渲染和补丁性能跟踪。仅在开发模式和支持 Performance.mark API的浏览器中工作。

@@ -1,9 +1,38 @@
+<script setup>
+  const store = useStore()
+
+  const errorLogs = computed(() => store.getters['errorLog/errorLogs'])
+
+  const clearErrorLog = () => store.dispatch('errorLog/clearErrorLog')
+
+  const dialogTableVisible = ref(false)
+  const searchList = [
+    {
+      title: '百度搜索',
+      url: 'https://www.baidu.com/baidu?wd=',
+    },
+    {
+      title: '谷歌搜索',
+      url: 'https://www.google.com/search?q=',
+    },
+    {
+      title: 'Magi搜索',
+      url: 'https://magi.com/search?q=',
+    },
+  ]
+
+  const clearAll = () => {
+    dialogTableVisible.value = false
+    clearErrorLog()
+  }
+</script>
+
 <template>
   <div v-if="errorLogs.length > 0">
     <el-badge
       type="danger"
       :value="errorLogs.length"
-      @click="dialogTableVisible = true"
+      @click="dialogTableVisible.value = true"
     >
       <vab-icon icon="bug-line" />
     </el-badge>
@@ -53,66 +82,20 @@
         </el-table-column>
       </el-table>
       <template #footer>
-        <el-button @click="dialogTableVisible = false">取 消</el-button>
+        <el-button @click="dialogTableVisible.value = false">取 消</el-button>
         <el-button type="danger" @click="clearAll">暂不显示</el-button>
       </template>
     </el-dialog>
   </div>
 </template>
 
-<script>
-  import { abbreviation, title } from '@/config'
-
-  export default defineComponent({
-    name: 'VabErrorLog',
-    setup() {
-      const store = useStore()
-
-      const clearErrorLog = () => store.dispatch('errorLog/clearErrorLog')
-
-      const dialogTableVisible = ref(false)
-
-      const searchList = [
-        {
-          title: '百度搜索',
-          url: 'https://www.baidu.com/baidu?wd=',
-        },
-        {
-          title: '谷歌搜索',
-          url: 'https://www.google.com/search?q=',
-        },
-        {
-          title: 'Magi搜索',
-          url: 'https://magi.com/search?q=',
-        },
-      ]
-
-      const clearAll = () => {
-        dialogTableVisible.value = false
-        clearErrorLog()
-      }
-
-      return {
-        title,
-        clearAll,
-        searchList,
-        abbreviation,
-        dialogTableVisible,
-        errorLogs: computed(() => store.getters['errorLog/errorLogs']),
-      }
-    },
-  })
-</script>
-
 <style lang="scss" scoped>
-  :deep() {
-    .el-badge {
-      .el-button {
-        display: flex;
-        align-items: center;
-        justify-items: center;
-        height: 28px;
-      }
+  :deep(.el-badge) {
+    .el-button {
+      display: flex;
+      align-items: center;
+      justify-items: center;
+      height: 28px;
     }
   }
 </style>

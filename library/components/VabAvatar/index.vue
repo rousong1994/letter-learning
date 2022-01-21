@@ -1,3 +1,34 @@
+<script setup>
+  import { toLoginRoute } from '@/utils/routes'
+  import { translateTitle } from '@/utils/i18n'
+
+  const store = useStore()
+  const route = useRoute()
+  const router = useRouter()
+
+  const avatar = computed(() => store.getters['user/avatar'])
+  const username = computed(() => store.getters['user/username'])
+
+  const logout = () => store.dispatch('user/logout')
+
+  const active = ref(false)
+
+  const handleVisibleChange = (val) => {
+    active.value = val
+  }
+  const handleCommand = async (command) => {
+    switch (command) {
+      case 'logout':
+        await logout()
+        await router.push(toLoginRoute(route.fullPath))
+        break
+      case 'personalCenter':
+        await router.push('/setting/personalCenter')
+        break
+    }
+  }
+</script>
+
 <template>
   <el-dropdown @command="handleCommand" @visible-change="handleVisibleChange">
     <span class="avatar-dropdown">
@@ -25,48 +56,6 @@
     </template>
   </el-dropdown>
 </template>
-
-<script>
-  import { toLoginRoute } from '@/utils/routes'
-  import { translateTitle } from '@/utils/i18n'
-
-  export default defineComponent({
-    name: 'VabAvatar',
-    setup() {
-      const store = useStore()
-      const route = useRoute()
-      const router = useRouter()
-
-      const logout = () => store.dispatch('user/logout')
-
-      const active = ref(false)
-
-      const handleVisibleChange = (val) => {
-        active.value = val
-      }
-      const handleCommand = async (command) => {
-        switch (command) {
-          case 'logout':
-            await logout()
-            await router.push(toLoginRoute(route.fullPath))
-            break
-          case 'personalCenter':
-            await router.push('/setting/personalCenter')
-            break
-        }
-      }
-
-      return {
-        active,
-        handleCommand,
-        translateTitle,
-        handleVisibleChange,
-        avatar: computed(() => store.getters['user/avatar']),
-        username: computed(() => store.getters['user/username']),
-      }
-    },
-  })
-</script>
 
 <style lang="scss" scoped>
   .avatar-dropdown {

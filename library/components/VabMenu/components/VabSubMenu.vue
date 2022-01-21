@@ -1,3 +1,16 @@
+<script setup>
+  import { translateTitle } from '@/utils/i18n'
+
+  defineProps({
+    itemOrMenu: {
+      type: Object,
+      default() {
+        return null
+      },
+    },
+  })
+</script>
+
 <template>
   <div v-if="itemOrMenu.meta && itemOrMenu.meta.levelHidden">
     <template v-for="route in itemOrMenu.children" :key="route.path">
@@ -19,24 +32,3 @@
     <slot />
   </el-sub-menu>
 </template>
-
-<script>
-  import { translateTitle } from '@/utils/i18n'
-
-  export default defineComponent({
-    name: 'VabSubMenu',
-    props: {
-      itemOrMenu: {
-        type: Object,
-        default() {
-          return null
-        },
-      },
-    },
-    setup() {
-      return {
-        translateTitle,
-      }
-    },
-  })
-</script>

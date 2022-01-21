@@ -1,3 +1,19 @@
+<script setup>
+  import { translateTitle } from '@/utils/i18n'
+  import { handleMatched } from '@/utils/routes'
+
+  const store = useStore()
+  const route = useRoute()
+
+  const routes = computed(() => store.getters['routes/routes'])
+
+  const breadcrumbList = computed(() =>
+    handleMatched(routes.value, route.path).filter(
+      (item) => item.meta.breadcrumbHidden !== true
+    )
+  )
+</script>
+
 <template>
   <el-breadcrumb class="vab-breadcrumb" separator=">">
     <el-breadcrumb-item
@@ -10,31 +26,6 @@
     </el-breadcrumb-item>
   </el-breadcrumb>
 </template>
-
-<script>
-  import { translateTitle } from '@/utils/i18n'
-  import { handleMatched } from '@/utils/routes'
-
-  export default defineComponent({
-    name: 'VabBreadcrumb',
-    setup() {
-      const store = useStore()
-      const route = useRoute()
-
-      const routes = computed(() => store.getters['routes/routes'])
-      const breadcrumbList = computed(() =>
-        handleMatched(routes.value, route.name).filter(
-          (item) => item.meta.breadcrumbHidden !== true
-        )
-      )
-
-      return {
-        breadcrumbList,
-        translateTitle,
-      }
-    },
-  })
-</script>
 
 <style lang="scss" scoped>
   .vab-breadcrumb {

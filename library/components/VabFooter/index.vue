@@ -1,3 +1,8 @@
+<script setup>
+  import { title } from '@/config'
+  const fullYear = new Date().getFullYear()
+</script>
+
 <template>
   <footer class="vab-footer">
     Copyright
@@ -5,20 +10,6 @@
     {{ fullYear }} {{ title }}
   </footer>
 </template>
-
-<script>
-  import { title } from '@/config'
-
-  export default defineComponent({
-    name: 'VabFooter',
-    setup() {
-      return {
-        title,
-        fullYear: new Date().getFullYear(),
-      }
-    },
-  })
-</script>
 
 <style lang="scss" scoped>
   .vab-footer {

@@ -1,39 +1,27 @@
+<script setup>
+  import { isExternal } from '@/utils/validate'
+
+  const props = defineProps({
+    to: {
+      type: String,
+      required: true,
+    },
+  })
+
+  const type = computed(() => (isExternal(props.to) ? 'a' : 'router-link'))
+
+  const linkProps = () =>
+    isExternal(props.to)
+      ? {
+          href: props.to,
+          target: '_blank',
+          rel: 'noopener',
+        }
+      : { to: props.to }
+</script>
+
 <template>
   <component :is="type" v-bind="linkProps()">
     <slot />
   </component>
 </template>
-
-<script>
-  import { isExternal } from '@/utils/validate'
-
-  export default defineComponent({
-    name: 'VabLink',
-    props: {
-      to: {
-        type: String,
-        required: true,
-      },
-    },
-    setup(props) {
-      const { to } = toRefs(props)
-      const path = to.value
-
-      const type = computed(() => (isExternal(path) ? 'a' : 'router-link'))
-
-      const linkProps = () =>
-        isExternal(path)
-          ? {
-              href: path,
-              target: '_blank',
-              rel: 'noopener',
-            }
-          : { to: path }
-
-      return {
-        type,
-        linkProps,
-      }
-    },
-  })
-</script>

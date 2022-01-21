@@ -1,3 +1,13 @@
+<script setup>
+  import { pwa } from '@/config'
+  import i18n from '@/i18n'
+
+  const VabUpdate = defineAsyncComponent(() => import('@/plugins/VabUpdate'))
+
+  const locale = toRef(i18n.global, 'locale')
+  const messages = toRef(i18n.global, 'messages')
+</script>
+
 <template>
   <el-config-provider
     :button="{
@@ -6,26 +16,6 @@
     :locale="messages[locale]"
   >
     <router-view />
-    <vab-update ref="vabUpdateRef" />
+    <vab-update v-if="pwa" ref="vabUpdateRef" />
   </el-config-provider>
 </template>
-
-<script>
-  import i18n from '@/i18n'
-
-  export default defineComponent({
-    name: 'VabApp',
-    components: {
-      VabUpdate: defineAsyncComponent(() => import('@/plugins/VabUpdate')),
-    },
-    setup() {
-      const locale = toRef(i18n.global, 'locale')
-      const messages = toRef(i18n.global, 'messages')
-
-      return {
-        locale,
-        messages,
-      }
-    },
-  })
-</script>

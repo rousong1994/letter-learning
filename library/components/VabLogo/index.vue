@@ -1,3 +1,11 @@
+<script setup>
+  const store = useStore()
+
+  const logo = computed(() => store.getters['settings/logo'])
+  const title = computed(() => store.getters['settings/title'])
+  const theme = computed(() => store.getters['settings/theme'])
+</script>
+
 <template>
   <div
     class="logo-container"
@@ -19,21 +27,6 @@
     </router-link>
   </div>
 </template>
-
-<script>
-  export default defineComponent({
-    name: 'VabLogo',
-    setup() {
-      const store = useStore()
-
-      return {
-        logo: computed(() => store.getters['settings/logo']),
-        title: computed(() => store.getters['settings/title']),
-        theme: computed(() => store.getters['settings/theme']),
-      }
-    },
-  })
-</script>
 
 <style lang="scss" scoped>
   @mixin container {

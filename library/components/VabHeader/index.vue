@@ -1,3 +1,23 @@
+<script setup>
+  import { handleActivePath } from '@/utils/routes'
+  import variables from '@vab/styles/variables/variables.scss'
+
+  defineProps({
+    layout: {
+      type: String,
+      default: 'horizontal',
+    },
+  })
+
+  const store = useStore()
+  const route = useRoute()
+
+  const activeMenu = computed(() => store.getters['routes/activeMenu'])
+  const routes = computed(() => store.getters['routes/routes'])
+
+  activeMenu.value.data = handleActivePath(route)
+</script>
+
 <template>
   <div class="vab-header">
     <div class="vab-main">
@@ -11,20 +31,18 @@
               v-if="'horizontal' === layout"
               :active-text-color="variables['menu-color-active']"
               :background-color="variables['menu-background']"
-              :default-active="activeMenu"
+              :default-active="activeMenu.data"
               menu-trigger="hover"
               mode="horizontal"
               popper-append-to-body
               style="width: 100%"
               :text-color="variables['menu-color']"
             >
-              <template
-                v-for="(route, index) in handleRoutes"
-                :key="index + route.name"
-              >
+              <template v-for="(item, index) in routes">
                 <vab-menu
-                  v-if="route.meta && !route.meta.hidden"
-                  :item="route"
+                  v-if="item.meta && !item.meta.hidden"
+                  :key="index + item.name"
+                  :item="item"
                   :layout="layout"
                 />
               </template>
@@ -44,58 +62,6 @@
     </div>
   </div>
 </template>
-
-<script>
-  import { handleActivePath, handleMatched } from '@/utils/routes'
-  import variables from '@vab/styles/variables/variables.scss'
-
-  export default defineComponent({
-    name: 'VabHeader',
-    props: {
-      layout: {
-        type: String,
-        default: 'horizontal',
-      },
-    },
-    setup() {
-      const store = useStore()
-      const route = useRoute()
-
-      const routes = computed(() => store.getters['routes/routes'])
-      const activeName = computed(() => store.getters['routes/activeName'])
-
-      const activeMenu = ref()
-      const menuTrigger = ref('hover')
-
-      const handleRoutes = computed(() =>
-        routes.value.flatMap((_route) => {
-          return _route.meta &&
-            _route.meta.levelHidden === true &&
-            _route.children
-            ? _route.children
-            : _route
-        })
-      )
-
-      watchEffect(() => (activeMenu.value = handleActivePath(route)))
-
-      watch(
-        () => activeName.value,
-        (val) => {
-          const matched = handleMatched(routes.value, val)
-          activeMenu.value = matched[matched.length - 1].path
-        }
-      )
-
-      return {
-        variables,
-        activeMenu,
-        menuTrigger,
-        handleRoutes,
-      }
-    },
-  })
-</script>
 
 <style lang="scss" scoped>
   .vab-header {

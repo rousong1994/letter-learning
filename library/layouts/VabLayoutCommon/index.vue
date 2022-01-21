@@ -1,5 +1,34 @@
+<!--常规布局 -->
+<script setup>
+  defineProps({
+    collapse: {
+      type: Boolean,
+      default() {
+        return false
+      },
+    },
+    fixedHeader: {
+      type: Boolean,
+      default() {
+        return true
+      },
+    },
+    showTabs: {
+      type: Boolean,
+      default() {
+        return true
+      },
+    },
+    device: {
+      type: String,
+      default() {
+        return 'desktop'
+      },
+    },
+  })
+</script>
+
 <template>
-  <!--常规布局 -->
   <div
     class="vab-layout-common"
     :class="{
@@ -37,38 +66,6 @@
     </div>
   </div>
 </template>
-
-<script>
-  export default defineComponent({
-    name: 'VabLayoutCommon',
-    props: {
-      collapse: {
-        type: Boolean,
-        default() {
-          return false
-        },
-      },
-      fixedHeader: {
-        type: Boolean,
-        default() {
-          return true
-        },
-      },
-      showTabs: {
-        type: Boolean,
-        default() {
-          return true
-        },
-      },
-      device: {
-        type: String,
-        default() {
-          return 'desktop'
-        },
-      },
-    },
-  })
-</script>
 
 <style lang="scss" scoped>
   .vab-layout-common {

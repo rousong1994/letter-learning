@@ -1,5 +1,38 @@
+<!-- 纵向布局 -->
+<script setup>
+  const store = useStore()
+
+  defineProps({
+    collapse: {
+      type: Boolean,
+      default() {
+        return false
+      },
+    },
+    fixedHeader: {
+      type: Boolean,
+      default() {
+        return true
+      },
+    },
+    showTabs: {
+      type: Boolean,
+      default() {
+        return true
+      },
+    },
+    device: {
+      type: String,
+      default() {
+        return 'desktop'
+      },
+    },
+  })
+
+  const handleFoldSideBar = () => store.dispatch('settings/foldSideBar')
+</script>
+
 <template>
-  <!-- 纵向布局 -->
   <div
     class="vab-layout-vertical"
     :class="{
@@ -32,42 +65,3 @@
     </div>
   </div>
 </template>
-
-<script>
-  export default defineComponent({
-    name: 'VabLayoutVertical',
-    props: {
-      collapse: {
-        type: Boolean,
-        default() {
-          return false
-        },
-      },
-      fixedHeader: {
-        type: Boolean,
-        default() {
-          return true
-        },
-      },
-      showTabs: {
-        type: Boolean,
-        default() {
-          return true
-        },
-      },
-      device: {
-        type: String,
-        default() {
-          return 'desktop'
-        },
-      },
-    },
-    setup() {
-      const store = useStore()
-
-      return {
-        handleFoldSideBar: () => store.dispatch('settings/foldSideBar'),
-      }
-    },
-  })
-</script>

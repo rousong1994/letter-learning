@@ -1,3 +1,64 @@
+<script setup>
+  import variables from '@vab/styles/variables/variables.scss'
+  import { defaultOpeneds, uniqueOpened } from '@/config'
+  import { handleActivePath } from '@/utils/routes'
+  import { translateTitle } from '@/utils/i18n'
+  import { isExternal } from '@/utils/validate'
+
+  const store = useStore()
+  const route = useRoute()
+  const router = useRouter()
+
+  const theme = computed(() => store.getters['settings/theme'])
+  const collapse = computed(() => store.getters['settings/collapse'])
+  const tab = computed(() => store.getters['routes/tab'])
+  const tabMenu = computed(() => store.getters['routes/tabMenu'])
+  const activeMenu = computed(() => store.getters['routes/activeMenu'])
+  const routes = computed(() => store.getters['routes/routes'])
+  const partialRoutes = computed(() => store.getters['routes/partialRoutes'])
+
+  const foldSideBar = () => store.dispatch('settings/foldSideBar')
+  const openSideBar = () => store.dispatch('settings/openSideBar')
+
+  activeMenu.value.data = handleActivePath(route)
+
+  const handleTabClick = () => {
+    if (isExternal(tabMenu.value.path)) {
+      window.open(tabMenu.value.path)
+      setTimeout(() => {
+        router.push('/')
+      }, 1000)
+    } else if (tabMenu.value) {
+      const { redirect } = tabMenu.value
+      router.push(redirect ? redirect : tabMenu.value)
+    }
+  }
+
+  watchEffect(() => {
+    if (theme.value.layout === 'column' && route.meta.noColumn) {
+      foldSideBar()
+      if (document.querySelector('.fold-unfold'))
+        document.querySelector('.fold-unfold').style = 'display:none'
+    } else {
+      openSideBar()
+      if (document.querySelector('.fold-unfold'))
+        document.querySelector('.fold-unfold').style = ''
+    }
+  })
+
+  const menuShow = ref(true)
+  watch(
+    tab,
+    () => {
+      menuShow.value = false
+      nextTick(() => {
+        menuShow.value = true
+      })
+    },
+    { deep: true }
+  )
+</script>
+
 <template>
   <el-scrollbar
     class="vab-column-bar-container"
@@ -7,32 +68,25 @@
     }"
   >
     <vab-logo />
-    <el-tabs
-      v-model="extra.first"
-      tab-position="left"
-      @tab-click="handleTabClick"
-    >
-      <template
-        v-for="(route, index) in handleRoutes"
-        :key="index + route.name"
-      >
-        <el-tab-pane :name="route.name">
+    <el-tabs v-model="tab.data" tab-position="left" @tab-click="handleTabClick">
+      <template v-for="(item, index) in routes" :key="index + item.name">
+        <el-tab-pane :name="item.name">
           <template #label>
             <div
               class="vab-column-grid"
               :class="{
                 ['vab-column-grid-' + theme.columnStyle]: true,
               }"
-              :title="translateTitle(route.meta.title)"
+              :title="translateTitle(item.meta.title)"
             >
               <div>
                 <vab-icon
-                  v-if="route.meta.icon"
-                  :icon="route.meta.icon"
-                  :is-custom-svg="route.meta.isCustomSvg"
+                  v-if="item.meta.icon"
+                  :icon="item.meta.icon"
+                  :is-custom-svg="item.meta.isCustomSvg"
                 />
                 <span>
-                  {{ translateTitle(route.meta.title) }}
+                  {{ translateTitle(item.meta.title) }}
                 </span>
               </div>
             </div>
@@ -44,148 +98,20 @@
     <el-menu
       v-if="menuShow"
       :background-color="variables['column-second-menu-background']"
-      :default-active="activeMenu"
+      :default-active="activeMenu.data"
       :default-openeds="defaultOpeneds"
       mode="vertical"
       :unique-opened="uniqueOpened"
     >
       <el-divider>
-        {{ translateTitle(handleGroupTitle) }}
+        {{ translateTitle(tabMenu ? tabMenu.meta.title : '') }}
       </el-divider>
-      <template v-for="route in handlePartialRoutes" :key="route.path">
-        <vab-menu v-if="route.meta && !route.meta.hidden" :item="route" />
+      <template v-for="item in partialRoutes" :key="item.path">
+        <vab-menu v-if="item.meta && !item.meta.hidden" :item="item" />
       </template>
     </el-menu>
   </el-scrollbar>
 </template>
-
-<script>
-  import { translateTitle } from '@/utils/i18n'
-  import { handleActivePath, handleMatched } from '@/utils/routes'
-  import { defaultOpeneds, openFirstMenu, uniqueOpened } from '@/config'
-  import variables from '@vab/styles/variables/variables.scss'
-  import { isExternal } from '@/utils/validate'
-
-  export default defineComponent({
-    name: 'VabColumnBar',
-    setup() {
-      const store = useStore()
-      const route = useRoute()
-      const router = useRouter()
-
-      const routes = computed(() => store.getters['routes/routes'])
-      const activeName = computed(() => store.getters['routes/activeName'])
-      const extra = computed(() => store.getters['settings/extra'])
-      const theme = computed(() => store.getters['settings/theme'])
-      const collapse = computed(() => store.getters['settings/collapse'])
-      const handleRoutes = computed(() =>
-        routes.value.filter(
-          (_route) => _route.meta && _route.meta.hidden !== true
-        )
-      )
-      const handlePartialRoutes = computed(() => {
-        const activeMenu = handleActiveMenu()
-        if (activeMenu && activeMenu.name) state.parentName = activeMenu.name
-
-        return activeMenu ? activeMenu.children : []
-      })
-      const handleGroupTitle = computed(() => {
-        const activeMenu = handleActiveMenu()
-        return activeMenu ? activeMenu.meta.title : ''
-      })
-
-      const state = reactive({
-        parentName: '',
-        activeMenu: '',
-        menuShow: true,
-      })
-
-      const foldSideBar = () => store.dispatch('settings/foldSideBar')
-      const openSideBar = () => store.dispatch('settings/openSideBar')
-      const handleActiveMenu = () =>
-        routes.value.find((_route) => _route.name === extra.value.first)
-      const handleTabClick = (handler) => {
-        if (handler !== true && openFirstMenu && handleActiveMenu())
-          router.push(handleActiveMenu())
-        if (handleActiveMenu() && isExternal(handleActiveMenu().path)) {
-          window.open(handleActiveMenu().path)
-          setTimeout(() => {
-            router.push('/')
-          }, 1000)
-        }
-        handleNoColumn()
-      }
-      const handleNoColumn = () => {
-        if (theme.value.layout === 'column' && route.meta.noColumn) {
-          foldSideBar()
-          if (document.querySelector('.fold-unfold'))
-            document.querySelector('.fold-unfold').style = 'display:none'
-        } else {
-          openSideBar()
-          if (document.querySelector('.fold-unfold'))
-            document.querySelector('.fold-unfold').style = ''
-        }
-      }
-
-      watchEffect(() => {
-        const activeMenu = routes.value.find(
-          (_route) => _route.name === extra.value.first
-        )
-        if (activeMenu && activeMenu.name) {
-          if (activeMenu.name != state.parentName) {
-            state.menuShow = false
-            nextTick(() => (state.menuShow = true))
-          }
-        }
-
-        state.activeMenu = handleActivePath(route)
-      })
-
-      watch(
-        () => route.matched[0].name,
-        (name) => {
-          state.activeMenu = handleActivePath(route)
-          const firstMenu = name
-          if (extra.value.first !== firstMenu) {
-            extra.value.first = firstMenu
-            handleTabClick(true)
-          }
-          handleNoColumn()
-        },
-        {
-          immediate: true,
-        }
-      )
-
-      watch(
-        () => activeName.value,
-        (val) => {
-          const matched = handleMatched(routes.value, val)
-          extra.value.first = matched[0].name
-          state.activeMenu = matched[matched.length - 1].path
-        }
-      )
-
-      return {
-        ...toRefs(state),
-        openSideBar,
-        foldSideBar,
-        extra,
-        theme,
-        collapse,
-        variables,
-        handleRoutes,
-        uniqueOpened,
-        defaultOpeneds,
-        handleTabClick,
-        handleNoColumn,
-        translateTitle,
-        handleGroupTitle,
-        handlePartialRoutes,
-      }
-    },
-  })
-</script>
 
 <style lang="scss" scoped>
   @mixin active {

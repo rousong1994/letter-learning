@@ -32,12 +32,9 @@
 <script>
   const imports = require.context('./components', true, /\.vue$/)
   const Components = {}
-  imports
-    .keys()
-    .map(imports)
-    .forEach((item) => {
-      Components[item.default.name] = item.default
-    })
+  imports.keys().forEach((key) => {
+    Components[key.replace(/(\/|\.|vue)/g, '')] = imports(key).default
+  })
 
   export default defineComponent({
     name: 'VabMenu',

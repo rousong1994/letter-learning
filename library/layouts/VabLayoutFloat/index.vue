@@ -1,5 +1,32 @@
+<!--浮动布局 -->
+<script setup>
+  const store = useStore()
+
+  defineProps({
+    fixedHeader: {
+      type: Boolean,
+      default() {
+        return true
+      },
+    },
+    showTabs: {
+      type: Boolean,
+      default() {
+        return true
+      },
+    },
+  })
+
+  const foldSideBar = () => store.dispatch('settings/foldSideBar')
+  const openSideBar = () => store.dispatch('settings/openSideBar')
+
+  foldSideBar()
+  onUnmounted(() => {
+    openSideBar()
+  })
+</script>
+
 <template>
-  <!--浮动布局 -->
   <div
     class="vab-layout-float"
     :class="{
@@ -22,39 +49,6 @@
     </div>
   </div>
 </template>
-
-<script>
-  export default defineComponent({
-    name: 'VabLayoutFloat',
-    props: {
-      fixedHeader: {
-        type: Boolean,
-        default() {
-          return true
-        },
-      },
-      showTabs: {
-        type: Boolean,
-        default() {
-          return true
-        },
-      },
-    },
-    created() {
-      //浮动布局不允许合并展开
-      this.foldSideBar()
-    },
-    unmounted() {
-      this.openSideBar()
-    },
-    methods: {
-      ...mapActions({
-        foldSideBar: 'settings/foldSideBar',
-        openSideBar: 'settings/openSideBar',
-      }),
-    },
-  })
-</script>
 
 <!--由于element-plus
 bug使用popper-append-to-body=false会导致多级路由无法显示，故所有菜单必须生成至body下，样式必须放到body下-->

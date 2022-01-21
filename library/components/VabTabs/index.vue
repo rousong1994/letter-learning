@@ -1,3 +1,175 @@
+<script setup>
+  import { translateTitle } from '@/utils/i18n'
+  import { handleActivePath, handleTabs } from '@/utils/routes'
+
+  defineProps({
+    layout: {
+      type: String,
+      default: '',
+    },
+  })
+
+  const store = useStore()
+  const route = useRoute()
+  const router = useRouter()
+
+  const theme = computed(() => store.getters['settings/theme'])
+  const routes = computed(() => store.getters['routes/routes'])
+  const visitedRoutes = computed(() => store.getters['tabs/visitedRoutes'])
+
+  const addVisitedRoute = (_route) =>
+    store.dispatch('tabs/addVisitedRoute', _route)
+  const delVisitedRoute = (rawPath) =>
+    store.dispatch('tabs/delVisitedRoute', rawPath)
+  const delOthersVisitedRoutes = (activePath) =>
+    store.dispatch('tabs/delOthersVisitedRoutes', activePath)
+  const delLeftVisitedRoutes = (activePath) =>
+    store.dispatch('tabs/delLeftVisitedRoutes', activePath)
+  const delRightVisitedRoutes = (activePath) =>
+    store.dispatch('tabs/delRightVisitedRoutes', activePath)
+  const delAllVisitedRoutes = (activePath) =>
+    store.dispatch('tabs/delAllVisitedRoutes', activePath)
+
+  const tabActive = ref('')
+  const active = ref(false)
+
+  const hoverRoute = ref()
+  const visible = ref(false)
+  const top = ref(0)
+  const left = ref(0)
+
+  const isActive = (path) => path === handleActivePath(route, true)
+  const isNoCLosable = (tag) => tag.meta && tag.meta.noClosable
+  const handleTabClick = (tab) => {
+    if (!isActive(tab.name)) router.push(visitedRoutes.value[tab.index])
+  }
+  const handleVisibleChange = (val) => {
+    active.value = val
+  }
+  const initNoCLosableTabs = (routes) => {
+    routes.forEach((_route) => {
+      if (_route.meta && _route.meta.noClosable) addTabs(_route)
+      if (_route.children) initNoCLosableTabs(_route.children)
+    })
+  }
+  /**
+   * 添加标签页
+   * @param tag route
+   * @returns {Promise<void>}
+   */
+  const addTabs = async (tag) => {
+    const tab = handleTabs(tag)
+    if (tab) {
+      await addVisitedRoute(tab)
+      tabActive.value = tab.path
+    }
+  }
+  /**
+   * 根据原生路径删除标签中的标签
+   * @param rawPath 原生路径
+   * @returns {Promise<void>}
+   */
+  const handleTabRemove = async (rawPath) => {
+    if (isActive(rawPath)) await toLastTab()
+    await delVisitedRoute(rawPath)
+  }
+  const handleCommand = (command) => {
+    switch (command) {
+      case 'closeOthersTabs':
+        closeOthersTabs()
+        break
+      case 'closeLeftTabs':
+        closeLeftTabs()
+        break
+      case 'closeRightTabs':
+        closeRightTabs()
+        break
+      case 'closeAllTabs':
+        closeAllTabs()
+        break
+    }
+  }
+  /**
+   * 删除其他标签页
+   * @returns {Promise<void>}
+   */
+  const closeOthersTabs = async () => {
+    if (hoverRoute.value) {
+      await router.push(hoverRoute.value)
+      await delOthersVisitedRoutes(hoverRoute.value.path)
+    } else await delOthersVisitedRoutes(handleActivePath(route, true))
+    await closeMenu()
+  }
+  /**
+   * 删除左侧标签页
+   * @returns {Promise<void>}
+   */
+  const closeLeftTabs = async () => {
+    if (hoverRoute.value) {
+      await router.push(hoverRoute.value)
+      await delLeftVisitedRoutes(hoverRoute.value.path)
+    } else await delLeftVisitedRoutes(handleActivePath(route, true))
+    await closeMenu()
+  }
+  /**
+   * 删除右侧标签页
+   * @returns {Promise<void>}
+   */
+  const closeRightTabs = async () => {
+    if (hoverRoute.value) {
+      await router.push(hoverRoute.value)
+      await delRightVisitedRoutes(hoverRoute.value.path)
+    } else await delRightVisitedRoutes(handleActivePath(route, true))
+    await closeMenu()
+  }
+  /**
+   * 删除所有标签页
+   * @returns {Promise<void>}
+   */
+  const closeAllTabs = async () => {
+    await delAllVisitedRoutes()
+    await toLastTab()
+    await closeMenu()
+  }
+  /**
+   * 跳转最后一个标签页
+   */
+  const toLastTab = async () => {
+    const latestView = visitedRoutes.value
+      .filter((_) => _.path !== handleActivePath(route, true))
+      .slice(-1)[0]
+    if (latestView) await router.push(latestView)
+    else await router.push('/')
+  }
+
+  const { x, y } = useMouse()
+  const openMenu = () => {
+    left.value = x.value
+    top.value = y.value
+    visible.value = true
+  }
+  const closeMenu = () => {
+    visible.value = false
+    hoverRoute.value = null
+  }
+
+  initNoCLosableTabs(routes.value)
+
+  watch(
+    () => route.fullPath,
+    () => {
+      addTabs(route)
+    },
+    {
+      immediate: true,
+    }
+  )
+  watchEffect(() => {
+    if (visible.value) document.body.addEventListener('click', closeMenu)
+    else document.body.removeEventListener('click', closeMenu)
+  })
+</script>
+
 <template>
   <div class="vab-tabs">
     <vab-fold v-if="layout === 'common'" />
@@ -120,204 +292,6 @@
   </div>
 </template>
 
-<script>
-  import { translateTitle } from '@/utils/i18n'
-  import { handleActivePath, handleTabs } from '@/utils/routes'
-
-  export default defineComponent({
-    name: 'VabTabs',
-    props: {
-      layout: {
-        type: String,
-        default: '',
-      },
-    },
-    setup() {
-      const store = useStore()
-      const route = useRoute()
-      const router = useRouter()
-
-      const theme = computed(() => store.getters['settings/theme'])
-      const routes = computed(() => store.getters['routes/routes'])
-      const visitedRoutes = computed(() => store.getters['tabs/visitedRoutes'])
-
-      const addVisitedRoute = (_route) =>
-        store.dispatch('tabs/addVisitedRoute', _route)
-      const delVisitedRoute = (rawPath) =>
-        store.dispatch('tabs/delVisitedRoute', rawPath)
-      const delOthersVisitedRoutes = (activePath) =>
-        store.dispatch('tabs/delOthersVisitedRoutes', activePath)
-      const delLeftVisitedRoutes = (activePath) =>
-        store.dispatch('tabs/delLeftVisitedRoutes', activePath)
-      const delRightVisitedRoutes = (activePath) =>
-        store.dispatch('tabs/delRightVisitedRoutes', activePath)
-      const delAllVisitedRoutes = (activePath) =>
-        store.dispatch('tabs/delAllVisitedRoutes', activePath)
-
-      const tabActive = ref('')
-      const active = ref(false)
-
-      const hoverRoute = ref()
-      const visible = ref(false)
-      const top = ref(0)
-      const left = ref(0)
-
-      const isActive = (path) => path === handleActivePath(route, true)
-      const isNoCLosable = (tag) => tag.meta && tag.meta.noClosable
-      const handleTabClick = (tab) => {
-        if (!isActive(tab.name)) router.push(visitedRoutes.value[tab.index])
-      }
-      const handleVisibleChange = (val) => {
-        active.value = val
-      }
-      const initNoCLosableTabs = (routes) => {
-        routes.forEach((_route) => {
-          if (_route.meta && _route.meta.noClosable) addTabs(_route)
-          if (_route.children) initNoCLosableTabs(_route.children)
-        })
-      }
-      /**
-       * 添加标签页
-       * @param tag route
-       * @returns {Promise<void>}
-       */
-      const addTabs = async (tag) => {
-        const tab = handleTabs(tag)
-        if (tab) {
-          await addVisitedRoute(tab)
-          tabActive.value = tab.path
-        }
-      }
-      /**
-       * 根据原生路径删除标签中的标签
-       * @param rawPath 原生路径
-       * @returns {Promise<void>}
-       */
-      const handleTabRemove = async (rawPath) => {
-        if (isActive(rawPath)) await toLastTab()
-        await delVisitedRoute(rawPath)
-      }
-      const handleCommand = (command) => {
-        switch (command) {
-          case 'closeOthersTabs':
-            closeOthersTabs()
-            break
-          case 'closeLeftTabs':
-            closeLeftTabs()
-            break
-          case 'closeRightTabs':
-            closeRightTabs()
-            break
-          case 'closeAllTabs':
-            closeAllTabs()
-            break
-        }
-      }
-      /**
-       * 删除其他标签页
-       * @returns {Promise<void>}
-       */
-      const closeOthersTabs = async () => {
-        if (hoverRoute.value) {
-          await router.push(hoverRoute.value)
-          await delOthersVisitedRoutes(hoverRoute.value.path)
-        } else await delOthersVisitedRoutes(handleActivePath(route, true))
-        await closeMenu()
-      }
-      /**
-       * 删除左侧标签页
-       * @returns {Promise<void>}
-       */
-      const closeLeftTabs = async () => {
-        if (hoverRoute.value) {
-          await router.push(hoverRoute.value)
-          await delLeftVisitedRoutes(hoverRoute.value.path)
-        } else await delLeftVisitedRoutes(handleActivePath(route, true))
-        await closeMenu()
-      }
-      /**
-       * 删除右侧标签页
-       * @returns {Promise<void>}
-       */
-      const closeRightTabs = async () => {
-        if (hoverRoute.value) {
-          await router.push(hoverRoute.value)
-          await delRightVisitedRoutes(hoverRoute.value.path)
-        } else await delRightVisitedRoutes(handleActivePath(route, true))
-        await closeMenu()
-      }
-      /**
-       * 删除所有标签页
-       * @returns {Promise<void>}
-       */
-      const closeAllTabs = async () => {
-        await delAllVisitedRoutes()
-        await toLastTab()
-        await closeMenu()
-      }
-      /**
-       * 跳转最后一个标签页
-       */
-      const toLastTab = async () => {
-        const latestView = visitedRoutes.value
-          .filter((_) => _.path !== handleActivePath(route, true))
-          .slice(-1)[0]
-        if (latestView) await router.push(latestView)
-        else await router.push('/')
-      }
-
-      const { x, y } = useMouse()
-      const openMenu = () => {
-        left.value = x.value
-        top.value = y.value
-        visible.value = true
-      }
-      const closeMenu = () => {
-        visible.value = false
-        hoverRoute.value = null
-      }
-
-      initNoCLosableTabs(routes.value)
-
-      watch(
-        () => route.fullPath,
-        () => {
-          addTabs(route)
-        },
-        {
-          immediate: true,
-        }
-      )
-      watchEffect(() => {
-        if (visible.value) document.body.addEventListener('click', closeMenu)
-        else document.body.removeEventListener('click', closeMenu)
-      })
-
-      return {
-        top,
-        left,
-        theme,
-        active,
-        visible,
-        openMenu,
-        closeMenu,
-        tabActive,
-        hoverRoute,
-        isNoCLosable,
-        visitedRoutes,
-        handleCommand,
-        closeAllTabs,
-        closeLeftTabs,
-        closeRightTabs,
-        closeOthersTabs,
-        handleTabClick,
-        translateTitle,
-        handleTabRemove,
-        handleVisibleChange,
-      }
-    },
-  })
-</script>
 <style lang="scss">
   .vab-tabs-more-dropdown {
     width: 115px;

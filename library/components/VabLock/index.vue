@@ -1,3 +1,80 @@
+<script setup>
+  import dayjs from 'dayjs'
+
+  const vFocus = {
+    mounted(el) {
+      el.querySelector('input').focus()
+    },
+  }
+
+  const store = useStore()
+  const avatar = computed(() => store.getters['user/avatar'])
+  const lock = computed(() => store.getters['settings/lock'])
+  const title = computed(() => store.getters['settings/title'])
+
+  const time = ref(0)
+  onMounted(() => {
+    setInterval(() => {
+      time.value = dayjs().format('HH:mm:ss')
+    }, 1000)
+    // if (lock.value) {
+    //   if (document.getElementsByClassName('vab-side-bar')[0])
+    //     document.getElementsByClassName('vab-side-bar')[0].style.display =
+    //       'none'
+    // }
+  })
+
+  const background = ref(
+    `https://gitee.com/chu1204505056/image/raw/master/vab-image-lock/${Math.round(
+      Math.random() * 31
+    )}.jpg`
+  )
+  const randomBackground = () => {
+    background.value = `https://gitee.com/chu1204505056/image/raw/master/vab-image-lock/${Math.round(
+      Math.random() * 31
+    )}.jpg`
+  }
+
+  const validatePass = (rule, value, callback) => {
+    if (value === '' || value !== '123456') {
+      callback(new Error('请输入正确的密码'))
+    } else {
+      callback()
+    }
+  }
+
+  const formRef = ref(null)
+  const form = {
+    password: '123456',
+  }
+  const rules = {
+    password: [{ validator: validatePass, trigger: 'blur' }],
+  }
+
+  let lockIcon = true
+  const handleUnLock = () => {
+    formRef.value.validate(async (valid) => {
+      if (valid) {
+        lockIcon = false
+        setTimeout(async () => {
+          await store.dispatch('settings/unLock')
+          lockIcon = true
+          await randomBackground()
+          if (document.getElementsByClassName('vab-side-bar')[0])
+            document.getElementsByClassName('vab-side-bar')[0].style.display =
+              ''
+        }, 500)
+      }
+    })
+  }
+
+  const handleLock = () => {
+    store.dispatch('settings/lock')
+    if (document.getElementsByClassName('vab-side-bar')[0])
+      document.getElementsByClassName('vab-side-bar')[0].style.display = 'none'
+  }
+</script>
+
 <template>
   <vab-icon icon="lock-line" @click="handleLock" />
 
@@ -47,107 +124,11 @@
             </el-form-item>
           </el-form>
         </div>
-        <span @click="redomBackground">切换壁纸</span>
+        <span @click="randomBackground">切换壁纸</span>
       </div>
     </div>
   </transition>
 </template>
-
-<script>
-  import dayjs from 'dayjs'
-
-  export default defineComponent({
-    name: 'VabLock',
-    directives: {
-      focus: {
-        mounted(el) {
-          el.querySelector('input').focus()
-        },
-      },
-    },
-    setup() {
-      const store = useStore()
-      const avatar = computed(() => store.getters['user/avatar'])
-      const lock = computed(() => store.getters['settings/lock'])
-      const title = computed(() => store.getters['settings/title'])
-
-      const validatePass = (rule, value, callback) => {
-        if (value === '' || value !== '123456') {
-          callback(new Error('请输入正确的密码'))
-        } else {
-          callback()
-        }
-      }
-      const state = reactive({
-        background: `https://gitee.com/chu1204505056/image/raw/master/vab-image-lock/${Math.round(
-          Math.random() * 31
-        )}.jpg`,
-        formRef: null,
-        time: '',
-        form: {
-          password: '123456',
-        },
-        rules: {
-          password: [{ validator: validatePass, trigger: 'blur' }],
-        },
-        lockIcon: true,
-      })
-
-      const handleLock = () => {
-        store.dispatch('settings/lock')
-        if (document.getElementsByClassName('vab-side-bar')[0])
-          document.getElementsByClassName('vab-side-bar')[0].style.display =
-            'none'
-      }
-
-      const handleUnLock = () => {
-        state['formRef'].validate(async (valid) => {
-          if (valid) {
-            state.lockIcon = false
-            setTimeout(async () => {
-              await store.dispatch('settings/unLock')
-              state.lockIcon = true
-              await redomBackground()
-              if (document.getElementsByClassName('vab-side-bar')[0])
-                document.getElementsByClassName(
-                  'vab-side-bar'
-                )[0].style.display = ''
-            }, 500)
-          }
-        })
-      }
-
-      const redomBackground = () => {
-        state.background = ''
-        state.background = `https://gitee.com/chu1204505056/image/raw/master/vab-image-lock/${Math.round(
-          Math.random() * 31
-        )}.jpg`
-      }
-
-      onMounted(() => {
-        setInterval(() => {
-          state.time = dayjs().format('HH:mm:ss')
-        }, 1000)
-
-        if (lock.value) {
-          if (document.getElementsByClassName('vab-side-bar')[0])
-            document.getElementsByClassName('vab-side-bar')[0].style.display =
-              'none'
-        }
-      })
-
-      return {
-        ...toRefs(state),
-        avatar,
-        lock,
-        title,
-        handleLock,
-        handleUnLock,
-        redomBackground,
-      }
-    },
-  })
-</script>
 
 <style lang="scss" scoped>
   .vab-screen-lock {

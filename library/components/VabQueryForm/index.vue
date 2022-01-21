@@ -4,12 +4,6 @@
   </el-row>
 </template>
 
-<script>
-  export default defineComponent({
-    name: 'VabQueryForm',
-  })
-</script>
-
 <style lang="scss" scoped>
   @mixin panel {
     display: flex;

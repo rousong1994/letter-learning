@@ -1,3 +1,33 @@
+<script setup>
+  import { handleActivePath } from '@/utils/routes'
+  import { translateTitle } from '@/utils/i18n'
+
+  defineProps({
+    layout: {
+      type: String,
+      default: '',
+    },
+  })
+
+  const store = useStore()
+  const route = useRoute()
+  const router = useRouter()
+
+  const tab = computed(() => store.getters['routes/tab'])
+  const tabMenu = computed(() => store.getters['routes/tabMenu'])
+  const activeMenu = computed(() => store.getters['routes/activeMenu'])
+  const routes = computed(() => store.getters['routes/routes'])
+
+  activeMenu.value.data = handleActivePath(route)
+
+  const handleTabClick = () => {
+    if (tabMenu.value) {
+      const { redirect } = tabMenu.value
+      router.push(redirect ? redirect : tabMenu.value)
+    }
+  }
+</script>
+
 <template>
   <div class="vab-nav">
     <el-row :gutter="15">
@@ -6,23 +36,20 @@
           <vab-fold v-if="layout !== 'float'" />
           <el-tabs
             v-if="layout === 'comprehensive'"
-            v-model="extra.first"
+            v-model="tab.data"
             tab-position="top"
             @tab-click="handleTabClick"
           >
-            <template
-              v-for="(route, index) in handleRoutes"
-              :key="index + route.name"
-            >
-              <el-tab-pane :name="route.name">
+            <template v-for="(item, index) in routes" :key="index + item.name">
+              <el-tab-pane :name="item.name">
                 <template #label>
                   <vab-icon
-                    v-if="route.meta.icon"
-                    :icon="route.meta.icon"
-                    :is-custom-svg="route.meta.isCustomSvg"
+                    v-if="item.meta.icon"
+                    :icon="item.meta.icon"
+                    :is-custom-svg="item.meta.isCustomSvg"
                     style="min-width: 16px"
                   />
-                  {{ translateTitle(route.meta.title) }}
+                  {{ translateTitle(item.meta.title) }}
                 </template>
               </el-tab-pane>
             </template>
@@ -35,7 +62,6 @@
           <vab-error-log />
           <vab-lock />
           <vab-search />
-
           <vab-notice />
           <vab-full-screen />
           <vab-language />
@@ -47,63 +73,6 @@
     </el-row>
   </div>
 </template>
-
-<script>
-  import { translateTitle } from '@/utils/i18n'
-  import { openFirstMenu } from '@/config'
-
-  export default defineComponent({
-    name: 'VabNav',
-    props: {
-      layout: {
-        type: String,
-        default: '',
-      },
-    },
-    setup() {
-      const store = useStore()
-      const route = useRoute()
-      const router = useRouter()
-
-      const extra = computed(() => store.getters['settings/extra'])
-      const routes = computed(() => store.getters['routes/routes'])
-
-      const handleRoutes = computed(() =>
-        routes.value.filter(
-          (_route) => _route.meta && _route.meta.hidden !== true
-        )
-      )
-      const handleActiveMenu = () =>
-        routes.value.find((_route) => _route.name === extra.value.first)
-
-      const handleTabClick = (handler) => {
-        if (handler !== true && openFirstMenu) {
-          const { redirect } = handleActiveMenu()
-          router.push(redirect ? redirect : handleActiveMenu())
-        }
-      }
-
-      watch(
-        () => route.matched[0].name,
-        (name) => {
-          extra.value.first = name
-          handleTabClick(true)
-        },
-        {
-          immediate: true,
-        }
-      )
-
-      return {
-        extra,
-        routes,
-        handleRoutes,
-        handleTabClick,
-        translateTitle,
-      }
-    },
-  })
-</script>
 
 <style lang="scss" scoped>
   .vab-nav {

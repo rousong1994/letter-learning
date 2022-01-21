@@ -1,3 +1,102 @@
+<script setup>
+  import { translateTitle } from '@/utils/i18n'
+  import _ from 'lodash'
+
+  const store = useStore()
+
+  const theme = computed(() => store.getters['settings/theme'])
+  const device = computed(() => store.getters['settings/device'])
+
+  const saveTheme = () => store.dispatch('settings/saveTheme')
+  const resetTheme = () => store.dispatch('settings/resetTheme')
+  const updateTheme = () => store.dispatch('settings/updateTheme')
+
+  const { proxy } = getCurrentInstance()
+
+  const drawerVisible = ref(false)
+
+  const handleOpenTheme = () => {
+    drawerVisible.value = true
+  }
+
+  const setDefaultTheme = async () => {
+    await resetTheme()
+    await updateTheme()
+    drawerVisible.value = false
+  }
+
+  const handleSaveTheme = async () => {
+    await saveTheme()
+    drawerVisible.value = false
+  }
+
+  const randomTheme = async () => {
+    const loading = proxy.$baseLoading(0)
+    // 随机换肤重置移除主题，防止代码更新影响样式
+    await resetTheme()
+    const themeNameArray = [
+      'blue-black',
+      'blue-white',
+      'ocean',
+      'green-black',
+      'green-white',
+      'purple-black',
+      'purple-white',
+      'red-black',
+      'red-white',
+    ]
+    theme.value.themeName = _.shuffle(
+      _.pull(themeNameArray, [theme.value.themeName])
+    )[0]
+    const columnStyleArray = ['vertical', 'horizontal', 'card', 'arrow']
+    theme.value.columnStyle = _.shuffle(
+      _.pull(columnStyleArray, [theme.value.columnStyle])
+    )[0]
+    const backgroundArray = ['none', 'vab-background']
+    theme.value.background = _.shuffle(
+      _.pull(backgroundArray, [theme.value.background])
+    )[0]
+    const tabsBarStyleArray = ['card', 'smart', 'smooth']
+    theme.value.tabsBarStyle = _.shuffle(
+      _.pull(tabsBarStyleArray, [theme.value.tabsBarStyle])
+    )[0]
+    const showTabsIconArray = [true, false]
+    theme.value.showTabsIcon = _.shuffle(
+      _.pull(showTabsIconArray, [theme.value.showTabsIcon])
+    )[0]
+    if (device.value === 'desktop') {
+      const layoutArray = [
+        'horizontal',
+        'vertical',
+        'column',
+        'comprehensive',
+        'common',
+        'float',
+      ]
+      theme.value.layout = _.shuffle(
+        _.pull(layoutArray, [theme.value.layout])
+      )[0]
+    } else theme.value.layout = 'vertical'
+    await updateTheme()
+    await saveTheme()
+    setTimeout(() => {
+      loading.close()
+    }, 1000)
+  }
+
+  proxy.$sub('theme', () => {
+    handleOpenTheme()
+  })
+  proxy.$sub('random-theme', () => {
+    randomTheme()
+  })
+
+  onUnmounted(() => {
+    proxy.$unsub('theme')
+    proxy.$unsub('random-theme')
+  })
+</script>
+
 <template>
   <el-drawer
     v-model="drawerVisible"
@@ -258,125 +357,6 @@
     </div>
   </el-drawer>
 </template>
-
-<script>
-  import { translateTitle } from '@/utils/i18n'
-  import _ from 'lodash'
-
-  export default defineComponent({
-    name: 'VabThemeDrawer',
-    setup() {
-      const store = useStore()
-
-      const theme = computed(() => store.getters['settings/theme'])
-      const device = computed(() => store.getters['settings/device'])
-
-      const saveTheme = () => store.dispatch('settings/saveTheme')
-      const resetTheme = () => store.dispatch('settings/resetTheme')
-      const updateTheme = () => store.dispatch('settings/updateTheme')
-
-      const { proxy } = getCurrentInstance()
-
-      const state = reactive({
-        drawerVisible: false,
-      })
-
-      const handleOpenTheme = () => {
-        state.drawerVisible = true
-      }
-
-      const setDefaultTheme = async () => {
-        await resetTheme()
-        await updateTheme()
-        state.drawerVisible = false
-      }
-
-      const handleSaveTheme = async () => {
-        await saveTheme()
-        state.drawerVisible = false
-      }
-
-      const randomTheme = async () => {
-        const loading = proxy.$baseLoading(0)
-        // 随机换肤重置移除主题，防止代码更新影响样式
-        await resetTheme()
-        const themeNameArray = [
-          'blue-black',
-          'blue-white',
-          'ocean',
-          'green-black',
-          'green-white',
-          'purple-black',
-          'purple-white',
-          'red-black',
-          'red-white',
-        ]
-        theme.value.themeName = _.shuffle(
-          _.pull(themeNameArray, [theme.value.themeName])
-        )[0]
-        const columnStyleArray = ['vertical', 'horizontal', 'card', 'arrow']
-        theme.value.columnStyle = _.shuffle(
-          _.pull(columnStyleArray, [theme.value.columnStyle])
-        )[0]
-        const backgroundArray = ['none', 'vab-background']
-        theme.value.background = _.shuffle(
-          _.pull(backgroundArray, [theme.value.background])
-        )[0]
-        const tabsBarStyleArray = ['card', 'smart', 'smooth']
-        theme.value.tabsBarStyle = _.shuffle(
-          _.pull(tabsBarStyleArray, [theme.value.tabsBarStyle])
-        )[0]
-        const showTabsIconArray = [true, false]
-        theme.value.showTabsIcon = _.shuffle(
-          _.pull(showTabsIconArray, [theme.value.showTabsIcon])
-        )[0]
-        if (device.value === 'desktop') {
-          const layoutArray = [
-            'horizontal',
-            'vertical',
-            'column',
-            'comprehensive',
-            'common',
-            'float',
-          ]
-          theme.value.layout = _.shuffle(
-            _.pull(layoutArray, [theme.value.layout])
-          )[0]
-        } else theme.value.layout = 'vertical'
-        await updateTheme()
-        await saveTheme()
-        setTimeout(() => {
-          loading.close()
-        }, 1000)
-      }
-
-      onBeforeMount(() => {
-        proxy.$sub('theme', () => {
-          handleOpenTheme()
-        })
-        proxy.$sub('random-theme', () => {
-          randomTheme()
-        })
-      })
-      onUnmounted(() => {
-        proxy.$unsub('theme')
-        proxy.$unsub('random-theme')
-      })
-
-      return {
-        ...toRefs(state),
-        translateTitle,
-        theme,
-        device,
-        handleOpenTheme,
-        setDefaultTheme,
-        handleSaveTheme,
-        randomTheme,
-        updateTheme,
-      }
-    },
-  })
-</script>
 
 <style lang="scss">
   .vab-drawer {

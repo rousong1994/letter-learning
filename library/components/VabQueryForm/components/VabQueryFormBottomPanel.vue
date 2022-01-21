@@ -5,9 +5,3 @@
     </div>
   </el-col>
 </template>
-
-<script>
-  export default defineComponent({
-    name: 'VabQueryFormBottomPanel',
-  })
-</script>

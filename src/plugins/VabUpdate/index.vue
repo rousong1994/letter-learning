@@ -34,6 +34,7 @@
   } from 'vue'
   import { version } from '../../../package.json'
   import { title } from '@/config'
+  import './registerServiceWorker'
 
   export default defineComponent({
     name: 'VabUpdate',

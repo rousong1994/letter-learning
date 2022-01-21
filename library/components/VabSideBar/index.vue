@@ -1,3 +1,39 @@
+<script setup>
+  import variables from '@vab/styles/variables/variables.scss'
+  import { defaultOpeneds, uniqueOpened } from '@/config'
+  import { handleActivePath } from '@/utils/routes'
+
+  defineProps({
+    layout: {
+      type: String,
+      default: 'horizontal',
+    },
+  })
+
+  const store = useStore()
+  const route = useRoute()
+
+  const collapse = computed(() => store.getters['settings/collapse'])
+  const tab = computed(() => store.getters['routes/tab'])
+  const activeMenu = computed(() => store.getters['routes/activeMenu'])
+  const routes = computed(() => store.getters['routes/routes'])
+  const partialRoutes = computed(() => store.getters['routes/partialRoutes'])
+
+  activeMenu.value.data = handleActivePath(route)
+
+  const menuShow = ref(true)
+  watch(
+    tab,
+    () => {
+      menuShow.value = false
+      nextTick(() => {
+        menuShow.value = true
+      })
+    },
+    { deep: true }
+  )
+</script>
+
 <template>
   <el-scrollbar
     class="vab-side-bar"
@@ -16,7 +52,7 @@
       :background-color="variables['menu-background']"
       :collapse="collapse"
       :collapse-transition="false"
-      :default-active="activeMenu"
+      :default-active="activeMenu.data"
       :default-openeds="defaultOpeneds"
       menu-trigger="click"
       mode="vertical"
@@ -24,97 +60,16 @@
       :unique-opened="uniqueOpened"
     >
       <template
-        v-for="(route, index) in handleRoutes"
-        :key="index + route.name"
+        v-for="(item, index) in layout === 'comprehensive'
+          ? partialRoutes
+          : routes"
+        :key="index + item.name"
       >
-        <vab-menu v-if="route.meta && !route.meta.hidden" :item="route" />
+        <vab-menu v-if="item.meta && !item.meta.hidden" :item="item" />
       </template>
     </el-menu>
   </el-scrollbar>
 </template>
-
-<script>
-  import { handleActivePath, handleMatched } from '@/utils/routes'
-  import { defaultOpeneds, uniqueOpened } from '@/config'
-  import variables from '@vab/styles/variables/variables.scss'
-
-  export default defineComponent({
-    name: 'VabSideBar',
-    props: {
-      layout: {
-        type: String,
-        default: 'vertical',
-      },
-    },
-    setup(props) {
-      const state = reactive({
-        parentName: '',
-        activeMenu: '',
-        menuShow: true,
-      })
-
-      const store = useStore()
-      const route = useRoute()
-
-      const extra = computed(() => store.getters['settings/extra'])
-      const routes = computed(() => store.getters['routes/routes'])
-      const activeName = computed(() => store.getters['routes/activeName'])
-      const collapse = computed(() => store.getters['settings/collapse'])
-
-      const handleRoutes = computed(() =>
-        props.layout === 'comprehensive'
-          ? handlePartialRoutes()
-          : routes.value.flatMap((_route) =>
-              _route.meta && _route.meta.levelHidden === true && _route.children
-                ? _route.children
-                : _route
-            )
-      )
-
-      const handlePartialRoutes = () => {
-        const activeMenu = routes.value.find(
-          (_route) => _route.name === extra.value.first
-        )
-        if (activeMenu && activeMenu.name) state.parentName = activeMenu.name
-
-        return activeMenu ? activeMenu.children : []
-      }
-
-      watchEffect(() => {
-        const activeMenu = routes.value.find(
-          (_route) => _route.name === extra.value.first
-        )
-        if (activeMenu && activeMenu.name) {
-          if (activeMenu.name != state.parentName) {
-            state.menuShow = false
-            nextTick(() => (state.menuShow = true))
-          }
-        }
-
-        state.activeMenu = handleActivePath(route)
-      })
-
-      watch(
-        () => activeName.value,
-        (val) => {
-          const matched = handleMatched(routes.value, val)
-          extra.value.first = matched[0].name
-          state.activeMenu = matched[matched.length - 1].path
-        }
-      )
-
-      return {
-        ...toRefs(state),
-        routes,
-        collapse,
-        variables,
-        handleRoutes,
-        uniqueOpened,
-        defaultOpeneds,
-      }
-    },
-  })
-</script>
 
 <style lang="scss" scoped>
   @mixin active {

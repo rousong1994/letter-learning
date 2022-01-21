@@ -1,5 +1,32 @@
+<!--分栏布局 -->
+<script setup>
+  const store = useStore()
+
+  defineProps({
+    collapse: {
+      type: Boolean,
+      default() {
+        return false
+      },
+    },
+    fixedHeader: {
+      type: Boolean,
+      default() {
+        return true
+      },
+    },
+    showTabs: {
+      type: Boolean,
+      default() {
+        return true
+      },
+    },
+  })
+
+  const theme = computed(() => store.getters['settings/theme'])
+</script>
+
 <template>
-  <!--分栏布局 -->
   <div
     class="vab-layout-column"
     :class="{
@@ -28,39 +55,6 @@
     </div>
   </div>
 </template>
-
-<script>
-  export default defineComponent({
-    name: 'VabLayoutColumn',
-    props: {
-      collapse: {
-        type: Boolean,
-        default() {
-          return false
-        },
-      },
-      fixedHeader: {
-        type: Boolean,
-        default() {
-          return true
-        },
-      },
-      showTabs: {
-        type: Boolean,
-        default() {
-          return true
-        },
-      },
-    },
-    setup() {
-      const store = useStore()
-
-      return {
-        theme: computed(() => store.getters['settings/theme']),
-      }
-    },
-  })
-</script>
 
 <style lang="scss" scoped>
   .vab-layout-column {

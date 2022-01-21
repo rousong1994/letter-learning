@@ -1,3 +1,21 @@
+<script setup>
+  import getPageTitle from '@/utils/pageTitle'
+  import i18n from '@/i18n'
+
+  const store = useStore()
+  const route = useRoute()
+
+  const theme = computed(() => store.getters['settings/theme'])
+
+  const changeLanguage = (language) =>
+    store.dispatch('settings/changeLanguage', language)
+  const handleCommand = (language) => {
+    changeLanguage(language)
+    i18n.global.locale = language
+    document.title = getPageTitle(route.meta.title)
+  }
+</script>
+
 <template>
   <el-dropdown v-if="theme.showLanguage" @command="handleCommand">
     <vab-icon icon="translate" />
@@ -9,29 +27,3 @@
     </template>
   </el-dropdown>
 </template>
-
-<script>
-  import getPageTitle from '@/utils/pageTitle'
-  import i18n from '@/i18n'
-
-  export default defineComponent({
-    name: 'VabLanguage',
-    setup() {
-      const store = useStore()
-      const route = useRoute()
-
-      const changeLanguage = (language) =>
-        store.dispatch('settings/changeLanguage', language)
-      const handleCommand = (language) => {
-        changeLanguage(language)
-        i18n.global.locale = language
-        document.title = getPageTitle(route.meta.title)
-      }
-
-      return {
-        handleCommand,
-        theme: computed(() => store.getters['settings/theme']),
-      }
-    },
-  })
-</script>

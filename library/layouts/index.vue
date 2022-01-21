@@ -19,9 +19,9 @@
   const Components = {}
   imports
     .keys()
-    .map(imports)
-    .forEach((item) => {
-      if (item.default) Components[item.default.name] = item.default
+    .filter((key) => key !== './index.vue')
+    .forEach((key) => {
+      Components[key.replace(/(\/|\.|index.vue)/g, '')] = imports(key).default
     })
 
   export default defineComponent({
@@ -63,12 +63,11 @@
         }
       }
 
-      onBeforeMount(() => {
-        oldLayout = theme.value.layout
-        window.addEventListener('resize', handleLayouts)
-        handleLayouts()
-        updateTheme()
-      })
+      oldLayout = theme.value.layout
+      window.addEventListener('resize', handleLayouts)
+      handleLayouts()
+      updateTheme()
+
       onBeforeUnmount(() => {
         if (isMobile) theme.value.layout = oldLayout
         window.removeEventListener('resize', handleLayouts)

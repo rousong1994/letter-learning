@@ -2,19 +2,47 @@
  * @description 路由拦截状态管理，目前两种模式：all模式与intelligence模式，其中partialRoutes是菜单暂未使用
  */
 import { asyncRoutes, constantRoutes, resetRouter } from '@/router'
-import { getList } from '@/api/router'
 import { convertRouter, filterRoutes } from '@/utils/routes'
 import { authentication, rolesControl } from '@/config'
 import { isArray } from '@/utils/validate'
+import { getList } from '@/api/router'
 import { gp } from '@gp'
 
 const state = () => ({
+  /**
+   * 一级菜单值
+   */
+  tab: {
+    data: undefined,
+  },
+  /**
+   * 一级菜单
+   */
+  tabMenu: undefined,
+  /**
+   * 自定义激活菜单
+   */
+  activeMenu: {
+    data: undefined,
+  },
+  /**
+   * 一级菜单
+   */
   routes: [],
-  activeName: '',
 })
 const getters = {
-  routes: (state) => state.routes,
-  activeName: (state) => state.activeName,
+  tab: (state) => state.tab,
+  tabMenu: (state) =>
+    state.tab.data
+      ? state.routes.find((route) => route.name === state.tab.data)
+      : { meta: { title: '' } },
+  activeMenu: (state) => state.activeMenu,
+  routes: (state) =>
+    state.routes.filter((_route) => _route.meta && _route.meta.hidden !== true),
+  partialRoutes: (state) =>
+    state.tab.data
+      ? state.routes.find((route) => route.name === state.tab.data).children
+      : [],
 }
 const mutations = {
   /**
@@ -45,10 +73,10 @@ const mutations = {
   /**
    * @description 修改 activeName
    * @param {*} state
-   * @param activeName 当前激活菜单
+   * @param activeMenu 当前激活菜单
    */
-  changeActiveName(state, activeName) {
-    state.activeName = activeName
+  changeActiveMenu(state, activeMenu) {
+    state.activeMenu = activeMenu
   },
 }
 const actions = {
@@ -95,12 +123,12 @@ const actions = {
     commit('changeMenuMeta', options)
   },
   /**
-   * @description 修改 activeName
+   * @description 修改 activeMenu
    * @param {*} { commit }
-   * @param activeName 当前激活菜单
+   * @param activeMenu 当前激活菜单
    */
-  changeActiveName({ commit }, activeName) {
-    commit('changeActiveName', activeName)
+  changeActiveMenu({ commit }, activeMenu) {
+    commit('changeActiveMenu', activeMenu)
   },
 }
 export default { state, getters, mutations, actions }

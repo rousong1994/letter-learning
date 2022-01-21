@@ -1,3 +1,42 @@
+<script setup>
+  import { onBeforeRouteLeave } from 'vue-router'
+
+  defineProps({
+    header: {
+      type: String,
+      default: '',
+    },
+    bodyStyle: {
+      type: [String, Object, Array],
+      default: '',
+    },
+    shadow: {
+      type: String,
+      default: '',
+    },
+    skeleton: {
+      type: Boolean,
+      default: false,
+    },
+    skeletonRows: {
+      type: Number,
+      default: 4, //显示的数量会比传入的数量多 1
+    },
+  })
+
+  let timer = null
+  const skeletonShow = ref(null)
+
+  timer = setTimeout(() => {
+    skeletonShow.value = false
+  }, 500)
+
+  onBeforeRouteLeave((to, from, next) => {
+    clearInterval(timer)
+    next()
+  })
+</script>
+
 <template>
   <el-card :body-style="bodyStyle" class="vab-card" :shadow="shadow">
     <template v-if="$slots.header || header" #header>
@@ -16,55 +55,6 @@
     <slot v-else class="vab-card-transition" />
   </el-card>
 </template>
-
-<script>
-  import { onBeforeRouteLeave } from 'vue-router'
-
-  export default defineComponent({
-    name: 'VabCard',
-    props: {
-      header: {
-        type: String,
-        default: '',
-      },
-      bodyStyle: {
-        type: [String, Object, Array],
-        default: '',
-      },
-      shadow: {
-        type: String,
-        default: '',
-      },
-      skeleton: {
-        type: Boolean,
-        default: false,
-      },
-      skeletonRows: {
-        type: Number,
-        default: 4, //显示的数量会比传入的数量多 1
-      },
-    },
-    setup() {
-      const state = reactive({
-        skeletonShow: true,
-        timer: null,
-      })
-
-      state.timer = setTimeout(() => {
-        state.skeletonShow = false
-      }, 500)
-
-      onBeforeRouteLeave((to, from, next) => {
-        clearInterval(state.timer)
-        next()
-      })
-
-      return {
-        ...toRefs(state),
-      }
-    },
-  })
-</script>
 
 <style lang="scss" scoped>
   .vab-card {

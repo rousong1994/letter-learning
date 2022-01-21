@@ -1,3 +1,11 @@
+<script setup>
+  const store = useStore()
+
+  const collapse = computed(() => store.getters['settings/collapse'])
+
+  const toggleCollapse = () => store.dispatch('settings/toggleCollapse')
+</script>
+
 <template>
   <vab-icon
     class="fold-unfold"
@@ -5,20 +13,6 @@
     @click="toggleCollapse"
   />
 </template>
-
-<script>
-  export default defineComponent({
-    name: 'VabFold',
-    setup() {
-      const store = useStore()
-
-      return {
-        collapse: computed(() => store.getters['settings/collapse']),
-        toggleCollapse: () => store.dispatch('settings/toggleCollapse'),
-      }
-    },
-  })
-</script>
 
 <style lang="scss" scoped>
   .fold-unfold {

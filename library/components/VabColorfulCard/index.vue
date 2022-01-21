@@ -1,3 +1,28 @@
+<script setup>
+  defineProps({
+    shadow: {
+      type: String,
+      default: '',
+    },
+    colorFrom: {
+      type: String,
+      default: '',
+    },
+    colorTo: {
+      type: String,
+      default: '',
+    },
+    title: {
+      type: String,
+      default: '',
+    },
+    icon: {
+      type: String,
+      default: '',
+    },
+  })
+</script>
+
 <template>
   <el-card
     class="vab-colorful-card"
@@ -12,33 +37,6 @@
   </el-card>
 </template>
 
-<script>
-  export default {
-    name: 'VabColorfulCard',
-    props: {
-      shadow: {
-        type: String,
-        default: '',
-      },
-      colorFrom: {
-        type: String,
-        default: '',
-      },
-      colorTo: {
-        type: String,
-        default: '',
-      },
-      title: {
-        type: String,
-        default: '',
-      },
-      icon: {
-        type: String,
-        default: '',
-      },
-    },
-  }
-</script>
 <style lang="scss" scoped>
   .vab-colorful-card {
     position: relative;

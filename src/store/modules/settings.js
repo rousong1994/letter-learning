@@ -64,7 +64,6 @@ const state = () => ({
   language: language || i18n,
   lock: lock,
   theme: getLocalStorage('theme') || { ...defaultTheme },
-  extra: { first: '' },
 })
 const getters = {
   logo: (state) => state.logo,
@@ -74,7 +73,6 @@ const getters = {
   language: (state) => state.language,
   lock: (state) => state.lock,
   theme: (state) => state.theme,
-  extra: (state) => state.extra,
 }
 const mutations = {
   lock(state) {
