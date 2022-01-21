@@ -1,5 +1,4 @@
 <script setup>
-  import { handleActivePath } from '@/utils/routes'
   import variables from '@vab/styles/variables/variables.scss'
 
   defineProps({
@@ -10,12 +9,9 @@
   })
 
   const store = useStore()
-  const route = useRoute()
 
   const activeMenu = computed(() => store.getters['routes/activeMenu'])
   const routes = computed(() => store.getters['routes/routes'])
-
-  activeMenu.value.data = handleActivePath(route)
 </script>
 
 <template>

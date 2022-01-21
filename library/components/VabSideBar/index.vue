@@ -1,7 +1,6 @@
 <script setup>
   import variables from '@vab/styles/variables/variables.scss'
   import { defaultOpeneds, uniqueOpened } from '@/config'
-  import { handleActivePath } from '@/utils/routes'
 
   defineProps({
     layout: {
@@ -11,15 +10,12 @@
   })
 
   const store = useStore()
-  const route = useRoute()
 
   const collapse = computed(() => store.getters['settings/collapse'])
   const tab = computed(() => store.getters['routes/tab'])
   const activeMenu = computed(() => store.getters['routes/activeMenu'])
   const routes = computed(() => store.getters['routes/routes'])
   const partialRoutes = computed(() => store.getters['routes/partialRoutes'])
-
-  activeMenu.value.data = handleActivePath(route)
 
   const menuShow = ref(true)
   watch(

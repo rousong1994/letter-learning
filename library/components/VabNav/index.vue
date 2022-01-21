@@ -1,5 +1,4 @@
 <script setup>
-  import { handleActivePath } from '@/utils/routes'
   import { translateTitle } from '@/utils/i18n'
 
   defineProps({
@@ -10,15 +9,11 @@
   })
 
   const store = useStore()
-  const route = useRoute()
   const router = useRouter()
 
   const tab = computed(() => store.getters['routes/tab'])
   const tabMenu = computed(() => store.getters['routes/tabMenu'])
-  const activeMenu = computed(() => store.getters['routes/activeMenu'])
   const routes = computed(() => store.getters['routes/routes'])
-
-  activeMenu.value.data = handleActivePath(route)
 
   const handleTabClick = () => {
     if (tabMenu.value) {

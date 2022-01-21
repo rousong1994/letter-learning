@@ -1,7 +1,6 @@
 <script setup>
   import variables from '@vab/styles/variables/variables.scss'
   import { defaultOpeneds, uniqueOpened } from '@/config'
-  import { handleActivePath } from '@/utils/routes'
   import { translateTitle } from '@/utils/i18n'
   import { isExternal } from '@/utils/validate'
 
@@ -19,8 +18,6 @@
 
   const foldSideBar = () => store.dispatch('settings/foldSideBar')
   const openSideBar = () => store.dispatch('settings/openSideBar')
-
-  activeMenu.value.data = handleActivePath(route)
 
   const handleTabClick = () => {
     if (isExternal(tabMenu.value.path)) {
