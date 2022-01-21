@@ -31,7 +31,7 @@
   }
 
   const randomTheme = async () => {
-    const loading = proxy.$baseLoading(0)
+    // const loading = proxy.$baseLoading(0)
     // 随机换肤重置移除主题，防止代码更新影响样式
     await resetTheme()
     const themeNameArray = [
@@ -79,9 +79,9 @@
     } else theme.value.layout = 'vertical'
     await updateTheme()
     await saveTheme()
-    setTimeout(() => {
-      loading.close()
-    }, 1000)
+    // setTimeout(() => {
+    //   loading.close()
+    // }, 1000)
   }
 
   proxy.$sub('theme', () => {

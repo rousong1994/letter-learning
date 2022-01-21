@@ -62,7 +62,7 @@
 
 <script>
   import { handleActivePath } from '@/utils/routes'
-  import VabJsonViewer from '@/plugins/VabJsonViewer'
+  import VabJsonViewer from 'vue-json-viewer'
   import { Refresh } from '@element-plus/icons-vue'
 
   export default defineComponent({

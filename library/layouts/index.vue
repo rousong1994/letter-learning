@@ -1,5 +1,5 @@
 <template>
-  <div class="vue-admin-beautiful-wrapper" :class="classObj">
+  <div class="vue-admin-beautiful-wrapper" :class="{ mobile }">
     <component
       :is="'vab-layout-' + theme.layout"
       :collapse="collapse"
@@ -40,43 +40,37 @@
       const openSideBar = () => store.dispatch('settings/openSideBar')
       const updateTheme = () => store.dispatch('settings/updateTheme')
 
-      let isMobile = false
-      let oldLayout = ''
+      let mobile = ref(false)
+      let oldLayout = theme.value.layout
 
-      const classObj = computed(() => {
-        return {
-          mobile: device.value === 'mobile',
-        }
-      })
-
-      const handleLayouts = () => {
-        const isMobileTemp =
-          document.body.getBoundingClientRect().width - 1 < 992
-        if (isMobileTemp !== isMobile) {
-          if (isMobileTemp) {
-            oldLayout = theme.value.layout
-            foldSideBar()
-          } else openSideBar()
-          theme.value.layout = isMobileTemp ? 'vertical' : oldLayout
-          toggleDevice(isMobileTemp ? 'mobile' : 'desktop')
-          isMobile = isMobileTemp
-        }
+      const resizeBody = () => {
+        mobile.value = document.body.getBoundingClientRect().width - 1 < 992
       }
 
-      oldLayout = theme.value.layout
-      window.addEventListener('resize', handleLayouts)
-      handleLayouts()
+      watch(mobile, (val) => {
+        if (val) {
+          oldLayout = theme.value.layout
+          foldSideBar()
+        } else {
+          openSideBar()
+        }
+        theme.value.layout = val ? 'vertical' : oldLayout
+        toggleDevice(val ? 'mobile' : 'desktop')
+      })
+
+      resizeBody()
       updateTheme()
 
+      window.addEventListener('resize', resizeBody)
       onBeforeUnmount(() => {
-        if (isMobile) theme.value.layout = oldLayout
-        window.removeEventListener('resize', handleLayouts)
+        if (mobile) theme.value.layout = oldLayout
+        window.removeEventListener('resize', resizeBody)
       })
 
       return {
         theme,
         device,
-        classObj,
+        mobile,
         collapse,
         foldSideBar,
         openSideBar,

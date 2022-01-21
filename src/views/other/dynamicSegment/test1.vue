@@ -6,7 +6,7 @@
 </template>
 
 <script>
-  import VabJsonViewer from '@/plugins/VabJsonViewer'
+  import VabJsonViewer from 'vue-json-viewer'
 
   export default defineComponent({
     name: 'Test1',

@@ -100,6 +100,7 @@
     "vab-templates-vue3": "^0.0.5",
     "vue-eslint-parser": "^8.1.0",
     "vue-global-api": "^0.4.1",
+    "vue-json-viewer": "3",
     "webpack": "4.46.0",
     "webpackbar": "^5.0.2"
   },
