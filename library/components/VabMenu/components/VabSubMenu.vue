@@ -12,11 +12,11 @@
 </script>
 
 <template>
-  <div v-if="itemOrMenu.meta && itemOrMenu.meta.levelHidden">
+  <template v-if="itemOrMenu.meta && itemOrMenu.meta.levelHidden">
     <template v-for="route in itemOrMenu.children" :key="route.path">
       <vab-menu :item="route" />
     </template>
-  </div>
+  </template>
   <el-sub-menu v-else :index="itemOrMenu.path" popper-append-to-body>
     <template #title>
       <vab-icon
