@@ -24,13 +24,13 @@ module.exports = {
           priority: 20,
         },
         elementUI: {
-          name: 'element-ui',
-          test: /[\\/]node_modules[\\/]element-ui(.*)[\\/]/,
+          name: 'element-plus',
+          test: /[\\/]node_modules[\\/]element-plus(.*)[\\/]/,
           priority: 30,
         },
         extra: {
-          name: 'vab-extra',
-          test: resolve('src/extra'),
+          name: 'vab-plugins',
+          test: resolve('src/plugins'),
           priority: 40,
         },
         // 根据使用模块抽取公共代码
