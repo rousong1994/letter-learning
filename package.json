@@ -28,7 +28,7 @@
     "@logicflow/extension": "^1.0.7",
     "@vueuse/core": "^7.5.4",
     "@wangeditor/core": "^0.14.0",
-    "@wangeditor/editor": "^0.14.0",
+    "@wangeditor/editor": "^0.14.1",
     "@wangeditor/editor-for-vue": "^5.1.8-6",
     "axios": "^0.25.0",
     "core-js": "^3.20.3",
