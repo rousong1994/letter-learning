@@ -38,4 +38,6 @@ module.exports = {
   collapse: false,
   // 是否开启页面动画
   showPageTransition: true,
+  // 是否开启锁屏
+  showLock: true,
 }

@@ -1,4 +1,5 @@
 <script setup>
+  /* bug: 必须手动引入一次ref，否则打包报ref is not defined，原因未知 */
   import { ref } from 'vue'
 
   const vFocus = {
@@ -11,6 +12,7 @@
   const avatar = computed(() => store.getters['user/avatar'])
   const lock = computed(() => store.getters['settings/lock'])
   const title = computed(() => store.getters['settings/title'])
+  const theme = computed(() => store.getters['settings/theme'])
 
   const background = ref(
     `https://gitee.com/chu1204505056/image/raw/master/vab-image-lock/${Math.round(
@@ -64,9 +66,9 @@
 </script>
 
 <template>
-  <vab-icon icon="lock-line" @click="handleLock" />
+  <vab-icon v-if="theme.showLock" icon="lock-line" @click="handleLock" />
 
-  <transition mode="out-in" name="fade-transform">
+  <transition v-if="theme.showLock" mode="out-in" name="fade-transform">
     <div v-if="lock" class="vab-screen-lock">
       <div
         class="vab-screen-lock-background"
