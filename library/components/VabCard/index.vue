@@ -25,7 +25,7 @@
   })
 
   let timer = null
-  const skeletonShow = ref(null)
+  const skeletonShow = ref(true)
 
   timer = setTimeout(() => {
     skeletonShow.value = false
