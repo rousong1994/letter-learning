@@ -32,7 +32,7 @@
     <el-badge
       type="danger"
       :value="errorLogs.length"
-      @click="dialogTableVisible.value = true"
+      @click="dialogTableVisible = true"
     >
       <vab-icon icon="bug-line" />
     </el-badge>
@@ -82,7 +82,7 @@
         </el-table-column>
       </el-table>
       <template #footer>
-        <el-button @click="dialogTableVisible.value = false">取 消</el-button>
+        <el-button @click="dialogTableVisible = false">取 消</el-button>
         <el-button type="danger" @click="clearAll">暂不显示</el-button>
       </template>
     </el-dialog>
