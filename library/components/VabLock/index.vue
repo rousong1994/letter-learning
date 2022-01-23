@@ -1,5 +1,5 @@
 <script setup>
-  import dayjs from 'dayjs'
+  import { ref } from 'vue'
 
   const vFocus = {
     mounted(el) {
@@ -11,18 +11,6 @@
   const avatar = computed(() => store.getters['user/avatar'])
   const lock = computed(() => store.getters['settings/lock'])
   const title = computed(() => store.getters['settings/title'])
-
-  const time = ref(0)
-  onMounted(() => {
-    setInterval(() => {
-      time.value = dayjs().format('HH:mm:ss')
-    }, 1000)
-    // if (lock.value) {
-    //   if (document.getElementsByClassName('vab-side-bar')[0])
-    //     document.getElementsByClassName('vab-side-bar')[0].style.display =
-    //       'none'
-    // }
-  })
 
   const background = ref(
     `https://gitee.com/chu1204505056/image/raw/master/vab-image-lock/${Math.round(
@@ -93,10 +81,7 @@
         <div class="vab-screen-lock-content-title">
           <el-avatar :size="180" :src="avatar" />
           <vab-icon :icon="lockIcon ? 'lock-line' : 'lock-unlock-line'" />
-
           {{ title }} 屏幕已锁定
-
-          {{ time }}
         </div>
         <div class="vab-screen-lock-content-form">
           <el-form ref="formRef" :model="form" :rules="rules" @submit.prevent>
