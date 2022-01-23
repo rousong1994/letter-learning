@@ -13,21 +13,23 @@
 
   const { proxy } = getCurrentInstance()
 
-  const drawerVisible = ref(false)
+  const state = reactive({
+    drawerVisible: false,
+  })
 
   const handleOpenTheme = () => {
-    drawerVisible.value = true
+    state.drawerVisible = true
   }
 
   const setDefaultTheme = async () => {
     await resetTheme()
     await updateTheme()
-    drawerVisible.value = false
+    state.drawerVisible = false
   }
 
   const handleSaveTheme = async () => {
     await saveTheme()
-    drawerVisible.value = false
+    state.drawerVisible = false
   }
 
   const randomTheme = async () => {
@@ -99,7 +101,7 @@
 
 <template>
   <el-drawer
-    v-model="drawerVisible"
+    v-model="state.drawerVisible"
     append-to-body
     custom-class="vab-drawer"
     direction="rtl"
