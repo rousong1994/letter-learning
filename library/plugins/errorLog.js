@@ -9,13 +9,13 @@ export const needErrorLog = () => {
 
 export const addErrorLog = (err) => {
   // eslint-disable-next-line no-console
-  if (!err.isRequest) console.error('vue-admin-beautiful错误拦截:', err)
+  if (!err.isRequest) console.error('vue-admin-better错误拦截:', err)
   const url = window.location.href
   store.dispatch('errorLog/addErrorLog', { err, url }).then(() => {})
 }
 
 export function setup(app) {
-  if (!needErrorLog()) {
+  if (needErrorLog()) {
     app.config.errorHandler = addErrorLog
   }
 }

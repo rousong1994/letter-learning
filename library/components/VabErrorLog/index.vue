@@ -5,24 +5,24 @@
 
   const clearErrorLog = () => store.dispatch('errorLog/clearErrorLog')
 
-  const dialogTableVisible = ref(false)
+  const state = reactive({
+    dialogVisible: false,
+  })
   const searchList = [
     {
       title: '百度搜索',
       url: 'https://www.baidu.com/baidu?wd=',
+      icon: 'baidu-line',
     },
     {
       title: '谷歌搜索',
       url: 'https://www.google.com/search?q=',
-    },
-    {
-      title: 'Magi搜索',
-      url: 'https://magi.com/search?q=',
+      icon: 'google-line',
     },
   ]
 
   const clearAll = () => {
-    dialogTableVisible.value = false
+    state.dialogVisible = false
     clearErrorLog()
   }
 </script>
@@ -32,15 +32,15 @@
     <el-badge
       type="danger"
       :value="errorLogs.length"
-      @click="dialogTableVisible = true"
+      @click="state.dialogVisible = true"
     >
       <vab-icon icon="bug-line" />
     </el-badge>
 
     <el-dialog
-      v-model="dialogTableVisible"
+      v-model="state.dialogVisible"
       append-to-body
-      title="admin-plus(vue-admin-beautiful pro 版本) 异常捕获(温馨提示：错误必须解决)"
+      title="admin-plus 异常捕获(温馨提示：错误必须解决)"
       width="70%"
     >
       <el-table border :data="errorLogs">
@@ -74,7 +74,8 @@
               :href="item.url + row.err.message"
               target="_blank"
             >
-              <el-button type="primary">
+              <el-button>
+                <vab-icon :icon="item.icon" />
                 {{ item.title }}
               </el-button>
             </a>
@@ -82,7 +83,7 @@
         </el-table-column>
       </el-table>
       <template #footer>
-        <el-button @click="dialogTableVisible = false">取 消</el-button>
+        <el-button @click="state.dialogVisible = false">取 消</el-button>
         <el-button type="danger" @click="clearAll">暂不显示</el-button>
       </template>
     </el-dialog>
