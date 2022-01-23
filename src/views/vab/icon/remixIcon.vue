@@ -47,7 +47,7 @@
         :xl="2"
         :xs="6"
       >
-        <vab-card shadow="hover" @click="handleCopyIcon(item, $event)">
+        <vab-card shadow="hover" @click="handleCopyIcon(item.icon, $event)">
           <vab-icon
             :icon="item.icon"
             :style="{
@@ -56,7 +56,7 @@
             }"
           />
         </vab-card>
-        <div class="icon-text" @click="handleCopyText(item, $event)">
+        <div class="icon-text" @click="handleCopyText(item.icon, $event)">
           {{ item.icon }}
         </div>
       </el-col>
