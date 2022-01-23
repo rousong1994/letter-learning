@@ -118,7 +118,7 @@
                 'vab-upload-image': () => {
                   proxy.$baseConfirm(
                     '演示环境未使用真实文件服务器，故图片上传回显不会生效，开发时请修改为正式文件服务器地址',
-                    '开发注意事项！！！',
+                    '温馨提示',
                     () => {
                       state['vabUploadRef'].handleShow()
                     },

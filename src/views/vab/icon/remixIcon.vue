@@ -35,7 +35,9 @@
           </el-form-item>
         </el-form>
       </el-col>
-
+      <el-col v-if="emptyShow" :span="24">
+        <el-empty class="vab-data-empty" description="暂无数据" />
+      </el-col>
       <el-col
         v-for="(item, index) in queryIcon"
         :key="index"
@@ -58,7 +60,6 @@
           {{ item.icon }}
         </div>
       </el-col>
-
       <el-col :span="24">
         <el-pagination
           background
@@ -94,6 +95,7 @@
           num: 28,
         },
         layout: 'total, sizes, prev, pager, next, jumper',
+        emptyShow: true,
       })
 
       const fetchData = async () => {
@@ -105,6 +107,7 @@
         })
 
         state.total = total
+        state.emptyShow = false
       }
       const handleSizeChange = (val) => {
         state.queryForm.pageSize = val
