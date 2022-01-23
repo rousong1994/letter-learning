@@ -106,7 +106,7 @@
     size="285px"
     :title="translateTitle('主题配置')"
   >
-    <el-scrollbar>
+    <el-scrollbar height="88vh">
       <el-form ref="form" label-position="left" :model="theme">
         <el-form-item>
           <template #label>
@@ -347,14 +347,14 @@
         </el-form-item>
       </el-form>
     </el-scrollbar>
-    <div class="el-drawer__footer">
+    <template #footer>
       <el-button type="primary" @click="handleSaveTheme">
         {{ translateTitle('保存') }}
       </el-button>
       <el-button @click="setDefaultTheme">
         {{ translateTitle('恢复默认') }}
       </el-button>
-    </div>
+    </template>
   </el-drawer>
 </template>
 
@@ -386,22 +386,6 @@
 
           .el-form-item__content {
             flex: 0 0 auto;
-          }
-
-          @font-face {
-            font-family: 'remixicon';
-            src: url('~remixicon/fonts/remixicon.eot?t=1590207869815'); /* IE9*/
-            src: url('~remixicon/fonts/remixicon.eot?t=1590207869815#iefix')
-                format('embedded-opentype'),
-              url('~remixicon/fonts/remixicon.woff2?t=1590207869815')
-                format('woff2'),
-              url('~remixicon/fonts/remixicon.woff?t=1590207869815')
-                format('woff'),
-              url('~remixicon/fonts/remixicon.ttf?t=1590207869815')
-                format('truetype'),
-              url('~remixicon/fonts/remixicon.svg?t=1590207869815#remixicon')
-                format('svg');
-            font-display: swap;
           }
 
           &.vab-item-custom {
@@ -459,17 +443,17 @@
           }
         }
       }
+    }
 
-      .el-drawer__footer {
-        position: absolute;
-        right: 0;
-        bottom: 0;
-        left: 0;
-        z-index: $base-z-index + 1;
-        padding: math.div($base-padding, 2);
-        background: var(--el-color-white);
-        border-top: 1px solid $base-border-color;
-      }
+    .el-drawer__footer {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      z-index: $base-z-index + 1;
+      padding: math.div($base-padding, 2);
+      background: var(--el-color-white);
+      border-top: 1px solid $base-border-color;
     }
   }
 </style>
