@@ -12,7 +12,9 @@
         :suffix="countConfig.suffix"
       />
     </p>
-    <div class="right-icon"><vab-icon :icon="icon" /></div>
+    <div class="right-icon">
+      <vab-icon :icon="icon" />
+    </div>
 
     <div class="bottom">
       自上周以来
@@ -94,6 +96,7 @@
       background: var(--el-color-primary-light-9);
       border-radius: 50%;
       transform: translateY(-50%);
+
       i {
         font-size: 35px;
       }
@@ -124,6 +127,7 @@
         var(--el-color-primary-light-4),
         var(--el-color-primary)
       );
+
       .bottom {
         .ri-arrow-up-line {
           color: #fff;
@@ -135,6 +139,7 @@
           background: var(--el-color-primary-light-9);
           transform: scale(0.8);
         }
+
         span {
           color: #fff;
         }

@@ -165,7 +165,7 @@
 <script>
   import { doDelete, getList } from '@/api/table'
   import VabDraggable from 'vuedraggable'
-  import { Plus, Delete, Search, Setting } from '@element-plus/icons-vue'
+  import { Delete, Plus, Search, Setting } from '@element-plus/icons-vue'
 
   export default defineComponent({
     name: 'CustomTable',
@@ -178,11 +178,6 @@
 
       const state = reactive({
         editRef: null,
-        list2: [
-          { name: 'John', id: 0 },
-          { name: 'Joao', id: 1 },
-          { name: 'Jean', id: 2 },
-        ],
         border: true,
         height: proxy.$baseTableHeight(1),
         stripe: false,
@@ -343,16 +338,19 @@
         cursor: pointer;
       }
     }
+
     .right-panel {
       .stripe-panel,
       .border-panel {
         margin: 0 10px #{math.div($base-margin, 2)} 10px !important;
+
         :deep() {
           .el-checkbox__label {
             margin-left: 0 !important;
           }
         }
       }
+
       [class*='ri'] {
         font-size: $base-font-size-big;
         color: var(--el-color-black);

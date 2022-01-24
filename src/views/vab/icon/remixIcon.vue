@@ -162,6 +162,7 @@
           margin-right: 10px;
         }
       }
+
       .el-card__body {
         position: relative;
         display: flex;

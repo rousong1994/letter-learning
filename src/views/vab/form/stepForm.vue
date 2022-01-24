@@ -91,6 +91,7 @@
             color: var(--el-color-white);
             background: var(--el-color-primary);
           }
+
           .el-step__line {
             height: 1px;
             background: var(--el-color-primary);

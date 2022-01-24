@@ -180,6 +180,7 @@
       margin: 20px auto 0px auto;
       background-color: #fff;
       border: 0;
+
       input {
         width: 100%;
         margin-bottom: 10px;
@@ -204,10 +205,12 @@
       background-color: #fff;
       border: 0;
     }
+
     .wang-editor-footer {
       width: 70%;
       margin: auto;
     }
+
     @media (max-width: 576px) {
       .wang-editor-title,
       .wang-editor-content,

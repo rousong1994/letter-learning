@@ -31,6 +31,7 @@ export default function registerEnd(lf) {
           })
         )
       }
+
       getShape() {
         const { model } = this.props
         const { x, y } = model
