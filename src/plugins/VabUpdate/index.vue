@@ -33,12 +33,15 @@
     toRefs,
   } from 'vue'
   import { version } from '../../../package.json'
-  import { title } from '@/config'
   import './registerServiceWorker'
 
   export default defineComponent({
     name: 'VabUpdate',
     setup() {
+      const store = useStore()
+
+      const title = computed(() => store.getters['settings/title'])
+
       const { proxy } = getCurrentInstance()
 
       const state = reactive({

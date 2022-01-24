@@ -1,5 +1,6 @@
 <script setup>
-  import { title } from '@/config'
+  const store = useStore()
+  const title = computed(() => store.getters['settings/title'])
   const fullYear = new Date().getFullYear()
 </script>
 

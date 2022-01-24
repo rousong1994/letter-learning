@@ -5,7 +5,7 @@ import { getUserInfo, login, logout, socialLogin } from '@/api/user'
 import { getToken, removeToken, setToken } from '@/utils/token'
 import { resetRouter } from '@/router'
 import { isArray, isString } from '@/utils/validate'
-import { title, tokenName } from '@/config'
+import { tokenName } from '@/config'
 import { gp } from '@gp'
 
 const state = () => ({
@@ -56,14 +56,12 @@ const actions = {
     commit('setUsername', 'admin(未开启登录拦截)')
   },
   /**
-   * @description 登录
-   * @param {*} { commit }
-   * @param {*} userInfo
+   * @description 设置token并发送提醒
+   * @param {*} { commit, rootState }
+   * @param {string} token 更新令牌
+   * @param {string} tokenName 令牌名称
    */
-  async login({ commit }, userInfo) {
-    const {
-      data: { [tokenName]: token },
-    } = await login(userInfo)
+  setToken({ commit, rootState }, { token, tokenName }) {
     if (token) {
       commit('setToken', token)
       const hour = new Date().getHours()
@@ -77,7 +75,10 @@ const actions = {
           : hour < 18
           ? '下午好'
           : '晚上好'
-      gp.$baseNotify(`欢迎登录${title}`, `${thisTime}！`)
+      gp.$baseNotify(
+        `欢迎登录${rootState['settings']['title']}`,
+        `${thisTime}！`
+      )
     } else {
       const err = `登录接口异常，未正确返回${tokenName}...`
       gp.$baseMessage(err, 'error', 'vab-hey-message-error')
@@ -85,33 +86,26 @@ const actions = {
     }
   },
   /**
+   * @description 登录
+   * @param {*} { commit }
+   * @param {*} userInfo
+   */
+  async login({ dispatch }, userInfo) {
+    const {
+      data: { [tokenName]: token },
+    } = await login(userInfo)
+    dispatch('setToken', { token, tokenName })
+  },
+  /**
    * @description 第三方登录
    * @param {*} {}
    * @param {*} tokenData
    */
-  async socialLogin({ commit }, tokenData) {
+  async socialLogin({ dispatch }, tokenData) {
     const {
       data: { [tokenName]: token },
     } = await socialLogin(tokenData)
-    if (token) {
-      commit('setToken', token)
-      const hour = new Date().getHours()
-      const thisTime =
-        hour < 8
-          ? '早上好'
-          : hour <= 11
-          ? '上午好'
-          : hour <= 13
-          ? '中午好'
-          : hour < 18
-          ? '下午好'
-          : '晚上好'
-      gp.$baseNotify(`欢迎登录${title}`, `${thisTime}！`)
-    } else {
-      const err = `login核心接口异常，请检查返回JSON格式是否正确，是否正确返回${tokenName}...`
-      gp.$baseMessage(err, 'error', 'vab-hey-message-error')
-      throw err
-    }
+    dispatch('setToken', { token, tokenName })
   },
   /**
    * @description 获取用户信息接口 这个接口非常非常重要，如果没有明确底层前逻辑禁止修改此方法，错误的修改可能造成整个框架无法正常使用
@@ -173,14 +167,6 @@ const actions = {
     await dispatch('tabs/delAllVisitedRoutes', null, { root: true })
     await resetRouter()
     removeToken()
-  },
-  /**
-   * @description 设置token
-   * @param {*} { commit }
-   * @param {*} token
-   */
-  setToken({ commit }, token) {
-    commit('setToken', token)
   },
   /**
    * @description 设置头像

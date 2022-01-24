@@ -3,34 +3,36 @@
  */
 import { isJson } from '@/utils/validate'
 import {
+  i18n,
+  logo as _logo,
+  title as _title,
+  layout,
+  themeName,
   background,
-  collapse as _collapse,
   columnStyle,
   fixedHeader,
-  i18n,
-  layout,
-  logo,
-  showFullScreen,
-  showLanguage,
-  showNotice,
-  showPageTransition,
   showProgressBar,
+  showTabs,
+  tabsBarStyle,
+  showTabsIcon,
+  showLanguage,
   showRefresh,
   showSearch,
-  showTabs,
-  showTabsIcon,
   showTheme,
+  showNotice,
+  showFullScreen,
   showThemeSetting,
-  tabsBarStyle,
-  themeName,
-  title,
+  foldSidebar,
+  showPageTransition,
+  showLock,
 } from '@/config'
 
 const defaultTheme = {
+  layout,
+  themeName,
   background,
   columnStyle,
   fixedHeader,
-  layout,
   showProgressBar,
   showTabs,
   tabsBarStyle,
@@ -42,63 +44,50 @@ const defaultTheme = {
   showNotice,
   showFullScreen,
   showThemeSetting,
+  foldSidebar,
   showPageTransition,
-  themeName,
+  showLock,
 }
 const getLocalStorage = (key) => {
   const value = localStorage.getItem(key)
   if (isJson(value)) {
     return JSON.parse(value)
   } else {
-    return false
+    return { [key]: undefined }
   }
 }
-const { collapse } = getLocalStorage('collapse')
-const { language } = getLocalStorage('language')
-const { lock } = getLocalStorage('lock')
+
+const { theme = false } = getLocalStorage('theme')
+const { collapse = foldSidebar } = getLocalStorage('collapse')
+const { language = i18n } = getLocalStorage('language')
+const { lock = false } = getLocalStorage('lock')
+const { logo = _logo } = getLocalStorage('logo')
+const { title = _title } = getLocalStorage('title')
+
 const state = () => ({
+  theme: theme || { ...defaultTheme },
+  device: 'desktop',
+  collapse,
+  language,
+  lock,
   logo,
   title,
-  device: 'desktop',
-  collapse: collapse || _collapse,
-  language: language || i18n,
-  lock: lock,
-  theme: getLocalStorage('theme') || { ...defaultTheme },
 })
 const getters = {
-  logo: (state) => state.logo,
-  title: (state) => state.title,
+  theme: (state) => state.theme,
   device: (state) => state.device,
   collapse: (state) => state.collapse,
   language: (state) => state.language,
   lock: (state) => state.lock,
-  theme: (state) => state.theme,
+  logo: (state) => state.logo,
+  title: (state) => state.title,
 }
 const mutations = {
-  lock(state) {
-    state.lock = true
-    localStorage.setItem('lock', `{"lock":true}`)
-  },
-  unLock(state) {
-    state.lock = false
-    localStorage.setItem('lock', `{"lock":false}`)
-  },
-  openSideBar(state) {
-    state.collapse = false
-  },
-  foldSideBar(state) {
-    state.collapse = true
-  },
-  toggleDevice(state, device) {
-    state.device = device
-  },
-  toggleCollapse(state) {
-    state.collapse = !state.collapse
-    localStorage.setItem('collapse', `{"collapse":${state.collapse}}`)
-  },
-  changeLanguage(state, language) {
-    state.language = language
-    localStorage.setItem('language', `{"language":"${language}"}`)
+  updateState(state, obj) {
+    Object.keys(obj).forEach((key) => {
+      state[key] = obj[key]
+      localStorage.setItem(key, `{"${key}":${obj[key]}}`)
+    })
   },
   saveTheme(state) {
     localStorage.setItem('theme', JSON.stringify(state.theme))
@@ -130,29 +119,12 @@ const mutations = {
         .classList.add(state.theme.background)
     }
   },
+  toggleCollapse(state) {
+    state.collapse = !state.collapse
+    localStorage.setItem('collapse', `{"${collapse}":${state.collapse}}`)
+  },
 }
 const actions = {
-  lock({ commit }) {
-    commit('lock')
-  },
-  unLock({ commit }) {
-    commit('unLock')
-  },
-  openSideBar({ commit }) {
-    commit('openSideBar')
-  },
-  foldSideBar({ commit }) {
-    commit('foldSideBar')
-  },
-  toggleDevice({ commit }, device) {
-    commit('toggleDevice', device)
-  },
-  toggleCollapse({ commit }) {
-    commit('toggleCollapse')
-  },
-  changeLanguage: ({ commit }, language) => {
-    commit('changeLanguage', language)
-  },
   saveTheme({ commit }) {
     commit('saveTheme')
   },
@@ -162,6 +134,33 @@ const actions = {
   },
   updateTheme({ commit }) {
     commit('updateTheme')
+  },
+  toggleDevice({ commit }, device) {
+    commit('updateState', { device })
+  },
+  openSideBar({ commit }) {
+    commit('updateState', { collapse: false })
+  },
+  foldSideBar({ commit }) {
+    commit('updateState', { collapse: true })
+  },
+  toggleCollapse({ commit }) {
+    commit('toggleCollapse')
+  },
+  changeLanguage: ({ commit }, language) => {
+    commit('updateState', { language })
+  },
+  lock({ commit }) {
+    commit('updateState', { lock: true })
+  },
+  unLock({ commit }) {
+    commit('updateState', { lock: false })
+  },
+  changeLogo: ({ commit }, logo) => {
+    commit('updateState', { logo })
+  },
+  changeTitle: ({ commit }, title) => {
+    commit('updateState', { title })
   },
 }
 export default { state, getters, mutations, actions }

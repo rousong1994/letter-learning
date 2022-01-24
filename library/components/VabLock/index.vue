@@ -1,7 +1,4 @@
 <script setup>
-  /* bug: 必须手动引入一次ref，否则打包报ref is not defined，原因未知 */
-  import { ref } from 'vue'
-
   const vFocus = {
     mounted(el) {
       el.querySelector('input').focus()
@@ -67,7 +64,6 @@
 
 <template>
   <vab-icon v-if="theme.showLock" icon="lock-line" @click="handleLock" />
-
   <transition v-if="theme.showLock" mode="out-in" name="fade-transform">
     <div v-if="lock" class="vab-screen-lock">
       <div

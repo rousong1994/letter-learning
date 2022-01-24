@@ -1,8 +1,9 @@
-import { title } from '@/config'
+import store from '@/store'
 import { ElMessageBox } from 'element-plus'
 import { dependencies, version } from '../../package.json'
 
 export function setup(app) {
+  const title = store.getters['settings/title']
   if (!!window.ActiveXObject || 'ActiveXObject' in window) {
     ElMessageBox({
       title: '温馨提示',
