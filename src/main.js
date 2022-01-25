@@ -23,6 +23,8 @@ if (process.env.NODE_ENV === 'development') {
   app.config.performance = true
 }
 
+if (pwa) require('./registerServiceWorker')
+
 setupVab(app)
 setupStore(app)
 setupRouter(app)
