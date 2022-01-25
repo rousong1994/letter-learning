@@ -41,7 +41,8 @@ const getters = {
     state.routes.filter((_route) => _route.meta && _route.meta.hidden !== true),
   partialRoutes: (state) =>
     state.tab.data
-      ? state.routes.find((route) => route.name === state.tab.data).children
+      ? state.routes.find((route) => route.name === state.tab.data) &&
+        state.routes.find((route) => route.name === state.tab.data).children
       : [],
 }
 const mutations = {

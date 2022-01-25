@@ -160,7 +160,7 @@ const actions = {
     commit('setUsername', '游客')
     commit('setAvatar', 'https://i.gtimg.cn/club/item/face/img/2/15922_100.gif')
     commit('routes/setRoutes', [], { root: true })
-    await dispatch('setToken', '')
+    commit('setToken', '')
     await dispatch('acl/setFull', false, { root: true })
     await dispatch('acl/setRole', [], { root: true })
     await dispatch('acl/setPermission', [], { root: true })
