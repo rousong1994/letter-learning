@@ -9,8 +9,8 @@
     />
     <el-backtop target="#app" />
     <!--  主题组件放到layouts下防止主题切换，导致主题组件重新加载 -->
-    <!--    <vab-theme-drawer />-->
-    <!--    <vab-theme-setting />-->
+    <vab-theme-drawer />
+    <vab-theme-setting />
   </div>
 </template>
 
