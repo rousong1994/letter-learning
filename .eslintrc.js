@@ -8,8 +8,7 @@ module.exports = {
     'vue-global-api',
     'eslint:recommended',
     'plugin:vue/vue3-recommended',
-    'plugin:prettier/recommended',
-    'prettier',
+    '@vue/eslint-config-prettier',
   ],
   parser: 'vue-eslint-parser',
   parserOptions: {
