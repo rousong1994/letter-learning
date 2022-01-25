@@ -1,6 +1,7 @@
 <!--分栏布局 -->
 <script setup>
-  const store = useStore()
+  import { storeToRefs } from 'pinia'
+  import { useSettingsStore } from '@/store/modules/settings'
 
   defineProps({
     collapse: {
@@ -23,7 +24,8 @@
     },
   })
 
-  const theme = computed(() => store.getters['settings/theme'])
+  const settingsStore = useSettingsStore()
+  const { theme } = storeToRefs(settingsStore)
 </script>
 
 <template>

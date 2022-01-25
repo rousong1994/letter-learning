@@ -1,6 +1,6 @@
 <!-- 纵向布局 -->
 <script setup>
-  const store = useStore()
+  import { useSettingsStore } from '@/store/modules/settings'
 
   defineProps({
     collapse: {
@@ -29,7 +29,8 @@
     },
   })
 
-  const handleFoldSideBar = () => store.dispatch('settings/foldSideBar')
+  const settingsStore = useSettingsStore()
+  const { foldSideBar } = settingsStore
 </script>
 
 <template>
@@ -44,7 +45,7 @@
     <div
       v-if="device === 'mobile' && !collapse"
       class="v-modal"
-      @click="handleFoldSideBar"
+      @click="foldSideBar"
     />
     <div
       class="vab-main"

@@ -1,6 +1,7 @@
 /**
  * @description 所有全局配置的状态管理，如无必要请勿修改
  */
+import { defineStore } from 'pinia'
 import { isJson } from '@/utils/validate'
 import {
   background,
@@ -64,103 +65,90 @@ const { lock = false } = getLocalStorage('lock')
 const { logo = _logo } = getLocalStorage('logo')
 const { title = _title } = getLocalStorage('title')
 
-const state = () => ({
-  theme: theme || { ...defaultTheme },
-  device: 'desktop',
-  collapse,
-  language,
-  lock,
-  logo,
-  title,
-})
-const getters = {
-  theme: (state) => state.theme,
-  device: (state) => state.device,
-  collapse: (state) => state.collapse,
-  language: (state) => state.language,
-  lock: (state) => state.lock,
-  logo: (state) => state.logo,
-  title: (state) => state.title,
-}
-const mutations = {
-  updateState(state, obj) {
-    Object.keys(obj).forEach((key) => {
-      state[key] = obj[key]
-      localStorage.setItem(key, `{"${key}":${obj[key]}}`)
-    })
+export const useSettingsStore = defineStore('settings', {
+  state: () => ({
+    theme: theme || { ...defaultTheme },
+    device: 'desktop',
+    collapse,
+    language,
+    lock,
+    logo,
+    title,
+  }),
+  getters: {
+    getTheme: (state) => state.theme,
+    getDevice: (state) => state.device,
+    getCollapse: (state) => state.collapse,
+    getLanguage: (state) => state.language,
+    getLock: (state) => state.lock,
+    getLogo: (state) => state.logo,
+    getTitle: (state) => state.title,
   },
-  saveTheme(state) {
-    localStorage.setItem('theme', JSON.stringify(state.theme))
-  },
-  resetTheme(state) {
-    state.theme = { ...defaultTheme }
-    localStorage.removeItem('theme')
-  },
-  updateTheme(state) {
-    const index = state.theme.themeName.indexOf('-')
-    const themeName = state.theme.themeName.substring(0, index) || 'blue'
-    const variables = require(`@vab/styles/variables/vab-${themeName}-variables.scss`)
-    Object.keys(variables).forEach((key) => {
-      if (key.startsWith('vab-')) {
-        useCssVar(key.replace('vab-', '--el-'), ref(null)).value =
-          variables[key]
+  actions: {
+    updateState(obj) {
+      Object.keys(obj).forEach((key) => {
+        this[key] = obj[key]
+        localStorage.setItem(key, `{"${key}":${obj[key]}}`)
+      })
+    },
+    saveTheme() {
+      localStorage.setItem('theme', JSON.stringify(this.theme))
+    },
+    resetTheme() {
+      this.theme = { ...defaultTheme }
+      localStorage.removeItem('theme')
+      this.updateTheme()
+    },
+    updateTheme() {
+      const index = this.theme.themeName.indexOf('-')
+      const themeName = this.theme.themeName.substring(0, index) || 'blue'
+      const variables = require(`@vab/styles/variables/vab-${themeName}-variables.scss`)
+      Object.keys(variables).forEach((key) => {
+        if (key.startsWith('vab-')) {
+          useCssVar(key.replace('vab-', '--el-'), ref(null)).value =
+            variables[key]
+        }
+      })
+
+      const menuBackground =
+        this.theme.themeName.split('-')[1] || this.theme.themeName
+      document.getElementsByTagName(
+        'body'
+      )[0].className = `vab-theme-${menuBackground}`
+
+      if (this.theme.background !== 'none') {
+        document
+          .getElementsByTagName('body')[0]
+          .classList.add(this.theme.background)
       }
-    })
-
-    const menuBackground =
-      state.theme.themeName.split('-')[1] || state.theme.themeName
-    document.getElementsByTagName(
-      'body'
-    )[0].className = `vab-theme-${menuBackground}`
-
-    if (state.theme.background !== 'none') {
-      document
-        .getElementsByTagName('body')[0]
-        .classList.add(state.theme.background)
-    }
+    },
+    toggleCollapse() {
+      this.collapse = !this.collapse
+      localStorage.setItem('collapse', `{"${collapse}":${this.collapse}}`)
+    },
+    toggleDevice(device) {
+      this.updateState({ device })
+    },
+    openSideBar() {
+      this.updateState({ collapse: false })
+    },
+    foldSideBar() {
+      this.updateState({ collapse: true })
+    },
+    changeLanguage: (language) => {
+      this.updateState({ language })
+    },
+    handleLock() {
+      this.updateState({ lock: true })
+    },
+    handleUnLock() {
+      this.updateState({ lock: false })
+    },
+    changeLogo: (logo) => {
+      this.updateState({ logo })
+    },
+    changeTitle: (title) => {
+      this.updateState({ title })
+    },
   },
-  toggleCollapse(state) {
-    state.collapse = !state.collapse
-    localStorage.setItem('collapse', `{"${collapse}":${state.collapse}}`)
-  },
-}
-const actions = {
-  saveTheme({ commit }) {
-    commit('saveTheme')
-  },
-  resetTheme({ commit }) {
-    commit('resetTheme')
-    commit('updateTheme')
-  },
-  updateTheme({ commit }) {
-    commit('updateTheme')
-  },
-  toggleDevice({ commit }, device) {
-    commit('updateState', { device })
-  },
-  openSideBar({ commit }) {
-    commit('updateState', { collapse: false })
-  },
-  foldSideBar({ commit }) {
-    commit('updateState', { collapse: true })
-  },
-  toggleCollapse({ commit }) {
-    commit('toggleCollapse')
-  },
-  changeLanguage: ({ commit }, language) => {
-    commit('updateState', { language })
-  },
-  lock({ commit }) {
-    commit('updateState', { lock: true })
-  },
-  unLock({ commit }) {
-    commit('updateState', { lock: false })
-  },
-  changeLogo: ({ commit }, logo) => {
-    commit('updateState', { logo })
-  },
-  changeTitle: ({ commit }, title) => {
-    commit('updateState', { title })
-  },
-}
-export default { state, getters, mutations, actions }
+})

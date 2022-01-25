@@ -17,15 +17,16 @@
 </template>
 
 <script>
+  import { storeToRefs } from 'pinia'
+  import { useUserStore } from '@/store/modules/user'
   import { getList } from '@/api/description'
   import VabAvatarList from '@/plugins/VabAvatarList'
 
   export default defineComponent({
     components: { VabAvatarList },
     setup() {
-      const store = useStore()
-
-      const username = computed(() => store.getters['user/username'])
+      const userStore = useUserStore()
+      const { avatar, username } = storeToRefs(userStore)
 
       const state = reactive({
         description: '',
@@ -71,7 +72,7 @@
 
       return {
         ...toRefs(state),
-        avatar: computed(() => store.getters['user/avatar']),
+        avatar,
         handleTips,
       }
     },

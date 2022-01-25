@@ -1,4 +1,6 @@
 <script setup>
+  import { storeToRefs } from 'pinia'
+  import { useSettingsStore } from '@/store/modules/settings'
   import { getList } from '@/api/search'
 
   const vFocus = {
@@ -7,9 +9,8 @@
     },
   }
 
-  const store = useStore()
-
-  const theme = computed(() => store.getters['settings/theme'])
+  const settingsStore = useSettingsStore()
+  const { theme } = storeToRefs(settingsStore)
 
   let timeout = null
   const state = reactive({

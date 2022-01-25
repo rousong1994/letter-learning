@@ -1,14 +1,15 @@
 <script setup>
+  import { storeToRefs } from 'pinia'
+  import { useSettingsStore } from '@/store/modules/settings'
   import getPageTitle from '@/utils/pageTitle'
   import i18n from '@/i18n'
 
-  const store = useStore()
   const route = useRoute()
 
-  const theme = computed(() => store.getters['settings/theme'])
+  const settingsStore = useSettingsStore()
+  const { theme } = storeToRefs(settingsStore)
+  const { changeLanguage } = settingsStore
 
-  const changeLanguage = (language) =>
-    store.dispatch('settings/changeLanguage', language)
   const handleCommand = (language) => {
     changeLanguage(language)
     i18n.global.locale = language

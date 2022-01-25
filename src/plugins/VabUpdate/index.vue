@@ -33,18 +33,17 @@
     toRefs,
   } from 'vue'
   import { version } from '../../../package.json'
+  import { useSettingsStore } from '@/store/modules/settings'
 
   export default defineComponent({
     name: 'VabUpdate',
     setup() {
-      const store = useStore()
-
-      const title = computed(() => store.getters['settings/title'])
+      const { getTitle } = useSettingsStore()
 
       const { proxy } = getCurrentInstance()
 
       const state = reactive({
-        title,
+        title: getTitle,
         version,
         updateTime: process.env.VUE_APP_UPDATE_TIME,
         dialogVisible: false,

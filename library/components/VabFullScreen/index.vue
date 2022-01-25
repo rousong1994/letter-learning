@@ -1,10 +1,12 @@
 <script setup>
+  import { storeToRefs } from 'pinia'
+  import { useSettingsStore } from '@/store/modules/settings'
   import { useFullscreen } from '@vueuse/core'
 
   const { isFullscreen, toggle } = useFullscreen()
 
-  const store = useStore()
-  const theme = computed(() => store.getters['settings/theme'])
+  const settingsStore = useSettingsStore()
+  const { theme } = storeToRefs(settingsStore)
 </script>
 
 <template>

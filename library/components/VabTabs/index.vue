@@ -1,4 +1,8 @@
 <script setup>
+  import { storeToRefs } from 'pinia'
+  import { useTabsStore } from '@/store/modules/tabs'
+  import { useRoutesStore } from '@/store/modules/routes'
+  import { useSettingsStore } from '@/store/modules/settings'
   import { translateTitle } from '@/utils/i18n'
   import { handleActivePath, handleTabs } from '@/utils/routes'
 
@@ -9,26 +13,23 @@
     },
   })
 
-  const store = useStore()
   const route = useRoute()
   const router = useRouter()
 
-  const theme = computed(() => store.getters['settings/theme'])
-  const routes = computed(() => store.getters['routes/routes'])
-  const visitedRoutes = computed(() => store.getters['tabs/visitedRoutes'])
-
-  const addVisitedRoute = (_route) =>
-    store.dispatch('tabs/addVisitedRoute', _route)
-  const delVisitedRoute = (rawPath) =>
-    store.dispatch('tabs/delVisitedRoute', rawPath)
-  const delOthersVisitedRoutes = (activePath) =>
-    store.dispatch('tabs/delOthersVisitedRoutes', activePath)
-  const delLeftVisitedRoutes = (activePath) =>
-    store.dispatch('tabs/delLeftVisitedRoutes', activePath)
-  const delRightVisitedRoutes = (activePath) =>
-    store.dispatch('tabs/delRightVisitedRoutes', activePath)
-  const delAllVisitedRoutes = (activePath) =>
-    store.dispatch('tabs/delAllVisitedRoutes', activePath)
+  const settingsStore = useSettingsStore()
+  const { theme } = storeToRefs(settingsStore)
+  const routesStore = useRoutesStore()
+  const { getRoutes: routes } = storeToRefs(routesStore)
+  const tabsStore = useTabsStore()
+  const { getVisitedRoutes: visitedRoutes } = storeToRefs(tabsStore)
+  const {
+    addVisitedRoute,
+    delVisitedRoute,
+    delOthersVisitedRoutes,
+    delLeftVisitedRoutes,
+    delRightVisitedRoutes,
+    delAllVisitedRoutes,
+  } = tabsStore
 
   const tabActive = ref('')
   const active = ref(false)

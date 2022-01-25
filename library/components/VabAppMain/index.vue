@@ -1,11 +1,12 @@
 <script setup>
+  import { storeToRefs } from 'pinia'
+  import { useRoutesStore } from '@/store/modules/routes'
   import { handleActivePath } from '@/utils/routes'
 
-  const store = useStore()
   const route = useRoute()
 
-  const tab = computed(() => store.getters['routes/tab'])
-  const activeMenu = computed(() => store.getters['routes/activeMenu'])
+  const routesStore = useRoutesStore()
+  const { tab, activeMenu } = storeToRefs(routesStore)
 
   watch(
     route,

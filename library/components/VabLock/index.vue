@@ -1,15 +1,19 @@
 <script setup>
+  import { storeToRefs } from 'pinia'
+  import { useUserStore } from '@/store/modules/user'
+  import { useSettingsStore } from '@/store/modules/settings'
+
   const vFocus = {
     mounted(el) {
       el.querySelector('input').focus()
     },
   }
 
-  const store = useStore()
-  const avatar = computed(() => store.getters['user/avatar'])
-  const lock = computed(() => store.getters['settings/lock'])
-  const title = computed(() => store.getters['settings/title'])
-  const theme = computed(() => store.getters['settings/theme'])
+  const userStore = useUserStore()
+  const { avatar } = storeToRefs(userStore)
+  const settingsStore = useSettingsStore()
+  const { theme, lock, title } = storeToRefs(settingsStore)
+  const { handleLock: _handleLock, handleUnLock: _handleUnLock } = settingsStore
 
   const background = ref(
     `https://gitee.com/chu1204505056/image/raw/master/vab-image-lock/${Math.round(
@@ -44,7 +48,7 @@
       if (valid) {
         lockIcon = false
         setTimeout(async () => {
-          await store.dispatch('settings/unLock')
+          await _handleUnLock()
           lockIcon = true
           await randomBackground()
           if (document.getElementsByClassName('vab-side-bar')[0])
@@ -56,7 +60,7 @@
   }
 
   const handleLock = () => {
-    store.dispatch('settings/lock')
+    _handleLock()
     if (document.getElementsByClassName('vab-side-bar')[0])
       document.getElementsByClassName('vab-side-bar')[0].style.display = 'none'
   }

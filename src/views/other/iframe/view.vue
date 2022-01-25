@@ -5,6 +5,9 @@
 </template>
 
 <script>
+  import { mapActions } from 'pinia'
+  import { useTabsStore } from '@/store/modules/tabs'
+
   export default defineComponent({
     name: 'Iframe',
     data() {
@@ -17,9 +20,7 @@
       this.handleIframe()
     },
     methods: {
-      ...mapActions({
-        changeTabsMeta: 'tabs/changeTabsMeta',
-      }),
+      ...mapActions(useTabsStore, ['changeTabsMeta']),
       handleIframe() {
         this.url = this.$route.query.url
         const meta = { ...this.$route.meta, ...this.$route.query }

@@ -1,4 +1,6 @@
 <script setup>
+  import { storeToRefs } from 'pinia'
+  import { useSettingsStore } from '@/store/modules/settings'
   import { isExternal } from '@/utils/validate'
   import { translateTitle } from '@/utils/i18n'
   import { isHashRouterMode } from '@/config'
@@ -12,11 +14,12 @@
     },
   })
 
-  const store = useStore()
   const route = useRoute()
   const router = useRouter()
-  const device = computed(() => store.getters['settings/device'])
-  const foldSideBar = () => store.dispatch('settings/foldSideBar')
+
+  const settingsStore = useSettingsStore()
+  const { device } = storeToRefs(settingsStore)
+  const { foldSideBar } = settingsStore
 
   const { proxy } = getCurrentInstance()
 

@@ -1,7 +1,10 @@
 <script setup>
-  const store = useStore()
-  const title = computed(() => store.getters['settings/title'])
+  import { storeToRefs } from 'pinia'
+  import { useSettingsStore } from '@/store/modules/settings'
+
   const fullYear = new Date().getFullYear()
+  const settingsStore = useSettingsStore()
+  const { title } = storeToRefs(settingsStore)
 </script>
 
 <template>

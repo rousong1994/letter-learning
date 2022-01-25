@@ -1,6 +1,6 @@
 <!--浮动布局 -->
 <script setup>
-  const store = useStore()
+  import { useSettingsStore } from '@/store/modules/settings'
 
   defineProps({
     fixedHeader: {
@@ -17,8 +17,8 @@
     },
   })
 
-  const foldSideBar = () => store.dispatch('settings/foldSideBar')
-  const openSideBar = () => store.dispatch('settings/openSideBar')
+  const settingsStore = useSettingsStore()
+  const { foldSideBar, openSideBar } = settingsStore
 
   foldSideBar()
   onUnmounted(() => {

@@ -8,14 +8,15 @@
 </template>
 
 <script>
+  import { useUserStore } from '@/store/modules/user'
   import { login } from '@/utils/social'
 
   export default defineComponent({
     name: 'Social',
     setup() {
-      const store = useStore()
+      const userStore = useUserStore()
 
-      const socialLogin = (data) => store.dispatch('user/socialLogin', data)
+      const socialLogin = (data) => userStore.socialLogin(data)
 
       const { proxy } = getCurrentInstance()
 

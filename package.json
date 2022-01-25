@@ -43,6 +43,7 @@
     "mitt": "^3.0.0",
     "mockjs": "^1.1.0",
     "nprogress": "^0.2.0",
+    "pinia": "^2.0.9",
     "qs": "^6.10.3",
     "register-service-worker": "^1.7.2",
     "resize-detector": "^0.3.0",
@@ -57,7 +58,6 @@
     "vue-qr": "^3.2.4",
     "vue-router": "^4.0.8",
     "vuedraggable": "^4.0.1",
-    "vuex": "^4.0.1",
     "xlsx": "^0.17.5"
   },
   "devDependencies": {

@@ -1,9 +1,10 @@
 <script setup>
-  const store = useStore()
+  import { storeToRefs } from 'pinia'
+  import { useErrorLogStore } from '@/store/modules/errorLog'
 
-  const errorLogs = computed(() => store.getters['errorLog/errorLogs'])
-
-  const clearErrorLog = () => store.dispatch('errorLog/clearErrorLog')
+  const errorLogStore = useErrorLogStore()
+  const { errorLogs } = storeToRefs(errorLogStore)
+  const { clearErrorLog } = errorLogStore
 
   const state = reactive({
     dialogVisible: false,

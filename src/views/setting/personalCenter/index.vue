@@ -189,13 +189,16 @@
 </template>
 
 <script>
+  import { storeToRefs } from 'pinia'
+  import { useUserStore } from '@/store/modules/user'
   import VabCropper from '@/plugins/VabCropper'
 
   export default defineComponent({
     name: 'PersonalCenter',
     components: { VabCropper },
     setup() {
-      const store = useStore()
+      const userStore = useUserStore()
+      const { avatar } = storeToRefs(userStore)
 
       const { proxy } = getCurrentInstance()
 
@@ -246,7 +249,7 @@
 
       return {
         ...toRefs(state),
-        avatar: computed(() => store.getters['user/avatar']),
+        avatar,
         openDialog,
         onSubmit,
         showInput,

@@ -67,6 +67,7 @@
 </template>
 
 <script>
+  import { useTabsStore } from '@/store/modules/tabs'
   import getPageTitle from '@/utils/pageTitle'
   import VabIconSelector from '@/plugins/VabIconSelector'
 
@@ -74,6 +75,9 @@
     name: 'DynamicMeta',
     components: { VabIconSelector },
     setup() {
+      const tabsStore = useTabsStore()
+      const { changeActiveName, changeMenuMeta, changeTabsMeta } = tabsStore
+
       const { proxy } = getCurrentInstance()
 
       const state = reactive({
@@ -83,36 +87,31 @@
       })
       const handleBadge = (name) => {
         state.badge = state.badge + 1
-        proxy.changeMenuMeta({
+        changeMenuMeta({
           name,
           meta: { badge: state.badge },
         })
       }
       const resetBadge = (name, meta) => {
         state.badge = 0
-        proxy.changeMenuMeta({ name, meta })
+        changeMenuMeta({ name, meta })
       }
       const handleMeta = (name, meta) => {
         if (meta.title) document.title = getPageTitle(meta.title)
-        proxy.changeMenuMeta({ name, meta })
-        proxy.changeTabsMeta({ name, meta })
+        changeMenuMeta({ name, meta })
+        changeTabsMeta({ name, meta })
       }
       const handleIcon = (item) => {
         state.icon = item
-        proxy.changeMenuMeta({ name: 'DynamicMeta', meta: { icon: item } })
-        proxy.changeTabsMeta({ name: 'DynamicMeta', meta: { icon: item } })
+        changeMenuMeta({ name: 'DynamicMeta', meta: { icon: item } })
+        changeTabsMeta({ name: 'DynamicMeta', meta: { icon: item } })
       }
       const handleActiveName = (activeMenu) => {
-        proxy.changeActiveName(activeMenu)
+        changeActiveName(activeMenu)
       }
 
       return {
         ...toRefs(state),
-        ...mapActions({
-          changeActiveName: 'routes/changeActiveName',
-          changeMenuMeta: 'routes/changeMenuMeta',
-          changeTabsMeta: 'tabs/changeTabsMeta',
-        }),
         handleBadge,
         resetBadge,
         handleMeta,

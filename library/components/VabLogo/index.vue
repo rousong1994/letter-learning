@@ -1,9 +1,9 @@
 <script setup>
-  const store = useStore()
+  import { storeToRefs } from 'pinia'
+  import { useSettingsStore } from '@/store/modules/settings'
 
-  const logo = computed(() => store.getters['settings/logo'])
-  const title = computed(() => store.getters['settings/title'])
-  const theme = computed(() => store.getters['settings/theme'])
+  const settingsStore = useSettingsStore()
+  const { theme, logo, title } = storeToRefs(settingsStore)
 </script>
 
 <template>

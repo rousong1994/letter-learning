@@ -1,4 +1,6 @@
 <script setup>
+  import { storeToRefs } from 'pinia'
+  import { useRoutesStore } from '@/store/modules/routes'
   import variables from '@vab/styles/variables/variables.scss'
 
   defineProps({
@@ -8,10 +10,9 @@
     },
   })
 
-  const store = useStore()
-
-  const activeMenu = computed(() => store.getters['routes/activeMenu'])
-  const routes = computed(() => store.getters['routes/routes'])
+  const routesStore = useRoutesStore()
+  const { getActiveMenu: activeMenu, getRoutes: routes } =
+    storeToRefs(routesStore)
 </script>
 
 <template>

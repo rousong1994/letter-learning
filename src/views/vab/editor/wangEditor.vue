@@ -136,7 +136,7 @@
           )
       }
 
-      onBeforeUnmount(() => {
+      onUnmounted(() => {
         const editor = getEditor(editorId)
         if (editor == null) return
 

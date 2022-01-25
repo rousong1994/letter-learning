@@ -96,6 +96,7 @@
   import { translateTitle } from '@/utils/i18n'
   import { isPassword, isPhone } from '@/utils/validate'
   import { register } from '@/api/user'
+  import { useUserStore } from '@/store/modules/user'
 
   export default defineComponent({
     name: 'Register',
@@ -108,6 +109,9 @@
     },
     setup() {
       const router = useRouter()
+
+      const userStore = useUserStore()
+      const { setToken } = userStore
 
       const { proxy } = getCurrentInstance()
 
@@ -208,7 +212,7 @@
               `${msg}，点击确定模拟进入拥有【editor】角色的首页`,
               null,
               async () => {
-                await proxy.setToken(token)
+                setToken(token)
                 await router.push('/index')
               }
             )
@@ -216,7 +220,7 @@
         })
       }
 
-      onBeforeUnmount(() => {
+      onUnmounted(() => {
         clearInterval(state.getPhoneInterval)
         state.getPhoneInterval = null
       })
@@ -224,9 +228,6 @@
       return {
         translateTitle,
         ...toRefs(state),
-        ...mapActions({
-          setToken: 'user/setToken',
-        }),
         getPhoneCode,
         handleRegister,
       }

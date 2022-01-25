@@ -1,11 +1,13 @@
 <script setup>
+  import { storeToRefs } from 'pinia'
+  import { useRoutesStore } from '@/store/modules/routes'
   import { translateTitle } from '@/utils/i18n'
   import { handleMatched } from '@/utils/routes'
 
-  const store = useStore()
   const route = useRoute()
 
-  const routes = computed(() => store.getters['routes/routes'])
+  const routesStore = useRoutesStore()
+  const { getRoutes: routes } = storeToRefs(routesStore)
 
   const breadcrumbList = computed(() =>
     handleMatched(routes.value, route.path).filter(

@@ -1,3 +1,4 @@
+import { useUserStore } from '@/store/modules/user'
 import axios from 'axios'
 import {
   baseURL,
@@ -8,7 +9,6 @@ import {
   statusName,
   successCode,
 } from '@/config'
-import store from '@/store'
 import qs from 'qs'
 import router from '@/router'
 import { isArray } from '@/utils/validate'
@@ -51,8 +51,8 @@ const CODE_MESSAGE = {
  * @returns {any}
  */
 const requestConf = (config) => {
-  const token = store.getters['user/token']
-
+  const userStore = useUserStore()
+  const { token } = userStore
   // 不规范写法 可根据setting.config.js tokenName配置随意自定义headers
   // if (token) config.headers[tokenName] = token
 
@@ -83,7 +83,8 @@ const tryRefreshToken = async (config) => {
         data: { token },
       } = await refreshToken()
       if (token) {
-        store.dispatch('user/setToken', token).then(() => {})
+        const { setToken } = useUserStore()
+        setToken(token)
         // 已经刷新了token，将所有队列中的请求进行重试
         requests.forEach((cb) => cb(token))
         requests = []
@@ -114,6 +115,7 @@ const tryRefreshToken = async (config) => {
  * @returns {Promise<*|*>}
  */
 const handleData = async ({ config, data, status, statusText }) => {
+  const { resetAll } = useUserStore()
   if (loadingInstance) loadingInstance.close()
   // 若data.code存在，覆盖默认code
   let code = data && data[statusName] ? data[statusName] : status
@@ -128,11 +130,9 @@ const handleData = async ({ config, data, status, statusText }) => {
       // return data
       return data
     case 401:
-      store
-        .dispatch('user/resetAll')
-        .then(() =>
-          router.push({ path: '/login', replace: true }).then(() => {})
-        )
+      resetAll().then(() => {
+        router.push({ path: '/login', replace: true }).then(() => {})
+      })
       break
     case 402:
       return await tryRefreshToken(config)

@@ -9,12 +9,15 @@
     />
     <el-backtop target="#app" />
     <!--  主题组件放到layouts下防止主题切换，导致主题组件重新加载 -->
-    <vab-theme-drawer />
-    <vab-theme-setting />
+    <!--    <vab-theme-drawer />-->
+    <!--    <vab-theme-setting />-->
   </div>
 </template>
 
 <script>
+  import { storeToRefs } from 'pinia'
+  import { useSettingsStore } from '@/store/modules/settings'
+
   const imports = require.context('./', true, /\.vue$/)
   const Components = {}
   imports
@@ -28,17 +31,10 @@
     name: 'Layouts',
     components: Components,
     setup() {
-      const store = useStore()
-
-      const device = computed(() => store.getters['settings/device'])
-      const collapse = computed(() => store.getters['settings/collapse'])
-      const theme = computed(() => store.getters['settings/theme'])
-
-      const toggleDevice = (device) =>
-        store.dispatch('settings/toggleDevice', device)
-      const foldSideBar = () => store.dispatch('settings/foldSideBar')
-      const openSideBar = () => store.dispatch('settings/openSideBar')
-      const updateTheme = () => store.dispatch('settings/updateTheme')
+      const settingsStore = useSettingsStore()
+      const { device, collapse, theme } = storeToRefs(settingsStore)
+      const { toggleDevice, foldSideBar, openSideBar, updateTheme } =
+        settingsStore
 
       let mobile = ref(false)
       let oldLayout = theme.value.layout
@@ -62,7 +58,7 @@
       updateTheme()
 
       window.addEventListener('resize', resizeBody)
-      onBeforeUnmount(() => {
+      onUnmounted(() => {
         if (mobile) theme.value.layout = oldLayout
         window.removeEventListener('resize', resizeBody)
       })

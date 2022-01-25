@@ -30,6 +30,9 @@
 </template>
 
 <script>
+  import { storeToRefs } from 'pinia'
+  import { useSettingsStore } from '@/store/modules/settings'
+
   const imports = require.context('./components', true, /\.vue$/)
   const Components = {}
   imports.keys().forEach((key) => {
@@ -50,9 +53,8 @@
       },
     },
     setup(props) {
-      const store = useStore()
-
-      const collapse = computed(() => store.getters['settings/collapse'])
+      const settingsStore = useSettingsStore()
+      const { collapse } = storeToRefs(settingsStore)
 
       const menuComponent = computed(() =>
         props.item.children &&

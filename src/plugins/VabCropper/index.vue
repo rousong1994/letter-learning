@@ -41,6 +41,8 @@
 </template>
 
 <script>
+  import { mapActions } from 'pinia'
+  import { useUserStore } from '@/store/modules/user'
   import VabCropperBeta from 'vab-cropper'
   import 'vab-cropper/lib/vab-cropper.css'
 
@@ -63,9 +65,7 @@
       }
     },
     methods: {
-      ...mapActions({
-        setAvatar: 'user/setAvatar',
-      }),
+      ...mapActions(useUserStore, ['setAvatar']),
       getCropper(argument) {
         if (this.timer) clearInterval(this.timer)
         this.timer = setTimeout(() => {

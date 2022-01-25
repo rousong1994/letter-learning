@@ -248,6 +248,9 @@
 </template>
 
 <script>
+  import { storeToRefs } from 'pinia'
+  import { useAclStore } from '@/store/modules/acl'
+  import { useUserStore } from '@/store/modules/user'
   import {
     authentication,
     loginInterception,
@@ -262,10 +265,10 @@
   export default defineComponent({
     name: 'Permission',
     setup() {
-      const store = useStore()
-
-      const username = computed(() => store.getters['user/username'])
-      const token = computed(() => store.getters['user/token'])
+      const aclStore = useAclStore()
+      const { role, permission } = storeToRefs(aclStore)
+      const userStore = useUserStore()
+      const { username, token } = storeToRefs(userStore)
 
       const { proxy } = getCurrentInstance()
 
@@ -307,8 +310,8 @@
 
       return {
         ...toRefs(state),
-        role: computed(() => store.getters['acl/role']),
-        permission: computed(() => store.getters['acl/permission']),
+        role,
+        permission,
         username,
         token,
         fetchData,

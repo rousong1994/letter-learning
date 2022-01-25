@@ -1,4 +1,6 @@
 <script setup>
+  import { storeToRefs } from 'pinia'
+  import { useRoutesStore } from '@/store/modules/routes'
   import { translateTitle } from '@/utils/i18n'
 
   defineProps({
@@ -8,12 +10,14 @@
     },
   })
 
-  const store = useStore()
   const router = useRouter()
 
-  const tab = computed(() => store.getters['routes/tab'])
-  const tabMenu = computed(() => store.getters['routes/tabMenu'])
-  const routes = computed(() => store.getters['routes/routes'])
+  const routesStore = useRoutesStore()
+  const {
+    getTab: tab,
+    getTabMenu: tabMenu,
+    getRoutes: routes,
+  } = storeToRefs(routesStore)
 
   const handleTabClick = () => {
     if (tabMenu.value) {

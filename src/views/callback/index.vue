@@ -15,7 +15,7 @@
       window.open(' ', '_self')
       window.close()
 
-      onBeforeUnmount(() => {
+      onUnmounted(() => {
         loading.close()
       })
     },

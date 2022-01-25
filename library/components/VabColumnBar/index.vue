@@ -3,21 +3,25 @@
   import { defaultOpeneds, uniqueOpened } from '@/config'
   import { translateTitle } from '@/utils/i18n'
   import { isExternal } from '@/utils/validate'
+  import { storeToRefs } from 'pinia'
+  import { useRoutesStore } from '@/store/modules/routes'
+  import { useSettingsStore } from '@/store/modules/settings'
 
-  const store = useStore()
   const route = useRoute()
   const router = useRouter()
 
-  const theme = computed(() => store.getters['settings/theme'])
-  const collapse = computed(() => store.getters['settings/collapse'])
-  const tab = computed(() => store.getters['routes/tab'])
-  const tabMenu = computed(() => store.getters['routes/tabMenu'])
-  const activeMenu = computed(() => store.getters['routes/activeMenu'])
-  const routes = computed(() => store.getters['routes/routes'])
-  const partialRoutes = computed(() => store.getters['routes/partialRoutes'])
+  const settingsStore = useSettingsStore()
+  const { theme, collapse } = storeToRefs(settingsStore)
+  const routesStore = useRoutesStore()
+  const {
+    getTab: tab,
+    getTabMenu: tabMenu,
+    getActiveMenu: activeMenu,
+    getRoutes: routes,
+    getPartialRoutes: partialRoutes,
+  } = storeToRefs(routesStore)
 
-  const foldSideBar = () => store.dispatch('settings/foldSideBar')
-  const openSideBar = () => store.dispatch('settings/openSideBar')
+  const { foldSideBar, openSideBar } = settingsStore
 
   const handleTabClick = () => {
     if (isExternal(tabMenu.value.path)) {

@@ -1,9 +1,10 @@
-import store from '@/store'
+import pinia from '@/store'
+import { useSettingsStore } from '@/store/modules/settings'
 import { ElMessageBox } from 'element-plus'
 import { dependencies, version } from '../../package.json'
 
 export function setup(app) {
-  const title = store.getters['settings/title']
+  const { title } = useSettingsStore(pinia)
   if (!!window.ActiveXObject || 'ActiveXObject' in window) {
     ElMessageBox({
       title: '温馨提示',

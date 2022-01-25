@@ -1,15 +1,15 @@
 <script setup>
+  import { storeToRefs } from 'pinia'
+  import { useUserStore } from '@/store/modules/user'
   import { toLoginRoute } from '@/utils/routes'
   import { translateTitle } from '@/utils/i18n'
 
-  const store = useStore()
   const route = useRoute()
   const router = useRouter()
 
-  const avatar = computed(() => store.getters['user/avatar'])
-  const username = computed(() => store.getters['user/username'])
-
-  const logout = () => store.dispatch('user/logout')
+  const userStore = useUserStore()
+  const { avatar, username } = storeToRefs(userStore)
+  const { logout } = userStore
 
   const active = ref(false)
 

@@ -1,9 +1,10 @@
 <script setup>
-  const store = useStore()
+  import { storeToRefs } from 'pinia'
+  import { useSettingsStore } from '@/store/modules/settings'
 
-  const collapse = computed(() => store.getters['settings/collapse'])
-
-  const toggleCollapse = () => store.dispatch('settings/toggleCollapse')
+  const settingsStore = useSettingsStore()
+  const { collapse } = storeToRefs(settingsStore)
+  const { toggleCollapse } = settingsStore
 </script>
 
 <template>

@@ -70,6 +70,8 @@
 </template>
 
 <script>
+  import { mapState } from 'pinia'
+  import { useUserStore } from '@/store/modules/user'
   import _ from 'lodash'
 
   export default defineComponent({
@@ -116,9 +118,7 @@
       }
     },
     computed: {
-      ...mapGetters({
-        token: 'user/token',
-      }),
+      ...mapState(useUserStore, ['token']),
       percentage() {
         if (this.allImgNum === 0) return 0
         return _.round(this.imgNum / this.allImgNum, 2) * 100

@@ -225,6 +225,9 @@
 </template>
 
 <script>
+  import { storeToRefs } from 'pinia'
+  import { useTabsStore } from '@/store/modules/tabs'
+  import { useRoutesStore } from '@/store/modules/routes'
   import { doDelete, getList } from '@/api/table'
   import { handleMatched, handleTabs } from '@/utils/routes'
   import { Delete, Plus, Search } from '@element-plus/icons-vue'
@@ -235,13 +238,13 @@
       Edit: defineAsyncComponent(() => import('./components/TableEdit')),
     },
     setup() {
-      const store = useStore()
       const router = useRouter()
-      const routes = computed(() => store.getters['routes/routes'])
-      const changeTabsMeta = (options) =>
-        store.dispatch('tabs/changeTabsMeta', options)
-      const addVisitedRoute = (options) =>
-        store.dispatch('tabs/addVisitedRoute', options)
+
+      const routesStore = useRoutesStore()
+      const { getRoutes: routes } = storeToRefs(routesStore)
+      const tabsStore = useTabsStore()
+      const { changeTabsMeta, addVisitedRoute } = tabsStore
+
       const { proxy } = getCurrentInstance()
 
       const state = reactive({
@@ -427,7 +430,7 @@
       onBeforeMount(() => {
         window.addEventListener('resize', handleHeight)
       })
-      onBeforeUnmount(() => {
+      onUnmounted(() => {
         window.removeEventListener('resize', handleHeight)
       })
       onMounted(() => {

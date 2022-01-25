@@ -1,13 +1,17 @@
 <script setup>
+  import { storeToRefs } from 'pinia'
+  import { useTabsStore } from '@/store/modules/tabs'
+  import { useSettingsStore } from '@/store/modules/settings'
   import { handleActivePath } from '@/utils/routes'
   import { keepAliveMaxNum } from '@/config'
   import VabProgress from 'nprogress'
 
-  const store = useStore()
   const route = useRoute()
 
-  const theme = computed(() => store.getters['settings/theme'])
-  const visitedRoutes = computed(() => store.getters['tabs/visitedRoutes'])
+  const settingsStore = useSettingsStore()
+  const { theme } = storeToRefs(settingsStore)
+  const tabsStore = useTabsStore()
+  const { getVisitedRoutes: visitedRoutes } = storeToRefs(tabsStore)
 
   const { proxy } = getCurrentInstance()
 

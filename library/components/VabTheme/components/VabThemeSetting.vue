@@ -1,10 +1,12 @@
 <script setup>
+  import { storeToRefs } from 'pinia'
+  import { useSettingsStore } from '@/store/modules/settings'
   import { translateTitle } from '@/utils/i18n'
 
-  const store = useStore()
   const route = useRoute()
 
-  const theme = computed(() => store.getters['settings/theme'])
+  const settingsStore = useSettingsStore()
+  const { theme } = storeToRefs(settingsStore)
 
   const { proxy } = getCurrentInstance()
 

@@ -1,4 +1,7 @@
 <script setup>
+  import { storeToRefs } from 'pinia'
+  import { useRoutesStore } from '@/store/modules/routes'
+  import { useSettingsStore } from '@/store/modules/settings'
   import variables from '@vab/styles/variables/variables.scss'
   import { defaultOpeneds, uniqueOpened } from '@/config'
 
@@ -9,13 +12,15 @@
     },
   })
 
-  const store = useStore()
-
-  const collapse = computed(() => store.getters['settings/collapse'])
-  const tab = computed(() => store.getters['routes/tab'])
-  const activeMenu = computed(() => store.getters['routes/activeMenu'])
-  const routes = computed(() => store.getters['routes/routes'])
-  const partialRoutes = computed(() => store.getters['routes/partialRoutes'])
+  const settingsStore = useSettingsStore()
+  const { collapse } = storeToRefs(settingsStore)
+  const routesStore = useRoutesStore()
+  const {
+    getTab: tab,
+    getActiveMenu: activeMenu,
+    getRoutes: routes,
+    getPartialRoutes: partialRoutes,
+  } = storeToRefs(routesStore)
 
   const menuShow = ref(true)
   watch(

@@ -61,6 +61,7 @@
 </template>
 
 <script>
+  import { useTabsStore } from '@/store/modules/tabs'
   import { handleActivePath } from '@/utils/routes'
   import VabJsonViewer from 'vue-json-viewer'
   import { Refresh } from '@element-plus/icons-vue'
@@ -69,16 +70,13 @@
     name: 'Detail',
     components: { VabJsonViewer },
     setup() {
-      const store = useStore()
       const route = useRoute()
       const router = useRouter()
 
-      const { proxy } = getCurrentInstance()
+      const tabsStore = useTabsStore()
+      const { changeTabsMeta, delVisitedRoute } = tabsStore
 
-      const changeTabsMeta = (options) =>
-        store.dispatch('tabs/changeTabsMeta', options)
-      const delVisitedRoute = (path) =>
-        store.dispatch('tabs/delVisitedRoute', path)
+      const { proxy } = getCurrentInstance()
 
       const state = reactive({
         route: { query: { title: '加载中' } },

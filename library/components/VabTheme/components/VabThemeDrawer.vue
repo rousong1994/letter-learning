@@ -1,15 +1,12 @@
 <script setup>
+  import { storeToRefs } from 'pinia'
+  import { useSettingsStore } from '@/store/modules/settings'
   import { translateTitle } from '@/utils/i18n'
   import _ from 'lodash'
 
-  const store = useStore()
-
-  const theme = computed(() => store.getters['settings/theme'])
-  const device = computed(() => store.getters['settings/device'])
-
-  const saveTheme = () => store.dispatch('settings/saveTheme')
-  const resetTheme = () => store.dispatch('settings/resetTheme')
-  const updateTheme = () => store.dispatch('settings/updateTheme')
+  const settingsStore = useSettingsStore()
+  const { theme, device } = storeToRefs(settingsStore)
+  const { saveTheme, resetTheme, updateTheme } = settingsStore
 
   const { proxy } = getCurrentInstance()
 
@@ -93,7 +90,7 @@
     randomTheme()
   })
 
-  onUnmounted(() => {
+  onBeforeUnmount(() => {
     proxy.$unsub('theme')
     proxy.$unsub('random-theme')
   })
