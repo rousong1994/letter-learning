@@ -162,6 +162,7 @@
       .el-button {
         &:first-child {
           margin-right: 10px;
+          margin-bottom: 10px;
         }
 
         & + .el-button {

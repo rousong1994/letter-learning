@@ -3,6 +3,7 @@ $base-color-success: #13ce66;
 $base-color-warning: #ffba00;
 $base-color-danger: #ff4d4f;
 $base-color-error: #ff4d4f;
+$base-color-transition: #77e19d;
 
 :export {
   vab-color-grey: $base-color-grey;
@@ -37,4 +38,5 @@ $base-color-error: #ff4d4f;
     90%
   );
   vab-border-radius-base: 2.5px;
+  vab-color-transition: $base-color-transition;
 }

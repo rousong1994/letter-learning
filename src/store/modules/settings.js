@@ -54,7 +54,7 @@ const getLocalStorage = (key) => {
   if (isJson(value)) {
     return JSON.parse(value)
   } else {
-    return { [key]: undefined }
+    return false
   }
 }
 
@@ -102,7 +102,7 @@ export const useSettingsStore = defineStore('settings', {
     updateTheme() {
       const index = this.theme.themeName.indexOf('-')
       const themeName = this.theme.themeName.substring(0, index) || 'blue'
-      console.log(this.theme.themeName)
+      console.log(themeName)
       const variables = require(`@vab/styles/variables/vab-${themeName}-variables.scss`)
       Object.keys(variables).forEach((key) => {
         if (key.startsWith('vab-')) {

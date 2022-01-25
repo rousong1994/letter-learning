@@ -93,10 +93,12 @@
                   0,
                   1,
                   0,
-                  ['#3ED572', '#399efd'].map((color, offset) => ({
-                    color,
-                    offset,
-                  }))
+                  ['var(--el-color-transition)', 'var(--el-color-primary)'].map(
+                    (color, offset) => ({
+                      color,
+                      offset,
+                    })
+                  )
                 ),
               },
             },
