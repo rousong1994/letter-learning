@@ -136,8 +136,8 @@ export const useSettingsStore = defineStore('settings', {
     foldSideBar() {
       this.updateState({ collapse: true })
     },
-    changeLanguage: (language) => {
-      this.updateState({ language })
+    changeLanguage(language) {
+      this.updateState({ ...language })
     },
     handleLock() {
       this.updateState({ lock: true })

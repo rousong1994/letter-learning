@@ -135,6 +135,7 @@ export default {
     刷新: 'Refresh',
     通知: 'Notice',
     全屏: 'Full screen',
+    锁屏: 'Lock screen',
     页面动画: 'Page transition',
     搜索: 'Search',
     开启: 'Open',
