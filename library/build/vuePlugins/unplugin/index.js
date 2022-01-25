@@ -7,7 +7,7 @@ module.exports = {
   createUnPlugin: () => [
     Icons(),
     AutoImport({
-      imports: ['vue', 'vuex', 'vue-i18n', 'vue-router', '@vueuse/core'],
+      imports: ['vue', 'pinia', 'vue-i18n', 'vue-router', '@vueuse/core'],
       resolvers: [ElementPlusResolver({ importStyle: false })],
       dts: 'library/build/vuePlugins/unplugin/auto-imports.d.ts',
     }),
