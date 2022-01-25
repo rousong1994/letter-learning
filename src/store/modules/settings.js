@@ -58,7 +58,7 @@ const getLocalStorage = (key) => {
   }
 }
 
-const { theme = false } = getLocalStorage('theme')
+const theme = getLocalStorage('theme')
 const { collapse = foldSidebar } = getLocalStorage('collapse')
 const { language = i18n } = getLocalStorage('language')
 const { lock = false } = getLocalStorage('lock')
@@ -102,6 +102,7 @@ export const useSettingsStore = defineStore('settings', {
     updateTheme() {
       const index = this.theme.themeName.indexOf('-')
       const themeName = this.theme.themeName.substring(0, index) || 'blue'
+      console.log(this.theme.themeName)
       const variables = require(`@vab/styles/variables/vab-${themeName}-variables.scss`)
       Object.keys(variables).forEach((key) => {
         if (key.startsWith('vab-')) {
@@ -124,7 +125,7 @@ export const useSettingsStore = defineStore('settings', {
     },
     toggleCollapse() {
       this.collapse = !this.collapse
-      localStorage.setItem('collapse', `{"${collapse}":${this.collapse}}`)
+      localStorage.setItem('collapse', `{"collapse":${this.collapse}}`)
     },
     toggleDevice(device) {
       this.updateState({ device })
