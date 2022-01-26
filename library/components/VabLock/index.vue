@@ -1,5 +1,4 @@
 <script setup>
-  import { storeToRefs } from 'pinia'
   import { useUserStore } from '@/store/modules/user'
   import { useSettingsStore } from '@/store/modules/settings'
 

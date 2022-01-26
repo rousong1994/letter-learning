@@ -1,5 +1,4 @@
 <script setup>
-  import { storeToRefs } from 'pinia'
   import { useTabsStore } from '@/store/modules/tabs'
   import { useRoutesStore } from '@/store/modules/routes'
   import { useSettingsStore } from '@/store/modules/settings'

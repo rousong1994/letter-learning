@@ -1,14 +1,13 @@
 <script setup>
-  import { storeToRefs } from 'pinia'
   import { useSettingsStore } from '@/store/modules/settings'
+
+  const $sub = inject('$sub')
 
   const settingsStore = useSettingsStore()
   const { theme } = storeToRefs(settingsStore)
 
-  const { proxy } = getCurrentInstance()
-
   const handleOpenTheme = () => {
-    proxy.$pub('theme')
+    $sub('theme')
   }
 </script>
 

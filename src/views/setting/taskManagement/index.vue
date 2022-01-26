@@ -96,7 +96,7 @@
   export default defineComponent({
     name: 'TaskManagement',
     setup() {
-      const { proxy } = getCurrentInstance()
+      const $baseMessage = inject('$baseMessage')
 
       const state = reactive({
         list: [],
@@ -123,20 +123,11 @@
       }
       const handlePlay = (status) => {
         if (status)
-          proxy.$baseMessage(
-            '模拟停用成功',
-            'success',
-            'vab-hey-message-success'
-          )
-        else
-          proxy.$baseMessage(
-            '模拟开启成功',
-            'success',
-            'vab-hey-message-success'
-          )
+          $baseMessage('模拟停用成功', 'success', 'vab-hey-message-success')
+        else $baseMessage('模拟开启成功', 'success', 'vab-hey-message-success')
       }
       const handleAdd = () => {
-        proxy.$baseMessage('模拟添加成功', 'success', 'vab-hey-message-success')
+        $baseMessage('模拟添加成功', 'success', 'vab-hey-message-success')
       }
       onMounted(() => {
         fetchData()

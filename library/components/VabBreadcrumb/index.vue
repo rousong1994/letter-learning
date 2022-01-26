@@ -1,5 +1,4 @@
 <script setup>
-  import { storeToRefs } from 'pinia'
   import { useRoutesStore } from '@/store/modules/routes'
   import { translateTitle } from '@/utils/i18n'
   import { handleMatched } from '@/utils/routes'

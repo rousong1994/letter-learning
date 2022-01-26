@@ -134,7 +134,8 @@
       ),
     },
     setup() {
-      const { proxy } = getCurrentInstance()
+      const $baseConfirm = inject('$baseConfirm')
+      const $baseMessage = inject('$baseMessage')
 
       const state = reactive({
         editRef: null,
@@ -156,9 +157,9 @@
       }
       const handleDelete = (row) => {
         if (row.path) {
-          proxy.$baseConfirm('你确定要删除当前项吗', null, async () => {
+          $baseConfirm('你确定要删除当前项吗', null, async () => {
             const { msg } = await doDelete({ paths: row.path })
-            proxy.$baseMessage(msg, 'success', 'vab-hey-message-success')
+            $baseMessage(msg, 'success', 'vab-hey-message-success')
             await fetchData()
           })
         }

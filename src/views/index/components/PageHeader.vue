@@ -17,7 +17,6 @@
 </template>
 
 <script>
-  import { storeToRefs } from 'pinia'
   import { useUserStore } from '@/store/modules/user'
   import { getList } from '@/api/description'
   import VabAvatarList from '@/plugins/VabAvatarList'

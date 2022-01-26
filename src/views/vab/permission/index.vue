@@ -248,7 +248,6 @@
 </template>
 
 <script>
-  import { storeToRefs } from 'pinia'
   import { useAclStore } from '@/store/modules/acl'
   import { useUserStore } from '@/store/modules/user'
   import {
@@ -265,12 +264,13 @@
   export default defineComponent({
     name: 'Permission',
     setup() {
+      const $baseLoading = inject('$baseLoading')
+      const $baseMessage = inject('$baseMessage')
+
       const aclStore = useAclStore()
       const { role, permission } = storeToRefs(aclStore)
       const userStore = useUserStore()
       const { username, token } = storeToRefs(userStore)
-
-      const { proxy } = getCurrentInstance()
 
       const state = reactive({
         form: {
@@ -290,7 +290,7 @@
         state.tableData = filterRoutes([...list])
       }
       const handleChangeRole = async () => {
-        proxy.$baseLoading(0, '正在切换账号请稍后...')
+        $baseLoading(0, '正在切换账号请稍后...')
         await localStorage.setItem(
           tokenTableName,
           `${state.form.account}-token-${Random.guid()}-${new Date().getTime()}`
@@ -299,7 +299,7 @@
       }
       const handleRefreshToken = async () => {
         const { msg } = await expireToken()
-        proxy.$baseMessage(
+        $baseMessage(
           `${msg}: [${token.value}] `,
           'success',
           'vab-hey-message-success'

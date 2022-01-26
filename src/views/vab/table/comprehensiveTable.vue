@@ -225,7 +225,6 @@
 </template>
 
 <script>
-  import { storeToRefs } from 'pinia'
   import { useTabsStore } from '@/store/modules/tabs'
   import { useRoutesStore } from '@/store/modules/routes'
   import { doDelete, getList } from '@/api/table'
@@ -240,18 +239,20 @@
     setup() {
       const router = useRouter()
 
+      const $baseConfirm = inject('$baseConfirm')
+      const $baseMessage = inject('$baseMessage')
+      const $baseTableHeight = inject('$baseTableHeight')
+
       const routesStore = useRoutesStore()
       const { getRoutes: routes } = storeToRefs(routesStore)
       const tabsStore = useTabsStore()
       const { changeTabsMeta, addVisitedRoute } = tabsStore
 
-      const { proxy } = getCurrentInstance()
-
       const state = reactive({
         editRef: null,
         tableSortRef: null,
         fold: false,
-        height: proxy.$baseTableHeight(3) - 30,
+        height: $baseTableHeight(3) - 30,
         list: [],
         imageList: [],
         listLoading: true,
@@ -312,8 +313,8 @@
         handleHeight()
       }
       const handleHeight = () => {
-        if (state.fold) state.height = proxy.$baseTableHeight(2) - 47
-        else state.height = proxy.$baseTableHeight(3) - 30
+        if (state.fold) state.height = $baseTableHeight(2) - 47
+        else state.height = $baseTableHeight(3) - 30
       }
       const tableSortChange = () => {
         const imageList = []
@@ -333,21 +334,21 @@
       }
       const handleDelete = (row) => {
         if (row.id) {
-          proxy.$baseConfirm('你确定要删除当前项吗', null, async () => {
+          $baseConfirm('你确定要删除当前项吗', null, async () => {
             const { msg } = await doDelete({ ids: row.id })
-            proxy.$baseMessage(msg, 'success', 'vab-hey-message-success')
+            $baseMessage(msg, 'success', 'vab-hey-message-success')
             await fetchData()
           })
         } else {
           if (state.selectRows.length > 0) {
             const ids = state.selectRows.map((item) => item.id).join()
-            proxy.$baseConfirm('你确定要删除选中项吗', null, async () => {
+            $baseConfirm('你确定要删除选中项吗', null, async () => {
               const { msg } = await doDelete({ ids: ids })
-              proxy.$baseMessage(msg, 'success', 'vab-hey-message-success')
+              $baseMessage(msg, 'success', 'vab-hey-message-success')
               await fetchData()
             })
           } else {
-            proxy.$baseMessage('未选中任何行', 'error', 'vab-hey-message-error')
+            $baseMessage('未选中任何行', 'error', 'vab-hey-message-error')
           }
         }
       }
@@ -382,7 +383,7 @@
               query: state.selectRows[0],
             })
           } else {
-            proxy.$baseMessage(
+            $baseMessage(
               '请选择一行进行详情页跳转',
               'error',
               'vab-hey-message-error'
@@ -391,19 +392,19 @@
         }
       }
       const handleMessage = () => {
-        proxy.$baseMessage('test1', 'success', false, 'vab-hey-message-success')
+        $baseMessage('test1', 'success', false, 'vab-hey-message-success')
       }
       const handleAlert = () => {
-        proxy.$baseAlert('11')
-        // proxy.$baseAlert('11', '自定义标题', () => {
+        $baseAlert('11')
+        // $baseAlert('11', '自定义标题', () => {
         //   /* 可以写回调; */
         // })
-        // proxy.$baseAlert('11', null, () => {
+        // $baseAlert('11', null, () => {
         //   /* 可以写回调; */
         // })
       }
       const handleConfirm = () => {
-        proxy.$baseConfirm(
+        $baseConfirm(
           '你确定要执行该操作?',
           null,
           () => {
@@ -415,7 +416,7 @@
         )
       }
       const handleNotify = () => {
-        proxy.$baseNotify('测试消息提示', 'test', 'success', 'bottom-right')
+        $baseNotify('测试消息提示', 'test', 'success', 'bottom-right')
       }
       const toggleSelection = (rows) => {
         if (rows) {

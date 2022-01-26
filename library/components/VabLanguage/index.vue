@@ -1,5 +1,4 @@
 <script setup>
-  import { storeToRefs } from 'pinia'
   import { useSettingsStore } from '@/store/modules/settings'
   import getPageTitle from '@/utils/pageTitle'
   import i18n from '@/i18n'

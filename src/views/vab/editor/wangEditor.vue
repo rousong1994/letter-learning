@@ -43,7 +43,8 @@
     name: 'WangEditor',
     components: { Editor, Toolbar },
     setup() {
-      const { proxy } = getCurrentInstance()
+      const $baseMessage = inject('$baseMessage')
+
       const editorId = `w-e-${Math.random().toString().slice(-5)}`
       const state = reactive({
         form: {
@@ -123,17 +124,8 @@
       }
       const onSubmit = () => {
         if (!state.form.title || !state.form.content || !state.form.html)
-          proxy.$baseMessage(
-            '标题或内容不能为空',
-            'error',
-            'vab-hey-message-error'
-          )
-        else
-          proxy.$baseMessage(
-            '模拟保存成功',
-            'success',
-            'vab-hey-message-success'
-          )
+          $baseMessage('标题或内容不能为空', 'error', 'vab-hey-message-error')
+        else $baseMessage('模拟保存成功', 'success', 'vab-hey-message-success')
       }
 
       onUnmounted(() => {

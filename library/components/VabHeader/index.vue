@@ -1,5 +1,4 @@
 <script setup>
-  import { storeToRefs } from 'pinia'
   import { useRoutesStore } from '@/store/modules/routes'
   import variables from '@vab/styles/variables/variables.scss'
 

@@ -3,7 +3,6 @@
   import { defaultOpeneds, uniqueOpened } from '@/config'
   import { translateTitle } from '@/utils/i18n'
   import { isExternal } from '@/utils/validate'
-  import { storeToRefs } from 'pinia'
   import { useRoutesStore } from '@/store/modules/routes'
   import { useSettingsStore } from '@/store/modules/settings'
 

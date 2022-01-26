@@ -33,7 +33,6 @@
 </template>
 
 <script>
-  import { storeToRefs } from 'pinia'
   import { useTabsStore } from '@/store/modules/tabs'
   import { onBeforeRouteLeave } from 'vue-router'
 

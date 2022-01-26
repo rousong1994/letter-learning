@@ -73,10 +73,10 @@
       const route = useRoute()
       const router = useRouter()
 
+      const $pub = inject('$pub')
+
       const tabsStore = useTabsStore()
       const { changeTabsMeta, delVisitedRoute } = tabsStore
-
-      const { proxy } = getCurrentInstance()
 
       const state = reactive({
         route: { query: { title: '加载中' } },
@@ -94,7 +94,7 @@
       }
 
       const handleRefreshMainPage = () => {
-        proxy.$pub('reload-router-view', 'ComprehensiveTable')
+        $pub('reload-router-view', 'ComprehensiveTable')
       }
 
       onMounted(() => {

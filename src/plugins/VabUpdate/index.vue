@@ -25,22 +25,16 @@
 </template>
 
 <script>
-  import {
-    defineComponent,
-    getCurrentInstance,
-    onBeforeMount,
-    reactive,
-    toRefs,
-  } from 'vue'
   import { version } from '../../../package.json'
   import { useSettingsStore } from '@/store/modules/settings'
 
   export default defineComponent({
     name: 'VabUpdate',
     setup() {
-      const { getTitle } = useSettingsStore()
+      const $sub = inject('$sub')
+      const $baseMessage = inject('$baseMessage')
 
-      const { proxy } = getCurrentInstance()
+      const { getTitle } = useSettingsStore()
 
       const state = reactive({
         title: getTitle,
@@ -52,7 +46,7 @@
       })
 
       onBeforeMount(() => {
-        proxy.$sub('vab-update', () => {
+        $sub('vab-update', () => {
           state.dialogVisible = true
           setTimeout(() => {
             save()
@@ -67,7 +61,7 @@
       const save = () => {
         state.button = '正在更新'
         state.loading = true
-        proxy.$baseMessage(
+        $baseMessage(
           '正在更新，预计10S后更新完成',
           'success',
           'vab-hey-message-success'

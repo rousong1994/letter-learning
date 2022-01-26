@@ -1,14 +1,13 @@
 <script setup>
-  import { storeToRefs } from 'pinia'
   import { useSettingsStore } from '@/store/modules/settings'
+
+  const $pub = inject('$pub')
 
   const settingsStore = useSettingsStore()
   const { theme } = storeToRefs(settingsStore)
 
-  const { proxy } = getCurrentInstance()
-
   const refreshRoute = () => {
-    proxy.$pub('reload-router-view')
+    $pub('reload-router-view')
   }
 </script>
 

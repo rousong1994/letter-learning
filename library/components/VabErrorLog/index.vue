@@ -1,5 +1,4 @@
 <script setup>
-  import { storeToRefs } from 'pinia'
   import { useErrorLogStore } from '@/store/modules/errorLog'
 
   const errorLogStore = useErrorLogStore()

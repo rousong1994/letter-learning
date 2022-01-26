@@ -11,7 +11,6 @@
 </template>
 
 <script setup>
-  import { storeToRefs } from 'pinia'
   import { handleActivePath } from '@/utils/routes'
   import { useTabsStore } from '@/store/modules/tabs'
 

@@ -174,12 +174,14 @@
       VabDraggable,
     },
     setup() {
-      const { proxy } = getCurrentInstance()
+      const $baseConfirm = inject('$baseConfirm')
+      const $baseMessage = inject('$baseMessage')
+      const $baseTableHeight = inject('$baseTableHeight')
 
       const state = reactive({
         editRef: null,
         border: true,
-        height: proxy.$baseTableHeight(1),
+        height: $baseTableHeight(1),
         stripe: false,
         lineHeight: 'small',
         checkList: ['标题', '作者', '评级', '点击量', '时间'],
@@ -270,8 +272,8 @@
         })
       }
       const handleHeight = () => {
-        if (isFullscreen.value) state.height = proxy.$baseTableHeight(1) + 356
-        else state.height = proxy.$baseTableHeight(1)
+        if (isFullscreen.value) state.height = $baseTableHeight(1) + 356
+        else state.height = $baseTableHeight(1)
       }
       const setSelectRows = (val) => {
         state.selectRows = val
@@ -284,21 +286,21 @@
       }
       const handleDelete = (row) => {
         if (row.id) {
-          proxy.$baseConfirm('你确定要删除当前项吗', null, async () => {
+          $baseConfirm('你确定要删除当前项吗', null, async () => {
             const { msg } = await doDelete({ ids: row.id })
-            proxy.$baseMessage(msg, 'success', 'vab-hey-message-success')
+            $baseMessage(msg, 'success', 'vab-hey-message-success')
             await fetchData()
           })
         } else {
           if (state.selectRows.length > 0) {
             const ids = state.selectRows.map((item) => item.id).join()
-            proxy.$baseConfirm('你确定要删除选中项吗', null, async () => {
+            $baseConfirm('你确定要删除选中项吗', null, async () => {
               const { msg } = await doDelete({ ids: ids })
-              proxy.$baseMessage(msg, 'success', 'vab-hey-message-success')
+              $baseMessage(msg, 'success', 'vab-hey-message-success')
               await fetchData()
             })
           } else {
-            proxy.$baseMessage('未选中任何行', 'error', 'vab-hey-message-error')
+            $baseMessage('未选中任何行', 'error', 'vab-hey-message-error')
           }
         }
       }

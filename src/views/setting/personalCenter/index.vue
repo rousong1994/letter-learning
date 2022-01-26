@@ -189,7 +189,6 @@
 </template>
 
 <script>
-  import { storeToRefs } from 'pinia'
   import { useUserStore } from '@/store/modules/user'
   import VabCropper from '@/plugins/VabCropper'
 
@@ -197,10 +196,10 @@
     name: 'PersonalCenter',
     components: { VabCropper },
     setup() {
+      const $baseMessage = inject('$baseMessage')
+
       const userStore = useUserStore()
       const { avatar } = storeToRefs(userStore)
-
-      const { proxy } = getCurrentInstance()
 
       const _description = unescape(
         '\u5bcc\u5728\u672f\u6570\uff0c\u4e0d\u5728\u52b3\u8eab\uff1b\u5229\u5728\u52bf\u5c45\uff0c\u4e0d\u5728\u529b\u8015\u3002'
@@ -225,7 +224,7 @@
         state['vabCropperRef'].dialogVisible = true
       }
       const onSubmit = () => {
-        proxy.$baseMessage('模拟保存成功', 'success', 'vab-hey-message-success')
+        $baseMessage('模拟保存成功', 'success', 'vab-hey-message-success')
       }
 
       const handleClose = (tag) => {

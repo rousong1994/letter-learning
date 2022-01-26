@@ -1,20 +1,20 @@
 <script setup>
-  import { storeToRefs } from 'pinia'
   import { useSettingsStore } from '@/store/modules/settings'
   import { translateTitle } from '@/utils/i18n'
 
   const route = useRoute()
 
+  const $pub = inject('$pub')
+  const $baseMessage = inject('$baseMessage')
+
   const settingsStore = useSettingsStore()
   const { theme } = storeToRefs(settingsStore)
 
-  const { proxy } = getCurrentInstance()
-
   const handleOpenTheme = () => {
-    proxy.$pub('theme')
+    $pub('theme')
   }
   const randomTheme = () => {
-    proxy.$pub('random-theme')
+    $pub('random-theme')
   }
   const buy = () => {
     window.open('https://vue-admin-beautiful.com/authorization')
@@ -30,7 +30,7 @@
     )
       .then(({ value }) => {
         if (value !== 'vabp') {
-          proxy.$baseMessage('密码不正确！', 'error', 'vab-hey-message-error')
+          $baseMessage('密码不正确！', 'error', 'vab-hey-message-error')
           return
         }
         let path = route.path + '/index.vue'

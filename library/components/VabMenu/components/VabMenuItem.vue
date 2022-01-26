@@ -1,5 +1,4 @@
 <script setup>
-  import { storeToRefs } from 'pinia'
   import { useSettingsStore } from '@/store/modules/settings'
   import { isExternal } from '@/utils/validate'
   import { translateTitle } from '@/utils/i18n'
@@ -17,11 +16,11 @@
   const route = useRoute()
   const router = useRouter()
 
+  const $pub = inject('$pub')
+
   const settingsStore = useSettingsStore()
   const { device } = storeToRefs(settingsStore)
   const { foldSideBar } = settingsStore
-
-  const { proxy } = getCurrentInstance()
 
   const handleLink = () => {
     const routePath = props.itemOrMenu.path
@@ -37,7 +36,7 @@
       else if (route.path !== routePath) {
         if (device.value === 'mobile') foldSideBar()
         router.push(props.itemOrMenu.path)
-      } else proxy.$pub('reload-router-view')
+      } else $pub('reload-router-view')
     }
   }
 </script>

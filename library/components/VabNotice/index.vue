@@ -1,13 +1,12 @@
 <script setup>
-  import { storeToRefs } from 'pinia'
   import { useSettingsStore } from '@/store/modules/settings'
   import { translateTitle } from '@/utils/i18n'
   import { getList } from '@/api/notice'
 
+  const $baseMessage = inject('$baseMessage')
+
   const settingsStore = useSettingsStore()
   const { theme } = storeToRefs(settingsStore)
-
-  const { proxy } = getCurrentInstance()
 
   const activeName = ref('notice')
   const notices = ref('')
@@ -32,7 +31,7 @@
   const handleClearNotice = () => {
     badge.value = undefined
     notices.value = []
-    proxy.$baseMessage('清空消息成功', 'success', 'vab-hey-message-success')
+    $baseMessage('清空消息成功', 'success', 'vab-hey-message-success')
   }
 </script>
 

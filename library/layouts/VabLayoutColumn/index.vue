@@ -1,6 +1,5 @@
 <!--分栏布局 -->
 <script setup>
-  import { storeToRefs } from 'pinia'
   import { useSettingsStore } from '@/store/modules/settings'
 
   defineProps({

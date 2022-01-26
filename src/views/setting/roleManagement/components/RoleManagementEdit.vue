@@ -61,7 +61,7 @@
     name: 'RoleManagementEdit',
     emits: ['fetch-data'],
     setup(props, { emit }) {
-      const { proxy } = getCurrentInstance()
+      const $baseMessage = inject('$baseMessage')
 
       const state = reactive({
         formRef: null,
@@ -123,7 +123,7 @@
               ...state.form,
               ...treeObject,
             })
-            proxy.$baseMessage(msg, 'success', 'vab-hey-message-success')
+            $baseMessage(msg, 'success', 'vab-hey-message-success')
             emit('fetch-data')
             close()
           }

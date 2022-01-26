@@ -15,7 +15,6 @@
 </template>
 
 <script>
-  import { storeToRefs } from 'pinia'
   import { useSettingsStore } from '@/store/modules/settings'
 
   const imports = require.context('./', true, /\.vue$/)

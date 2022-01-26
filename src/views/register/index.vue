@@ -108,12 +108,12 @@
       },
     },
     setup() {
+      const $baseConfirm = inject('$baseConfirm')
+
       const router = useRouter()
 
       const userStore = useUserStore()
       const { setToken } = userStore
-
-      const { proxy } = getCurrentInstance()
 
       const validateUsername = (rule, value, callback) => {
         if ('' === value) {
@@ -207,8 +207,8 @@
               msg,
               data: { token },
             } = await register(state.form).catch(() => {})
-            //proxy.$baseMessage(msg, 'success', 'vab-hey-message-success')
-            proxy.$baseConfirm(
+            //$baseMessage(msg, 'success', 'vab-hey-message-success')
+            $baseConfirm(
               `${msg}，点击确定模拟进入拥有【editor】角色的首页`,
               null,
               async () => {

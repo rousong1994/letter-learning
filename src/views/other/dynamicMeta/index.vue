@@ -75,15 +75,15 @@
     name: 'DynamicMeta',
     components: { VabIconSelector },
     setup() {
+      const route = useRoute()
+
       const tabsStore = useTabsStore()
       const { changeActiveName, changeMenuMeta, changeTabsMeta } = tabsStore
 
-      const { proxy } = getCurrentInstance()
-
       const state = reactive({
         badge: 0,
-        icon: proxy.$route.meta.icon,
-        defaultTitle: proxy.$route.meta.title,
+        icon: route.meta.icon,
+        defaultTitle: route.meta.title,
       })
       const handleBadge = (name) => {
         state.badge = state.badge + 1

@@ -17,51 +17,48 @@ export function setup(app) {
    * @param {number} index 自定义加载图标类名ID
    * @param {string} text 显示在加载图标下方的加载文案
    */
-  app.config.globalProperties.$baseLoading = (
-    index = undefined,
-    text = loadingText
-  ) => {
+  app.provide('$baseLoading', (index = undefined, text = loadingText) => {
     return ElLoading.service({
       lock: true,
       text,
       spinner: index ? 'vab-loading-type' + index : index,
       background: 'hsla(0,0%,100%,.8)',
     })
-  }
+  })
 
   /**
    * @description 全局多彩加载层
    * @param {number} index 自定义加载图标类名ID
    * @param {string} text 显示在加载图标下方的加载文案
    */
-  app.config.globalProperties.$baseColorfullLoading = (
-    index = undefined,
-    text = loadingText
-  ) => {
-    let loading
-    if (!index) {
-      loading = ElLoading.service({
-        lock: true,
-        text,
-        spinner: 'dots-loader',
-        background: 'hsla(0,0%,100%,.8)',
-      })
-    } else {
-      const spinnerDict = {
-        1: 'dots',
-        2: 'gauge',
-        3: 'inner-circles',
-        4: 'plus',
+  app.provide(
+    '$baseColorfullLoading',
+    (index = undefined, text = loadingText) => {
+      let loading
+      if (!index) {
+        loading = ElLoading.service({
+          lock: true,
+          text,
+          spinner: 'dots-loader',
+          background: 'hsla(0,0%,100%,.8)',
+        })
+      } else {
+        const spinnerDict = {
+          1: 'dots',
+          2: 'gauge',
+          3: 'inner-circles',
+          4: 'plus',
+        }
+        loading = ElLoading.service({
+          lock: true,
+          text,
+          spinner: spinnerDict[index] + '-loader',
+          background: 'hsla(0,0%,100%,.8)',
+        })
       }
-      loading = ElLoading.service({
-        lock: true,
-        text,
-        spinner: spinnerDict[index] + '-loader',
-        background: 'hsla(0,0%,100%,.8)',
-      })
+      return loading
     }
-    return loading
-  }
+  )
 
   /**
    * @description 全局Message
@@ -70,21 +67,24 @@ export function setup(app) {
    * @param {string} customClass 自定义类名
    * @param {boolean} dangerouslyUseHTMLString 是否将message属性作为HTML片段处理
    */
-  app.config.globalProperties.$baseMessage = (
-    message,
-    type = 'info',
-    customClass = undefined,
-    dangerouslyUseHTMLString = false
-  ) => {
-    ElMessage({
+  app.provide(
+    '$baseMessage',
+    (
       message,
-      type,
-      customClass,
-      duration: messageDuration,
-      dangerouslyUseHTMLString,
-      showClose: true,
-    })
-  }
+      type = 'info',
+      customClass = undefined,
+      dangerouslyUseHTMLString = false
+    ) => {
+      ElMessage({
+        message,
+        type,
+        customClass,
+        duration: messageDuration,
+        dangerouslyUseHTMLString,
+        showClose: true,
+      })
+    }
+  )
 
   /**
    * @description 全局Alert
@@ -92,21 +92,20 @@ export function setup(app) {
    * @param {string} title 标题
    * @param {function} callback 若不使用Promise,可以使用此参数指定MessageBox关闭后的回调
    */
-  app.config.globalProperties.$baseAlert = (
-    content,
-    title = '温馨提示',
-    callback = undefined
-  ) => {
-    ElMessageBox.alert(content, title, {
-      confirmButtonText: '确定',
-      dangerouslyUseHTMLString: true,
-      callback: () => {
-        if (callback) {
-          callback()
-        }
-      },
-    }).then(() => {})
-  }
+  app.provide(
+    '$baseAlert',
+    (content, title = '温馨提示', callback = undefined) => {
+      ElMessageBox.alert(content, title, {
+        confirmButtonText: '确定',
+        dangerouslyUseHTMLString: true,
+        callback: () => {
+          if (callback) {
+            callback()
+          }
+        },
+      }).then(() => {})
+    }
+  )
 
   /**
    * @description 全局Confirm
@@ -117,32 +116,35 @@ export function setup(app) {
    * @param {string} confirmButtonText 确定按钮的文本内容
    * @param {string} cancelButtonText 取消按钮的自定义类名
    */
-  app.config.globalProperties.$baseConfirm = (
-    content,
-    title = undefined,
-    callback1 = undefined,
-    callback2 = undefined,
-    confirmButtonText = '确定',
-    cancelButtonText = '取消'
-  ) => {
-    ElMessageBox.confirm(content, title || '温馨提示', {
-      confirmButtonText,
-      cancelButtonText,
-      closeOnClickModal: false,
-      type: 'warning',
-      lockScroll: false,
-    })
-      .then(() => {
-        if (callback1) {
-          callback1()
-        }
+  app.provide(
+    '$baseConfirm',
+    (
+      content,
+      title = undefined,
+      callback1 = undefined,
+      callback2 = undefined,
+      confirmButtonText = '确定',
+      cancelButtonText = '取消'
+    ) => {
+      ElMessageBox.confirm(content, title || '温馨提示', {
+        confirmButtonText,
+        cancelButtonText,
+        closeOnClickModal: false,
+        type: 'warning',
+        lockScroll: false,
       })
-      .catch(() => {
-        if (callback2) {
-          callback2()
-        }
-      })
-  }
+        .then(() => {
+          if (callback1) {
+            callback1()
+          }
+        })
+        .catch(() => {
+          if (callback2) {
+            callback2()
+          }
+        })
+    }
+  )
 
   /**
    * @description 全局Notification
@@ -152,27 +154,30 @@ export function setup(app) {
    * @param {'top-right'|'top-left'|'bottom-right'|'bottom-left'} position 自定义弹出位置
    * @param duration 显示时间,毫秒
    */
-  app.config.globalProperties.$baseNotify = (
-    message,
-    title,
-    type = 'success',
-    position = 'top-right',
-    duration = messageDuration
-  ) => {
-    ElNotification({
-      title,
+  app.provide(
+    '$baseNotify',
+    (
       message,
-      type,
-      duration,
-      position,
-    })
-  }
+      title,
+      type = 'success',
+      position = 'top-right',
+      duration = messageDuration
+    ) => {
+      ElNotification({
+        title,
+        message,
+        type,
+        duration,
+        position,
+      })
+    }
+  )
 
   /**
    * @description 表格高度
    * @param {*} formType
    */
-  app.config.globalProperties.$baseTableHeight = (formType) => {
+  app.provide('$baseTableHeight', (formType) => {
     let height = window.innerHeight
     const paddingHeight = 291
     const formHeight = 60
@@ -183,18 +188,18 @@ export function setup(app) {
       height = height - paddingHeight
     }
     return height
-  }
+  })
 
   const _emitter = mitt()
-  app.config.globalProperties.$pub = (...args) => {
+  app.provide('$pub', (...args) => {
     _emitter.emit(_.head(args), args[1])
-  }
-  app.config.globalProperties.$sub = function () {
+  })
+  app.provide('$sub', function () {
     Reflect.apply(_emitter.on, _emitter, _.toArray(arguments))
-  }
-  app.config.globalProperties.$unsub = function () {
+  })
+  app.provide('$unsub', function () {
     Reflect.apply(_emitter.off, _emitter, _.toArray(arguments))
-  }
+  })
 
   gp = app.config.globalProperties
 

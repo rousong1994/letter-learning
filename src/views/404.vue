@@ -33,9 +33,8 @@
 </template>
 
 <script>
-  import { onBeforeRouteLeave } from 'vue-router'
   import { useTabsStore } from '@/store/modules/tabs'
-  import { storeToRefs } from 'pinia/dist/pinia'
+  import { onBeforeRouteLeave } from 'vue-router'
 
   export default defineComponent({
     name: 'Page404',

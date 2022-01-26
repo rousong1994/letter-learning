@@ -132,88 +132,72 @@
   export default defineComponent({
     name: 'Notice',
     setup() {
+      const $pub = inject('$pub')
+      const $baseAlert = inject('$baseAlert')
+      const $baseNotify = inject('$baseNotify')
+      const $baseMessage = inject('$baseMessage')
+
       const state = reactive({
         vabUpdateRef: null,
         data: [],
         toggleIndex: 0,
       })
-      const { proxy } = getCurrentInstance()
       const open1 = () => {
-        proxy.$baseMessage('这是一条消息提示', 'info')
+        $baseMessage('这是一条消息提示', 'info')
       }
       const open2 = () => {
-        proxy.$baseMessage('恭喜你，这是一条成功消息', 'success')
+        $baseMessage('恭喜你，这是一条成功消息', 'success')
       }
       const open3 = () => {
-        proxy.$baseMessage('警告哦，这是一条警告消息', 'warning')
+        $baseMessage('警告哦，这是一条警告消息', 'warning')
       }
       const open4 = () => {
-        proxy.$baseMessage('错了哦，这是一条错误消息', 'error')
+        $baseMessage('错了哦，这是一条错误消息', 'error')
       }
       const open5 = () => {
-        proxy.$baseMessage('这是一条消息提示', 'info', 'vab-hey-message-info')
+        $baseMessage('这是一条消息提示', 'info', 'vab-hey-message-info')
       }
       const open6 = () => {
-        proxy.$baseMessage(
+        $baseMessage(
           '恭喜你，这是一条成功消息',
           'success',
           'vab-hey-message-success'
         )
       }
       const open7 = () => {
-        proxy.$baseMessage(
+        $baseMessage(
           '警告哦，这是一条警告消息',
           'warning',
           'vab-hey-message-warning'
         )
       }
       const open8 = () => {
-        proxy.$baseMessage(
+        $baseMessage(
           '错了哦，这是一条错误消息',
           'error',
           'vab-hey-message-error'
         )
       }
       const open9 = () => {
-        proxy.$baseNotify(
-          '这是一条消息的提示消息',
-          '提示',
-          'info',
-          'bottom-right'
-        )
+        $baseNotify('这是一条消息的提示消息', '提示', 'info', 'bottom-right')
       }
       const open10 = () => {
-        proxy.$baseNotify(
-          '这是一条成功的提示消息',
-          '成功',
-          'success',
-          'bottom-right'
-        )
+        $baseNotify('这是一条成功的提示消息', '成功', 'success', 'bottom-right')
       }
       const open11 = () => {
-        proxy.$baseNotify(
-          '这是一条警告的提示消息',
-          '警告',
-          'warning',
-          'bottom-right'
-        )
+        $baseNotify('这是一条警告的提示消息', '警告', 'warning', 'bottom-right')
       }
       const open12 = () => {
-        proxy.$baseNotify(
-          '这是一条错误的提示消息',
-          '错误',
-          'error',
-          'bottom-right'
-        )
+        $baseNotify('这是一条错误的提示消息', '错误', 'error', 'bottom-right')
       }
       const open13 = () => {
-        proxy.$baseAlert('这是一条消息提示')
+        $baseAlert('这是一条消息提示')
       }
       const open14 = () => {
-        proxy.$baseAlert('这是一条确认消息')
+        $baseAlert('这是一条确认消息')
       }
       const open15 = () => {
-        proxy.$pub('vab-update')
+        $pub('vab-update')
       }
 
       return {

@@ -1,5 +1,4 @@
 <script setup>
-  import { storeToRefs } from 'pinia'
   import { useTabsStore } from '@/store/modules/tabs'
   import { useSettingsStore } from '@/store/modules/settings'
   import { handleActivePath } from '@/utils/routes'
@@ -8,12 +7,13 @@
 
   const route = useRoute()
 
+  const $sub = inject('$sub')
+  const $unsub = inject('$unsub')
+
   const settingsStore = useSettingsStore()
   const { theme } = storeToRefs(settingsStore)
   const tabsStore = useTabsStore()
   const { getVisitedRoutes: visitedRoutes } = storeToRefs(tabsStore)
-
-  const { proxy } = getCurrentInstance()
 
   const routerKey = ref()
   const keepAliveNameList = ref()
@@ -32,7 +32,7 @@
     updateKeepAliveNameList()
   })
 
-  proxy.$sub('reload-router-view', (refreshRouteName = route.name) => {
+  $sub('reload-router-view', (refreshRouteName = route.name) => {
     if (theme.value.showProgressBar) VabProgress.start()
     const cacheActivePath = routerKey.value
     routerKey.value = null
@@ -47,7 +47,7 @@
   })
 
   onUnmounted(() => {
-    proxy.$unsub('reload-router-view')
+    $unsub('reload-router-view')
   })
 </script>
 

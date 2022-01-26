@@ -1,5 +1,4 @@
 <script setup>
-  import { storeToRefs } from 'pinia'
   import { useRoutesStore } from '@/store/modules/routes'
   import { handleActivePath } from '@/utils/routes'
 

@@ -58,7 +58,8 @@
       },
     },
     setup() {
-      const { proxy } = getCurrentInstance()
+      const $baseConfirm = inject('$baseConfirm')
+      const $baseMessage = inject('$baseMessage')
 
       const state = reactive({
         formRef: null,
@@ -116,7 +117,7 @@
               ],
               handlers: {
                 'vab-upload-image': () => {
-                  proxy.$baseConfirm(
+                  $baseConfirm(
                     '演示环境未使用真实文件服务器，故图片上传回显不会生效，开发时请修改为正式文件服务器地址',
                     '温馨提示',
                     () => {
@@ -154,7 +155,7 @@
             }
           })
           if (valid) {
-            proxy.$baseMessage('submit!', 'success', 'vab-hey-message-success')
+            $baseMessage('submit!', 'success', 'vab-hey-message-success')
           }
         })
       }

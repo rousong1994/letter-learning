@@ -58,7 +58,8 @@
 <script>
   export default defineComponent({
     setup() {
-      const { proxy } = getCurrentInstance()
+      const $pub = inject('$pub')
+      const $baseAlert = inject('$baseAlert')
 
       // 卡片图标
       const iconList = [
@@ -117,19 +118,19 @@
       ]
 
       const changeTheme = () => {
-        proxy.$pub('theme')
+        $pub('theme')
       }
 
       const handleUpdate = () => {
-        proxy.$pub('vab-update')
+        $pub('vab-update')
       }
 
       const handleMore = () => {
-        proxy.$baseAlert('敬请期待！')
+        $baseAlert('敬请期待！')
       }
 
       const randomTheme = () => {
-        proxy.$pub('random-theme')
+        $pub('random-theme')
       }
 
       return {

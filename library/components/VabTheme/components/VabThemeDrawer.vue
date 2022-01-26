@@ -1,14 +1,15 @@
 <script setup>
-  import { storeToRefs } from 'pinia'
   import { useSettingsStore } from '@/store/modules/settings'
   import { translateTitle } from '@/utils/i18n'
   import _ from 'lodash'
 
+  const $sub = inject('$sub')
+  const $unsub = inject('$unsub')
+  const $baseLoading = inject('$baseLoading')
+
   const settingsStore = useSettingsStore()
   const { theme, device } = storeToRefs(settingsStore)
   const { saveTheme, resetTheme, updateTheme } = settingsStore
-
-  const { proxy } = getCurrentInstance()
 
   const state = reactive({
     drawerVisible: false,
@@ -30,7 +31,7 @@
   }
 
   const randomTheme = async () => {
-    // const loading = proxy.$baseLoading(0)
+    const loading = $baseLoading(0)
     // 随机换肤重置移除主题，防止代码更新影响样式
     await resetTheme()
     const themeNameArray = [
@@ -78,21 +79,21 @@
     } else theme.value.layout = 'vertical'
     await updateTheme()
     await saveTheme()
-    // setTimeout(() => {
-    //   loading.close()
-    // }, 1000)
+    setTimeout(() => {
+      loading.close()
+    }, 1000)
   }
 
-  proxy.$sub('theme', () => {
+  $sub('theme', () => {
     handleOpenTheme()
   })
-  proxy.$sub('random-theme', () => {
+  $sub('random-theme', () => {
     randomTheme()
   })
 
   onBeforeUnmount(() => {
-    proxy.$unsub('theme')
-    proxy.$unsub('random-theme')
+    $unsub('theme')
+    $unsub('random-theme')
   })
 </script>
 
