@@ -1,10 +1,7 @@
 import { gp } from '@gp'
 
 function clipboardSuccess(text) {
-  const inject1 = inject('$baseLoading')
-  console.log(inject1)
-  inject1(`拷贝${text}成功`, 'success', 'vab-hey-message-success')
-  // gp.$baseMessage(`拷贝${text}成功`, 'success', 'vab-hey-message-success')
+  gp.$baseMessage(`拷贝${text}成功`, 'success', 'vab-hey-message-success')
 }
 
 function clipboardError(text) {

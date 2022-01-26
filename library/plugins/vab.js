@@ -9,7 +9,7 @@ import { dependencies } from '../../package.json'
 import mitt from 'mitt'
 import _ from 'lodash'
 
-export let gp
+export let gp = {}
 
 export function setup(app) {
   /**
@@ -17,14 +17,15 @@ export function setup(app) {
    * @param {number} index 自定义加载图标类名ID
    * @param {string} text 显示在加载图标下方的加载文案
    */
-  app.provide('$baseLoading', (index = undefined, text = loadingText) => {
+  const $baseLoading = (index = undefined, text = loadingText) => {
     return ElLoading.service({
       lock: true,
       text,
       spinner: index ? 'vab-loading-type' + index : index,
       background: 'hsla(0,0%,100%,.8)',
     })
-  })
+  }
+  app.provide('$baseLoading', $baseLoading)
 
   /**
    * @description 全局多彩加载层
@@ -67,24 +68,22 @@ export function setup(app) {
    * @param {string} customClass 自定义类名
    * @param {boolean} dangerouslyUseHTMLString 是否将message属性作为HTML片段处理
    */
-  app.provide(
-    '$baseMessage',
-    (
+  const $baseMessage = (
+    message,
+    type = 'info',
+    customClass = undefined,
+    dangerouslyUseHTMLString = false
+  ) => {
+    ElMessage({
       message,
-      type = 'info',
-      customClass = undefined,
-      dangerouslyUseHTMLString = false
-    ) => {
-      ElMessage({
-        message,
-        type,
-        customClass,
-        duration: messageDuration,
-        dangerouslyUseHTMLString,
-        showClose: true,
-      })
-    }
-  )
+      type,
+      customClass,
+      duration: messageDuration,
+      dangerouslyUseHTMLString,
+      showClose: true,
+    })
+  }
+  app.provide('$baseMessage', $baseMessage)
 
   /**
    * @description 全局Alert
@@ -154,24 +153,22 @@ export function setup(app) {
    * @param {'top-right'|'top-left'|'bottom-right'|'bottom-left'} position 自定义弹出位置
    * @param duration 显示时间,毫秒
    */
-  app.provide(
-    '$baseNotify',
-    (
-      message,
+  const $baseNotify = (
+    message,
+    title,
+    type = 'success',
+    position = 'top-right',
+    duration = messageDuration
+  ) => {
+    ElNotification({
       title,
-      type = 'success',
-      position = 'top-right',
-      duration = messageDuration
-    ) => {
-      ElNotification({
-        title,
-        message,
-        type,
-        duration,
-        position,
-      })
-    }
-  )
+      message,
+      type,
+      duration,
+      position,
+    })
+  }
+  app.provide('$baseNotify', $baseNotify)
 
   /**
    * @description 表格高度
@@ -191,17 +188,23 @@ export function setup(app) {
   })
 
   const _emitter = mitt()
-  app.provide('$pub', (...args) => {
+  const $pub = (...args) => {
     _emitter.emit(_.head(args), args[1])
-  })
-  app.provide('$sub', function () {
+  }
+  app.provide('$pub', $pub)
+  const $sub = function () {
     Reflect.apply(_emitter.on, _emitter, _.toArray(arguments))
-  })
+  }
+  app.provide('$sub', $sub)
   app.provide('$unsub', function () {
     Reflect.apply(_emitter.off, _emitter, _.toArray(arguments))
   })
 
-  gp = app.config.globalProperties
+  gp.$pub = $pub
+  gp.$sub = $sub
+  gp.$baseNotify = $baseNotify
+  gp.$baseLoading = $baseLoading
+  gp.$baseMessage = $baseMessage
 
   if (process.env.NODE_ENV !== 'development') {
     const str = '\u0076\u0061\u0062\u002d\u0069\u0063\u006f\u006e\u0073'
