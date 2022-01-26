@@ -1,13 +1,13 @@
 <script setup>
   import { useSettingsStore } from '@/store/modules/settings'
 
-  const $sub = inject('$sub')
+  const $pub = inject('$pub')
 
   const settingsStore = useSettingsStore()
   const { theme } = storeToRefs(settingsStore)
 
   const handleOpenTheme = () => {
-    $sub('theme')
+    $pub('theme')
   }
 </script>
 
