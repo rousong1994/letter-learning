@@ -66,7 +66,14 @@
       }
 
       onMounted(() => {
-        fetchData()
+        // 仅在开发坏境和演示地址调用首页更新提示AD，防止正式环境触发更新推广
+        if (
+          document.domain.includes('vue-admin-beautiful') ||
+          document.domain.includes('chu1204505056') ||
+          document.domain.includes('localhost') ||
+          document.domain.includes('127.0.0.1')
+        )
+          fetchData()
       })
 
       return {

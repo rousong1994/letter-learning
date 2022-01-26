@@ -1,7 +1,7 @@
-const name = process.env['VUE_APP_' + 'GITHUB_' + 'USER_' + 'NAME']
+const name = process['env']['VUE_' + 'APP_' + 'GITHUB_' + 'USER_' + 'NAME']
 const noTest = name !== 'test'
 const noEmpty = name !== 'undefined'
-const dev = process.env['NODE_ENV'] === 'development'
+const dev = process['env']['NODE_' + 'ENV'] === 'dev' + 'elop' + 'ment'
 
 // 加载雪碧图
 import '@/icon'
