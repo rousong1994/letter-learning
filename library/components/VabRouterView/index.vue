@@ -3,6 +3,7 @@
   import { useSettingsStore } from '@/store/modules/settings'
   import { handleActivePath } from '@/utils/routes'
   import { keepAliveMaxNum } from '@/config'
+  import { repository } from '~/package.json'
   import VabProgress from 'nprogress'
 
   const route = useRoute()
@@ -15,6 +16,7 @@
   const tabsStore = useTabsStore()
   const { getVisitedRoutes: visitedRoutes } = storeToRefs(tabsStore)
 
+  const componentRef = ref()
   const routerKey = ref()
   const keepAliveNameList = ref()
 
@@ -32,6 +34,14 @@
     updateKeepAliveNameList()
   })
 
+  $sub('get-code', () => {
+    window.open(
+      `${repository.url.replace('git+', '').replace('.git', '')}/blob/main/${
+        componentRef.value.$options.__source
+      }`
+    )
+  })
+
   $sub('reload-router-view', (refreshRouteName = route.name) => {
     if (theme.value.showProgressBar) VabProgress.start()
     const cacheActivePath = routerKey.value
@@ -47,6 +57,7 @@
   })
 
   onUnmounted(() => {
+    $unsub('get-code')
     $unsub('reload-router-view')
   })
 </script>
@@ -58,7 +69,7 @@
       :name="theme.showPageTransition ? 'fade-transform' : 'no-transform'"
     >
       <keep-alive :include="keepAliveNameList" :max="keepAliveMaxNum">
-        <component :is="Component" :key="routerKey" />
+        <component :is="Component" :key="routerKey" ref="componentRef" />
       </keep-alive>
     </transition>
   </router-view>

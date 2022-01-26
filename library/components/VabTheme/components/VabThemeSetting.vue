@@ -2,8 +2,6 @@
   import { useSettingsStore } from '@/store/modules/settings'
   import { translateTitle } from '@/utils/i18n'
 
-  const route = useRoute()
-
   const $pub = inject('$pub')
   const $baseMessage = inject('$baseMessage')
 
@@ -20,131 +18,24 @@
     window.open('https://vue-admin-beautiful.com/authorization')
   }
   const getCode = () => {
-    ElMessageBox.prompt(
-      '请输入密码(密码在购买时获得，跳转后需登录购买时绑定的github账号)',
-      '温馨提示',
-      {
-        confirmButtonText: '确定',
-        cancelButtonText: '取消',
-      }
-    )
-      .then(({ value }) => {
-        if (value !== 'vabp') {
-          $baseMessage('密码不正确！', 'error', 'vab-hey-message-error')
-          return
+    if (process.env.NODE_ENV === 'development') $pub('get-code')
+    else
+      ElMessageBox.prompt(
+        '请输入密码(密码在购买时获得，跳转后需登录购买时绑定的github账号)',
+        '温馨提示',
+        {
+          confirmButtonText: '确定',
+          cancelButtonText: '取消',
         }
-        let path = route.path + '/index.vue'
-        const _path = route.path
-        switch (_path) {
-          case '/workbench':
-            path = '/index/workbench.vue'
-            break
-          case '/dashboard':
-            path = '/index/dashboard.vue'
-            break
-          case '/vab/icon/remixIcon':
-            path = '/vab/icon/remixIcon.vue'
-            break
-          case '/vab/icon/iconSelector':
-            path = '/vab/icon/iconSelector.vue'
-            break
-          case '/vab/table/comprehensiveTable':
-            path = '/vab/table/comprehensiveTable.vue'
-            break
-          case '/vab/table/inlineEditTable':
-            path = '/vab/table/inlineEditTable.vue'
-            break
-          case '/vab/table/customTable':
-            path = '/vab/table/customTable.vue'
-            break
-          case '/vab/form/comprehensiveForm':
-            path = '/vab/form/comprehensiveForm.vue'
-            break
-          case '/vab/form/stepForm':
-            path = '/vab/form/stepForm.vue'
-            break
-          case '/vab/form/button':
-            path = '/vab/form/button.vue'
-            break
-          case '/vab/form/link':
-            path = '/vab/form/link.vue'
-            break
-          case '/vab/form/radio':
-            path = '/vab/form/radio.vue'
-            break
-          case '/vab/form/checkbox':
-            path = '/vab/form/checkbox.vue'
-            break
-          case '/vab/form/input':
-            path = '/vab/form/input.vue'
-            break
-          case '/vab/form/inputNumber':
-            path = '/vab/form/inputNumber.vue'
-            break
-          case '/vab/form/select':
-            path = '/vab/form/select.vue'
-            break
-          case '/vab/form/switch':
-            path = '/vab/form/switch.vue'
-            break
-          case '/vab/form/slider':
-            path = '/vab/form/slider.vue'
-            break
-          case '/vab/form/timePicker':
-            path = '/vab/form/timePicker.vue'
-            break
-          case '/vab/form/datePicker':
-            path = '/vab/form/datePicker.vue'
-            break
-          case '/vab/form/dateTimePicker':
-            path = '/vab/form/dateTimePicker.vue'
-            break
-          case '/vab/form/rate':
-            path = '/vab/form/rate.vue'
-            break
-
-          case '/other/dynamicSegment/test1/1':
-            path = '/other/dynamicSegment/test1.vue'
-            break
-          case '/other/dynamicSegment/test2?id=1':
-            path = '/other/dynamicSegment/test2.vue'
-            break
-          case '/other/drag/dialogDrag':
-            path = '/other/drag/dialogDrag.vue'
-            break
-          case '/other/drag/cardDrag':
-            path = '/other/drag/cardDrag.vue'
-            break
-          case '/other/drag/flowSheetDrag':
-            path = '/other/drag/flowSheetDrag.vue'
-            break
-          case '/vab/editor/richTextEditor':
-            path = '/vab/editor/richTextEditor.vue'
-            break
-          case '/vab/editor/wangEditor':
-            path = '/vab/editor/wangEditor.vue'
-            break
-          case '/vab/editor/markdownEditor':
-            path = '/vab/editor/markdownEditor.vue'
-            break
-          case '/other/menu1/menu1-1/menu1-1-1/menu1-1-1-1':
-            path = '/other/nested/menu1/menu1-1/menu1-1-1/menu1-1-1-1/index.vue'
-            break
-          case '/other/excel/exportExcel':
-            path = '/other/excel/exportExcel.vue'
-            break
-          case '/other/excel/exportSelectedExcel':
-            path = '/other/excel/exportSelectedExcel.vue'
-            break
-          case '/other/excel/exportMergeHeaderExcel':
-            path = '/other/excel/exportMergeHeaderExcel.vue'
-            break
-        }
-        window.open(
-          `https://github.com/vue-admin-beautiful/admin-plus/blob/master/src/views${path}`
-        )
-      })
-      .catch(() => {})
+      )
+        .then(({ value }) => {
+          if (value !== 'vabp') {
+            $baseMessage('密码不正确！', 'error', 'vab-hey-message-error')
+            return
+          }
+          $pub('get-code')
+        })
+        .catch(() => {})
   }
 
   const removeLocalStorage = () => {

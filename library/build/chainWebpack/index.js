@@ -3,6 +3,7 @@ const { createBanner } = require('./banner')
 const { createBuild7z } = require('./build7z')
 const { createSvgSprite } = require('./svgSprite')
 const { createOptimization } = require('./optimization')
+const { createSourceInjector } = require('./sourceInjector')
 const { createImageCompression } = require('./imageCompression')
 const { build7z, buildGzip, imageCompression } = require('../../../src/config')
 
@@ -18,5 +19,6 @@ module.exports = {
       createOptimization(config)
     }
     if (env === 'development') config.devtool('source-map')
+    createSourceInjector(config)
   },
 }
