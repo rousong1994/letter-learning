@@ -32,9 +32,8 @@ export const useTabsStore = defineStore('tabs', {
      * @returns
      */
     delVisitedRoute(path) {
-      this.visitedRoutes.splice(
-        this.visitedRoutes.findIndex((route) => route.path === path),
-        1
+      this.visitedRoutes = this.visitedRoutes.filter(
+        (route) => route.path !== path
       )
     },
     /**
