@@ -1,6 +1,7 @@
 <script setup>
   import { useRoutesStore } from '@/store/modules/routes'
   import { translateTitle } from '@/utils/i18n'
+  import { isExternal } from '@/utils/validate'
 
   defineProps({
     layout: {
@@ -19,7 +20,12 @@
   } = storeToRefs(routesStore)
 
   const handleTabClick = () => {
-    if (tabMenu.value) {
+    if (isExternal(tabMenu.value.path)) {
+      window.open(tabMenu.value.path)
+      setTimeout(() => {
+        router.push('/')
+      }, 1000)
+    } else if (tabMenu.value) {
       const { redirect } = tabMenu.value
       router.push(redirect ? redirect : tabMenu.value)
     }
