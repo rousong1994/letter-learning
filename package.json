@@ -27,6 +27,7 @@
     "@logicflow/core": "^1.0.7",
     "@logicflow/extension": "^1.0.7",
     "@vueuse/core": "^7.5.4",
+    "@vueuse/head": "^0.7.5",
     "@wangeditor/core": "^0.14.1",
     "@wangeditor/editor": "^0.14.2",
     "@wangeditor/editor-for-vue": "^5.1.8-6",

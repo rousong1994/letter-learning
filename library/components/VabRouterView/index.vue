@@ -1,4 +1,5 @@
 <script setup>
+  import { useHead } from '@vueuse/head'
   import { useTabsStore } from '@/store/modules/tabs'
   import { useSettingsStore } from '@/store/modules/settings'
   import { handleActivePath } from '@/utils/routes'
@@ -32,6 +33,21 @@
   watchEffect(() => {
     routerKey.value = handleActivePath(route, true)
     updateKeepAliveNameList()
+
+    const siteData = reactive({
+      description: `${'Vue'} ${'Admin'} ${'Plus'}-${
+        route.meta.title
+      }简介、官网、首页、文档和下载 - 前端开发框架`,
+    })
+    useHead({
+      title: computed(() => siteData.title),
+      meta: [
+        {
+          name: `description`,
+          content: computed(() => siteData.description),
+        },
+      ],
+    })
   })
 
   $sub('get-code', () => {

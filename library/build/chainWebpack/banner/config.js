@@ -1,5 +1,7 @@
 module.exports = {
   // 浏览器注释显示
   webpackBanner:
-    ' build: admin-plus \n copyright: vue-admin-beautiful.com 1204505056@qq.com \n time: ',
+    ' build: Vue  Admin' +
+    ' Plus \n copyright: vue-admin-' +
+    'beautiful.com  \n time: ',
 }
