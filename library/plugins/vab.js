@@ -94,13 +94,15 @@ export function setup(app) {
   app.provide(
     '$baseAlert',
     (content, title = '温馨提示', callback = undefined) => {
+      if (title && typeof title == 'function') {
+        callback = title
+        title = '温馨提示'
+      }
       ElMessageBox.alert(content, title, {
         confirmButtonText: '确定',
-        dangerouslyUseHTMLString: true,
+        dangerouslyUseHTMLString: true, // 此处可能引起跨站攻击，建议配置为false
         callback: () => {
-          if (callback) {
-            callback()
-          }
+          if (callback) callback()
         },
       }).then(() => {})
     }
