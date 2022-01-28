@@ -21,6 +21,18 @@
   const routerKey = ref()
   const keepAliveNameList = ref()
 
+  const siteData = reactive({
+    description: '',
+  })
+  useHead({
+    meta: [
+      {
+        name: `description`,
+        content: computed(() => siteData.description),
+      },
+    ],
+  })
+
   const updateKeepAliveNameList = (refreshRouteName = null) => {
     keepAliveNameList.value = visitedRoutes.value
       .filter(
@@ -33,21 +45,9 @@
   watchEffect(() => {
     routerKey.value = handleActivePath(route, true)
     updateKeepAliveNameList()
-
-    const siteData = reactive({
-      description: `${'Vue'} ${'Admin'} ${'Plus'}-${
-        route.meta.title
-      }简介、官网、首页、文档和下载 - 前端开发框架`,
-    })
-    useHead({
-      title: computed(() => siteData.title),
-      meta: [
-        {
-          name: `description`,
-          content: computed(() => siteData.description),
-        },
-      ],
-    })
+    siteData.description = `${'Vue'} ${'Admin'} ${'Plus'}-${
+      route.meta.title
+    }简介、官网、首页、文档和下载 - 前端开发框架`
   })
 
   $sub('get-code', () => {

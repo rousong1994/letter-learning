@@ -1,6 +1,5 @@
 <script setup>
   import { useSettingsStore } from '@/store/modules/settings'
-  import { useFullscreen } from '@vueuse/core'
 
   const { isFullscreen, toggle } = useFullscreen()
 
