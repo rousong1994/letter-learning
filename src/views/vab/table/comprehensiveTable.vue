@@ -241,6 +241,8 @@
 
       const $baseConfirm = inject('$baseConfirm')
       const $baseMessage = inject('$baseMessage')
+      const $baseAlert = inject('$baseAlert')
+      const $baseNotify = inject('$baseNotify')
       const $baseTableHeight = inject('$baseTableHeight')
 
       const routesStore = useRoutesStore()
