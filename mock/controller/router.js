@@ -862,7 +862,7 @@ const List = [
   {
     path: '/tools',
     name: 'Tools',
-    component: Layout,
+    component: 'Layout',
     meta: {
       title: '工具',
       icon: 'tools-line',
