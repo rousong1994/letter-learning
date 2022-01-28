@@ -17,7 +17,7 @@ export const addErrorLog = (err) => {
 }
 
 export function setup(app) {
-  if (!needErrorLog()) {
+  if (needErrorLog()) {
     app.config.errorHandler = addErrorLog
   }
 }
