@@ -927,6 +927,28 @@ export const asyncRoutes = [
     ],
   },
   {
+    path: '/tools',
+    name: 'Tools',
+    component: Layout,
+    meta: {
+      title: '工具',
+      icon: 'tools-line',
+      levelHidden: true,
+      guard: ['Admin'],
+    },
+    children: [
+      {
+        path: 'eyeDropper',
+        name: 'EyeDropper',
+        component: () => import('@/views/tools/eyeDropper'),
+        meta: {
+          title: '取色器',
+          icon: 'contrast-drop-line',
+        },
+      },
+    ],
+  },
+  {
     path: '//github.com/chuzhixin/vue-admin-beautiful?utm_source=gold_browser_extension',
     name: 'Github',
     component: Layout,
@@ -952,6 +974,7 @@ export const asyncRoutes = [
       },
     ],
   },
+
   {
     path: '/error',
     name: 'Error',
