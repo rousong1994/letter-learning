@@ -87,7 +87,7 @@
 
 <style lang="scss" scoped>
   .page-header {
-    min-height: 125px;
+    min-height: 145px;
     transition: none;
 
     :deep() {

@@ -74,6 +74,8 @@ export const useSettingsStore = defineStore('settings', {
     lock,
     logo,
     title,
+    echartsGraphic1: ['#3ED572', '#399efd'],
+    echartsGraphic2: ['#399efd', '#8cc8ff'],
   }),
   getters: {
     getTheme: (state) => state.theme,
@@ -110,6 +112,16 @@ export const useSettingsStore = defineStore('settings', {
             variables[key]
         }
       })
+
+      this.echartsGraphic1 = [
+        variables['vab-color-transition'],
+        variables['vab-color-primary'],
+      ]
+
+      this.echartsGraphic2 = [
+        variables['vab-color-primary-light-5'],
+        variables['vab-color-primary'],
+      ]
 
       const menuBackground =
         this.theme.themeName.split('-')[1] || this.theme.themeName
