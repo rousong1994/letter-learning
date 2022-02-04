@@ -95,10 +95,12 @@
                   0,
                   0,
                   1,
-                  [
+                  /*  echarts使用css3 var造成未知bug暂时注释 */
+                  /* [
                     'var(--el-color-primary-light-6)',
                     'var(--el-color-primary)',
-                  ].map((color, offset) => ({
+                  ] */
+                  ['#88D1FF', '#1890FF'].map((color, offset) => ({
                     color,
                     offset,
                   }))

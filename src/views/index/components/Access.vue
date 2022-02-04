@@ -93,12 +93,12 @@
                   0,
                   1,
                   0,
-                  ['var(--el-color-transition)', 'var(--el-color-primary)'].map(
-                    (color, offset) => ({
-                      color,
-                      offset,
-                    })
-                  )
+                  /*  echarts使用css3 var造成未知bug暂时注释 */
+                  /* ['var(--el-color-transition)', 'var(--el-color-primary)'] */
+                  ['#3ED572', '#399efd'].map((color, offset) => ({
+                    color,
+                    offset,
+                  }))
                 ),
               },
             },
