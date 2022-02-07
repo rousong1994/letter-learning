@@ -262,6 +262,7 @@
       align-items: center;
       width: $base-left-menu-width-min;
       overflow: hidden;
+      text-align: center;
       text-overflow: ellipsis;
       word-break: break-all;
       white-space: nowrap;

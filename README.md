@@ -1,7 +1,6 @@
 <div align="center">
 <img width="200" src="https://gitee.com/chu1204505056/image/raw/master/logo/vab.svg" alt="VAB"/>
 <h1>admin-plus</h1>
-<h3>admin-plus正式版即将发布，敬请期待！</h3>
 </div>
 
 ## 🔈 框架使用建议
