@@ -149,7 +149,7 @@ export const useSettingsStore = defineStore('settings', {
       this.updateState({ collapse: true })
     },
     changeLanguage(language) {
-      this.updateState({ ...language })
+      this.updateState({ language })
     },
     handleLock() {
       this.updateState({ lock: true })
