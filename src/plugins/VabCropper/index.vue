@@ -43,7 +43,7 @@
 <script>
   import { useUserStore } from '@/store/modules/user'
   import VabCropperBeta from 'cropper-vue3'
-  import 'vab-cropper/lib/cropper-vue3.css'
+  import 'cropper-vue3/lib/cropper-vue3.css'
 
   export default defineComponent({
     name: 'VabCropper',
