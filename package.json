@@ -23,7 +23,7 @@
     "nrm:taobao": "nrm use taobao"
   },
   "dependencies": {
-    "@element-plus/icons-vue": "^0.2.6",
+    "@element-plus/icons-vue": "^0.2.7",
     "@logicflow/core": "^1.0.7",
     "@logicflow/extension": "^1.0.7",
     "@vueuse/core": "^7.5.5",
