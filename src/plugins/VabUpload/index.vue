@@ -70,7 +70,6 @@
 </template>
 
 <script>
-  import { mapState } from 'pinia'
   import { useUserStore } from '@/store/modules/user'
   import _ from 'lodash'
 

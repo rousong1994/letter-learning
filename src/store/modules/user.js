@@ -1,7 +1,6 @@
 /**
  * @description 登录、获取用户信息、退出登录、清除token逻辑，不建议修改
  */
-import { defineStore } from 'pinia'
 import { useAclStore } from './acl'
 import { useTabsStore } from './tabs'
 import { useRoutesStore } from './routes'
