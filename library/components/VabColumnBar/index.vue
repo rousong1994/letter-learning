@@ -146,6 +146,10 @@
       * {
         transition: $base-transition;
       }
+
+      .el-tabs {
+        box-shadow: $base-box-shadow;
+      }
     }
 
     &-vertical,
