@@ -89,7 +89,12 @@ export const useSettingsStore = defineStore('settings', {
     updateState(obj) {
       Object.keys(obj).forEach((key) => {
         this[key] = obj[key]
-        localStorage.setItem(key, `{"${key}":${obj[key]}}`)
+        localStorage.setItem(
+          key,
+          typeof obj[key] == 'string'
+            ? `{"${key}":"${obj[key]}"}`
+            : `{"${key}":${obj[key]}}`
+        )
       })
     },
     saveTheme() {
