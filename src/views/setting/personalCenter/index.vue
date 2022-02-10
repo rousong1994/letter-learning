@@ -78,7 +78,10 @@
                   <el-form-item label="个人简介">
                     <el-input v-model="form.description" type="textarea" />
                   </el-form-item>
-                  <el-form-item label="标签">
+                  <el-form-item>
+                    <template #label>
+                      <div style="margin-bottom: 10px">标签</div>
+                    </template>
                     <el-tag
                       v-for="tag in dynamicTags"
                       :key="tag"
