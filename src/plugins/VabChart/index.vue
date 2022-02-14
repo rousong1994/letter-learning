@@ -184,6 +184,7 @@
           )
           addListener(this.$el, this.__resizeHandler)
         }
+        this.chart = chart
         Object.defineProperties(this, {
           width: {
             configurable: true,
@@ -210,7 +211,6 @@
             },
           },
         })
-        this.chart = chart
       },
       initOptionsWatcher() {
         if (this.__unwatchOptions) {
