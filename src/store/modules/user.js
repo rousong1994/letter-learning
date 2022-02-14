@@ -52,7 +52,7 @@ export const useUserStore = defineStore('user', {
     setVirtualRoles() {
       const aclStore = useAclStore()
       aclStore.setFull(true)
-      this.commit('admin(未开启登录拦截)')
+      this.setUsername('admin(未开启登录拦截)')
       this.setAvatar('https://i.gtimg.cn/club/item/face/img/2/15922_100.gif')
     },
     /**
