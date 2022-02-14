@@ -106,7 +106,7 @@ export const useRoutesStore = defineStore('routes', {
      * @param activeMenu 当前激活菜单
      */
     changeActiveMenu(activeMenu) {
-      this.activeMenu = activeMenu
+      this.activeMenu.data = activeMenu
     },
   },
 })
