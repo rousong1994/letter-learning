@@ -13,7 +13,7 @@ export const useErrorLogStore = defineStore('errorLog', {
     addErrorLog(errorLog) {
       this.errorLogs.push(errorLog)
     },
-    clearErrorLog: () => {
+    clearErrorLog() {
       this.errorLogs.splice(0)
     },
   },
