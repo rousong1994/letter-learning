@@ -161,10 +161,10 @@ export const useSettingsStore = defineStore('settings', {
     handleUnLock() {
       this.updateState({ lock: false })
     },
-    changeLogo: (logo) => {
+    changeLogo(logo) {
       this.updateState({ logo })
     },
-    changeTitle: (title) => {
+    changeTitle(title) {
       this.updateState({ title })
     },
   },
