@@ -13,9 +13,12 @@
     <h3>版本更新：</h3>
     <p>
       {{ title }}
-      <!-- V{{ version }} -->
+      V{{ version }}
     </p>
-    <p>更新时间：{{ updateTime }}</p>
+    <p>
+      更新时间：最近更新
+      <!-- {{ updateTime }} -->
+    </p>
     <template #footer>
       <el-button v-loading="loading" size="large" type="primary" @click="save">
         {{ button }}
