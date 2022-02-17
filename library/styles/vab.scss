@@ -100,8 +100,10 @@ html {
     }
 
     /* plus处理图标间距 */
-    i + span {
-      margin-left: 3px;
+    li, span {
+      i + span {
+        margin-left: 3px;
+      }
     }
 
     /* vab-dropdown下拉动画 */
