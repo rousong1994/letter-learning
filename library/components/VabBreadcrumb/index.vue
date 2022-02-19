@@ -13,7 +13,7 @@
       (item) => !item.meta.breadcrumbHidden
     )
   )
-  const handleTo = (path) => {
+  const handleTo = (path = '') => {
     return { path }
   }
 </script>
