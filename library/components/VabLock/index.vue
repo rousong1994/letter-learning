@@ -33,7 +33,7 @@
     }
   }
 
-  const formRef = ref(null)
+  const formRef = ref()
   const form = ref({
     password: '123456',
   })

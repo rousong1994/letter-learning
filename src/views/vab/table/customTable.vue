@@ -264,7 +264,7 @@
         fetchData()
       }
 
-      const containerRef = ref(null)
+      const containerRef = ref()
       const { toggle, isFullscreen } = useFullscreen(containerRef)
       const clickFullScreen = () => {
         toggle().then(() => {
