@@ -28,7 +28,6 @@
 </template>
 
 <script>
-  import { version } from '../../../package.json'
   import { useSettingsStore } from '@/store/modules/settings'
 
   export default defineComponent({
@@ -41,8 +40,8 @@
 
       const state = reactive({
         title: getTitle,
-        version,
-        updateTime: process.env.VUE_APP_UPDATE_TIME,
+        version: __APP_INFO__['version'],
+        updateTime: __APP_INFO__['lastBuildTime'],
         dialogVisible: false,
         loading: false,
         button: '立即升级',

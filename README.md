@@ -1,6 +1,7 @@
 <div align="center">
 <img width="200" src="https://gitee.com/chu1204505056/image/raw/master/logo/vab.svg" alt="VAB"/>
 <h1>admin-plus</h1>
+<p>webpack 5 内测版 请勿在正式项目使用</p>
 </div>
 
 ## 🔈 框架使用建议
