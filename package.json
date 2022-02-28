@@ -27,7 +27,7 @@
     "@logicflow/core": "^1.1.4",
     "@logicflow/extension": "^1.1.4",
     "@types/lodash-es": "^4.17.6",
-    "@vueuse/core": "^7.6.2",
+    "@vueuse/core": "^7.7.0",
     "@vueuse/head": "^0.7.5",
     "@wangeditor/core": "^0.14.12",
     "@wangeditor/editor": "^0.15.11",
