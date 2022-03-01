@@ -143,8 +143,8 @@
       <el-table-column align="center" label="头像">
         <template #default="{ row }">
           <el-image
-            append-to-body
             :preview-src-list="imageList"
+            preview-teleported
             :src="row.img"
           />
         </template>
