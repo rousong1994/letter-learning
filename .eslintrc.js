@@ -12,9 +12,12 @@ module.exports = {
   ],
   parser: 'vue-eslint-parser',
   parserOptions: {
-    parser: 'espree',
+    parser: '@typescript-eslint/parser',
     sourceType: 'module',
-    ecmaVersion: 2020,
+    ecmaFeatures: {
+      jsx: true,
+      tsx: true,
+    },
   },
   rules: {
     'prettier/prettier': 'warn',
