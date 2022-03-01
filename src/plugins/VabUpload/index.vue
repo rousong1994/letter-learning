@@ -35,7 +35,7 @@
         :on-success="handleSuccess"
       >
         <template #trigger>
-          <i class="el-icon-plus" />
+          <vab-icon icon="add-line" />
         </template>
         <el-dialog v-model="dialogVisible" append-to-body title="查看大图">
           <div>
@@ -228,6 +228,11 @@
           height: 128px;
           margin: 3px 8px 8px 8px;
           border: 2px dashed #c0ccda;
+
+          .ri-add-line {
+            margin-top: 50px;
+            font-size: 24px;
+          }
         }
 
         .el-upload-list--picture {
