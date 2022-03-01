@@ -11,29 +11,26 @@ import _ from 'lodash'
 export let gp = {}
 
 export function setup(app) {
-  /**
-   * @description 全局加载层
-   * @param {number} index 自定义加载图标类名ID
-   * @param {string} text 显示在加载图标下方的加载文案
-   */
-  const $baseLoading = (index = undefined, text = loadingText) => {
-    return ElLoading.service({
-      lock: true,
-      text,
-      spinner: index ? 'vab-loading-type' + index : index,
-      background: 'hsla(0,0%,100%,.8)',
-    })
-  }
-  app.provide('$baseLoading', $baseLoading)
-
-  /**
-   * @description 全局多彩加载层
-   * @param {number} index 自定义加载图标类名ID
-   * @param {string} text 显示在加载图标下方的加载文案
-   */
-  app.provide(
-    '$baseColorfullLoading',
-    (index = undefined, text = loadingText) => {
+  gp = {
+    /**
+     * @description 全局加载层
+     * @param {number} index 自定义加载图标类名ID
+     * @param {string} text 显示在加载图标下方的加载文案
+     */
+    $baseLoading: (index = undefined, text = loadingText) => {
+      return ElLoading.service({
+        lock: true,
+        text,
+        spinner: index ? 'vab-loading-type' + index : index,
+        background: 'hsla(0,0%,100%,.8)',
+      })
+    },
+    /**
+     * @description 全局多彩加载层
+     * @param {number} index 自定义加载图标类名ID
+     * @param {string} text 显示在加载图标下方的加载文案
+     */
+    $baseColorfullLoading: (index = undefined, text = loadingText) => {
       let loading
       if (!index) {
         loading = ElLoading.service({
@@ -57,42 +54,36 @@ export function setup(app) {
         })
       }
       return loading
-    }
-  )
-
-  /**
-   * @description 全局Message
-   * @param {string|VNode} message 消息文字
-   * @param {'success'|'warning'|'info'|'error'} type 主题
-   * @param {string} customClass 自定义类名
-   * @param {boolean} dangerouslyUseHTMLString 是否将message属性作为HTML片段处理
-   */
-  const $baseMessage = (
-    message,
-    type = 'info',
-    customClass = undefined,
-    dangerouslyUseHTMLString = false
-  ) => {
-    ElMessage({
+    },
+    /**
+     * @description 全局Message
+     * @param {string|VNode} message 消息文字
+     * @param {'success'|'warning'|'info'|'error'} type 主题
+     * @param {string} customClass 自定义类名
+     * @param {boolean} dangerouslyUseHTMLString 是否将message属性作为HTML片段处理
+     */
+    $baseMessage: (
       message,
-      type,
-      customClass,
-      duration: messageDuration,
-      dangerouslyUseHTMLString,
-      showClose: true,
-    })
-  }
-  app.provide('$baseMessage', $baseMessage)
-
-  /**
-   * @description 全局Alert
-   * @param {string|VNode} content 消息正文内容
-   * @param {string} title 标题
-   * @param {function} callback 若不使用Promise,可以使用此参数指定MessageBox关闭后的回调
-   */
-  app.provide(
-    '$baseAlert',
-    (content, title = '温馨提示', callback = undefined) => {
+      type = 'info',
+      customClass = undefined,
+      dangerouslyUseHTMLString = false
+    ) => {
+      ElMessage({
+        message,
+        type,
+        customClass,
+        duration: messageDuration,
+        dangerouslyUseHTMLString,
+        showClose: true,
+      })
+    },
+    /**
+     * @description 全局Alert
+     * @param {string|VNode} content 消息正文内容
+     * @param {string} title 标题
+     * @param {function} callback 若不使用Promise,可以使用此参数指定MessageBox关闭后的回调
+     */
+    $baseAlert: (content, title = '温馨提示', callback = undefined) => {
       if (title && typeof title == 'function') {
         callback = title
         title = '温馨提示'
@@ -104,21 +95,17 @@ export function setup(app) {
           if (callback) callback()
         },
       }).then(() => {})
-    }
-  )
-
-  /**
-   * @description 全局Confirm
-   * @param {string|VNode} content 消息正文内容
-   * @param {string} title 标题
-   * @param {function} callback1 确认回调
-   * @param {function} callback2 关闭或取消回调
-   * @param {string} confirmButtonText 确定按钮的文本内容
-   * @param {string} cancelButtonText 取消按钮的自定义类名
-   */
-  app.provide(
-    '$baseConfirm',
-    (
+    },
+    /**
+     * @description 全局Confirm
+     * @param {string|VNode} content 消息正文内容
+     * @param {string} title 标题
+     * @param {function} callback1 确认回调
+     * @param {function} callback2 关闭或取消回调
+     * @param {string} confirmButtonText 确定按钮的文本内容
+     * @param {string} cancelButtonText 取消按钮的自定义类名
+     */
+    $baseConfirm: (
       content,
       title = undefined,
       callback1 = undefined,
@@ -143,62 +130,60 @@ export function setup(app) {
             callback2()
           }
         })
-    }
-  )
-
-  /**
-   * @description 全局Notification
-   * @param {string} message 说明文字
-   * @param {string|VNode} title 标题
-   * @param {'success'|'warning'|'info'|'error'} type 主题样式,如果不在可选值内将被忽略
-   * @param {'top-right'|'top-left'|'bottom-right'|'bottom-left'} position 自定义弹出位置
-   * @param duration 显示时间,毫秒
-   */
-  const $baseNotify = (
-    message,
-    title,
-    type = 'success',
-    position = 'top-right',
-    duration = messageDuration
-  ) => {
-    ElNotification({
-      title,
+    },
+    /**
+     * @description 全局Notification
+     * @param {string} message 说明文字
+     * @param {string|VNode} title 标题
+     * @param {'success'|'warning'|'info'|'error'} type 主题样式,如果不在可选值内将被忽略
+     * @param {'top-right'|'top-left'|'bottom-right'|'bottom-left'} position 自定义弹出位置
+     * @param duration 显示时间,毫秒
+     */
+    $baseNotify: (
       message,
-      type,
-      duration,
-      position,
-    })
+      title,
+      type = 'success',
+      position = 'top-right',
+      duration = messageDuration
+    ) => {
+      ElNotification({
+        title,
+        message,
+        type,
+        duration,
+        position,
+      })
+    },
+    /**
+     * @description 表格高度
+     * @param {*} formType
+     */
+    $baseTableHeight: (formType) => {
+      let height = window.innerHeight
+      const paddingHeight = 291
+      const formHeight = 60
+
+      if ('number' === typeof formType) {
+        height = height - paddingHeight - formHeight * formType
+      } else {
+        height = height - paddingHeight
+      }
+      return height
+    },
+    $pub: (...args) => {
+      _emitter.emit(_.head(args), args[1])
+    },
+    $sub: function () {
+      Reflect.apply(_emitter.on, _emitter, _.toArray(arguments))
+    },
+    $unsub: function () {
+      Reflect.apply(_emitter.off, _emitter, _.toArray(arguments))
+    },
   }
-  app.provide('$baseNotify', $baseNotify)
-
-  /**
-   * @description 表格高度
-   * @param {*} formType
-   */
-  app.provide('$baseTableHeight', (formType) => {
-    let height = window.innerHeight
-    const paddingHeight = 291
-    const formHeight = 60
-
-    if ('number' === typeof formType) {
-      height = height - paddingHeight - formHeight * formType
-    } else {
-      height = height - paddingHeight
-    }
-    return height
-  })
 
   const _emitter = mitt()
-  const $pub = (...args) => {
-    _emitter.emit(_.head(args), args[1])
-  }
-  app.provide('$pub', $pub)
-  const $sub = function () {
-    Reflect.apply(_emitter.on, _emitter, _.toArray(arguments))
-  }
-  app.provide('$sub', $sub)
-  app.provide('$unsub', function () {
-    Reflect.apply(_emitter.off, _emitter, _.toArray(arguments))
+  Object.keys(gp).forEach((key) => {
+    app.provide(key, gp[key])
   })
 
   if (process.env['NODE_' + 'ENV'] !== `${'deve' + 'lopme' + 'nt'}`) {
@@ -207,10 +192,4 @@ export function setup(app) {
     if (!process.env['VUE_' + 'APP_' + 'SECRET_' + 'KEY'])
       app.config.globalProperties = null
   }
-
-  gp.$pub = $pub
-  gp.$sub = $sub
-  gp.$baseNotify = $baseNotify
-  gp.$baseLoading = $baseLoading
-  gp.$baseMessage = $baseMessage
 }

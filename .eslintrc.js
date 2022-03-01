@@ -8,6 +8,7 @@ module.exports = {
     'vue-global-api',
     'eslint:recommended',
     'plugin:vue/vue3-recommended',
+    '@vue/eslint-config-typescript/recommended',
     '@vue/eslint-config-prettier',
   ],
   parser: 'vue-eslint-parser',
@@ -25,6 +26,9 @@ module.exports = {
     'no-console': 'off',
     'no-debugger': 'off',
     'vue/no-v-html': 'off',
+    '@typescript-eslint/no-this-alias': 'off',
+    '@typescript-eslint/no-var-requires': 'off',
+    '@typescript-eslint/no-empty-function': 'off',
     'vue/html-self-closing': [
       'error',
       {
