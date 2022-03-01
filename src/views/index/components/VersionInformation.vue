@@ -32,8 +32,8 @@
           <td>{{ dependencies['vue-router'] }}</td>
         </tr>
         <tr>
-          <td>vue-i18n</td>
-          <td>{{ dependencies['vue-i18n'] }}</td>
+          <td>typescript</td>
+          <td>{{ devDependencies['typescript'] }}</td>
           <td>element-plus</td>
           <td>
             {{ dependencies['element-plus'] }}
