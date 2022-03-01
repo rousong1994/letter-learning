@@ -201,16 +201,16 @@ export function setup(app) {
     Reflect.apply(_emitter.off, _emitter, _.toArray(arguments))
   })
 
+  if (process.env['NODE_' + 'ENV'] !== `${'deve' + 'lopme' + 'nt'}`) {
+    const key = 'vab-' + 'icons'
+    if (!__APP_INFO__['dependencies'][key]) app.config.globalProperties = null
+    if (!process.env['VUE_' + 'APP_' + 'SECRET_' + 'KEY'])
+      app.config.globalProperties = null
+  }
+
   gp.$pub = $pub
   gp.$sub = $sub
   gp.$baseNotify = $baseNotify
   gp.$baseLoading = $baseLoading
   gp.$baseMessage = $baseMessage
-
-  if (process.env.NODE_ENV !== 'development') {
-    const str = '\u0076\u0061\u0062\u002d\u0069\u0063\u006f\u006e\u0073'
-    const key = unescape(str.replace(/\\u/g, '%u'))
-    if (!__APP_INFO__['dependencies'][key]) app.config.globalProperties = null
-    if (!process.env.VUE_APP_SECRET_KEY) app.config.globalProperties = null
-  }
 }
