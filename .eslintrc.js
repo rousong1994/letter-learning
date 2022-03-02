@@ -23,6 +23,7 @@ module.exports = {
   },
   rules: {
     'prettier/prettier': 'warn',
+    '@typescript-eslint/no-explicit-any': 'off',
     'no-undef': 'off',
     'no-console': 'off',
     'no-debugger': 'off',
