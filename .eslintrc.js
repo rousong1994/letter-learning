@@ -13,6 +13,7 @@ module.exports = {
   ],
   parser: 'vue-eslint-parser',
   parserOptions: {
+    warnOnUnsupportedTypeScriptVersion: false,
     parser: '@typescript-eslint/parser',
     sourceType: 'module',
     ecmaFeatures: {
