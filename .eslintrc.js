@@ -23,12 +23,12 @@ module.exports = {
   },
   rules: {
     'prettier/prettier': 'warn',
-    '@typescript-eslint/no-explicit-any': 'off',
     'no-undef': 'off',
     'no-console': 'off',
     'no-debugger': 'off',
     'vue/no-v-html': 'off',
     '@typescript-eslint/no-this-alias': 'off',
+    '@typescript-eslint/no-explicit-any': 'off',
     '@typescript-eslint/no-var-requires': 'off',
     '@typescript-eslint/no-empty-function': 'off',
     'vue/html-self-closing': [

@@ -24,8 +24,8 @@
   },
   "dependencies": {
     "@element-plus/icons-vue": "^1.0.0",
-    "@logicflow/core": "^1.1.4",
-    "@logicflow/extension": "^1.1.4",
+    "@logicflow/core": "^1.1.6",
+    "@logicflow/extension": "^1.1.6",
     "@types/lodash-es": "^4.17.6",
     "@vueuse/core": "^7.7.0",
     "@vueuse/head": "^0.7.5",
@@ -63,7 +63,7 @@
     "vue-qr": "^3.2.4",
     "vue-router": "^4.0.13",
     "vuedraggable": "^4.0.1",
-    "xlsx": "0.18.2"
+    "xlsx": "0.18.3"
   },
   "devDependencies": {
     "@babel/core": "^7.17.5",
