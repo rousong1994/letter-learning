@@ -15,12 +15,14 @@
     "types": ["webpack-env"],
     "paths": {
       "@/*": ["src/*"],
-      "@vab": ["library"],
-      "@vab/setup": ["library/setup.js"]
+      "@vab/*": ["library/*"]
     },
     "lib": ["esnext", "dom", "dom.iterable", "scripthost"]
   },
   "include": [
+    "library/**/*.ts",
+    "library/**/*.tsx",
+    "library/**/*.vue",
     "src/**/*.ts",
     "src/**/*.tsx",
     "src/**/*.vue",
