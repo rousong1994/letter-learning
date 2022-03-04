@@ -22,15 +22,15 @@ module.exports = {
     },
   },
   rules: {
-    'prettier/prettier': 'warn',
     'no-undef': 'off',
     'no-console': 'off',
     'no-debugger': 'off',
-    'vue/no-v-html': 'off',
+    'prettier/prettier': 'warn',
     '@typescript-eslint/no-this-alias': 'off',
     '@typescript-eslint/no-explicit-any': 'off',
     '@typescript-eslint/no-var-requires': 'off',
     '@typescript-eslint/no-empty-function': 'off',
+    'vue/no-v-html': 'off',
     'vue/html-self-closing': [
       'error',
       {
