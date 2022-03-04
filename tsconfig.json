@@ -21,9 +21,11 @@
   },
   "include": [
     "library/**/*.ts",
+    "library/**/*.d.ts",
     "library/**/*.tsx",
     "library/**/*.vue",
     "src/**/*.ts",
+    "src/**/*.d.ts",
     "src/**/*.tsx",
     "src/**/*.vue",
     "tests/**/*.ts",
