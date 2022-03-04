@@ -23,7 +23,7 @@
     "nrm:taobao": "nrm use taobao"
   },
   "dependencies": {
-    "@element-plus/icons-vue": "^1.0.0",
+    "@element-plus/icons-vue": "^1.0.1",
     "@logicflow/core": "^1.1.6",
     "@logicflow/extension": "^1.1.6",
     "@types/lodash-es": "^4.17.6",
@@ -81,7 +81,7 @@
     "@vue/eslint-config-typescript": "^10.0.0",
     "body-parser": "^1.19.2",
     "chalk-next": "^6.1.5",
-    "chokidar-next": "^4.0.10",
+    "chokidar-next": "^4.0.14",
     "compression-webpack-plugin": "^9.2.0",
     "eslint": "^8.10.0",
     "eslint-plugin-vue": "^8.5.0",
