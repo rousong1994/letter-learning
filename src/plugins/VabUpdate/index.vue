@@ -19,6 +19,20 @@
       更新时间：最近更新
       <!-- {{ updateTime }} -->
     </p>
+    <p
+      v-text="
+        `${
+          '如遇更' +
+          '新失败' +
+          '请手' +
+          '动点击' +
+          'Ctr' +
+          'l + F' +
+          '5' +
+          '重试'
+        }`
+      "
+    ></p>
     <template #footer>
       <el-button v-loading="loading" size="large" type="primary" @click="save">
         {{ button }}
