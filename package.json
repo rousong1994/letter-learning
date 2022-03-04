@@ -81,7 +81,7 @@
     "@vue/eslint-config-typescript": "^10.0.0",
     "body-parser": "^1.19.2",
     "chalk-next": "^6.1.5",
-    "chokidar-next": "^4.0.11",
+    "chokidar-next": "^4.0.10",
     "compression-webpack-plugin": "^9.2.0",
     "eslint": "^8.10.0",
     "eslint-plugin-vue": "^8.5.0",
