@@ -25,10 +25,10 @@ if (process.env.NODE_ENV === 'production') {
       //   'bottom-right',
       //   8000
       // )
-      gp.$pub('vab-update')
     },
     updated() {
       console.log('New content is available; please refresh.')
+      gp.$pub('vab-update')
       // gp.$baseNotify(
       //   '更新版本完成，10S后刷新项目',
       //   '温馨提示',
