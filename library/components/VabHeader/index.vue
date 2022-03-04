@@ -60,6 +60,7 @@
 </template>
 
 <style lang="scss" scoped>
+  $base-menu-height: 40px;
   .vab-header {
     display: flex;
     align-items: center;
@@ -116,36 +117,37 @@
           }
 
           .el-menu {
+            border: 0 !important;
+            * {
+              border: 0 !important;
+            }
             &.el-menu--horizontal {
               display: flex;
               align-items: center;
               justify-content: flex-end;
               width: 100%;
-              height: $base-header-height;
-              border-bottom: 0 solid transparent !important;
-
-              .el-menu-item,
-              .el-sub-menu__title {
-                height: #{math.div($base-header-height, 1.3)};
-                padding: 0 $base-padding;
-                line-height: #{math.div($base-header-height, 1.3)};
-              }
+              height: $base-menu-height;
+              border: 0 !important;
 
               > .el-menu-item,
               > .el-sub-menu {
-                height: $base-header-height;
-                line-height: $base-header-height;
+                height: $base-menu-height;
+                margin-right: 3px;
+                line-height: $base-menu-height;
+                border-radius: 3px;
 
                 .el-sub-menu__icon-arrow {
                   float: right;
-                  margin-top: #{math.div($base-menu-item-height - 16, 2)};
+                  margin-top: 7px;
                 }
 
                 > .el-sub-menu__title {
                   display: flex;
                   align-items: flex-start;
-                  height: $base-header-height;
-                  line-height: $base-header-height;
+                  height: $base-menu-height;
+                  line-height: $base-menu-height;
+                  border: 0 !important;
+                  border-radius: 3px;
                 }
               }
             }
@@ -163,10 +165,10 @@
               }
 
               &.is-active {
-                border-bottom: 0 solid transparent;
+                border: 0 !important;
 
                 .el-sub-menu__title {
-                  border-bottom: 0 solid transparent;
+                  border: 0 !important;
                 }
               }
             }
@@ -232,7 +234,7 @@ bug使用popper-append-to-body=false会导致多级路由无法显示，故所�
 
   .el-popper {
     .el-menu--horizontal {
-      height: #{math.div($base-header-height, 1.3)};
+      height: #{math.div($base-header-height, 1.4)};
       border-bottom: 0 solid transparent !important;
 
       @media only screen and (max-width: 1199px) {
@@ -255,8 +257,8 @@ bug使用popper-append-to-body=false会导致多级路由无法显示，故所�
 
       .el-menu-item,
       .el-sub-menu {
-        height: #{math.div($base-header-height, 1.3)};
-        line-height: #{math.div($base-header-height, 1.3)};
+        height: #{math.div($base-header-height, 1.4)} !important;
+        line-height: #{math.div($base-header-height, 1.4)} !important;
         @include menuActiveHover;
 
         i {
@@ -268,8 +270,8 @@ bug使用popper-append-to-body=false会导致多级路由无法显示，故所�
         }
 
         .el-sub-menu__title {
-          height: #{math.div($base-header-height, 1.3)};
-          line-height: #{math.div($base-header-height, 1.3)};
+          height: #{math.div($base-header-height, 1.4)} !important;
+          line-height: #{math.div($base-header-height, 1.4)} !important;
           @include menuActiveHover;
         }
       }
