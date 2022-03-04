@@ -15,7 +15,8 @@
     "types": ["webpack-env"],
     "paths": {
       "@/*": ["src/*"],
-      "@vab/*": ["library/*"]
+      "@vab/*": ["library/*"],
+      "@gp": ["library/plugins/vab"]
     },
     "lib": ["esnext", "dom", "dom.iterable", "scripthost"]
   },
