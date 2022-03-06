@@ -1,36 +1,53 @@
 {
   "compilerOptions": {
-    "target": "esnext",
-    "module": "esnext",
+    "baseUrl": "./",
+    "target": "ESNext",
+    "useDefineForClassFields": true,
+    "module": "ESNext",
+    "moduleResolution": "node",
+    "isolatedModules": true,
     "strict": true,
     "jsx": "preserve",
-    "importHelpers": true,
-    "moduleResolution": "node",
-    "skipLibCheck": true,
-    "esModuleInterop": true,
-    "allowSyntheticDefaultImports": true,
     "sourceMap": true,
+    "resolveJsonModule": true,
+    "esModuleInterop": true,
     "allowJs": true,
-    "baseUrl": ".",
-    "types": ["webpack-env"],
+    "allowSyntheticDefaultImports": true,
     "paths": {
-      "@/*": ["src/*"],
-      "@vab/*": ["library/*"],
-      "@gp": ["library/plugins/vab"]
+      "~/*": [
+        "*"
+      ],
+      "@/*": [
+        "src/*"
+      ],
+      "@vab/*": [
+        "library/*"
+      ],
+      "@gp": [
+        "library/plugins/vab"
+      ]
     },
-    "lib": ["esnext", "dom", "dom.iterable", "scripthost"]
+    "lib": [
+      "dom",
+      "esnext",
+      "scripthost",
+      "dom.iterable"
+    ],
+    "skipLibCheck": true
   },
   "include": [
-    "library/**/*.ts",
-    "library/**/*.d.ts",
-    "library/**/*.tsx",
-    "library/**/*.vue",
     "src/**/*.ts",
     "src/**/*.d.ts",
     "src/**/*.tsx",
     "src/**/*.vue",
-    "tests/**/*.ts",
-    "tests/**/*.tsx"
+    "mock/**/*.ts",
+    "mock/**/*.d.ts",
+    "library/**/*.ts",
+    "library/**/*.d.ts",
+    "library/**/*.tsx",
+    "library/**/*.vue"
   ],
-  "exclude": ["node_modules"]
+  "exclude": [
+    "node_modules"
+  ]
 }
