@@ -109,7 +109,7 @@
     "vab-templates-vue3": "^0.0.7",
     "vue-eslint-parser": "^8.3.0",
     "vue-global-api": "^0.4.1",
-    "vue-unplugin": "^1.0.0",
+    "vue-unplugin": "^1.0.1",
     "webpack": "^5.70.0",
     "webpackbar": "^5.0.2"
   },
