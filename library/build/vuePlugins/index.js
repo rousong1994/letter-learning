@@ -1,4 +1,4 @@
-const { createUnPlugin } = require('./unplugin')
+const { createUnPlugin } = require('vue-unplugin')
 const { createWebpackBar } = require('./webpackBar')
 const { createDefinePlugin } = require('./definePlugin')
 const { createProvidePlugin } = require('./providePlugin')
