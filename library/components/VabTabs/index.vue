@@ -292,17 +292,6 @@
   </div>
 </template>
 
-<style lang="scss">
-  .vab-tabs-more-dropdown {
-    width: 115px;
-    &[data-popper-placement='bottom-end'] {
-      .el-popper__arrow {
-        left: 95px !important;
-      }
-    }
-  }
-</style>
-
 <style lang="scss" scoped>
   .vab-tabs {
     position: relative;
@@ -437,8 +426,8 @@
         :deep() {
           .el-tabs__nav-next,
           .el-tabs__nav-prev {
-            height: $base-tag-item-height + 4;
-            line-height: $base-tag-item-height + 4;
+            height: $base-tag-item-height + 14;
+            line-height: $base-tag-item-height + 14;
           }
 
           .el-tabs__header {
@@ -501,10 +490,8 @@
 
     &-more {
       position: relative;
-      right: -60px;
       box-sizing: border-box;
       display: block;
-      width: 80px;
       text-align: left;
 
       &-active,
