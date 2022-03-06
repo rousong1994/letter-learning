@@ -1,6 +1,6 @@
 {
   "name": "admin-plus",
-  "version": "6.0.1",
+  "version": "6.0.2",
   "private": true,
   "author": "chuzhixin",
   "scripts": {
@@ -38,7 +38,7 @@
     "cropper-vue3": "^3.0.5",
     "dayjs": "^1.10.8",
     "echarts": "^5.3.0",
-    "element-plus": "^2.0.4",
+    "element-plus": "^2.0.5",
     "file-saver": "^2.0.5",
     "install": "^0.13.0",
     "js-cookie": "^3.0.1",
