@@ -12,7 +12,7 @@
       style="border-bottom: 1px solid #ccc"
     />
     <div class="wang-editor-title">
-      <el-input v-model="form.title" placeholder="请输入标题" />
+      <input v-model="form.title" placeholder="请输入标题" />
       <hr />
     </div>
     <Editor
