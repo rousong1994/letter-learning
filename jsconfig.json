@@ -6,27 +6,12 @@
     "moduleResolution": "node",
     "allowSyntheticDefaultImports": true,
     "paths": {
-      "~/*": [
-        "*"
-      ],
-      "@/*": [
-        "src/*"
-      ],
-      "@vab/*": [
-        "library/*"
-      ],
-      "@gp": [
-        "library/plugins/vab"
-      ]
+      "~/*": ["*"],
+      "@/*": ["src/*"],
+      "@vab/*": ["library/*"],
+      "@gp": ["library/plugins/vab"]
     },
-    "lib": [
-      "dom",
-      "esnext",
-      "scripthost",
-      "dom.iterable"
-    ]
+    "lib": ["dom", "esnext", "scripthost", "dom.iterable"]
   },
-  "exclude": [
-    "node_modules"
-  ]
+  "exclude": ["node_modules", "dist"]
 }
