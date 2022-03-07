@@ -14,11 +14,11 @@
   </div>
 </template>
 
-<script>
+<script lang="ts">
   import { useSettingsStore } from '@/store/modules/settings'
 
   const imports = require.context('./', true, /\.vue$/)
-  const Components = {}
+  const Components: any = {}
   imports
     .keys()
     .filter((key) => key !== './index.vue')
