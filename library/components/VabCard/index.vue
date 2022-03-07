@@ -1,4 +1,4 @@
-<script setup>
+<script lang="ts" setup>
   import { onBeforeRouteLeave } from 'vue-router'
 
   defineProps({
@@ -24,7 +24,7 @@
     },
   })
 
-  let timer = null
+  let timer: any = null
   const skeletonShow = ref(true)
 
   timer = setTimeout(() => {

@@ -1,4 +1,4 @@
-<script setup>
+<script lang="ts" setup>
   import { useRoutesStore } from '@/store/modules/routes'
   import { useSettingsStore } from '@/store/modules/settings'
   import variables from '@vab/styles/variables/variables.module.scss'

@@ -1,4 +1,4 @@
-<script setup>
+<script lang="ts" setup>
   import { useTabsStore } from '@/store/modules/tabs'
   import { useRoutesStore } from '@/store/modules/routes'
   import { useSettingsStore } from '@/store/modules/settings'
@@ -38,15 +38,15 @@
   const top = ref(0)
   const left = ref(0)
 
-  const isActive = (path) => path === handleActivePath(route, true)
-  const isNoCLosable = (tag) => tag.meta && tag.meta.noClosable
-  const handleTabClick = (tab) => {
+  const isActive = (path: string) => path === handleActivePath(route, true)
+  const isNoCLosable = (tag: any) => tag.meta && tag.meta.noClosable
+  const handleTabClick = (tab: any) => {
     if (!isActive(tab.name)) router.push(visitedRoutes.value[tab.index])
   }
-  const handleVisibleChange = (val) => {
+  const handleVisibleChange = (val: boolean) => {
     active.value = val
   }
-  const initNoCLosableTabs = (routes) => {
+  const initNoCLosableTabs = (routes: any[]) => {
     routes.forEach((_route) => {
       if (_route.meta && _route.meta.noClosable) addTabs(_route)
       if (_route.children) initNoCLosableTabs(_route.children)
@@ -57,7 +57,7 @@
    * @param tag route
    * @returns {Promise<void>}
    */
-  const addTabs = async (tag) => {
+  const addTabs = async (tag: any) => {
     const tab = handleTabs(tag)
     if (tab) {
       await addVisitedRoute(tab)
@@ -69,11 +69,11 @@
    * @param rawPath 原生路径
    * @returns {Promise<void>}
    */
-  const handleTabRemove = async (rawPath) => {
+  const handleTabRemove = async (rawPath: string) => {
     if (isActive(rawPath)) await toLastTab()
     await delVisitedRoute(rawPath)
   }
-  const handleCommand = (command) => {
+  const handleCommand = (command: string) => {
     switch (command) {
       case 'closeOthersTabs':
         closeOthersTabs()
@@ -136,7 +136,7 @@
    */
   const toLastTab = async () => {
     const latestView = visitedRoutes.value
-      .filter((_) => _.path !== handleActivePath(route, true))
+      .filter((_: any) => _.path !== handleActivePath(route, true))
       .slice(-1)[0]
     if (latestView) await router.push(latestView)
     else await router.push('/')

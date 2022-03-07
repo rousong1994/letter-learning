@@ -1,4 +1,4 @@
-<script setup>
+<script lang="ts" setup>
   import { useRoutesStore } from '@/store/modules/routes'
   import { translateTitle } from '@/utils/i18n'
   import { isExternal } from '@/utils/validate'
@@ -12,7 +12,7 @@
 
   const router = useRouter()
 
-  const routesStore = useRoutesStore()
+  const routesStore: any = useRoutesStore()
   const {
     getTab: tab,
     getTabMenu: tabMenu,

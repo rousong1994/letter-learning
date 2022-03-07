@@ -1,10 +1,10 @@
-<script setup>
+<script lang="ts" setup>
   import { useUserStore } from '@/store/modules/user'
   import { useSettingsStore } from '@/store/modules/settings'
 
   const vFocus = {
-    mounted(el) {
-      el.querySelector('input').focus()
+    mounted(el: HTMLElement) {
+      el.querySelector('input')?.focus()
     },
   }
 

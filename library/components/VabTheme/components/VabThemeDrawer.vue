@@ -1,13 +1,13 @@
-<script setup>
+<script lang="ts" setup>
   import { useSettingsStore } from '@/store/modules/settings'
   import { translateTitle } from '@/utils/i18n'
   import _ from 'lodash'
 
-  const $sub = inject('$sub')
-  const $unsub = inject('$unsub')
-  const $baseLoading = inject('$baseLoading')
+  const $sub: any = inject('$sub')
+  const $unsub: any = inject('$unsub')
+  const $baseLoading: any = inject('$baseLoading')
 
-  const settingsStore = useSettingsStore()
+  const settingsStore: any = useSettingsStore()
   const { theme, device } = storeToRefs(settingsStore)
   const { saveTheme, resetTheme, updateTheme } = settingsStore
 

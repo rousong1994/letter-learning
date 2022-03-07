@@ -15,7 +15,7 @@ const pkg = require('./package.json')
 const rely = require('vue-plugin-rely')
 const { resolve, relative } = require('path')
 const { defineConfig } = require('@vue/cli-service')
-const { createVuePlugin, createChainWebpack } = require('./library')
+const { createVuePlugin, createChainWebpack } = require('./library/build')
 
 const info = {
   ...pkg,

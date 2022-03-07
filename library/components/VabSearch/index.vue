@@ -1,17 +1,17 @@
-<script setup>
+<script lang="ts" setup>
   import { useSettingsStore } from '@/store/modules/settings'
   import { getList } from '@/api/search'
 
   const vFocus = {
-    mounted(el) {
-      el.querySelector('input').focus()
+    mounted(el: HTMLElement) {
+      el.querySelector('input')?.focus()
     },
   }
 
   const settingsStore = useSettingsStore()
   const { theme } = storeToRefs(settingsStore)
 
-  let timeout = null
+  let timer: any = null
   const state = reactive({
     dialogVisible: false,
     queryForm: {
@@ -36,20 +36,20 @@
     state.dialogVisible = true
   }
 
-  const querySearchAsync = (queryString, cb) => {
+  const querySearchAsync = (queryString: any, cb: any) => {
     const restaurants = state.restaurants
     const results = queryString
       ? restaurants.filter(createFilter(queryString))
       : restaurants
-    clearTimeout(timeout)
-    timeout = setTimeout(() => {
+    clearTimeout(timer)
+    timer = setTimeout(() => {
       cb(results)
     }, 500)
   }
 
-  const createFilter = (queryString) => (state) =>
+  const createFilter = (queryString: string) => (state: any) =>
     state.value.includes(queryString.toLowerCase())
-  const handleSelect = (item) => {
+  const handleSelect = (item: any) => {
     if (item.url) {
       window.open(item.url)
     } else {

@@ -1,4 +1,4 @@
-<script setup>
+<script lang="ts" setup>
   import { isExternal } from '@/utils/validate'
   import { translateTitle } from '@/utils/i18n'
   import { useRoutesStore } from '@/store/modules/routes'

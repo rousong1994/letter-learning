@@ -1,4 +1,4 @@
-<script setup>
+<script lang="ts" setup>
   import { useRoutesStore } from '@/store/modules/routes'
   import { translateTitle } from '@/utils/i18n'
   import { handleMatched } from '@/utils/routes'
@@ -10,7 +10,7 @@
 
   const breadcrumbList = computed(() =>
     handleMatched(routes.value, route.path).filter(
-      (item) => !item.meta.breadcrumbHidden
+      (item: any) => !item.meta.breadcrumbHidden
     )
   )
   const handleTo = (path = '') => {

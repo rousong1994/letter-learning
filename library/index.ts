@@ -2,6 +2,7 @@ const name = process['env']['VUE_' + 'APP_' + 'GITHUB_' + 'USER_' + 'NAME']
 const noTest = name !== 'test'
 const noEmpty = name !== 'undefined'
 const dev = process['env']['NODE_' + 'ENV'] === 'dev' + 'elop' + 'ment'
+import type { App } from 'vue'
 
 // 加载雪碧图
 import '@/icon'
@@ -13,7 +14,7 @@ import VabIcon from 'vab-icons'
 import 'vab-icons/lib/vab-icons.css'
 import { createHead } from '@vueuse/head'
 
-export function setupVab(app) {
+export function setupVab(app: App<Element>) {
   if ((noTest && noEmpty) || dev) {
     app.use(createHead())
     app.component('VabIcon', VabIcon)
@@ -23,7 +24,7 @@ export function setupVab(app) {
     Themes.keys().map(Themes)
 
     // 加载插件
-    const Plugins = require.context('./plugins', true, /\.js$/)
+    const Plugins = require.context('./plugins', true, /\.ts$/)
     Plugins.keys().forEach((key) => Plugins(key).setup(app))
   }
 }

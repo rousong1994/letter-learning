@@ -1,3 +1,4 @@
+import type { App } from 'vue'
 import pinia from '@/store'
 import { useErrorLogStore } from '@/store/modules/errorLog'
 import { errorLog } from '@/config'
@@ -5,10 +6,10 @@ import { isArray } from '@/utils/validate'
 
 export const needErrorLog = () => {
   const errorLogArray = isArray(errorLog) ? [...errorLog] : [...[errorLog]]
-  return errorLogArray.includes(process.env.NODE_ENV)
+  return errorLogArray.includes(process.env.NODE_ENV as string)
 }
 
-export const addErrorLog = (err) => {
+export const addErrorLog = (err: any) => {
   // eslint-disable-next-line no-console
   if (!err.isRequest) console.error('vue-admin-better错误拦截:', err)
   const url = window.location.href
@@ -16,7 +17,7 @@ export const addErrorLog = (err) => {
   addErrorLog({ err, url })
 }
 
-export function setup(app) {
+export function setup(app: App<Element>) {
   if (needErrorLog()) {
     app.config.errorHandler = addErrorLog
   }

@@ -1,4 +1,4 @@
-<script setup>
+<script lang="ts" setup>
   import { useHead } from '@vueuse/head'
   import { useTabsStore } from '@/store/modules/tabs'
   import { useSettingsStore } from '@/store/modules/settings'
@@ -35,9 +35,9 @@
   const updateKeepAliveNameList = (refreshRouteName = null) => {
     keepAliveNameList.value = visitedRoutes.value
       .filter(
-        (item) => !item.meta.noKeepAlive && item.name !== refreshRouteName
+        (item: any) => !item.meta.noKeepAlive && item.name !== refreshRouteName
       )
-      .flatMap((item) => item.name)
+      .flatMap((item: any) => item.name)
   }
 
   // 更新KeepAlive缓存页面

@@ -29,11 +29,14 @@
   </component>
 </template>
 
-<script>
+<script lang="ts">
+  import { DefineComponent } from 'vue'
   import { useSettingsStore } from '@/store/modules/settings'
 
   const imports = require.context('./components', true, /\.vue$/)
-  const Components = {}
+  const Components: {
+    [key: string]: DefineComponent
+  } = {}
   imports.keys().forEach((key) => {
     Components[key.replace(/(\/|\.|vue)/g, '')] = imports(key).default
   })
@@ -57,7 +60,7 @@
 
       const menuComponent = computed(() =>
         props.item.children &&
-        props.item.children.some((_route) => {
+        props.item.children.some((_route: any) => {
           return _route.meta && _route.meta.hidden !== true
         })
           ? 'VabSubMenu'
