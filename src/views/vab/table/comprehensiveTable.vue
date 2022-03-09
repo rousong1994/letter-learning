@@ -320,10 +320,10 @@
       }
       const tableSortChange = () => {
         const imageList = []
-        state['tableSortRef'].tableData.forEach((item) => {
+        state.list.forEach((item) => {
           imageList.push(item.img)
         })
-        this.imageList = imageList
+        state.imageList = imageList
       }
       const setSelectRows = (val) => {
         state.selectRows = val
