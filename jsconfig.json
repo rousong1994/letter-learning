@@ -1,8 +1,8 @@
 {
   "compilerOptions": {
-    "baseUrl": "./",
     "target": "ESNext",
     "module": "ESNext",
+    "baseUrl": "./",
     "moduleResolution": "node",
     "allowSyntheticDefaultImports": true,
     "paths": {
@@ -11,7 +11,7 @@
       "@vab/*": ["library/*"],
       "@gp": ["library/plugins/vab"]
     },
-    "lib": ["dom", "esnext", "scripthost", "dom.iterable"]
+    "lib": ["esnext", "dom", "dom.iterable", "scripthost"]
   },
   "exclude": ["node_modules", "dist"]
 }

@@ -30,12 +30,11 @@
 </template>
 
 <script lang="ts">
-  import { DefineComponent } from 'vue'
   import { useSettingsStore } from '@/store/modules/settings'
 
   const imports = require.context('./components', true, /\.vue$/)
   const Components: {
-    [key: string]: DefineComponent
+    [key: string]: any
   } = {}
   imports.keys().forEach((key) => {
     Components[key.replace(/(\/|\.|vue)/g, '')] = imports(key).default

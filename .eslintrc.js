@@ -2,24 +2,28 @@ module.exports = {
   root: true,
   env: {
     node: true,
-    browser: true,
   },
   extends: [
     'vue-global-api',
-    'eslint:recommended',
     'plugin:vue/vue3-recommended',
-    '@vue/eslint-config-typescript/recommended',
-    '@vue/eslint-config-prettier',
+    'eslint:recommended',
+    'plugin:@typescript-eslint/recommended',
+    '@vue/typescript/recommended',
+    'plugin:prettier/recommended',
   ],
   parser: 'vue-eslint-parser',
   parserOptions: {
-    warnOnUnsupportedTypeScriptVersion: false,
-    parser: '@typescript-eslint/parser',
+    parser: {
+      js: 'espree',
+      ts: '@typescript-eslint/parser',
+      '<template>': 'espree',
+    },
     sourceType: 'module',
     ecmaFeatures: {
       jsx: true,
       tsx: true,
     },
+    warnOnUnsupportedTypeScriptVersion: false,
   },
   rules: {
     'no-undef': 'off',
