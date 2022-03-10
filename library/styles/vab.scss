@@ -99,13 +99,6 @@ html {
       }
     }
 
-    /* plus处理图标间距 */
-    li, span {
-      i + span {
-        margin-left: 3px;
-      }
-    }
-
     /* vab-dropdown下拉动画 */
     .vab-dropdown {
       transition: $base-transition;
@@ -494,6 +487,14 @@ html {
     /* el-menu菜单开始 */
     .el-menu {
       user-select: none;
+
+      /* plus处理图标间距 */
+      li,
+      span {
+        i + span {
+          margin-left: 3px;
+        }
+      }
     }
 
     /* el-dialog、el-message-box、el-popover */
