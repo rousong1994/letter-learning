@@ -79,7 +79,8 @@
 
         :deep() {
           .el-sub-menu__icon-more {
-            margin-top: #{math.div($base-header-height - 20, 2)} !important;
+            margin-top: #{math.div($base-menu-height - 20, 2)} !important;
+            margin-right: 20px !important;
           }
 
           > .el-menu--horizontal.el-menu {
