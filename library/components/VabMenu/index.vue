@@ -1,3 +1,38 @@
+<script lang="ts" setup>
+  import { useSettingsStore } from '@/store/modules/settings'
+
+  const imports = require.context('./components', true, /\.vue$/)
+  const Components: {
+    [key: string]: any
+  } = {}
+  imports.keys().forEach((key) => {
+    Components[key.replace(/(\/|\.|vue)/g, '')] = imports(key).default
+  })
+
+  const props = defineProps({
+    item: {
+      type: Object,
+      required: true,
+    },
+    layout: {
+      type: String,
+      default: '',
+    },
+  })
+
+  const settingsStore = useSettingsStore()
+  const { collapse } = storeToRefs(settingsStore)
+
+  const menuComponent = computed(() =>
+    props.item.children &&
+    props.item.children.some((_route: any) => {
+      return _route.meta && _route.meta.hidden !== true
+    })
+      ? Components['VabSubMenu']
+      : Components['VabMenuItem']
+  )
+</script>
+
 <template>
   <component
     :is="menuComponent"
@@ -28,51 +63,6 @@
     </template>
   </component>
 </template>
-
-<script lang="ts">
-  import { useSettingsStore } from '@/store/modules/settings'
-
-  const imports = require.context('./components', true, /\.vue$/)
-  const Components: {
-    [key: string]: any
-  } = {}
-  imports.keys().forEach((key) => {
-    Components[key.replace(/(\/|\.|vue)/g, '')] = imports(key).default
-  })
-
-  export default defineComponent({
-    name: 'VabMenu',
-    components: Components,
-    props: {
-      item: {
-        type: Object,
-        required: true,
-      },
-      layout: {
-        type: String,
-        default: '',
-      },
-    },
-    setup(props) {
-      const settingsStore = useSettingsStore()
-      const { collapse } = storeToRefs(settingsStore)
-
-      const menuComponent = computed(() =>
-        props.item.children &&
-        props.item.children.some((_route: any) => {
-          return _route.meta && _route.meta.hidden !== true
-        })
-          ? 'VabSubMenu'
-          : 'VabMenuItem'
-      )
-
-      return {
-        collapse,
-        menuComponent,
-      }
-    },
-  })
-</script>
 
 <style lang="scss" scoped>
   .vab-menu-children-height {

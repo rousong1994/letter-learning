@@ -1,7 +1,56 @@
+<script lang="ts" setup>
+  import { useSettingsStore } from '@/store/modules/settings'
+
+  const imports = require.context('./', true, /\.vue$/)
+  const Components: any = {}
+  imports
+    .keys()
+    .filter((key) => key !== './index.vue')
+    .forEach((key) => {
+      Components[key.replace(/(\/|\.|index.vue)/g, '').toLowerCase()] =
+        imports(key).default
+    })
+
+  const settingsStore = useSettingsStore()
+  const { device, collapse, theme } = storeToRefs(settingsStore)
+  const { toggleDevice, foldSideBar, openSideBar, updateTheme } = settingsStore
+
+  let mobile = ref(false)
+  let oldLayout = theme.value.layout
+
+  const resizeBody = () => {
+    mobile.value = document.body.getBoundingClientRect().width - 1 < 992
+  }
+
+  watch(mobile, (val) => {
+    if (val) {
+      oldLayout = theme.value.layout
+      foldSideBar()
+    } else {
+      openSideBar()
+    }
+    theme.value.layout = val ? 'vertical' : oldLayout
+    toggleDevice(val ? 'mobile' : 'desktop')
+  })
+
+  resizeBody()
+  updateTheme()
+
+  window.addEventListener('resize', resizeBody)
+  onUnmounted(() => {
+    if (mobile) theme.value.layout = oldLayout
+    window.removeEventListener('resize', resizeBody)
+  })
+
+  const layoutComponent = computed(
+    () => Components['vablayout' + theme.value.layout]
+  )
+</script>
+
 <template>
   <div class="vue-admin-beautiful-wrapper" :class="{ mobile }">
     <component
-      :is="'vab-layout-' + theme.layout"
+      :is="layoutComponent"
       :collapse="collapse"
       :device="device"
       :fixed-header="theme.fixedHeader"
@@ -13,67 +62,6 @@
     <vab-theme-setting />
   </div>
 </template>
-
-<script lang="ts">
-  import { useSettingsStore } from '@/store/modules/settings'
-
-  const imports = require.context('./', true, /\.vue$/)
-  const Components: any = {}
-  imports
-    .keys()
-    .filter((key) => key !== './index.vue')
-    .forEach((key) => {
-      Components[key.replace(/(\/|\.|index.vue)/g, '')] = imports(key).default
-    })
-
-  export default defineComponent({
-    name: 'Layouts',
-    components: Components,
-    setup() {
-      const settingsStore = useSettingsStore()
-      const { device, collapse, theme } = storeToRefs(settingsStore)
-      const { toggleDevice, foldSideBar, openSideBar, updateTheme } =
-        settingsStore
-
-      let mobile = ref(false)
-      let oldLayout = theme.value.layout
-
-      const resizeBody = () => {
-        mobile.value = document.body.getBoundingClientRect().width - 1 < 992
-      }
-
-      watch(mobile, (val) => {
-        if (val) {
-          oldLayout = theme.value.layout
-          foldSideBar()
-        } else {
-          openSideBar()
-        }
-        theme.value.layout = val ? 'vertical' : oldLayout
-        toggleDevice(val ? 'mobile' : 'desktop')
-      })
-
-      resizeBody()
-      updateTheme()
-
-      window.addEventListener('resize', resizeBody)
-      onUnmounted(() => {
-        if (mobile) theme.value.layout = oldLayout
-        window.removeEventListener('resize', resizeBody)
-      })
-
-      return {
-        theme,
-        device,
-        mobile,
-        collapse,
-        foldSideBar,
-        openSideBar,
-        toggleDevice,
-      }
-    },
-  })
-</script>
 
 <style lang="scss" scoped>
   .vue-admin-beautiful-wrapper {
