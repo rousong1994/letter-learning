@@ -62,7 +62,11 @@
       <template
         v-for="(item, index) in layout === 'comprehensive'
           ? partialRoutes
-          : routes"
+          : routes.flatMap((route) =>
+              route.meta && route.meta.levelHidden && route.children
+                ? [...route.children]
+                : route
+            )"
         :key="index + item.name"
       >
         <vab-menu v-if="item.meta && !item.meta.hidden" :item="item" />

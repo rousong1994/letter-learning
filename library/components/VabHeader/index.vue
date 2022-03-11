@@ -34,7 +34,13 @@
               style="width: 100%"
               :text-color="variables['menu-color']"
             >
-              <template v-for="(item, index) in routes">
+              <template
+                v-for="(item, index) in routes.flatMap((route) =>
+                  route.meta && route.meta.levelHidden && route.children
+                    ? [...route.children]
+                    : route
+                )"
+              >
                 <vab-menu
                   v-if="item.meta && !item.meta.hidden"
                   :key="index + item.name"

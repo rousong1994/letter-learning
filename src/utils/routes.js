@@ -42,6 +42,11 @@ export function filterRoutes(routes, rolesControl, baseUrl = '/') {
         ? hasPermission(route.meta.guard)
         : true
     )
+    .flatMap((route) =>
+      baseUrl !== '/' && route.children && route.meta && route.meta.levelHidden
+        ? [...route.children]
+        : route
+    )
     .map((route) => {
       route = { ...route }
       route.path =
