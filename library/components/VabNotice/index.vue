@@ -9,7 +9,7 @@
   const { theme } = storeToRefs(settingsStore)
 
   const activeName = ref('notice')
-  const notices = ref([])
+  const notices: any = ref([])
   const badge = ref(undefined)
 
   const fetchData = async () => {
