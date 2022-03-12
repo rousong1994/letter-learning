@@ -7,8 +7,10 @@
       default: '',
     },
     bodyStyle: {
-      type: [String, Object, Array],
-      default: '',
+      type: Object,
+      default: () => {
+        return {}
+      },
     },
     shadow: {
       type: String,
