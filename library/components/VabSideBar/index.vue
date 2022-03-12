@@ -23,7 +23,7 @@
 
   const handleRoutes = computed(() => {
     return props.layout === 'comprehensive'
-      ? partialRoutes
+      ? partialRoutes.value
       : routes.value.flatMap((route) =>
           route.meta && route.meta.levelHidden && route.children
             ? [...route.children]
