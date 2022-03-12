@@ -404,21 +404,6 @@ html {
       }
     }
 
-    /* el-dropdown-menu */
-    .el-dropdown-menu__item {
-      [class*='ri-'] {
-        margin-right: 0;
-      }
-    }
-
-    /* markdown编辑器*/
-    .editor-toolbar {
-      .no-mobile,
-      .fa-question-circle {
-        display: none;
-      }
-    }
-
     /* el-divider间隔线 */
     .el-divider--horizontal {
       margin: 8px 0 $base-margin + 8px 0;
