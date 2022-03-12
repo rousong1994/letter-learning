@@ -4,7 +4,7 @@
   import variables from '@vab/styles/variables/variables.module.scss'
   import { defaultOpeneds, uniqueOpened } from '@/config'
 
-  defineProps({
+  const props = defineProps({
     layout: {
       type: String,
       default: 'vertical',
@@ -20,6 +20,28 @@
     getRoutes: routes,
     getPartialRoutes: partialRoutes,
   } = storeToRefs(routesStore)
+
+  const handleRoutes = computed(() => {
+    return props.layout === 'comprehensive'
+      ? partialRoutes
+      : routes.value.flatMap((route) =>
+          route.meta && route.meta.levelHidden && route.children
+            ? [...route.children]
+            : route
+        )
+  })
+
+  const handleDefaultOpeneds = computed(() => {
+    return Array.isArray(defaultOpeneds)
+      ? defaultOpeneds
+      : typeof defaultOpeneds === 'boolean' && defaultOpeneds
+      ? handleRoutes.value.flatMap((route: any) =>
+          route.children ? [route.path] : []
+        )
+      : []
+  })
+
+  console.log(handleDefaultOpeneds.value)
 
   const menuShow = ref(true)
   watch(
@@ -53,22 +75,13 @@
       :collapse="collapse"
       :collapse-transition="false"
       :default-active="activeMenu.data"
-      :default-openeds="defaultOpeneds"
+      :default-openeds="handleDefaultOpeneds"
       menu-trigger="click"
       mode="vertical"
       :text-color="variables['menu-color']"
       :unique-opened="uniqueOpened"
     >
-      <template
-        v-for="(item, index) in layout === 'comprehensive'
-          ? partialRoutes
-          : routes.flatMap((route) =>
-              route.meta && route.meta.levelHidden && route.children
-                ? [...route.children]
-                : route
-            )"
-        :key="index + item.name"
-      >
+      <template v-for="(item, index) in handleRoutes" :key="index + item.name">
         <vab-menu v-if="item.meta && !item.meta.hidden" :item="item" />
       </template>
     </el-menu>

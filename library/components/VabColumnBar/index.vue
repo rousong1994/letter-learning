@@ -11,6 +11,7 @@
 
   const settingsStore = useSettingsStore()
   const { theme, collapse } = storeToRefs(settingsStore)
+  const { foldSideBar, openSideBar } = settingsStore
   const routesStore = useRoutesStore()
   const {
     getTab: tab,
@@ -20,7 +21,15 @@
     getPartialRoutes: partialRoutes,
   } = storeToRefs(routesStore)
 
-  const { foldSideBar, openSideBar } = settingsStore
+  const handleDefaultOpeneds = computed(() => {
+    return Array.isArray(defaultOpeneds)
+      ? defaultOpeneds
+      : typeof defaultOpeneds === 'boolean' && defaultOpeneds
+      ? partialRoutes.value.flatMap((route) =>
+          route.children ? [route.path] : []
+        )
+      : []
+  })
 
   const handleTabClick = () => {
     if (isExternal(tabMenu.value.path)) {
@@ -99,7 +108,7 @@
       v-if="menuShow"
       :background-color="variables['column-second-menu-background']"
       :default-active="activeMenu.data"
-      :default-openeds="defaultOpeneds"
+      :default-openeds="handleDefaultOpeneds"
       mode="vertical"
       :unique-opened="uniqueOpened"
     >
