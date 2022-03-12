@@ -20,7 +20,7 @@ const MAX_DECRYPT_BLOCK = 128
  * @param data
  * @returns {Promise<{param: PromiseLike<ArrayBuffer>}|*>}
  */
-export async function encryptedData(data) {
+export async function encryptedData(data: any) {
   let publicKey
   const res = await getPublicKey()
   publicKey = res.data.publicKey
@@ -34,9 +34,9 @@ export async function encryptedData(data) {
   encrypt.setPublicKey(
     `-----BEGIN PUBLIC KEY-----${publicKey}-----END PUBLIC KEY-----`
   )
-  let bufTmp = ''
-  let hexTmp = ''
-  let result = ''
+  let bufTmp: any = ''
+  let hexTmp: any = ''
+  let result: any = ''
   const buffer = Buffer.from(JSON.stringify(data))
   let offSet = 0
   const inputLen = buffer.length
@@ -58,14 +58,14 @@ export async function encryptedData(data) {
  * @param data
  * @returns {PromiseLike<ArrayBuffer>}
  */
-export function decryptedData(data) {
+export function decryptedData(data: string) {
   const decrypt = new JSEncrypt()
   decrypt.setPrivateKey(
     `-----BEGIN RSA PRIVATE KEY-----${privateKey}-----END RSA PRIVATE KEY-----`
   )
-  let bufTmp = ''
-  let hexTmp = ''
-  let result = ''
+  let bufTmp: any = ''
+  let hexTmp: any = ''
+  let result: any = ''
   const buffer = atob(data)
   let offSet = 0
   const inputLen = buffer.length

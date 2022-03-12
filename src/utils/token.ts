@@ -26,7 +26,7 @@ export function getToken() {
  * @param token
  * @returns {void|*}
  */
-export function setToken(token) {
+export function setToken(token: string) {
   if (storage) {
     if ('localStorage' === storage) {
       return localStorage.setItem(tokenTableName, token)

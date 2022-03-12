@@ -4,7 +4,7 @@
  * @param cFormat
  * @returns {string|null}
  */
-export function parseTime(time, cFormat) {
+export function parseTime(time: string | number | Date, cFormat: string) {
   if (arguments.length === 0) {
     return null
   }
@@ -21,7 +21,7 @@ export function parseTime(time, cFormat) {
     }
     date = new Date(time)
   }
-  const formatObj = {
+  const formatObj: any = {
     y: date.getFullYear(),
     m: date.getMonth() + 1,
     d: date.getDate(),
@@ -30,16 +30,19 @@ export function parseTime(time, cFormat) {
     s: date.getSeconds(),
     a: date.getDay(),
   }
-  return format.replace(/{([ymdhisa])+}/g, (result, key) => {
-    let value = formatObj[key]
-    if (key === 'a') {
-      return ['日', '一', '二', '三', '四', '五', '六'][value]
+  return format.replace(
+    /{([ymdhisa])+}/g,
+    (result: string | any[], key: string) => {
+      let value = formatObj[key]
+      if (key === 'a') {
+        return ['日', '一', '二', '三', '四', '五', '六'][value]
+      }
+      if (result.length > 0 && value < 10) {
+        value = '0' + value
+      }
+      return value || 0
     }
-    if (result.length > 0 && value < 10) {
-      value = '0' + value
-    }
-    return value || 0
-  })
+  )
 }
 
 /**
@@ -48,13 +51,13 @@ export function parseTime(time, cFormat) {
  * @param option
  * @returns {string}
  */
-export function formatTime(time, option) {
+export function formatTime(time: any | number | Date, option: any) {
   if (('' + time).length === 10) {
     time = parseInt(time) * 1000
   } else {
     time = +time
   }
-  const d = new Date(time)
+  const d: any = new Date(time)
   const now = Date.now()
 
   const diff = (now - d) / 1000
@@ -91,7 +94,7 @@ export function formatTime(time, option) {
  * @param url
  * @returns {{}|any}
  */
-export function paramObj(url) {
+export function paramObj(url: string) {
   const search = url.split('?')[1]
   if (!search) {
     return {}
@@ -112,16 +115,18 @@ export function paramObj(url) {
  * @param data
  * @returns {*}
  */
-export function translateDataToTree(data) {
+export function translateDataToTree(data: any[]) {
   const parent = data.filter(
-    (value) => value.parentId === 'undefined' || value.parentId === null
+    (value: { parentId: string | null }) =>
+      value.parentId === 'undefined' || value.parentId === null
   )
   const children = data.filter(
-    (value) => value.parentId !== 'undefined' && value.parentId !== null
+    (value: { parentId: string | null }) =>
+      value.parentId !== 'undefined' && value.parentId !== null
   )
-  const translator = (parent, children) => {
-    parent.forEach((parent) => {
-      children.forEach((current, index) => {
+  const translator = (parent: any[], children: any[]) => {
+    parent.forEach((parent: { id: any; children: any[] }) => {
+      children.forEach((current: { parentId: any }, index: any) => {
         if (current.parentId === parent.id) {
           const temp = JSON.parse(JSON.stringify(children))
           temp.splice(index, 1)
@@ -142,10 +147,15 @@ export function translateDataToTree(data) {
  * @param data
  * @returns {[]}
  */
-export function translateTreeToData(data) {
-  const result = []
-  data.forEach((item) => {
-    const loop = (data) => {
+export function translateTreeToData(data: any[]) {
+  const result: { id: any; name: any; parentId: any }[] = []
+  data.forEach((item: any) => {
+    const loop = (data: {
+      id: any
+      name: any
+      parentId: any
+      children: any
+    }) => {
       result.push({
         id: data.id,
         name: data.name,
@@ -168,17 +178,17 @@ export function translateTreeToData(data) {
  * @param time
  * @returns {string}
  */
-export function tenBitTimestamp(time) {
+export function tenBitTimestamp(time: number) {
   const date = new Date(time * 1000)
   const y = date.getFullYear()
-  let m = date.getMonth() + 1
+  let m: any = date.getMonth() + 1
   m = m < 10 ? '' + m : m
-  let d = date.getDate()
+  let d: any = date.getDate()
   d = d < 10 ? '' + d : d
-  let h = date.getHours()
+  let h: any = date.getHours()
   h = h < 10 ? '0' + h : h
-  let minute = date.getMinutes()
-  let second = date.getSeconds()
+  let minute: any = date.getMinutes()
+  let second: any = date.getSeconds()
   minute = minute < 10 ? '0' + minute : minute
   second = second < 10 ? '0' + second : second
   return y + '年' + m + '月' + d + '日 ' + h + ':' + minute + ':' + second //组合
@@ -189,17 +199,17 @@ export function tenBitTimestamp(time) {
  * @param time
  * @returns {string}
  */
-export function thirteenBitTimestamp(time) {
+export function thirteenBitTimestamp(time: number) {
   const date = new Date(time / 1)
   const y = date.getFullYear()
-  let m = date.getMonth() + 1
+  let m: any = date.getMonth() + 1
   m = m < 10 ? '' + m : m
-  let d = date.getDate()
+  let d: any = date.getDate()
   d = d < 10 ? '' + d : d
-  let h = date.getHours()
+  let h: any = date.getHours()
   h = h < 10 ? '0' + h : h
-  let minute = date.getMinutes()
-  let second = date.getSeconds()
+  let minute: any = date.getMinutes()
+  let second: any = date.getSeconds()
   minute = minute < 10 ? '0' + minute : minute
   second = second < 10 ? '0' + second : second
   return y + '年' + m + '月' + d + '日 ' + h + ':' + minute + ':' + second //组合
@@ -225,40 +235,16 @@ export function uuid(length = 32) {
  * @param n
  * @returns {number}
  */
-export function random(m, n) {
+export function random(m: number, n: number) {
   return Math.floor(Math.random() * (m - n) + n)
 }
-
-/**
- * @description addEventListener
- * @type {function(...[*]=)}
- */
-export const on = (function () {
-  return function (element, event, handler, useCapture = false) {
-    if (element && event && handler) {
-      element.addEventListener(event, handler, useCapture)
-    }
-  }
-})()
-
-/**
- * @description removeEventListener
- * @type {function(...[*]=)}
- */
-export const off = (function () {
-  return function (element, event, handler, useCapture = false) {
-    if (element && event) {
-      element.removeEventListener(event, handler, useCapture)
-    }
-  }
-})()
 
 /**
  * @description 数组打乱
  * @param array
  * @returns {*}
  */
-export function shuffle(array) {
+export function shuffle(array: any[]) {
   let m = array.length,
     t,
     i

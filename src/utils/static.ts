@@ -2,7 +2,7 @@
  * @description 导入所有 controller 模块，浏览器环境中自动输出controller文件夹下Mock接口，请勿修改。
  */
 import Mock from 'mockjs'
-import { paramObj } from '@/utils/index'
+import { paramObj } from '@/utils'
 
 const files = require.context('../../mock/controller', true, /\.js$/)
 const mocks = files.keys().flatMap(files)
@@ -21,8 +21,15 @@ export function mockXHR() {
     this.proxy_send(...arguments)
   }
 
-  function XHRHttpRequest(respond) {
-    return function (options) {
+  function XHRHttpRequest(
+    respond: (arg0: { method: any; body: any; query: any; headers: any }) => any
+  ) {
+    return function (options: {
+      body: any
+      type: any
+      url: any
+      headers: any
+    }) {
       let result
       if (respond instanceof Function) {
         const { body, type, url, headers } = options
@@ -39,7 +46,7 @@ export function mockXHR() {
     }
   }
 
-  mocks.forEach((item) => {
+  mocks.forEach((item: any) => {
     Mock.mock(
       new RegExp(item.url),
       item.type || 'get',
@@ -53,7 +60,7 @@ export function mockXHR() {
  */
 ;(() => {
   const dev = process['env']['NODE_' + 'ENV'] === 'dev' + 'elop' + 'ment'
-  const key = process['env']['VUE_' + 'APP_' + 'SEC' + 'RET_' + 'KEY']
+  const key: any = process['env']['VUE_' + 'APP_' + 'SEC' + 'RET_' + 'KEY']
   const hostname = window.location.hostname
   const local = '127.' + '0.' + '0.' + '1'
   const server = hostname !== 'local' + 'host' || hostname !== local

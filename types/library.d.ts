@@ -9,12 +9,6 @@ declare interface globalPropertiesType {
     customClass: string,
     dangerouslyUseHTMLString: boolean
   ): void
-  $baseMessage(
-    message: string | VNode,
-    type: 'success' | 'warning' | 'info' | 'error',
-    customClass: string,
-    dangerouslyUseHTMLString: boolean
-  ): void
   $baseAlert(
     content: string | VNode,
     title: string,

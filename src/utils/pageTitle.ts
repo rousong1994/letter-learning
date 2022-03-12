@@ -8,7 +8,7 @@ import { titleReverse, titleSeparator } from '@/config'
  * @param pageTitle
  * @returns {string}
  */
-export default function getPageTitle(pageTitle) {
+export default function getPageTitle(pageTitle: string) {
   const { getTitle } = useSettingsStore(pinia)
   const { t, te } = i18n.global
   if (te(`vabI18n.${pageTitle}`)) pageTitle = t(`vabI18n.${pageTitle}`)

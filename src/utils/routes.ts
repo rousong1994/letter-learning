@@ -9,8 +9,8 @@ import qs from 'qs'
  * @param asyncRoutes
  * @returns {*}
  */
-export function convertRouter(asyncRoutes) {
-  return asyncRoutes.map((route) => {
+export function convertRouter(asyncRoutes: any[]) {
+  return asyncRoutes.map((route: any) => {
     if (route.component) {
       if (route.component === 'Layout') {
         route.component = () => import('@vab/layouts/index.vue')
@@ -35,19 +35,23 @@ export function convertRouter(asyncRoutes) {
  * @param baseUrl 基础路由
  * @returns {[]}
  */
-export function filterRoutes(routes, rolesControl, baseUrl = '/') {
+export function filterRoutes(
+  routes: any[],
+  rolesControl: boolean,
+  baseUrl = '/'
+) {
   return routes
-    .filter((route) =>
+    .filter((route: { meta: { guard: any } }) =>
       rolesControl && route.meta && route.meta.guard
         ? hasPermission(route.meta.guard)
         : true
     )
-    .flatMap((route) =>
+    .flatMap((route: { children: any; meta: { levelHidden: any } }) =>
       baseUrl !== '/' && route.children && route.meta && route.meta.levelHidden
         ? [...route.children]
         : route
     )
-    .map((route) => {
+    .map((route: any) => {
       route = { ...route }
       route.path =
         route.path !== '*' && !isExternal(route.path)
@@ -57,7 +61,7 @@ export function filterRoutes(routes, rolesControl, baseUrl = '/') {
         route.children = filterRoutes(route.children, rolesControl, route.path)
         if (route.children.length > 0) {
           route.childrenPathList = route.children.flatMap(
-            (_) => _.childrenPathList
+            (_: { childrenPathList: any }) => _.childrenPathList
           )
           if (!route.redirect)
             route.redirect = route.children[0].redirect
@@ -75,10 +79,13 @@ export function filterRoutes(routes, rolesControl, baseUrl = '/') {
  * @param path 路径
  * @returns {*} matched
  */
-export function handleMatched(routes, path) {
+export function handleMatched(routes: any, path: any) {
   return routes
-    .filter((route) => route.childrenPathList.indexOf(path) + 1)
-    .flatMap((route) =>
+    .filter(
+      (route: { childrenPathList: string | any[] }) =>
+        route.childrenPathList.indexOf(path) + 1
+    )
+    .flatMap((route: { children: any }) =>
       route.children ? [route, ...handleMatched(route.children, path)] : [route]
     )
 }
@@ -87,7 +94,7 @@ export function handleMatched(routes, path) {
  * 生成单个多标签元素，可用于同步/异步添加多标签
  * @param tag route页信息
  */
-export function handleTabs(tag) {
+export function handleTabs(tag: any) {
   let parentIcon = null
   if (tag.matched)
     for (let i = tag.matched.length - 2; i >= 0; i--)
@@ -113,7 +120,10 @@ export function handleTabs(tag) {
  * @param isTab 是否是标签
  * @returns {string|*}
  */
-export function handleActivePath(route, isTab = false) {
+export function handleActivePath(
+  route: { matched?: any; query?: any; path: any; meta?: any },
+  isTab = false
+) {
   const { meta, path } = route
   const rawPath = route.matched
     ? route.matched[route.matched.length - 1].path
@@ -131,7 +141,7 @@ export function handleActivePath(route, isTab = false) {
  * 获取当前跳转登录页的Route
  * @param currentPath 当前页面地址
  */
-export function toLoginRoute(currentPath) {
+export function toLoginRoute(currentPath: string) {
   if (recordRoute && currentPath !== '/')
     return {
       path: '/login',
@@ -146,9 +156,9 @@ export function toLoginRoute(currentPath) {
  * @param routes 路由数组
  * @returns {*} Name数组
  */
-export function getNames(routes) {
-  return routes.flatMap((route) => {
-    let names = []
+export function getNames(routes: any) {
+  return routes.flatMap((route: { name: any; children: any }) => {
+    const names = []
     if (route.name) names.push(route.name)
     if (route.children) names.push(...getNames(route.children))
     return names
