@@ -16,18 +16,18 @@ import { addErrorLog, needErrorLog } from '@vab/plugins/errorLog'
 import { refreshToken } from '@/api/refreshToken'
 import { gp } from '@gp'
 
-let loadingInstance
+let loadingInstance: any
 
 let refreshToking = false
 
-let requests = []
+let requests: (() => void)[] = []
 
 // 操作正常Code数组
 const codeVerificationArray = isArray(successCode)
   ? [...successCode]
   : [...[successCode]]
 
-const CODE_MESSAGE = {
+const CODE_MESSAGE: any = {
   200: '服务器成功返回请求数据',
   201: '新建或修改数据成功',
   202: '一个请求已经进入后台排队(异步任务)',
@@ -50,7 +50,11 @@ const CODE_MESSAGE = {
  * @param config
  * @returns {any}
  */
-const requestConf = (config) => {
+const requestConf: any = (config: {
+  headers: { [x: string]: string }
+  data: string
+  url: string | string[]
+}) => {
   const userStore = useUserStore()
   const { token } = userStore
   // 不规范写法 可根据setting.config.js tokenName配置随意自定义headers
@@ -66,7 +70,7 @@ const requestConf = (config) => {
   )
     config.data = qs.stringify(config.data)
   if (debounce.some((item) => config.url.includes(item)))
-    loadingInstance = gp.$baseLoading()
+    loadingInstance = gp.$baseLoading(undefined, '')
   return config
 }
 
@@ -75,18 +79,18 @@ const requestConf = (config) => {
  * @param config 过期请求配置
  * @returns {any} 返回结果
  */
-const tryRefreshToken = async (config) => {
+const tryRefreshToken = async (config: any) => {
   if (!refreshToking) {
     refreshToking = true
     try {
       const {
         data: { token },
-      } = await refreshToken()
+      }: any = await refreshToken()
       if (token) {
         const { setToken } = useUserStore()
         setToken(token)
         // 已经刷新了token，将所有队列中的请求进行重试
-        requests.forEach((cb) => cb(token))
+        requests.forEach((cb: any) => cb(token))
         requests = []
         return instance(requestConf(config))
       }
@@ -114,7 +118,7 @@ const tryRefreshToken = async (config) => {
  * @param statusText HTTP status text
  * @returns {Promise<*|*>}
  */
-const handleData = async ({ config, data, status, statusText }) => {
+const handleData = async ({ config, data, status, statusText }: any) => {
   const { resetAll } = useUserStore()
   if (loadingInstance) loadingInstance.close()
   // 若data.code存在，覆盖默认code
@@ -150,7 +154,7 @@ const handleData = async ({ config, data, status, statusText }) => {
       : statusText
   }`
   // 是否显示高亮错误(与errorHandler钩子触发逻辑一致)
-  gp.$baseMessage(errMsg, 'error', 'vab-hey-message-error')
+  gp.$baseMessage(errMsg, 'error', 'vab-hey-message-error', false)
   if (needErrorLog())
     addErrorLog({ message: errMsg, stack: data, isRequest: true })
   return Promise.reject(data)
@@ -186,7 +190,8 @@ instance.interceptors.response.use(
       gp.$baseMessage(
         '连接后台接口失败，可能由以下原因造成：后端不支持跨域CORS、接口地址不存在、请求超时等，请联系管理员排查后端接口问题 ',
         'error',
-        'vab-hey-message-error'
+        'vab-hey-message-error',
+        false
       )
       return {}
     } else return handleData(response)
