@@ -51,9 +51,9 @@
           await _handleUnLock()
           lockIcon = true
           await randomBackground()
-          if (document.getElementsByClassName('vab-side-bar')[0])
-            document.getElementsByClassName('vab-side-bar')[0].style.display =
-              ''
+          // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
+          const el: any = document.getElementsByClassName('vab-side-bar')[0]!
+          if (el) el.style.display = ''
         }, 500)
       }
     })
@@ -61,8 +61,9 @@
 
   const handleLock = () => {
     _handleLock()
-    if (document.getElementsByClassName('vab-side-bar')[0])
-      document.getElementsByClassName('vab-side-bar')[0].style.display = 'none'
+    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
+    const el: any = document.getElementsByClassName('vab-side-bar')[0]!
+    el.style.display = 'none'
   }
 </script>
 
