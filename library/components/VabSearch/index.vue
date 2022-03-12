@@ -2,7 +2,7 @@
   import { useSettingsStore } from '@/store/modules/settings'
   import { getList } from '@/api/search'
 
-  const vFocus = {
+  const vFocus: any = {
     mounted(el: HTMLElement) {
       el.querySelector('input')?.focus()
     },
@@ -81,14 +81,18 @@
 
 <style lang="scss" scoped>
   :deep(.el-dialog) {
-    .el-dialog__header {
-      display: none;
-      border: 0 !important;
-    }
-
-    .el-dialog__body {
-      padding: 0;
-      border: 0 !important;
+    .el-dialog {
+      &__header {
+        display: none;
+        border: 0 !important;
+      }
+      &__body {
+        padding: 0;
+        border: 0 !important;
+      }
+      &__footer {
+        display: none;
+      }
     }
 
     .el-form-item__content {
@@ -102,7 +106,7 @@
 
       .el-autocomplete {
         width: 100%;
-
+        transition: none;
         .el-input__inner {
           width: 100%;
           height: 60px;
