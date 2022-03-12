@@ -1,6 +1,6 @@
 import request from '@/utils/request'
 
-export function getTree(params) {
+export function getTree(params: any) {
   return request({
     url: '/menuManagement/getList',
     method: 'get',
@@ -8,7 +8,7 @@ export function getTree(params) {
   })
 }
 
-export function doEdit(data) {
+export function doEdit(data: any) {
   return request({
     url: '/menuManagement/doEdit',
     method: 'post',
@@ -16,7 +16,7 @@ export function doEdit(data) {
   })
 }
 
-export function doDelete(data) {
+export function doDelete(data: any) {
   return request({
     url: '/menuManagement/doDelete',
     method: 'post',

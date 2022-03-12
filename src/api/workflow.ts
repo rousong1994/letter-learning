@@ -1,6 +1,6 @@
 import request from '@/utils/request'
 
-export function getList(params) {
+export function getList(params: any) {
   return request({
     url: '/workflow/getList',
     method: 'get',
@@ -8,7 +8,7 @@ export function getList(params) {
   })
 }
 
-export function doEdit(data) {
+export function doEdit(data: any) {
   return request({
     url: '/workflow/doEdit',
     method: 'post',
