@@ -14,15 +14,16 @@ import {
   routesWhiteList,
   supportVisit,
 } from '@/config'
+import { Router } from 'vue-router'
 
-export function setupPermissions(router) {
+export function setupPermissions(router: Router) {
   VabProgress.configure({
     easing: 'ease',
     speed: 500,
     trickleSpeed: 200,
     showSpinner: false,
   })
-  router.beforeEach(async (to, from, next) => {
+  router.beforeEach(async (to: { path: string }, from: any, next: any) => {
     const {
       getTheme: { showProgressBar },
     } = useSettingsStore()
@@ -66,7 +67,7 @@ export function setupPermissions(router) {
       } else next(toLoginRoute(to.path))
     }
   })
-  router.afterEach((to) => {
+  router.afterEach((to: any) => {
     document.title = getPageTitle(to.meta.title)
     if (VabProgress.status) VabProgress.done()
   })
