@@ -1,4 +1,4 @@
-import type { App, VNode } from 'vue'
+import type { App } from 'vue'
 import { loadingText, messageDuration } from '@/config'
 import {
   ElLoading,
@@ -8,8 +8,9 @@ import {
 } from 'element-plus'
 import mitt from 'mitt'
 import _ from 'lodash'
+import { globalPropertiesType } from '/#/library'
 
-export let gp = {}
+export let gp: globalPropertiesType
 
 export function setup(app: App<Element>) {
   gp = {
@@ -18,10 +19,7 @@ export function setup(app: App<Element>) {
      * @param {number} index 自定义加载图标类名ID
      * @param {string} text 显示在加载图标下方的加载文案
      */
-    $baseLoading: (
-      index: string | undefined = undefined,
-      text: string = loadingText
-    ) => {
+    $baseLoading: (index = undefined, text = loadingText) => {
       return ElLoading.service({
         lock: true,
         text,
@@ -34,10 +32,7 @@ export function setup(app: App<Element>) {
      * @param {number} index 自定义加载图标类名ID
      * @param {string} text 显示在加载图标下方的加载文案
      */
-    $baseColorfullLoading: (
-      index: number | undefined = undefined,
-      text: string = loadingText
-    ) => {
+    $baseColorfullLoading: (index = undefined, text = loadingText) => {
       let loading
       if (!index) {
         loading = ElLoading.service({
@@ -64,16 +59,16 @@ export function setup(app: App<Element>) {
     },
     /**
      * @description 全局Message
-     * @param {string|VNode} message 消息文字
+     * @param {string} message 消息文字
      * @param {'success'|'warning'|'info'|'error'} type 主题
      * @param {string} customClass 自定义类名
      * @param {boolean} dangerouslyUseHTMLString 是否将message属性作为HTML片段处理
      */
     $baseMessage: (
-      message: string | VNode,
-      type: 'success' | 'warning' | 'info' | 'error' = 'info',
-      customClass: string,
-      dangerouslyUseHTMLString: boolean
+      message,
+      type = 'info',
+      customClass,
+      dangerouslyUseHTMLString
     ) => {
       ElMessage({
         message,
@@ -90,11 +85,7 @@ export function setup(app: App<Element>) {
      * @param {string} title 标题
      * @param {function} callback 若不使用Promise,可以使用此参数指定MessageBox关闭后的回调
      */
-    $baseAlert: (
-      content: string | VNode,
-      title = '温馨提示',
-      callback: any = undefined
-    ) => {
+    $baseAlert: (content, title = '温馨提示', callback = undefined) => {
       if (title && typeof title == 'function') {
         callback = title
         title = '温馨提示'
@@ -117,10 +108,10 @@ export function setup(app: App<Element>) {
      * @param {string} cancelButtonText 取消按钮的自定义类名
      */
     $baseConfirm: (
-      content: string | VNode,
-      title: string,
-      callback1: any,
-      callback2: any,
+      content,
+      title,
+      callback1,
+      callback2,
       confirmButtonText = '确定',
       cancelButtonText = '取消'
     ) => {
@@ -151,14 +142,10 @@ export function setup(app: App<Element>) {
      * @param duration 显示时间,毫秒
      */
     $baseNotify: (
-      message: string,
-      title: string,
-      type: 'success' | 'warning' | 'info' | 'error' = 'success',
-      position:
-        | 'top-right'
-        | 'top-left'
-        | 'bottom-right'
-        | 'bottom-left' = 'top-right',
+      message,
+      title,
+      type = 'success',
+      position = 'top-right',
       duration = messageDuration
     ) => {
       ElNotification({
@@ -173,7 +160,7 @@ export function setup(app: App<Element>) {
      * @description 表格高度
      * @param {*} formType
      */
-    $baseTableHeight: (formType: any) => {
+    $baseTableHeight: (formType) => {
       let height = window.innerHeight
       const paddingHeight = 291
       const formHeight = 60

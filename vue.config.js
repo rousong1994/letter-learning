@@ -87,6 +87,7 @@ module.exports = defineConfig({
         alias: {
           '~': resolve(__dirname, '.'),
           '@': resolve(__dirname, 'src'),
+          '/#': resolve(__dirname, 'types'),
           '@vab': resolve(__dirname, 'library'),
           '@gp': resolve('library/plugins/vab'),
           'vue-i18n': 'vue-i18n/dist/vue-i18n.cjs.js',

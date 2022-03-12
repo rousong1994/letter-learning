@@ -13,12 +13,12 @@ export function convertRouter(asyncRoutes) {
   return asyncRoutes.map((route) => {
     if (route.component) {
       if (route.component === 'Layout') {
-        route.component = () => import('@vab/layouts')
+        route.component = () => import('@vab/layouts/index.vue')
       } else {
         const index = route.component.indexOf('views')
         const path =
           index > 0 ? route.component.slice(index) : `views/${route.component}`
-        route.component = () => import(`@/${path}`)
+        route.component = () => import(`@/${path}.vue`)
       }
     }
     if (route.children && route.children.length)

@@ -14,7 +14,7 @@ export const constantRoutes = [
   {
     path: '/login',
     name: 'Login',
-    component: () => import('@/views/login'),
+    component: () => import('@/views/login/index'),
     meta: {
       hidden: true,
     },
@@ -22,7 +22,7 @@ export const constantRoutes = [
   {
     path: '/register',
     name: 'Register',
-    component: () => import('@/views/register'),
+    component: () => import('@/views/register/index'),
     meta: {
       hidden: true,
     },
@@ -30,7 +30,7 @@ export const constantRoutes = [
   {
     path: '/callback',
     name: 'Callback',
-    component: () => import('@/views/callback'),
+    component: () => import('@/views/callback/index'),
     meta: {
       hidden: true,
     },
@@ -67,7 +67,7 @@ export const asyncRoutes = [
       {
         path: 'index',
         name: 'Index',
-        component: () => import('@/views/index'),
+        component: () => import('@/views/index/index'),
         meta: {
           title: '首页',
           icon: 'home-2-line',
@@ -133,7 +133,7 @@ export const asyncRoutes = [
       {
         path: 'permission',
         name: 'Permission',
-        component: () => import('@/views/vab/permission'),
+        component: () => import('@/views/vab/permission/index'),
         meta: {
           title: '角色权限',
           icon: 'user-3-line',
@@ -203,7 +203,7 @@ export const asyncRoutes = [
       {
         path: 'card',
         name: 'Card',
-        component: () => import('@/views/vab/card'),
+        component: () => import('@/views/vab/card/index'),
         meta: {
           title: '卡片',
           guard: ['Admin'],
@@ -213,7 +213,7 @@ export const asyncRoutes = [
       {
         path: 'list',
         name: 'List',
-        component: () => import('@/views/vab/list'),
+        component: () => import('@/views/vab/list/index'),
         meta: {
           title: '列表',
           guard: ['Admin'],
@@ -223,7 +223,7 @@ export const asyncRoutes = [
       {
         path: 'description',
         name: 'Description',
-        component: () => import('@/views/vab/description'),
+        component: () => import('@/views/vab/description/index'),
         meta: {
           title: '描述',
           guard: ['Admin'],
@@ -233,7 +233,7 @@ export const asyncRoutes = [
       {
         path: 'calendar',
         name: 'Calendar',
-        component: () => import('@/views/vab/calendar'),
+        component: () => import('@/views/vab/calendar/index'),
         meta: {
           title: '日历',
           guard: ['Admin'],
@@ -417,7 +417,7 @@ export const asyncRoutes = [
       {
         path: 'workflow',
         name: 'Workflow',
-        component: () => import('@/views/other/workflow'),
+        component: () => import('@/views/other/workflow/index'),
         meta: {
           title: '工作流',
           guard: ['Admin'],
@@ -427,7 +427,7 @@ export const asyncRoutes = [
       {
         path: 'echarts',
         name: 'Echarts',
-        component: () => import('@/views/other/echarts'),
+        component: () => import('@/views/other/echarts/index'),
         meta: {
           title: '图表',
           guard: ['Admin'],
@@ -437,7 +437,7 @@ export const asyncRoutes = [
       {
         path: 'print',
         name: 'Print',
-        component: () => import('@/views/other/print'),
+        component: () => import('@/views/other/print/index'),
         meta: {
           title: '打印',
           guard: ['Admin'],
@@ -447,7 +447,7 @@ export const asyncRoutes = [
       {
         path: 'cropper',
         name: 'Cropper',
-        component: () => import('@/views/other/cropper'),
+        component: () => import('@/views/other/cropper/index'),
         meta: {
           title: '头像裁剪',
           guard: ['Admin'],
@@ -457,7 +457,7 @@ export const asyncRoutes = [
       {
         path: 'notice',
         name: 'Notice',
-        component: () => import('@/views/other/notice'),
+        component: () => import('@/views/other/notice/index'),
         meta: {
           title: '通知',
           guard: ['Admin'],
@@ -467,7 +467,7 @@ export const asyncRoutes = [
       {
         path: 'timeline',
         name: 'Timeline',
-        component: () => import('@/views/other/timeline'),
+        component: () => import('@/views/other/timeline/index'),
         meta: {
           title: '时间线',
           guard: ['Admin'],
@@ -477,7 +477,7 @@ export const asyncRoutes = [
       {
         path: 'count',
         name: 'Count',
-        component: () => import('@/views/other/count'),
+        component: () => import('@/views/other/count/index'),
         meta: {
           title: '数字自增长',
           guard: ['Admin'],
@@ -487,7 +487,7 @@ export const asyncRoutes = [
       {
         path: 'tabs',
         name: 'Tabs',
-        component: () => import('@/views/other/tabs'),
+        component: () => import('@/views/other/tabs/index'),
         meta: {
           title: '多标签',
           guard: ['Admin'],
@@ -497,7 +497,7 @@ export const asyncRoutes = [
       {
         path: 'share',
         name: 'Share',
-        component: () => import('@/views/other/share'),
+        component: () => import('@/views/other/share/index'),
         meta: {
           title: '分享',
           guard: ['Admin'],
@@ -508,7 +508,7 @@ export const asyncRoutes = [
       {
         path: 'dynamicAnchor',
         name: 'DynamicAnchor',
-        component: () => import('@/views/other/dynamicAnchor'),
+        component: () => import('@/views/other/dynamicAnchor/index'),
         meta: {
           title: '动态锚点',
           guard: ['Admin'],
@@ -519,7 +519,7 @@ export const asyncRoutes = [
       {
         path: 'dynamicMeta',
         name: 'DynamicMeta',
-        component: () => import('@/views/other/dynamicMeta'),
+        component: () => import('@/views/other/dynamicMeta/index'),
         meta: {
           title: '动态Meta',
           guard: ['Admin'],
@@ -612,7 +612,7 @@ export const asyncRoutes = [
       {
         path: 'player',
         name: 'Player',
-        component: () => import('@/views/other/player'),
+        component: () => import('@/views/other/player/index'),
         meta: {
           title: '视频播放器',
           guard: ['Admin'],
@@ -623,7 +623,7 @@ export const asyncRoutes = [
       {
         path: 'upload',
         name: 'Upload',
-        component: () => import('@/views/other/upload'),
+        component: () => import('@/views/other/upload/index'),
         meta: {
           title: '上传',
           guard: ['Admin'],
@@ -661,7 +661,7 @@ export const asyncRoutes = [
                     },
                     component: () =>
                       import(
-                        '@/views/other/nested/menu1/menu1-1/menu1-1-1/menu1-1-1-1'
+                        '@/views/other/nested/menu1/menu1-1/menu1-1-1/menu1-1-1-1/index'
                       ),
                   },
                 ],
@@ -673,7 +673,7 @@ export const asyncRoutes = [
       {
         path: 'log',
         name: 'Log',
-        component: () => import('@/views/other/errorLog'),
+        component: () => import('@/views/other/errorLog/index'),
         meta: {
           title: '错误日志模拟',
           guard: ['Admin'],
@@ -683,7 +683,7 @@ export const asyncRoutes = [
       {
         path: 'cssfx',
         name: 'Cssfx',
-        component: () => import('@/views/other/cssfx'),
+        component: () => import('@/views/other/cssfx/index'),
         meta: {
           title: 'Css动画',
           guard: ['Admin'],
@@ -693,7 +693,7 @@ export const asyncRoutes = [
       {
         path: 'social',
         name: 'Social',
-        component: () => import('@/views/other/social'),
+        component: () => import('@/views/other/social/index'),
         meta: {
           title: '第三方登录',
           guard: ['Admin'],
@@ -818,7 +818,7 @@ export const asyncRoutes = [
       {
         path: 'goods',
         name: 'Goods',
-        component: () => import('@/views/mall/goods'),
+        component: () => import('@/views/mall/goods/index'),
         meta: {
           title: '物料市场',
           icon: 'shopping-cart-line',
@@ -841,7 +841,7 @@ export const asyncRoutes = [
       {
         path: 'deleteColumn',
         name: 'DeleteColumn',
-        component: () => import('@/views/noColumn/deleteColumn'),
+        component: () => import('@/views/noColumn/deleteColumn/index'),
         meta: {
           title: '无分栏',
           icon: 'delete-column',
@@ -863,7 +863,7 @@ export const asyncRoutes = [
       {
         path: 'personalCenter',
         name: 'PersonalCenter',
-        component: () => import('@/views/setting/personalCenter'),
+        component: () => import('@/views/setting/personalCenter/index'),
         meta: {
           title: '个人中心',
           icon: 'map-pin-user-line',
@@ -872,7 +872,7 @@ export const asyncRoutes = [
       {
         path: 'userManagement',
         name: 'UserManagement',
-        component: () => import('@/views/setting/userManagement'),
+        component: () => import('@/views/setting/userManagement/index'),
         meta: {
           title: '用户管理',
           icon: 'user-3-line',
@@ -881,7 +881,7 @@ export const asyncRoutes = [
       {
         path: 'roleManagement',
         name: 'RoleManagement',
-        component: () => import('@/views/setting/roleManagement'),
+        component: () => import('@/views/setting/roleManagement/index'),
         meta: {
           title: '角色管理',
           icon: 'admin-line',
@@ -890,7 +890,7 @@ export const asyncRoutes = [
       {
         path: 'departmentManagement',
         name: 'DepartmentManagement',
-        component: () => import('@/views/setting/departmentManagement'),
+        component: () => import('@/views/setting/departmentManagement/index'),
         meta: {
           title: '部门管理',
           icon: 'group-line',
@@ -899,7 +899,7 @@ export const asyncRoutes = [
       {
         path: 'menuManagement',
         name: 'MenuManagement',
-        component: () => import('@/views/setting/menuManagement'),
+        component: () => import('@/views/setting/menuManagement/index'),
         meta: {
           title: '菜单管理',
           icon: 'menu-2-fill',
@@ -908,7 +908,7 @@ export const asyncRoutes = [
       {
         path: 'taskManagement',
         name: 'TaskManagement',
-        component: () => import('@/views/setting/taskManagement'),
+        component: () => import('@/views/setting/taskManagement/index'),
         meta: {
           title: '任务管理',
           icon: 'task-line',
@@ -918,7 +918,7 @@ export const asyncRoutes = [
       {
         path: 'systemLog',
         name: 'SystemLog',
-        component: () => import('@/views/setting/systemLog'),
+        component: () => import('@/views/setting/systemLog/index'),
         meta: {
           title: '系统日志',
           icon: 'file-shield-2-line',

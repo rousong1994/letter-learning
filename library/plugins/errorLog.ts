@@ -2,10 +2,14 @@ import type { App } from 'vue'
 import pinia from '@/store'
 import { useErrorLogStore } from '@/store/modules/errorLog'
 import { errorLog } from '@/config'
-import { isArray } from '@/utils/validate'
+import { isArray, isString } from '@/utils/validate'
 
 export const needErrorLog = () => {
-  const errorLogArray = isArray(errorLog) ? [...errorLog] : [...[errorLog]]
+  const errorLogArray = isArray(errorLog)
+    ? [...errorLog]
+    : isString(errorLog)
+    ? [...[errorLog]]
+    : []
   return errorLogArray.includes(process.env.NODE_ENV as string)
 }
 
