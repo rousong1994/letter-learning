@@ -42,7 +42,7 @@
 
 ## 🌱 版本
 
-- `main`分支更新频率较快，较为激进，不推荐直接使用
+- `dev`分支为开发分支，较为激进，不推荐直接使用，非专业前端请勿使用。
 
 - 对于感兴趣的提交(commit)，可使用精选(Cherry-Pick)复制到自己的项目中
 
@@ -51,7 +51,7 @@
 | [main](https://github.com/vue-admin-beautiful/admin-plus/)                  |      ❌      |      ❌      |        ✔         | 10-30 天 |  <a href="https://github.com/chuzhixin" target="_blank"><img style="border-radius:999px" src="https://avatars3.githubusercontent.com/u/26647258?s=50&u=753921fb23f418996dffd6196e89729fcb2329ed&v=4"/></a>   |
 | [template](https://github.com/vue-admin-beautiful/admin-plus/tree/template) |      ✔       |      ✔       |        ✔         | 30-60 天 | <a href="https://github.com/FlowPeakFish" target="_blank"><img style="border-radius:999px" src="https://avatars3.githubusercontent.com/u/29328241?s=50&u=bb0977b405ccf1a101ce4e18e4fb8d958854ca60&v=4"/></a> |
 | [seed](https://github.com/vue-admin-beautiful/admin-plus/tree/seed)         |      ✔       |      ✔       |        ❌        | 30-60 天 | <a href="https://github.com/FlowPeakFish" target="_blank"><img style="border-radius:999px" src="https://avatars3.githubusercontent.com/u/29328241?s=50&u=bb0977b405ccf1a101ce4e18e4fb8d958854ca60&v=4"/></a> |
-| [dev](https://github.com/vue-admin-beautiful/admin-plus/tree/webpack5)      |      ✔       |      ✔       |        ✔         |   即时   |                                                                                                     all                                                                                                      |
+| [dev](https://github.com/vue-admin-beautiful/admin-plus/tree/webpack5)      |      ❌      |      ❌      |        ✔         |   即时   |                                                                                                     All                                                                                                      |
 
 ## ✅ 版权须知
 
