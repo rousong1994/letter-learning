@@ -41,8 +41,6 @@
       : []
   })
 
-  console.log(handleDefaultOpeneds.value)
-
   const menuShow = ref(true)
   watch(
     tab,
