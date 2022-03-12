@@ -19,12 +19,12 @@
     getActiveMenu: activeMenu,
     getRoutes: routes,
     getPartialRoutes: partialRoutes,
-  } = storeToRefs(routesStore)
+  }: any = storeToRefs(routesStore)
 
   const handleRoutes = computed(() => {
     return props.layout === 'comprehensive'
       ? partialRoutes.value
-      : routes.value.flatMap((route) =>
+      : routes.value.flatMap((route: any) =>
           route.meta && route.meta.levelHidden && route.children
             ? [...route.children]
             : route
@@ -32,13 +32,14 @@
   })
 
   const handleDefaultOpeneds = computed(() => {
-    return Array.isArray(defaultOpeneds)
-      ? defaultOpeneds
-      : typeof defaultOpeneds === 'boolean' && defaultOpeneds
-      ? handleRoutes.value.flatMap((route: any) =>
-          route.children ? [route.path] : []
-        )
-      : []
+    if (handleRoutes.value)
+      return Array.isArray(defaultOpeneds)
+        ? defaultOpeneds
+        : typeof defaultOpeneds === 'boolean' && defaultOpeneds
+        ? handleRoutes.value.flatMap((route: any) =>
+            route.children ? [route.path] : []
+          )
+        : []
   })
 
   const menuShow = ref(true)

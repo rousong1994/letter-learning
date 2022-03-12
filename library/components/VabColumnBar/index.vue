@@ -19,16 +19,17 @@
     getActiveMenu: activeMenu,
     getRoutes: routes,
     getPartialRoutes: partialRoutes,
-  } = storeToRefs(routesStore)
+  }: any = storeToRefs(routesStore)
 
   const handleDefaultOpeneds = computed(() => {
-    return Array.isArray(defaultOpeneds)
-      ? defaultOpeneds
-      : typeof defaultOpeneds === 'boolean' && defaultOpeneds
-      ? partialRoutes.value.flatMap((route) =>
-          route.children ? [route.path] : []
-        )
-      : []
+    if (partialRoutes.value)
+      return Array.isArray(defaultOpeneds)
+        ? defaultOpeneds
+        : typeof defaultOpeneds === 'boolean' && defaultOpeneds
+        ? partialRoutes.value.flatMap((route: any) =>
+            route.children ? [route.path] : []
+          )
+        : []
   })
 
   const handleTabClick = () => {
@@ -44,14 +45,14 @@
   }
 
   watchEffect(() => {
+    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
+    const foldUnfold: any = document.querySelector('.fold-unfold')!
     if (theme.value.layout === 'column' && route.meta.noColumn) {
       foldSideBar()
-      if (document.querySelector('.fold-unfold'))
-        document.querySelector('.fold-unfold').style = 'display:none'
+      if (foldUnfold) foldUnfold.style = 'display:none'
     } else {
       openSideBar()
-      if (document.querySelector('.fold-unfold'))
-        document.querySelector('.fold-unfold').style = ''
+      if (foldUnfold) foldUnfold.style = ''
     }
   })
 
