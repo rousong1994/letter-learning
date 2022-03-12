@@ -77,6 +77,7 @@ export default {
     第三方登录: 'Social login',
     物料源: 'Material',
     物料市场: 'Material market',
+    工具: 'Tools',
     错误页: 'Error',
     403: '403',
     404: '404',
@@ -155,5 +156,8 @@ export default {
     请输入手机号: 'Please enter your mobile phone number',
     请输入手机验证码: 'Please input the mobile phone verification code',
     获取验证码: 'Get captcha',
+    屏幕已锁定: 'Screen already locked',
+    解锁: 'Unlock',
+    切换壁纸: 'Switch wallpaper',
   },
 }

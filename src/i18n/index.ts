@@ -6,7 +6,7 @@ import { createI18n } from 'vue-i18n'
 import enLocale from 'element-plus/lib/locale/lang/en'
 import zhLocale from 'element-plus/lib/locale/lang/zh-cn'
 
-const messages = {
+const messages: any = {
   en: {
     ...en,
     ...enLocale,

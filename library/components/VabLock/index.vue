@@ -1,8 +1,9 @@
 <script lang="ts" setup>
   import { useUserStore } from '@/store/modules/user'
   import { useSettingsStore } from '@/store/modules/settings'
+  import { translateTitle } from '@/utils/i18n'
 
-  const vFocus = {
+  const vFocus: any = {
     mounted(el: HTMLElement) {
       el.querySelector('input')?.focus()
     },
@@ -25,7 +26,7 @@
     )}.jpg`
   }
 
-  const validatePass = (rule, value, callback) => {
+  const validatePass = (rule: any, value: string, callback: any) => {
     if (value === '' || value !== '123456') {
       callback(new Error('请输入正确的密码'))
     } else {
@@ -43,7 +44,7 @@
 
   let lockIcon = true
   const handleUnLock = () => {
-    formRef.value.validate(async (valid) => {
+    formRef.value.validate(async (valid: any) => {
       if (valid) {
         lockIcon = false
         setTimeout(async () => {
@@ -82,7 +83,7 @@
         <div class="vab-screen-lock-content-title">
           <el-avatar :size="180" :src="avatar" />
           <vab-icon :icon="lockIcon ? 'lock-line' : 'lock-unlock-line'" />
-          {{ title }} 屏幕已锁定
+          {{ title }} {{ translateTitle('屏幕已锁定') }}
         </div>
         <div class="vab-screen-lock-content-form">
           <el-form ref="formRef" :model="form" :rules="rules" @submit.prevent>
@@ -103,14 +104,14 @@
                     <vab-icon
                       :icon="lockIcon ? 'lock-line' : 'lock-unlock-line'"
                     />
-                    解锁
+                    {{ translateTitle('解锁') }}
                   </el-button>
                 </template>
               </el-input>
             </el-form-item>
           </el-form>
         </div>
-        <span @click="randomBackground">切换壁纸</span>
+        <span @click="randomBackground">{{ translateTitle('切换壁纸') }}</span>
       </div>
     </div>
   </transition>
