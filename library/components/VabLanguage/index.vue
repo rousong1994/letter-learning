@@ -3,7 +3,7 @@
   import getPageTitle from '@/utils/pageTitle'
   import i18n from '@/i18n'
 
-  const route = useRoute()
+  const route: any = useRoute()
 
   const settingsStore = useSettingsStore()
   const { theme } = storeToRefs(settingsStore)

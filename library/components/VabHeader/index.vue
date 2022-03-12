@@ -36,14 +36,16 @@
             >
               <template
                 v-for="(item, index) in routes.flatMap((route) =>
-                  route.meta && route.meta.levelHidden && route.children
-                    ? [...route.children]
+                  route['meta'] &&
+                  route['meta']['levelHidden'] &&
+                  route['children']
+                    ? [...route['children']]
                     : route
                 )"
               >
                 <vab-menu
-                  v-if="item.meta && !item.meta.hidden"
-                  :key="index + item.name"
+                  v-if="item['meta'] && !item['meta']['hidden']"
+                  :key="index + item['name']"
                   :item="item"
                   :layout="layout"
                 />

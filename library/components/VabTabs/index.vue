@@ -69,7 +69,7 @@
    * @param rawPath 原生路径
    * @returns {Promise<void>}
    */
-  const handleTabRemove = async (rawPath: string) => {
+  const handleTabRemove: any = async (rawPath: string) => {
     if (isActive(rawPath)) await toLastTab()
     await delVisitedRoute(rawPath)
   }
@@ -185,26 +185,23 @@
     >
       <el-tab-pane
         v-for="item in visitedRoutes"
-        :key="item.path"
+        :key="item['path']"
         :closable="!isNoCLosable(item)"
-        :name="item.path"
+        :name="item['path']"
       >
         <template #label>
-          <span
-            style="display: inline-block"
-            @contextmenu.prevent="openMenu($event, item)"
-          >
+          <span style="display: inline-block" @contextmenu.prevent="openMenu">
             <template v-if="theme.showTabsIcon">
               <vab-icon
-                v-if="item.meta && item.meta.icon"
-                :icon="item.meta.icon"
-                :is-custom-svg="item.meta.isCustomSvg"
+                v-if="item['meta'] && item['meta']['icon']"
+                :icon="item['meta']['icon']"
+                :is-custom-svg="item['meta']['isCustomSvg']"
               />
               <!--  如果没有图标那么取第二级的图标 -->
-              <vab-icon v-else :icon="item.parentIcon" />
+              <vab-icon v-else :icon="item['parentIcon']" />
             </template>
             <span>
-              {{ translateTitle(item.meta.title) }}
+              {{ translateTitle(item['meta']['title']) }}
             </span>
           </span>
         </template>
