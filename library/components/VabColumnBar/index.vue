@@ -21,17 +21,6 @@
     getPartialRoutes: partialRoutes,
   } = storeToRefs(routesStore)
 
-  const handleDefaultOpeneds = computed(() => {
-    if (partialRoutes.value)
-      return Array.isArray(defaultOpeneds)
-        ? defaultOpeneds
-        : typeof defaultOpeneds === 'boolean' && defaultOpeneds
-        ? partialRoutes.value.flatMap((route: any) =>
-            route.children ? [route.path] : []
-          )
-        : []
-  })
-
   const handleTabClick = () => {
     if (isExternal(tabMenu.value.path)) {
       window.open(tabMenu.value.path)
@@ -108,7 +97,7 @@
     <el-menu
       :background-color="variables['column-second-menu-background']"
       :default-active="activeMenu.data"
-      :default-openeds="handleDefaultOpeneds"
+      :default-openeds="defaultOpeneds"
       mode="vertical"
       :unique-opened="uniqueOpened"
     >

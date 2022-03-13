@@ -15,9 +15,8 @@
   const { collapse } = storeToRefs(settingsStore)
   const routesStore = useRoutesStore()
   const {
-    // getTab: tab,
-    getActiveMenu: activeMenu,
     getRoutes: routes,
+    getActiveMenu: activeMenu,
     getPartialRoutes: partialRoutes,
   } = storeToRefs(routesStore)
 
@@ -30,29 +29,6 @@
             : route
         )
   })
-
-  const handleDefaultOpeneds = computed(() => {
-    if (handleRoutes.value)
-      return Array.isArray(defaultOpeneds)
-        ? defaultOpeneds
-        : typeof defaultOpeneds === 'boolean' && defaultOpeneds
-        ? handleRoutes.value.flatMap((route: any) =>
-            route.children ? [route.path] : []
-          )
-        : []
-  })
-
-  // const menuShow = ref(true)
-  // watch(
-  //   tab,
-  //   () => {
-  //     menuShow.value = false
-  //     nextTick(() => {
-  //       menuShow.value = true
-  //     })
-  //   },
-  //   { deep: true }
-  // )
 </script>
 
 <template>
@@ -73,7 +49,7 @@
       :collapse="collapse"
       :collapse-transition="false"
       :default-active="activeMenu.data"
-      :default-openeds="handleDefaultOpeneds"
+      :default-openeds="defaultOpeneds"
       menu-trigger="click"
       mode="vertical"
       :text-color="variables['menu-color']"
