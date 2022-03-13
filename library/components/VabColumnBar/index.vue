@@ -19,7 +19,7 @@
     getActiveMenu: activeMenu,
     getRoutes: routes,
     getPartialRoutes: partialRoutes,
-  }: any = storeToRefs(routesStore)
+  } = storeToRefs(routesStore)
 
   const handleDefaultOpeneds = computed(() => {
     if (partialRoutes.value)
