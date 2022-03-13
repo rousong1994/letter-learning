@@ -1,9 +1,9 @@
 <script lang="ts" setup>
   import { useUserStore } from '@/store/modules/user'
-  // import { toLoginRoute } from '@/utils/routes'
+  import { toLoginRoute } from '@/utils/routes'
   import { translateTitle } from '@/utils/i18n'
 
-  // const route = useRoute()
+  const route = useRoute()
   const router = useRouter()
 
   const userStore = useUserStore()
@@ -19,8 +19,7 @@
     switch (command) {
       case 'logout':
         await logout()
-        //await router.push(toLoginRoute(route.fullPath))
-        location.reload()
+        await router.push(toLoginRoute(route.fullPath))
         break
       case 'personalCenter':
         await router.push('/setting/personalCenter')
