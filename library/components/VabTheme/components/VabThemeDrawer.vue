@@ -363,6 +363,8 @@
 
 <style lang="scss">
   .vab-drawer {
+    background: $base-color-white !important;
+
     .el-drawer__header {
       padding: $base-padding $base-padding 0 $base-padding;
       margin-bottom: 0;
