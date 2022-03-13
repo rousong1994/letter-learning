@@ -18,6 +18,7 @@ export function mockXHR() {
     }
     if (this.custom.requestHeaders)
       this.custom.options.headers = this.custom.requestHeaders
+    // eslint-disable-next-line prefer-rest-params
     this.proxy_send(...arguments)
   }
 
