@@ -2,7 +2,7 @@
  * @description tabsBar标签页逻辑，如无必要请勿修改
  */
 export const useTabsStore = defineStore('tabs', {
-  state: () => ({
+  state: (): TabsModuleType => ({
     visitedRoutes: [],
   }),
   getters: {
@@ -15,7 +15,7 @@ export const useTabsStore = defineStore('tabs', {
      * @param {*} route
      * @returns
      */
-    addVisitedRoute(route) {
+    addVisitedRoute(route: any) {
       const target = this.visitedRoutes.find((item) => item.path === route.path)
       if (target && !route.meta.dynamicNewTab) Object.assign(target, route)
       else if (!target) this.visitedRoutes.push(Object.assign({}, route))
@@ -29,7 +29,7 @@ export const useTabsStore = defineStore('tabs', {
      * @param {*} path
      * @returns
      */
-    delVisitedRoute(path) {
+    delVisitedRoute(path: string) {
       this.visitedRoutes = this.visitedRoutes.filter(
         (route) => route.path !== path
       )
@@ -39,7 +39,7 @@ export const useTabsStore = defineStore('tabs', {
      * @param {*} path
      * @returns
      */
-    delOthersVisitedRoutes(path) {
+    delOthersVisitedRoutes(path: string) {
       this.visitedRoutes = this.visitedRoutes.filter(
         (route) => route.meta.noClosable || route.path === path
       )
@@ -49,7 +49,7 @@ export const useTabsStore = defineStore('tabs', {
      * @param {*} path
      * @returns
      */
-    delLeftVisitedRoutes(path) {
+    delLeftVisitedRoutes(path: string) {
       let found = false
       this.visitedRoutes = this.visitedRoutes.filter((route) => {
         if (route.path === path) found = true
@@ -61,7 +61,7 @@ export const useTabsStore = defineStore('tabs', {
      * @param {*} path
      * @returns
      */
-    delRightVisitedRoutes(path) {
+    delRightVisitedRoutes(path: string) {
       let found = false
       this.visitedRoutes = this.visitedRoutes.filter((route) => {
         const close = found
@@ -82,9 +82,9 @@ export const useTabsStore = defineStore('tabs', {
      * @description 修改 meta
      * @param options
      */
-    changeTabsMeta(options) {
-      function handleVisitedRoutes(visitedRoutes) {
-        return visitedRoutes.map((route) => {
+    changeTabsMeta(options: any) {
+      function handleVisitedRoutes(visitedRoutes: any[]) {
+        return visitedRoutes.map((route: any) => {
           if (route.name === options.name || route.meta.title === options.title)
             Object.assign(route.meta, options.meta)
           if (route.children && route.children.length)

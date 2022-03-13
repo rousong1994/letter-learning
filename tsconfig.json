@@ -22,10 +22,10 @@
     ],
     "paths": {
       "~/*": ["*"],
-      "@/*": ["src/*"],
-      "/#/*": ["types/*"],
-      "@vab/*": ["library/*"],
-      "@gp": ["library/plugins/vab"]
+      "@/*": ["./src/*"],
+      "/#/*": ["./types/*"],
+      "@vab/*": ["./library/*"],
+      "@gp": ["./library/plugins/vab"]
     },
     "lib": ["esnext", "dom", "dom.iterable", "scripthost"]
   },

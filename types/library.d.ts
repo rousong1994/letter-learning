@@ -5,9 +5,9 @@ declare interface globalPropertiesType {
   $baseColorfullLoading(index: number | undefined, text: string): void
   $baseMessage(
     message: string | VNode,
-    type: 'success' | 'warning' | 'info' | 'error',
-    customClass: string,
-    dangerouslyUseHTMLString: boolean
+    type?: 'success' | 'warning' | 'info' | 'error',
+    customClass?: string,
+    dangerouslyUseHTMLString?: boolean
   ): void
   $baseAlert(
     content: string | VNode,
@@ -25,9 +25,9 @@ declare interface globalPropertiesType {
   $baseNotify(
     message: string,
     title: string,
-    type: 'success' | 'warning' | 'info' | 'error',
-    position: 'top-right' | 'top-left' | 'bottom-right' | 'bottom-left',
-    duration: number
+    type?: 'success' | 'warning' | 'info' | 'error',
+    position?: 'top-right' | 'top-left' | 'bottom-right' | 'bottom-left',
+    duration?: number
   ): void
   $baseTableHeight(formType: number | unknown): number
   $pub(...args: any[]): void

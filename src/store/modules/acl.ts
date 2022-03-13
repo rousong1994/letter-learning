@@ -1,5 +1,5 @@
 export const useAclStore = defineStore('acl', {
-  state: () => ({
+  state: (): AclModuleType => ({
     admin: false,
     role: [],
     permission: [],
@@ -10,13 +10,13 @@ export const useAclStore = defineStore('acl', {
     getPermission: (state) => state.permission,
   },
   actions: {
-    setFull(admin) {
+    setFull(admin: boolean) {
       this.admin = admin
     },
-    setRole(role) {
+    setRole(role: string[]) {
       this.role = role
     },
-    setPermission(permission) {
+    setPermission(permission: string[]) {
       this.permission = permission
     },
   },

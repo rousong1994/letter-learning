@@ -1,20 +1,23 @@
 /**
  * @description router全局配置，如有必要可分文件抽离，其中asyncRoutes只有在intelligence模式下才会用到，pro版只支持remixIcon图标，具体配置请查看vip群文档
  */
+import type { RouteRecord, RouteRecordName, RouteRecordRaw } from 'vue-router'
+import type { VabRouteRecordRaw } from '/#/router'
+import type { App } from 'vue'
 import {
   createRouter,
   createWebHashHistory,
   createWebHistory,
 } from 'vue-router'
-import Layout from '@vab/layouts'
+import Layout from '@vab/layouts/index.vue'
 import { setupPermissions } from './permissions'
 import { authentication, isHashRouterMode, publicPath } from '@/config'
 
-export const constantRoutes = [
+export const constantRoutes: VabRouteRecordRaw[] = [
   {
     path: '/login',
     name: 'Login',
-    component: () => import('@/views/login/index'),
+    component: () => import('@/views/login/index.vue'),
     meta: {
       hidden: true,
     },
@@ -22,7 +25,7 @@ export const constantRoutes = [
   {
     path: '/register',
     name: 'Register',
-    component: () => import('@/views/register/index'),
+    component: () => import('@/views/register/index.vue'),
     meta: {
       hidden: true,
     },
@@ -30,7 +33,7 @@ export const constantRoutes = [
   {
     path: '/callback',
     name: 'Callback',
-    component: () => import('@/views/callback/index'),
+    component: () => import('@/views/callback/index.vue'),
     meta: {
       hidden: true,
     },
@@ -38,7 +41,7 @@ export const constantRoutes = [
   {
     path: '/403',
     name: '403',
-    component: () => import('@/views/403'),
+    component: () => import('@/views/403.vue'),
     meta: {
       hidden: true,
     },
@@ -46,14 +49,14 @@ export const constantRoutes = [
   {
     path: '/404',
     name: '404',
-    component: () => import('@/views/404'),
+    component: () => import('@/views/404.vue'),
     meta: {
       hidden: true,
     },
   },
 ]
 
-export const asyncRoutes = [
+export const asyncRoutes: VabRouteRecordRaw[] = [
   {
     path: '/',
     name: 'Root',
@@ -67,7 +70,7 @@ export const asyncRoutes = [
       {
         path: 'index',
         name: 'Index',
-        component: () => import('@/views/index/index'),
+        component: () => import('@/views/index/index.vue'),
         meta: {
           title: '首页',
           icon: 'home-2-line',
@@ -77,7 +80,7 @@ export const asyncRoutes = [
       {
         path: 'dashboard',
         name: 'Dashboard',
-        component: () => import('@/views/index/dashboard'),
+        component: () => import('@/views/index/dashboard.vue'),
         meta: {
           title: '看板',
           icon: 'dashboard-line',
@@ -86,7 +89,7 @@ export const asyncRoutes = [
       {
         path: 'workbench',
         name: 'Workbench',
-        component: () => import('@/views/index/workbench'),
+        component: () => import('@/views/index/workbench.vue'),
         meta: {
           title: '工作台',
           icon: 'settings-6-line',
@@ -115,7 +118,7 @@ export const asyncRoutes = [
           {
             path: 'remixIcon',
             name: 'RemixIcon',
-            component: () => import('@/views/vab/icon/remixIcon'),
+            component: () => import('@/views/vab/icon/remixIcon.vue'),
             meta: {
               title: '小清新图标',
             },
@@ -123,7 +126,7 @@ export const asyncRoutes = [
           {
             path: 'iconSelector',
             name: 'IconSelector',
-            component: () => import('@/views/vab/icon/iconSelector'),
+            component: () => import('@/views/vab/icon/iconSelector.vue'),
             meta: {
               title: '图标选择器',
             },
@@ -133,7 +136,7 @@ export const asyncRoutes = [
       {
         path: 'permission',
         name: 'Permission',
-        component: () => import('@/views/vab/permission/index'),
+        component: () => import('@/views/vab/permission/index.vue'),
         meta: {
           title: '角色权限',
           icon: 'user-3-line',
@@ -156,7 +159,7 @@ export const asyncRoutes = [
           {
             path: 'comprehensiveTable',
             name: 'ComprehensiveTable',
-            component: () => import('@/views/vab/table/comprehensiveTable'),
+            component: () => import('@/views/vab/table/comprehensiveTable.vue'),
             meta: {
               title: '综合表格',
             },
@@ -164,7 +167,7 @@ export const asyncRoutes = [
           {
             path: 'detail',
             name: 'Detail',
-            component: () => import('@/views/vab/table/detail'),
+            component: () => import('@/views/vab/table/detail.vue'),
             meta: {
               hidden: true,
               title: '详情页',
@@ -175,7 +178,7 @@ export const asyncRoutes = [
           {
             path: 'inlineEditTable',
             name: 'InlineEditTable',
-            component: () => import('@/views/vab/table/inlineEditTable'),
+            component: () => import('@/views/vab/table/inlineEditTable.vue'),
             meta: {
               title: '行内编辑表格',
               noKeepAlive: true,
@@ -184,7 +187,7 @@ export const asyncRoutes = [
           {
             path: 'customTable',
             name: 'CustomTable',
-            component: () => import('@/views/vab/table/customTable'),
+            component: () => import('@/views/vab/table/customTable.vue'),
             meta: {
               title: '自定义表格',
             },
@@ -192,7 +195,7 @@ export const asyncRoutes = [
           {
             path: 'dynamicTable',
             name: 'DynamicTable',
-            component: () => import('@/views/vab/table/dynamicTable'),
+            component: () => import('@/views/vab/table/dynamicTable.vue'),
             meta: {
               title: '动态表格',
               badge: 'New',
@@ -203,7 +206,7 @@ export const asyncRoutes = [
       {
         path: 'card',
         name: 'Card',
-        component: () => import('@/views/vab/card/index'),
+        component: () => import('@/views/vab/card/index.vue'),
         meta: {
           title: '卡片',
           guard: ['Admin'],
@@ -213,7 +216,7 @@ export const asyncRoutes = [
       {
         path: 'list',
         name: 'List',
-        component: () => import('@/views/vab/list/index'),
+        component: () => import('@/views/vab/list/index.vue'),
         meta: {
           title: '列表',
           guard: ['Admin'],
@@ -223,7 +226,7 @@ export const asyncRoutes = [
       {
         path: 'description',
         name: 'Description',
-        component: () => import('@/views/vab/description/index'),
+        component: () => import('@/views/vab/description/index.vue'),
         meta: {
           title: '描述',
           guard: ['Admin'],
@@ -233,7 +236,7 @@ export const asyncRoutes = [
       {
         path: 'calendar',
         name: 'Calendar',
-        component: () => import('@/views/vab/calendar/index'),
+        component: () => import('@/views/vab/calendar/index.vue'),
         meta: {
           title: '日历',
           guard: ['Admin'],
@@ -253,7 +256,7 @@ export const asyncRoutes = [
           {
             path: 'richTextEditor',
             name: 'RichTextEditor',
-            component: () => import('@/views/vab/editor/richTextEditor'),
+            component: () => import('@/views/vab/editor/richTextEditor.vue'),
             meta: {
               title: '富文本编辑器',
               guard: ['Admin'],
@@ -262,7 +265,7 @@ export const asyncRoutes = [
           {
             path: 'wangEditor',
             name: 'WangEditor',
-            component: () => import('@/views/vab/editor/wangEditor'),
+            component: () => import('@/views/vab/editor/wangEditor.vue'),
             meta: {
               title: '腾讯文档',
               guard: ['Admin'],
@@ -283,7 +286,7 @@ export const asyncRoutes = [
           {
             path: 'comprehensiveForm',
             name: 'ComprehensiveForm',
-            component: () => import('@/views/vab/form/comprehensiveForm'),
+            component: () => import('@/views/vab/form/comprehensiveForm.vue'),
             meta: {
               title: '综合表单',
             },
@@ -291,7 +294,7 @@ export const asyncRoutes = [
           {
             path: 'stepForm',
             name: 'StepForm',
-            component: () => import('@/views/vab/form/stepForm'),
+            component: () => import('@/views/vab/form/stepForm.vue'),
             meta: {
               title: '分步表单',
             },
@@ -299,7 +302,7 @@ export const asyncRoutes = [
           {
             path: 'button',
             name: 'Button',
-            component: () => import('@/views/vab/form/button'),
+            component: () => import('@/views/vab/form/button.vue'),
             meta: {
               title: '按钮',
             },
@@ -307,7 +310,7 @@ export const asyncRoutes = [
           {
             path: 'link',
             name: 'Link',
-            component: () => import('@/views/vab/form/link'),
+            component: () => import('@/views/vab/form/link.vue'),
             meta: {
               title: '文字链接',
             },
@@ -315,7 +318,7 @@ export const asyncRoutes = [
           {
             path: 'radio',
             name: 'Radio',
-            component: () => import('@/views/vab/form/radio'),
+            component: () => import('@/views/vab/form/radio.vue'),
             meta: {
               title: '单选框',
             },
@@ -323,7 +326,7 @@ export const asyncRoutes = [
           {
             path: 'checkbox',
             name: 'Checkbox',
-            component: () => import('@/views/vab/form/checkbox'),
+            component: () => import('@/views/vab/form/checkbox.vue'),
             meta: {
               title: '多选框',
             },
@@ -331,7 +334,7 @@ export const asyncRoutes = [
           {
             path: 'input',
             name: 'Input',
-            component: () => import('@/views/vab/form/input'),
+            component: () => import('@/views/vab/form/input.vue'),
             meta: {
               title: '输入框',
             },
@@ -339,7 +342,7 @@ export const asyncRoutes = [
           {
             path: 'inputNumber',
             name: 'InputNumber',
-            component: () => import('@/views/vab/form/inputNumber'),
+            component: () => import('@/views/vab/form/inputNumber.vue'),
             meta: {
               title: '计数器',
             },
@@ -347,7 +350,7 @@ export const asyncRoutes = [
           {
             path: 'select',
             name: 'Select',
-            component: () => import('@/views/vab/form/select'),
+            component: () => import('@/views/vab/form/select.vue'),
             meta: {
               title: '选择器',
             },
@@ -355,7 +358,7 @@ export const asyncRoutes = [
           {
             path: 'switch',
             name: 'Switch',
-            component: () => import('@/views/vab/form/switch'),
+            component: () => import('@/views/vab/form/switch.vue'),
             meta: {
               title: '开关',
             },
@@ -363,7 +366,7 @@ export const asyncRoutes = [
           {
             path: 'slider',
             name: 'Slider',
-            component: () => import('@/views/vab/form/slider'),
+            component: () => import('@/views/vab/form/slider.vue'),
             meta: {
               title: '滑块',
             },
@@ -371,7 +374,7 @@ export const asyncRoutes = [
           {
             path: 'timePicker',
             name: 'TimePicker',
-            component: () => import('@/views/vab/form/timePicker'),
+            component: () => import('@/views/vab/form/timePicker.vue'),
             meta: {
               title: '时间选择器',
             },
@@ -379,7 +382,7 @@ export const asyncRoutes = [
           {
             path: 'datePicker',
             name: 'DatePicker',
-            component: () => import('@/views/vab/form/datePicker'),
+            component: () => import('@/views/vab/form/datePicker.vue'),
             meta: {
               title: '日期选择器',
             },
@@ -387,7 +390,7 @@ export const asyncRoutes = [
           {
             path: 'dateTimePicker',
             name: 'DateTimePicker',
-            component: () => import('@/views/vab/form/dateTimePicker'),
+            component: () => import('@/views/vab/form/dateTimePicker.vue'),
             meta: {
               title: '日期时间选择器',
             },
@@ -395,7 +398,7 @@ export const asyncRoutes = [
           {
             path: 'rate',
             name: 'Rate',
-            component: () => import('@/views/vab/form/rate'),
+            component: () => import('@/views/vab/form/rate.vue'),
             meta: {
               title: '评分',
             },
@@ -417,7 +420,7 @@ export const asyncRoutes = [
       {
         path: 'workflow',
         name: 'Workflow',
-        component: () => import('@/views/other/workflow/index'),
+        component: () => import('@/views/other/workflow/index.vue'),
         meta: {
           title: '工作流',
           guard: ['Admin'],
@@ -427,7 +430,7 @@ export const asyncRoutes = [
       {
         path: 'echarts',
         name: 'Echarts',
-        component: () => import('@/views/other/echarts/index'),
+        component: () => import('@/views/other/echarts/index.vue'),
         meta: {
           title: '图表',
           guard: ['Admin'],
@@ -437,7 +440,7 @@ export const asyncRoutes = [
       {
         path: 'print',
         name: 'Print',
-        component: () => import('@/views/other/print/index'),
+        component: () => import('@/views/other/print/index.vue'),
         meta: {
           title: '打印',
           guard: ['Admin'],
@@ -447,7 +450,7 @@ export const asyncRoutes = [
       {
         path: 'cropper',
         name: 'Cropper',
-        component: () => import('@/views/other/cropper/index'),
+        component: () => import('@/views/other/cropper/index.vue'),
         meta: {
           title: '头像裁剪',
           guard: ['Admin'],
@@ -457,7 +460,7 @@ export const asyncRoutes = [
       {
         path: 'notice',
         name: 'Notice',
-        component: () => import('@/views/other/notice/index'),
+        component: () => import('@/views/other/notice/index.vue'),
         meta: {
           title: '通知',
           guard: ['Admin'],
@@ -467,7 +470,7 @@ export const asyncRoutes = [
       {
         path: 'timeline',
         name: 'Timeline',
-        component: () => import('@/views/other/timeline/index'),
+        component: () => import('@/views/other/timeline/index.vue'),
         meta: {
           title: '时间线',
           guard: ['Admin'],
@@ -477,7 +480,7 @@ export const asyncRoutes = [
       {
         path: 'count',
         name: 'Count',
-        component: () => import('@/views/other/count/index'),
+        component: () => import('@/views/other/count/index.vue'),
         meta: {
           title: '数字自增长',
           guard: ['Admin'],
@@ -487,7 +490,7 @@ export const asyncRoutes = [
       {
         path: 'tabs',
         name: 'Tabs',
-        component: () => import('@/views/other/tabs/index'),
+        component: () => import('@/views/other/tabs/index.vue'),
         meta: {
           title: '多标签',
           guard: ['Admin'],
@@ -497,7 +500,7 @@ export const asyncRoutes = [
       {
         path: 'share',
         name: 'Share',
-        component: () => import('@/views/other/share/index'),
+        component: () => import('@/views/other/share/index.vue'),
         meta: {
           title: '分享',
           guard: ['Admin'],
@@ -508,7 +511,7 @@ export const asyncRoutes = [
       {
         path: 'dynamicAnchor',
         name: 'DynamicAnchor',
-        component: () => import('@/views/other/dynamicAnchor/index'),
+        component: () => import('@/views/other/dynamicAnchor/index.vue'),
         meta: {
           title: '动态锚点',
           guard: ['Admin'],
@@ -519,7 +522,7 @@ export const asyncRoutes = [
       {
         path: 'dynamicMeta',
         name: 'DynamicMeta',
-        component: () => import('@/views/other/dynamicMeta/index'),
+        component: () => import('@/views/other/dynamicMeta/index.vue'),
         meta: {
           title: '动态Meta',
           guard: ['Admin'],
@@ -540,7 +543,7 @@ export const asyncRoutes = [
           {
             path: 'test1/:id',
             name: 'Test1',
-            component: () => import('@/views/other/dynamicSegment/test1'),
+            component: () => import('@/views/other/dynamicSegment/test1.vue'),
             meta: {
               hidden: true,
               title: 'Params',
@@ -550,13 +553,13 @@ export const asyncRoutes = [
           {
             path: 'test1/1',
             name: 'test1/1',
-            component: () => import('@/views/other/dynamicSegment/test1'),
+            component: () => import('@/views/other/dynamicSegment/test1.vue'),
             meta: { title: 'Params id=1' },
           },
           {
             path: 'test2',
             name: 'Test2',
-            component: () => import('@/views/other/dynamicSegment/test2'),
+            component: () => import('@/views/other/dynamicSegment/test2.vue'),
             meta: {
               hidden: true,
               title: 'Query',
@@ -566,7 +569,7 @@ export const asyncRoutes = [
           {
             path: 'test2?id=1',
             name: 'test2?id=1',
-            component: () => import('@/views/other/dynamicSegment/test2'),
+            component: () => import('@/views/other/dynamicSegment/test2.vue'),
             meta: { title: 'Query id=1' },
           },
         ],
@@ -583,7 +586,7 @@ export const asyncRoutes = [
           {
             path: 'dialogDrag',
             name: 'DialogDrag',
-            component: () => import('@/views/other/drag/dialogDrag'),
+            component: () => import('@/views/other/drag/dialogDrag.vue'),
             meta: {
               title: '弹窗拖拽',
               dot: true,
@@ -592,7 +595,7 @@ export const asyncRoutes = [
           {
             path: 'cardDrag',
             name: 'CardDrag',
-            component: () => import('@/views/other/drag/cardDrag'),
+            component: () => import('@/views/other/drag/cardDrag.vue'),
             meta: {
               title: '卡片拖拽',
             },
@@ -602,7 +605,7 @@ export const asyncRoutes = [
       // {
       //   path: 'loading',
       //   name: 'Loading',
-      //   component: () => import('@/views/other/loading'),
+      //   component: () => import('@/views/other/loading.vue'),
       //   meta: {
       //     title: '加载',
       //     guard: ['Admin'],
@@ -612,7 +615,7 @@ export const asyncRoutes = [
       {
         path: 'player',
         name: 'Player',
-        component: () => import('@/views/other/player/index'),
+        component: () => import('@/views/other/player/index.vue'),
         meta: {
           title: '视频播放器',
           guard: ['Admin'],
@@ -623,7 +626,7 @@ export const asyncRoutes = [
       {
         path: 'upload',
         name: 'Upload',
-        component: () => import('@/views/other/upload/index'),
+        component: () => import('@/views/other/upload/index.vue'),
         meta: {
           title: '上传',
           guard: ['Admin'],
@@ -661,7 +664,7 @@ export const asyncRoutes = [
                     },
                     component: () =>
                       import(
-                        '@/views/other/nested/menu1/menu1-1/menu1-1-1/menu1-1-1-1/index'
+                        '@/views/other/nested/menu1/menu1-1/menu1-1-1/menu1-1-1-1/index.vue'
                       ),
                   },
                 ],
@@ -673,7 +676,7 @@ export const asyncRoutes = [
       {
         path: 'log',
         name: 'Log',
-        component: () => import('@/views/other/errorLog/index'),
+        component: () => import('@/views/other/errorLog/index.vue'),
         meta: {
           title: '错误日志模拟',
           guard: ['Admin'],
@@ -683,7 +686,7 @@ export const asyncRoutes = [
       {
         path: 'cssfx',
         name: 'Cssfx',
-        component: () => import('@/views/other/cssfx/index'),
+        component: () => import('@/views/other/cssfx/index.vue'),
         meta: {
           title: 'Css动画',
           guard: ['Admin'],
@@ -693,7 +696,7 @@ export const asyncRoutes = [
       {
         path: 'social',
         name: 'Social',
-        component: () => import('@/views/other/social/index'),
+        component: () => import('@/views/other/social/index.vue'),
         meta: {
           title: '第三方登录',
           guard: ['Admin'],
@@ -703,7 +706,7 @@ export const asyncRoutes = [
       // {
       //   path: 'mobilePreview',
       //   name: 'MobilePreview',
-      //   component: () => import('@/views/vab/mobilePreview'),
+      //   component: () => import('@/views/vab/mobilePreview.vue'),
       //   meta: {
       //     title: '手机预览',
       //     guard: ['Admin'],
@@ -737,7 +740,7 @@ export const asyncRoutes = [
           {
             path: 'view',
             name: 'IframeView',
-            component: () => import('@/views/other/iframe/view'),
+            component: () => import('@/views/other/iframe/view.vue'),
             meta: {
               hidden: true,
               title: 'Iframe',
@@ -758,7 +761,7 @@ export const asyncRoutes = [
           {
             path: 'search',
             name: 'IframeSearch',
-            component: () => import('@/views/other/iframe/search'),
+            component: () => import('@/views/other/iframe/search.vue'),
             meta: {
               title: '自定义Iframe',
               icon: 'search-2-line',
@@ -778,7 +781,7 @@ export const asyncRoutes = [
           {
             path: 'exportExcel',
             name: 'ExportExcel',
-            component: () => import('@/views/other/excel/exportExcel'),
+            component: () => import('@/views/other/excel/exportExcel.vue'),
             meta: {
               title: '导出Excel',
             },
@@ -786,7 +789,8 @@ export const asyncRoutes = [
           {
             path: 'exportSelectedExcel',
             name: 'SelectExcel',
-            component: () => import('@/views/other/excel/exportSelectExcel'),
+            component: () =>
+              import('@/views/other/excel/exportSelectExcel.vue'),
             meta: {
               title: '导出选中行Excel',
             },
@@ -795,7 +799,7 @@ export const asyncRoutes = [
             path: 'exportMergeHeaderExcel',
             name: 'MergeHeaderExcel',
             component: () =>
-              import('@/views/other/excel/exportMergeHeaderExcel'),
+              import('@/views/other/excel/exportMergeHeaderExcel.vue'),
             meta: {
               title: '导出合并Excel',
             },
@@ -818,7 +822,7 @@ export const asyncRoutes = [
       {
         path: 'goods',
         name: 'Goods',
-        component: () => import('@/views/mall/goods/index'),
+        component: () => import('@/views/mall/goods/index.vue'),
         meta: {
           title: '物料市场',
           icon: 'shopping-cart-line',
@@ -841,7 +845,7 @@ export const asyncRoutes = [
       {
         path: 'deleteColumn',
         name: 'DeleteColumn',
-        component: () => import('@/views/noColumn/deleteColumn/index'),
+        component: () => import('@/views/noColumn/deleteColumn/index.vue'),
         meta: {
           title: '无分栏',
           icon: 'delete-column',
@@ -863,7 +867,7 @@ export const asyncRoutes = [
       {
         path: 'personalCenter',
         name: 'PersonalCenter',
-        component: () => import('@/views/setting/personalCenter/index'),
+        component: () => import('@/views/setting/personalCenter/index.vue'),
         meta: {
           title: '个人中心',
           icon: 'map-pin-user-line',
@@ -872,7 +876,7 @@ export const asyncRoutes = [
       {
         path: 'userManagement',
         name: 'UserManagement',
-        component: () => import('@/views/setting/userManagement/index'),
+        component: () => import('@/views/setting/userManagement/index.vue'),
         meta: {
           title: '用户管理',
           icon: 'user-3-line',
@@ -881,7 +885,7 @@ export const asyncRoutes = [
       {
         path: 'roleManagement',
         name: 'RoleManagement',
-        component: () => import('@/views/setting/roleManagement/index'),
+        component: () => import('@/views/setting/roleManagement/index.vue'),
         meta: {
           title: '角色管理',
           icon: 'admin-line',
@@ -890,7 +894,8 @@ export const asyncRoutes = [
       {
         path: 'departmentManagement',
         name: 'DepartmentManagement',
-        component: () => import('@/views/setting/departmentManagement/index'),
+        component: () =>
+          import('@/views/setting/departmentManagement/index.vue'),
         meta: {
           title: '部门管理',
           icon: 'group-line',
@@ -899,7 +904,7 @@ export const asyncRoutes = [
       {
         path: 'menuManagement',
         name: 'MenuManagement',
-        component: () => import('@/views/setting/menuManagement/index'),
+        component: () => import('@/views/setting/menuManagement/index.vue'),
         meta: {
           title: '菜单管理',
           icon: 'menu-2-fill',
@@ -908,7 +913,7 @@ export const asyncRoutes = [
       {
         path: 'taskManagement',
         name: 'TaskManagement',
-        component: () => import('@/views/setting/taskManagement/index'),
+        component: () => import('@/views/setting/taskManagement/index.vue'),
         meta: {
           title: '任务管理',
           icon: 'task-line',
@@ -918,7 +923,7 @@ export const asyncRoutes = [
       {
         path: 'systemLog',
         name: 'SystemLog',
-        component: () => import('@/views/setting/systemLog/index'),
+        component: () => import('@/views/setting/systemLog/index.vue'),
         meta: {
           title: '系统日志',
           icon: 'file-shield-2-line',
@@ -940,7 +945,7 @@ export const asyncRoutes = [
       {
         path: 'eyeDropper',
         name: 'EyeDropper',
-        component: () => import('@/views/tools/eyeDropper'),
+        component: () => import('@/views/tools/eyeDropper.vue'),
         meta: {
           title: '取色器',
           icon: 'contrast-drop-line',
@@ -964,7 +969,7 @@ export const asyncRoutes = [
       {
         path: '//github.com/chuzhixin/vue-admin-beautiful?utm_source=gold_browser_extension',
         name: 'GithubExternalLink',
-        component: () => import('@/views/github/githubExternalLink/index'),
+        component: () => import('@/views/github/githubExternalLink/index.vue'),
         meta: {
           title: '外链',
           icon: 'external-link-line',
@@ -988,7 +993,7 @@ export const asyncRoutes = [
       {
         path: '403',
         name: 'Error403',
-        component: () => import('@/views/403'),
+        component: () => import('@/views/403.vue'),
         meta: {
           title: '403',
           icon: 'error-warning-line',
@@ -997,7 +1002,7 @@ export const asyncRoutes = [
       {
         path: '404',
         name: 'Error404',
-        component: () => import('@/views/404'),
+        component: () => import('@/views/404.vue'),
         meta: {
           title: '404',
           icon: 'error-warning-line',
@@ -1019,36 +1024,36 @@ const router = createRouter({
   history: isHashRouterMode
     ? createWebHashHistory(publicPath)
     : createWebHistory(publicPath),
-  routes: constantRoutes,
+  routes: constantRoutes as RouteRecordRaw[],
 })
 
-function fatteningRoutes(routes) {
-  return routes.flatMap((route) => {
+function fatteningRoutes(routes: VabRouteRecordRaw[]): VabRouteRecordRaw[] {
+  return routes.flatMap((route: VabRouteRecordRaw) => {
     return route.children ? fatteningRoutes(route.children) : route
   })
 }
 
-function addRouter(routes) {
-  routes.forEach((route) => {
-    if (!router.hasRoute(route.name)) router.addRoute(route)
+function addRouter(routes: VabRouteRecordRaw[]) {
+  routes.forEach((route: VabRouteRecordRaw) => {
+    if (!router.hasRoute(route.name)) router.addRoute(route as RouteRecordRaw)
     if (route.children) addRouter(route.children)
   })
 }
 
-export function resetRouter(routes = constantRoutes) {
-  routes.map((route) => {
+export function resetRouter(routes: VabRouteRecordRaw[] = constantRoutes) {
+  routes.map((route: VabRouteRecordRaw) => {
     if (route.children) {
       route.children = fatteningRoutes(route.children)
     }
   })
-  router.getRoutes().forEach((route) => {
-    const routeName = route.name
+  router.getRoutes().forEach((route: RouteRecord) => {
+    const routeName = <RouteRecordName>route.name
     router.hasRoute(routeName) && router.removeRoute(routeName)
   })
   addRouter(routes)
 }
 
-export function setupRouter(app) {
+export function setupRouter(app: App<Element>) {
   if (authentication === 'intelligence') addRouter(asyncRoutes)
   setupPermissions(router)
   app.use(router)

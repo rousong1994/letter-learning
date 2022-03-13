@@ -9,7 +9,7 @@ import { getList } from '@/api/router'
 import { gp } from '@gp'
 
 export const useRoutesStore = defineStore('routes', {
-  state: () => ({
+  state: (): RoutesModuleType => ({
     /**
      * 一级菜单值
      */
@@ -89,8 +89,8 @@ export const useRoutesStore = defineStore('routes', {
       // 根据可访问路由重置Vue Router
       await resetRouter(accessRoutes)
     },
-    changeMenuMeta(options) {
-      function handleRoutes(routes) {
+    changeMenuMeta(options: any) {
+      function handleRoutes(routes: any[]) {
         return routes.map((route) => {
           if (route.name === options.name)
             Object.assign(route.meta, options.meta)
@@ -105,7 +105,7 @@ export const useRoutesStore = defineStore('routes', {
      * @description 修改 activeName
      * @param activeMenu 当前激活菜单
      */
-    changeActiveMenu(activeMenu) {
+    changeActiveMenu(activeMenu: string) {
       this.activeMenu.data = activeMenu
     },
   },

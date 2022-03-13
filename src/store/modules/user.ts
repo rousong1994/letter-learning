@@ -13,8 +13,8 @@ import { tokenName } from '@/config'
 import { gp } from '@gp'
 
 export const useUserStore = defineStore('user', {
-  state: () => ({
-    token: getToken(),
+  state: (): UserModuleType => ({
+    token: getToken() as string,
     username: '游客',
     avatar: 'https://i.gtimg.cn/club/item/face/img/2/15922_100.gif',
   }),
@@ -28,7 +28,7 @@ export const useUserStore = defineStore('user', {
      * @description 设置token
      * @param {*} token
      */
-    setToken(token) {
+    setToken(token: string) {
       this.token = token
       setToken(token)
     },
@@ -36,14 +36,14 @@ export const useUserStore = defineStore('user', {
      * @description 设置用户名
      * @param {*} username
      */
-    setUsername(username) {
+    setUsername(username: string) {
       this.username = username
     },
     /**
      * @description 设置头像
      * @param {*} avatar
      */
-    setAvatar(avatar) {
+    setAvatar(avatar: string) {
       this.avatar = avatar
     },
     /**
@@ -60,7 +60,7 @@ export const useUserStore = defineStore('user', {
      * @param {string} token 更新令牌
      * @param {string} tokenName 令牌名称
      */
-    afterLogin(token, tokenName) {
+    afterLogin(token: string, tokenName: string) {
       const settingsStore = useSettingsStore()
       if (token) {
         this.setToken(token)
@@ -86,7 +86,7 @@ export const useUserStore = defineStore('user', {
      * @description 登录
      * @param {*} userInfo
      */
-    async login(userInfo) {
+    async login(userInfo: any) {
       const {
         data: { [tokenName]: token },
       } = await login(userInfo)
@@ -96,7 +96,7 @@ export const useUserStore = defineStore('user', {
      * @description 第三方登录
      * @param {*} tokenData
      */
-    async socialLogin(tokenData) {
+    async socialLogin(tokenData: any) {
       const {
         data: { [tokenName]: token },
       } = await socialLogin(tokenData)
@@ -149,7 +149,7 @@ export const useUserStore = defineStore('user', {
      * @description 重置token、roles、permission、router、tabsBar等
      */
     async resetAll() {
-      this.setToken(null)
+      this.setToken('')
       this.setUsername('游客')
       this.setAvatar('https://i.gtimg.cn/club/item/face/img/2/15922_100.gif')
 

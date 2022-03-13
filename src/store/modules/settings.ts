@@ -27,7 +27,7 @@ import {
   title as _title,
 } from '@/config'
 
-const defaultTheme = {
+const defaultTheme: { [key: string]: any } = {
   layout,
   themeName,
   background,
@@ -48,8 +48,8 @@ const defaultTheme = {
   showPageTransition,
   showLock,
 }
-const getLocalStorage = (key) => {
-  const value = localStorage.getItem(key)
+const getLocalStorage = (key: string) => {
+  const value: any = localStorage.getItem(key)
   if (isJson(value)) {
     return JSON.parse(value)
   } else {
@@ -65,7 +65,7 @@ const { logo = _logo } = getLocalStorage('logo')
 const { title = _title } = getLocalStorage('title')
 
 export const useSettingsStore = defineStore('settings', {
-  state: () => ({
+  state: (): SettingsModuleType => ({
     theme,
     device: 'desktop',
     collapse,
@@ -86,8 +86,10 @@ export const useSettingsStore = defineStore('settings', {
     getTitle: (state) => state.title,
   },
   actions: {
-    updateState(obj) {
-      Object.keys(obj).forEach((key) => {
+    updateState(obj: any) {
+      Object.getOwnPropertyNames(obj).forEach((key) => {
+        // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+        // @ts-ignore
         this[key] = obj[key]
         localStorage.setItem(
           key,
@@ -145,7 +147,7 @@ export const useSettingsStore = defineStore('settings', {
       this.collapse = !this.collapse
       localStorage.setItem('collapse', `{"collapse":${this.collapse}}`)
     },
-    toggleDevice(device) {
+    toggleDevice(device: string) {
       this.updateState({ device })
     },
     openSideBar() {
@@ -154,7 +156,7 @@ export const useSettingsStore = defineStore('settings', {
     foldSideBar() {
       this.updateState({ collapse: true })
     },
-    changeLanguage(language) {
+    changeLanguage(language: string) {
       this.updateState({ language })
     },
     handleLock() {
@@ -163,10 +165,10 @@ export const useSettingsStore = defineStore('settings', {
     handleUnLock() {
       this.updateState({ lock: false })
     },
-    changeLogo(logo) {
+    changeLogo(logo: string) {
       this.updateState({ logo })
     },
-    changeTitle(title) {
+    changeTitle(title: string) {
       this.updateState({ title })
     },
   },
