@@ -15,7 +15,7 @@
   const { collapse } = storeToRefs(settingsStore)
   const routesStore = useRoutesStore()
   const {
-    getTab: tab,
+    // getTab: tab,
     getActiveMenu: activeMenu,
     getRoutes: routes,
     getPartialRoutes: partialRoutes,
@@ -42,17 +42,17 @@
         : []
   })
 
-  const menuShow = ref(true)
-  watch(
-    tab,
-    () => {
-      menuShow.value = false
-      nextTick(() => {
-        menuShow.value = true
-      })
-    },
-    { deep: true }
-  )
+  // const menuShow = ref(true)
+  // watch(
+  //   tab,
+  //   () => {
+  //     menuShow.value = false
+  //     nextTick(() => {
+  //       menuShow.value = true
+  //     })
+  //   },
+  //   { deep: true }
+  // )
 </script>
 
 <template>
@@ -68,7 +68,6 @@
       "
     />
     <el-menu
-      v-if="menuShow"
       :active-text-color="variables['menu-color-active']"
       :background-color="variables['menu-background']"
       :collapse="collapse"

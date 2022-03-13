@@ -56,17 +56,17 @@
     }
   })
 
-  const menuShow = ref(true)
-  watch(
-    tab,
-    () => {
-      menuShow.value = false
-      nextTick(() => {
-        menuShow.value = true
-      })
-    },
-    { deep: true }
-  )
+  // const menuShow = ref(true)
+  // watch(
+  //   tab,
+  //   () => {
+  //     menuShow.value = false
+  //     nextTick(() => {
+  //       menuShow.value = true
+  //     })
+  //   },
+  //   { deep: true }
+  // )
 </script>
 
 <template>
@@ -106,7 +106,6 @@
     </el-tabs>
 
     <el-menu
-      v-if="menuShow"
       :background-color="variables['column-second-menu-background']"
       :default-active="activeMenu.data"
       :default-openeds="handleDefaultOpeneds"
