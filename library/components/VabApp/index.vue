@@ -17,7 +17,11 @@
     }"
     :locale="messages[locale]"
   >
-    <router-view />
+    <router-view v-slot="{ Component }">
+      <keep-alive>
+        <component :is="Component" />
+      </keep-alive>
+    </router-view>
     <vab-update v-if="pwa" ref="vabUpdateRef" />
   </el-config-provider>
 </template>
