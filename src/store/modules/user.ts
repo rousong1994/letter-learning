@@ -156,11 +156,11 @@ export const useUserStore = defineStore('user', {
       const aclStore = useAclStore()
       const routesStore = useRoutesStore()
       const tabsStore = useTabsStore()
+      aclStore.setPermission([])
       aclStore.setFull(false)
       aclStore.setRole([])
-      aclStore.setPermission([])
-      routesStore.clearRoutes()
       tabsStore.delAllVisitedRoutes()
+      routesStore.clearRoutes()
       await resetRouter()
       removeToken()
     },
