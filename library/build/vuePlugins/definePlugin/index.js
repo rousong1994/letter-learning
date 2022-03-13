@@ -5,5 +5,8 @@ module.exports = {
     new webpack.DefinePlugin({
       __APP_INFO__: process.env.VUE_APP_INFO,
     }),
+    new webpack.optimize.MinChunkSizePlugin({
+      minChunkSize: 1024 * 50,
+    }),
   ],
 }
