@@ -3,9 +3,6 @@ const { resolve } = require('path')
 
 module.exports = {
   createOptimization: (config) => {
-    new webpack.optimize.MinChunkSizePlugin({
-      minChunkSize: 1024 * 50,
-    })
     config.performance.set('hints', false)
     config.optimization.splitChunks({
       automaticNameDelimiter: '-',
