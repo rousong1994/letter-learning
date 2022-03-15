@@ -100,6 +100,8 @@ export default {
     标签开启时生效: 'Effective when the label is opened',
     '布局配置仅在电脑视窗下生效，手机视窗时将默认锁定为纵向布局':
       'The layout configuration only takes effect in the computer window,the vertical layout will be locked in the mobile window by default',
+    '支持纵向布局、分栏布局、综合布局、常规布局，不支持横向布局、浮动布局':
+      'Vertical layout, column layout, comprehensive layout and general layout are supported, while horizontal layout and floating layout are not supported',
     默认: 'Default',
     海洋之心: 'Ocean',
     绿荫草场: 'Green',
@@ -120,6 +122,7 @@ export default {
     常规: 'Common',
     浮动: 'Float',
     菜单背景: 'Background',
+    菜单宽度: 'Menu width',
     分栏风格: 'Column style',
     箭头: 'Arrow',
     头部固定: 'Header',
@@ -127,7 +130,7 @@ export default {
     不固定: 'No fixed',
     标签: 'Tabs',
     标签风格: 'Tabs style',
-    标签图标: 'Tabs Icon',
+    标签图标: 'Tabs icon',
     卡片: 'Card',
     灵动: 'Smart',
     圆滑: 'Smooth',

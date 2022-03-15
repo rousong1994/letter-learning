@@ -134,7 +134,7 @@
     top: 0;
     bottom: 0;
     left: 0;
-    width: $base-left-menu-width;
+    width: var(--el-left-menu-width);
     height: 100vh;
     overflow: hidden;
     background: $base-column-second-menu-background;
@@ -156,7 +156,7 @@
       :deep() {
         .el-tabs + .el-menu {
           left: $base-left-menu-width-min;
-          width: $base-left-menu-width - $base-left-menu-width-min;
+          width: calc(var(--el-left-menu-width) - #{$base-left-menu-width-min});
           border: 0;
         }
       }
@@ -176,7 +176,9 @@
 
         .el-tabs + .el-menu {
           left: $base-left-menu-width-min * 1.3;
-          width: $base-left-menu-width - $base-left-menu-width-min * 1.3;
+          width: calc(
+            var(--el-left-menu-width) - #{$base-left-menu-width-min} * 1.3
+          );
           border: 0;
         }
       }
@@ -206,7 +208,9 @@
 
         .el-tabs + .el-menu {
           left: $base-left-menu-width-min + 10;
-          width: $base-left-menu-width - $base-left-menu-width-min - 20;
+          width: calc(
+            var(--el-left-menu-width) - #{$base-left-menu-width-min} - 20px
+          );
         }
 
         .el-sub-menu .el-sub-menu__title,
@@ -247,7 +251,9 @@
 
         .el-tabs + .el-menu {
           left: $base-left-menu-width-min + 10;
-          width: $base-left-menu-width - $base-left-menu-width-min - 20;
+          width: calc(
+            var(--el-left-menu-width) - #{$base-left-menu-width-min} - 20px
+          );
         }
 
         .el-sub-menu .el-sub-menu__title,

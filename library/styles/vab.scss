@@ -470,10 +470,12 @@ html {
     }
 
     /* el-menu菜单开始 */
-    .el-menu {
+    .el-menu,
+    .vab-column-grid {
       user-select: none;
 
       /* plus处理图标间距 */
+      div,
       li,
       span {
         i + span {

@@ -10,6 +10,7 @@ import {
   i18n,
   layout,
   logo as _logo,
+  menuWidth,
   showFullScreen,
   showLanguage,
   showLock,
@@ -33,9 +34,10 @@ const defaultTheme: { [key: string]: any } = {
   background,
   columnStyle,
   fixedHeader,
+  foldSidebar,
+  menuWidth,
   showProgressBar,
   showTabs,
-  tabsBarStyle,
   showTabsIcon,
   showLanguage,
   showRefresh,
@@ -44,9 +46,9 @@ const defaultTheme: { [key: string]: any } = {
   showNotice,
   showFullScreen,
   showThemeSetting,
-  foldSidebar,
   showPageTransition,
   showLock,
+  tabsBarStyle,
 }
 const getLocalStorage = (key: string) => {
   const value: any = localStorage.getItem(key)
@@ -120,6 +122,8 @@ export const useSettingsStore = defineStore('settings', {
             variables[key]
         }
       })
+
+      useCssVar('--el-left-menu-width', ref(null)).value = this.theme.menuWidth
 
       this.echartsGraphic1 = [
         variables['vab-color-transition'],

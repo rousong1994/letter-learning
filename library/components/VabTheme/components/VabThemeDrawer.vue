@@ -8,8 +8,8 @@
   const $baseLoading: any = inject('$baseLoading')
 
   const settingsStore: any = useSettingsStore()
-  const { theme, device } = storeToRefs(settingsStore)
-  const { saveTheme, resetTheme, updateTheme } = settingsStore
+  const { theme, device }: any = storeToRefs(settingsStore)
+  const { saveTheme, resetTheme, updateTheme }: any = settingsStore
 
   const state = reactive({
     drawerVisible: false,
@@ -17,6 +17,10 @@
 
   const handleOpenTheme = () => {
     state.drawerVisible = true
+  }
+
+  const updateMenuWidth = () => {
+    useCssVar('--el-left-menu-width', ref(null)).value = theme.value.menuWidth
   }
 
   const setDefaultTheme = async () => {
@@ -45,23 +49,34 @@
       'red-black',
       'red-white',
     ]
+
     theme.value.themeName = _.shuffle(
+      // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+      // @ts-ignore
       _.pull(themeNameArray, [theme.value.themeName])
     )[0]
     const columnStyleArray = ['vertical', 'horizontal', 'card', 'arrow']
     theme.value.columnStyle = _.shuffle(
+      // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+      // @ts-ignore
       _.pull(columnStyleArray, [theme.value.columnStyle])
     )[0]
     const backgroundArray = ['none', 'vab-background']
     theme.value.background = _.shuffle(
+      // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+      // @ts-ignore
       _.pull(backgroundArray, [theme.value.background])
     )[0]
     const tabsBarStyleArray = ['card', 'smart', 'smooth']
     theme.value.tabsBarStyle = _.shuffle(
+      // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+      // @ts-ignore
       _.pull(tabsBarStyleArray, [theme.value.tabsBarStyle])
     )[0]
     const showTabsIconArray = [true, false]
     theme.value.showTabsIcon = _.shuffle(
+      // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+      // @ts-ignore
       _.pull(showTabsIconArray, [theme.value.showTabsIcon])
     )[0]
     if (device.value === 'desktop') {
@@ -74,6 +89,8 @@
         'float',
       ]
       theme.value.layout = _.shuffle(
+        // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+        // @ts-ignore
         _.pull(layoutArray, [theme.value.layout])
       )[0]
     } else theme.value.layout = 'vertical'
@@ -114,7 +131,9 @@
             <el-tooltip
               :content="
                 translateTitle(
-                  '布局配置仅在电脑视窗下生效，手机视窗时将默认锁定为纵向布局'
+                  '布局配置仅' +
+                    '在电脑视窗下生效，手机视窗时将' +
+                    '默认锁定为纵向布局'
                 )
               "
               effect="dark"
@@ -216,7 +235,11 @@
             <el-tooltip
               :content="
                 translateTitle(
-                  '支持纵向布局、分栏布局、综合布局、常规布局，不支持横向布局、浮动布局'
+                  '支持纵向布局' +
+                    '、分栏布局、综合' +
+                    '布局、常规布局，不支持横' +
+                    '向布局、浮动' +
+                    '布局'
                 )
               "
               effect="dark"
@@ -235,6 +258,19 @@
             <el-radio-button class="none" label="none" />
             <el-radio-button class="vab-background" label="vab-background" />
           </el-radio-group>
+        </el-form-item>
+        <el-form-item :label="translateTitle('菜单宽度')">
+          <el-select
+            v-model="theme.menuWidth"
+            :disabled="
+              theme.layout === 'float' || theme.layout === 'horizontal'
+            "
+            @change="updateMenuWidth"
+          >
+            <el-option key="266px" label="266px" value="266px" />
+            <el-option key="277px" label="277px" value="277px" />
+            <el-option key="288px" label="288px" value="288px" />
+          </el-select>
         </el-form-item>
         <el-form-item :label="translateTitle('标签')">
           <el-switch v-model="theme.showTabs" />
@@ -385,11 +421,14 @@
           display: flex;
           align-items: center;
 
-          .el-form-item__label {
+          &__label {
             flex: 1 1;
+            i {
+              cursor: pointer;
+            }
           }
 
-          .el-form-item__content {
+          &__content {
             flex: 0 0 auto;
           }
 
@@ -440,9 +479,7 @@
               background-size: cover;
             }
           }
-        }
 
-        .el-form-item {
           .el-input__inner {
             width: 115px;
           }
