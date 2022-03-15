@@ -6,7 +6,10 @@ module.exports = {
       customSyntax: '@stylelint/postcss-css-in-js',
     },
     {
-      files: ['.vue', '.htm', '.html'].flatMap((ext) => [`*${ext}`, `**/*${ext}`]),
+      files: ['.vue', '.htm', '.html'].flatMap((ext) => [
+        `*${ext}`,
+        `**/*${ext}`,
+      ]),
       customSyntax: 'postcss-html',
     },
     {
