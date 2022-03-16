@@ -123,7 +123,10 @@ export const useSettingsStore = defineStore('settings', {
         }
       })
 
-      useCssVar('--el-left-menu-width', ref(null)).value = this.theme.menuWidth
+      if (this.theme.menuWidth.endsWith('px'))
+        useCssVar('--el-left-menu-width', ref(null)).value =
+          this.theme.menuWidth
+      else useCssVar('--el-left-menu-width', ref(null)).value = '266px'
 
       this.echartsGraphic1 = [
         variables['vab-color-transition'],
