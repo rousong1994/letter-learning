@@ -447,6 +447,9 @@
               border: 0;
               outline: none;
               transition: padding 0.3s cubic-bezier(0.645, 0.045, 0.355, 1) !important;
+              &.is-closable:hover {
+                padding: 0 30px 0 30px;
+              }
 
               &.is-active {
                 padding: 0 30px 0 30px;
@@ -462,6 +465,10 @@
                   background: var(--el-color-primary-light-9);
                   mask: url('~@/assets/tabs_images/vab-tab.png');
                   mask-size: 100% 100%;
+                }
+
+                &.is-closable {
+                  padding: 0 30px 0 30px;
                 }
               }
 
