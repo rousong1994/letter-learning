@@ -6,8 +6,8 @@ export const useTabsStore = defineStore('tabs', {
     visitedRoutes: [],
   }),
   getters: {
-    getVisitedRoutes: (state) =>
-      state.visitedRoutes.filter((route) => route.name !== 'Login'),
+    getVisitedRoutes: (state: any) =>
+      state.visitedRoutes.filter((route: any) => route.name !== 'Login'),
   },
   actions: {
     /**
@@ -16,12 +16,14 @@ export const useTabsStore = defineStore('tabs', {
      * @returns
      */
     addVisitedRoute(route: any) {
-      const target = this.visitedRoutes.find((item) => item.path === route.path)
+      const target: any = this.visitedRoutes.find(
+        (item: any) => item.path === route.path
+      )
       if (target && !route.meta.dynamicNewTab) Object.assign(target, route)
       else if (!target) this.visitedRoutes.push(Object.assign({}, route))
 
       //应对极特殊情况：没有配置noClosable的情况，默认使当前tab不可关闭
-      if (!this.visitedRoutes.find((route) => route.meta.noClosable))
+      if (!this.visitedRoutes.find((route: any) => route.meta.noClosable))
         this.visitedRoutes[0].meta.noClosable = true
     },
     /**
@@ -41,7 +43,7 @@ export const useTabsStore = defineStore('tabs', {
      */
     delOthersVisitedRoutes(path: string) {
       this.visitedRoutes = this.visitedRoutes.filter(
-        (route) => route.meta.noClosable || route.path === path
+        (route: any) => route.meta.noClosable || route.path === path
       )
     },
     /**
@@ -51,7 +53,7 @@ export const useTabsStore = defineStore('tabs', {
      */
     delLeftVisitedRoutes(path: string) {
       let found = false
-      this.visitedRoutes = this.visitedRoutes.filter((route) => {
+      this.visitedRoutes = this.visitedRoutes.filter((route: any) => {
         if (route.path === path) found = true
         return route.meta.noClosable || found
       })
@@ -63,7 +65,7 @@ export const useTabsStore = defineStore('tabs', {
      */
     delRightVisitedRoutes(path: string) {
       let found = false
-      this.visitedRoutes = this.visitedRoutes.filter((route) => {
+      this.visitedRoutes = this.visitedRoutes.filter((route: any) => {
         const close = found
         if (route.path === path) found = true
         return route.meta.noClosable || !close
@@ -75,7 +77,7 @@ export const useTabsStore = defineStore('tabs', {
      */
     delAllVisitedRoutes() {
       this.visitedRoutes = this.visitedRoutes.filter(
-        (route) => route.meta.noClosable
+        (route: any) => route.meta.noClosable
       )
     },
     /**
