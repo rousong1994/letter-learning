@@ -157,8 +157,8 @@ export function toLoginRoute(currentPath: string) {
  * @param routes 路由数组
  * @returns {*} Name数组
  */
-export function getNames(routes: any) {
-  return routes.flatMap((route: { name: any; children: any }) => {
+export function getNames(routes: VabRouteRecord[]): string[] {
+  return routes.flatMap((route: VabRouteRecord) => {
     const names = []
     if (route.name) names.push(route.name)
     if (route.children) names.push(...getNames(route.children))
