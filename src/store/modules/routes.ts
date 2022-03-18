@@ -4,10 +4,11 @@
 import { asyncRoutes, constantRoutes, resetRouter } from '@/router'
 import { convertRouter, filterRoutes } from '@/utils/routes'
 import { authentication, rolesControl } from '@/config'
-import { RoutesModuleType } from '/#/store'
+import { OptionType, RoutesModuleType } from '/#/store'
 import { isArray } from '@/utils/validate'
 import { getList } from '@/api/router'
 import { gp } from '@gp'
+import { VabRouteRecord } from '/#/router'
 
 export const useRoutesStore = defineStore('routes', {
   state: (): RoutesModuleType => ({
@@ -88,8 +89,8 @@ export const useRoutesStore = defineStore('routes', {
       // 根据可访问路由重置Vue Router
       await resetRouter(accessRoutes)
     },
-    changeMenuMeta(options: any) {
-      function handleRoutes(routes: any[]) {
+    changeMenuMeta(options: OptionType) {
+      function handleRoutes(routes: VabRouteRecord[]) {
         return routes.map((route) => {
           if (route.name === options.name)
             Object.assign(route.meta, options.meta)

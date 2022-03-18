@@ -1,4 +1,4 @@
-import { VabRouteRecord } from '/#/router'
+import { VabRouteMeta, VabRouteRecord } from '/#/router'
 
 declare interface AclModuleType {
   admin: boolean
@@ -37,7 +37,13 @@ declare interface SettingsModuleType {
 }
 
 declare interface TabsModuleType {
-  visitedRoutes: any[]
+  visitedRoutes: VabRouteRecord[]
+}
+
+declare interface OptionType {
+  name?: string
+  title?: string
+  meta: VabRouteMeta
 }
 
 declare interface UserModuleType {

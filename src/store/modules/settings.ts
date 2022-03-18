@@ -4,32 +4,32 @@
 import { SettingsModuleType } from '/#/store'
 import { isJson } from '@/utils/validate'
 import {
+  logo as _logo,
+  title as _title,
+  i18n,
+  layout,
+  themeName,
   background,
   columnStyle,
   fixedHeader,
   foldSidebar,
-  i18n,
-  layout,
-  logo as _logo,
   menuWidth,
-  showFullScreen,
-  showLanguage,
-  showLock,
-  showNotice,
-  showPageTransition,
   showProgressBar,
-  showRefresh,
-  showSearch,
   showTabs,
   showTabsIcon,
+  showLanguage,
+  showRefresh,
+  showSearch,
   showTheme,
+  showNotice,
+  showFullScreen,
   showThemeSetting,
+  showPageTransition,
+  showLock,
   tabsBarStyle,
-  themeName,
-  title as _title,
 } from '@/config'
 
-const defaultTheme: { [key: string]: any } = {
+const defaultTheme: ThemeType = {
   layout,
   themeName,
   background,
@@ -51,13 +51,10 @@ const defaultTheme: { [key: string]: any } = {
   showLock,
   tabsBarStyle,
 }
+
 const getLocalStorage = (key: string) => {
-  const value: any = localStorage.getItem(key)
-  if (isJson(value)) {
-    return JSON.parse(value)
-  } else {
-    return false
-  }
+  const value: string | null = localStorage.getItem(key)
+  return value && isJson(value) ? JSON.parse(value) : false
 }
 
 const theme = getLocalStorage('theme') || { ...defaultTheme }
