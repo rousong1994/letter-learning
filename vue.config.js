@@ -44,9 +44,10 @@ module.exports = defineConfig({
         errors: true,
       },
     },
-    host: 'localhost',
     hot: true,
-    open: true,
+    open: {
+      target: [`http://localhost:${devPort}`],
+    },
     port: devPort,
     // 注释掉的地方是前端配置代理访问后端的示例
     // baseURL必须为/xxx，而不是后端服务器，请先了解代理逻辑，再设置前端代理
