@@ -1,15 +1,16 @@
+import qs from 'qs'
 import { resolve } from 'path'
+import { VabRoute, VabRouteRecord } from '/#/router'
 import { hasPermission } from '@/utils/permission'
 import { isExternal } from '@/utils/validate'
 import { recordRoute } from '@/config'
-import qs from 'qs'
 
 /**
  * @description all模式渲染后端返回路由,支持包含views路径的所有页面
  * @param asyncRoutes
  * @returns {*}
  */
-export function convertRouter(asyncRoutes: any[]) {
+export function convertRouter(asyncRoutes: VabRouteRecord[]) {
   return asyncRoutes.map((route: any) => {
     if (route.component) {
       if (route.component === 'Layout') {
@@ -36,17 +37,17 @@ export function convertRouter(asyncRoutes: any[]) {
  * @returns {[]}
  */
 export function filterRoutes(
-  routes: any[],
+  routes: VabRouteRecord[],
   rolesControl: boolean,
   baseUrl = '/'
-) {
+): VabRouteRecord[] {
   return routes
-    .filter((route: { meta: { guard: any } }) =>
+    .filter((route: VabRouteRecord) =>
       rolesControl && route.meta && route.meta.guard
         ? hasPermission(route.meta.guard)
         : true
     )
-    .flatMap((route: { children: any; meta: { levelHidden: any } }) =>
+    .flatMap((route: VabRouteRecord) =>
       baseUrl !== '/' && route.children && route.meta && route.meta.levelHidden
         ? [...route.children]
         : route
@@ -79,13 +80,16 @@ export function filterRoutes(
  * @param path 路径
  * @returns {*} matched
  */
-export function handleMatched(routes: any, path: any) {
+export function handleMatched(
+  routes: VabRouteRecord[],
+  path: string
+): VabRouteRecord[] {
   return routes
     .filter(
-      (route: { childrenPathList: string | any[] }) =>
-        route.childrenPathList.indexOf(path) + 1
+      (route: VabRouteRecord) =>
+        (route?.childrenPathList || []).indexOf(path) + 1
     )
-    .flatMap((route: { children: any }) =>
+    .flatMap((route: VabRouteRecord) =>
       route.children ? [route, ...handleMatched(route.children, path)] : [route]
     )
 }
@@ -94,19 +98,19 @@ export function handleMatched(routes: any, path: any) {
  * 生成单个多标签元素，可用于同步/异步添加多标签
  * @param tag route页信息
  */
-export function handleTabs(tag: any) {
+export function handleTabs(tag: VabRoute | VabRouteRecord) {
   let parentIcon = null
-  if (tag.matched)
+  if ('matched' in tag)
     for (let i = tag.matched.length - 2; i >= 0; i--)
       if (!parentIcon && tag.matched[i].meta.icon)
         parentIcon = tag.matched[i].meta.icon
   if (!parentIcon) parentIcon = 'menu-line'
-  const path = handleActivePath(tag, true)
+  const path = handleActivePath(<VabRoute>tag, true)
   if (tag.name && tag.meta && tag.meta.tabHidden !== true) {
     return {
       path: path,
-      query: tag.query,
-      params: tag.params,
+      query: 'query' in tag ? tag.query : undefined,
+      params: 'params' in tag ? tag.params : undefined,
       name: tag.name,
       parentIcon,
       meta: { ...tag.meta },
@@ -120,10 +124,7 @@ export function handleTabs(tag: any) {
  * @param isTab 是否是标签
  * @returns {string|*}
  */
-export function handleActivePath(
-  route: { matched?: any; query?: any; path: any; meta?: any },
-  isTab = false
-) {
+export function handleActivePath(route: VabRoute, isTab = false) {
   const { meta, path } = route
   const rawPath = route.matched
     ? route.matched[route.matched.length - 1].path

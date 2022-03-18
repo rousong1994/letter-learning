@@ -1,6 +1,7 @@
 /**
  * @description 所有全局配置的状态管理，如无必要请勿修改
  */
+import { SettingsModuleType } from '/#/store'
 import { isJson } from '@/utils/validate'
 import {
   background,

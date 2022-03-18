@@ -1,3 +1,5 @@
+import { AclModuleType } from '/#/store'
+
 export const useAclStore = defineStore('acl', {
   state: (): AclModuleType => ({
     admin: false,

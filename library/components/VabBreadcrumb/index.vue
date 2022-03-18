@@ -2,8 +2,9 @@
   import { useRoutesStore } from '@/store/modules/routes'
   import { translateTitle } from '@/utils/i18n'
   import { handleMatched } from '@/utils/routes'
+  import { VabRoute } from '/#/router'
 
-  const route = useRoute()
+  const route: VabRoute = useRoute()
 
   const routesStore = useRoutesStore()
   const { getRoutes: routes } = storeToRefs(routesStore)

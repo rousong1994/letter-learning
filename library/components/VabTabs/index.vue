@@ -2,8 +2,9 @@
   import { useTabsStore } from '@/store/modules/tabs'
   import { useRoutesStore } from '@/store/modules/routes'
   import { useSettingsStore } from '@/store/modules/settings'
-  import { translateTitle } from '@/utils/i18n'
   import { handleActivePath, handleTabs } from '@/utils/routes'
+  import { translateTitle } from '@/utils/i18n'
+  import { VabRoute, VabRouteRecord } from '/#/router'
 
   defineProps({
     layout: {
@@ -12,7 +13,7 @@
     },
   })
 
-  const route = useRoute()
+  const route: VabRoute = useRoute()
   const router = useRouter()
 
   const settingsStore = useSettingsStore()
@@ -46,7 +47,7 @@
   const handleVisibleChange = (val: boolean) => {
     active.value = val
   }
-  const initNoCLosableTabs = (routes: any[]) => {
+  const initNoCLosableTabs = (routes: VabRouteRecord[]) => {
     routes.forEach((_route) => {
       if (_route.meta && _route.meta.noClosable) addTabs(_route)
       if (_route.children) initNoCLosableTabs(_route.children)
@@ -57,7 +58,7 @@
    * @param tag route
    * @returns {Promise<void>}
    */
-  const addTabs = async (tag: any) => {
+  const addTabs = async (tag: VabRoute | VabRouteRecord) => {
     const tab = handleTabs(tag)
     if (tab) {
       await addVisitedRoute(tab)

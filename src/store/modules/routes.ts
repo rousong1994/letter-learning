@@ -4,6 +4,7 @@
 import { asyncRoutes, constantRoutes, resetRouter } from '@/router'
 import { convertRouter, filterRoutes } from '@/utils/routes'
 import { authentication, rolesControl } from '@/config'
+import { RoutesModuleType } from '/#/store'
 import { isArray } from '@/utils/validate'
 import { getList } from '@/api/router'
 import { gp } from '@gp'
@@ -43,10 +44,8 @@ export const useRoutesStore = defineStore('routes', {
         (_route) => _route.meta && _route.meta.hidden !== true
       ),
     getPartialRoutes: (state) =>
-      state.tab.data
-        ? state.routes.find((route) => route.name === state.tab.data) &&
-          state.routes.find((route) => route.name === state.tab.data).children
-        : [],
+      state.routes.find((route) => route.name === state.tab.data)?.children ||
+      [],
   },
   actions: {
     clearRoutes() {

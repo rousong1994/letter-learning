@@ -1,8 +1,8 @@
 /**
  * @description router全局配置，如有必要可分文件抽离，其中asyncRoutes只有在intelligence模式下才会用到，pro版只支持remixIcon图标，具体配置请查看vip群文档
  */
-import type { RouteRecord, RouteRecordName, RouteRecordRaw } from 'vue-router'
-import type { VabRouteRecordRaw } from '/#/router'
+import type { RouteRecordName, RouteRecordRaw } from 'vue-router'
+import type { VabRouteRecord } from '/#/router'
 import type { App } from 'vue'
 import {
   createRouter,
@@ -13,7 +13,7 @@ import Layout from '@vab/layouts/index.vue'
 import { setupPermissions } from './permissions'
 import { authentication, isHashRouterMode, publicPath } from '@/config'
 
-export const constantRoutes: VabRouteRecordRaw[] = [
+export const constantRoutes: VabRouteRecord[] = [
   {
     path: '/login',
     name: 'Login',
@@ -56,7 +56,7 @@ export const constantRoutes: VabRouteRecordRaw[] = [
   },
 ]
 
-export const asyncRoutes: VabRouteRecordRaw[] = [
+export const asyncRoutes: VabRouteRecord[] = [
   {
     path: '/',
     name: 'Root',
@@ -1027,28 +1027,26 @@ const router = createRouter({
   routes: constantRoutes as RouteRecordRaw[],
 })
 
-function fatteningRoutes(routes: VabRouteRecordRaw[]): VabRouteRecordRaw[] {
-  return routes.flatMap((route: VabRouteRecordRaw) => {
+function fatteningRoutes(routes: VabRouteRecord[]): VabRouteRecord[] {
+  return routes.flatMap((route: VabRouteRecord) => {
     return route.children ? fatteningRoutes(route.children) : route
   })
 }
 
-function addRouter(routes: VabRouteRecordRaw[]) {
-  routes.forEach((route: VabRouteRecordRaw) => {
+function addRouter(routes: VabRouteRecord[]) {
+  routes.forEach((route: VabRouteRecord) => {
     if (!router.hasRoute(route.name)) router.addRoute(route as RouteRecordRaw)
     if (route.children) addRouter(route.children)
   })
 }
 
-export function resetRouter(routes: VabRouteRecordRaw[] = constantRoutes) {
-  routes.map((route: VabRouteRecordRaw) => {
-    if (route.children) {
-      route.children = fatteningRoutes(route.children)
-    }
+export function resetRouter(routes: VabRouteRecord[] = constantRoutes) {
+  routes.map((route: VabRouteRecord) => {
+    if (route.children) route.children = fatteningRoutes(route.children)
   })
-  router.getRoutes().forEach((route: RouteRecord) => {
-    const routeName = <RouteRecordName>route.name
-    router.hasRoute(routeName) && router.removeRoute(routeName)
+  router.getRoutes().forEach(({ name }) => {
+    router.hasRoute(<RouteRecordName>name) &&
+      router.removeRoute(<RouteRecordName>name)
   })
   addRouter(routes)
 }

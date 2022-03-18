@@ -1,12 +1,13 @@
 <script lang="ts" setup>
-  import { useHead } from '@vueuse/head'
-  import { useTabsStore } from '@/store/modules/tabs'
   import { useSettingsStore } from '@/store/modules/settings'
+  import { useTabsStore } from '@/store/modules/tabs'
   import { handleActivePath } from '@/utils/routes'
   import { keepAliveMaxNum } from '@/config'
+  import { useHead } from '@vueuse/head'
+  import { VabRoute } from '/#/router'
   import VabProgress from 'nprogress'
 
-  const route = useRoute()
+  const route: VabRoute = useRoute()
 
   const $sub = inject('$sub')
   const $unsub = inject('$unsub')

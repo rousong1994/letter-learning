@@ -1,9 +1,30 @@
-import { defineComponent } from 'vue'
+import type { RouteRecordRaw } from 'vue-router'
+import type { _RouteLocationBase } from 'vue-router'
+import { RouteRecordNormalized } from 'vue-router'
 
-declare type Component<T = any> =
-  | ReturnType<typeof defineComponent>
-  | (() => Promise<typeof import('*.vue')>)
-  | (() => Promise<T>)
+/**
+ * 路由记录
+ */
+declare interface VabRouteRecord
+  extends Omit<RouteRecordRaw, 'name' | 'meta' | 'children'> {
+  name: string
+  meta: VabRouteMeta
+  children?: VabRouteRecord[]
+  childrenPathList?: string[]
+}
+
+declare interface VabRouteRecordRaw
+  extends Omit<RouteRecordNormalized, 'meta'> {
+  meta: VabRouteMeta
+}
+
+/**
+ * useRoute()
+ */
+declare interface VabRoute extends Omit<_RouteLocationBase, 'meta'> {
+  meta: VabRouteMeta
+  matched: VabRouteRecordRaw[]
+}
 
 declare interface VabRouteMeta {
   // 高亮指定菜单
@@ -39,21 +60,4 @@ declare interface VabRouteMeta {
   target?: '_blank' | false
   // 菜单、面包屑、多标签页显示的名称
   title?: string
-}
-
-declare interface VabRouteRecordRaw extends Omit<RouteRecordRaw, 'meta'> {
-  name: string
-  meta: VabRouteMeta
-  fullPath?: string
-  component?: Component | string
-  components?: Component | string
-  children?: VabRouteRecordRaw[]
-  childrenNameList?: (string | undefined)[]
-}
-
-declare interface VabRoute
-  extends Omit<VabRouteRecordRaw, 'children' | 'childrenNameList'> {
-  query?: any
-  params?: any
-  matched?: VabRoute[]
 }

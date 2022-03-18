@@ -1,6 +1,8 @@
 /**
  * @description tabsBar标签页逻辑，如无必要请勿修改
  */
+import { TabsModuleType } from '/#/store'
+
 export const useTabsStore = defineStore('tabs', {
   state: (): TabsModuleType => ({
     visitedRoutes: [],

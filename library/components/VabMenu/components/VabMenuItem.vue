@@ -3,6 +3,7 @@
   import { isExternal } from '@/utils/validate'
   import { translateTitle } from '@/utils/i18n'
   import { isHashRouterMode } from '@/config'
+  import { VabRoute } from '/#/router'
 
   const props = defineProps({
     itemOrMenu: {
@@ -13,7 +14,7 @@
     },
   })
 
-  const route = useRoute()
+  const route: VabRoute = useRoute()
   const router = useRouter()
 
   const $pub: any = inject('$pub')

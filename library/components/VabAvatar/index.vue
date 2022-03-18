@@ -2,8 +2,9 @@
   import { useUserStore } from '@/store/modules/user'
   import { toLoginRoute } from '@/utils/routes'
   import { translateTitle } from '@/utils/i18n'
+  import { VabRoute } from '/#/router'
 
-  const route = useRoute()
+  const route: VabRoute = useRoute()
   const router = useRouter()
 
   const userStore = useUserStore()

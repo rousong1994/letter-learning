@@ -1,9 +1,10 @@
 <script lang="ts" setup>
   import { useSettingsStore } from '@/store/modules/settings'
   import getPageTitle from '@/utils/pageTitle'
+  import { VabRoute } from '/#/router'
   import i18n from '@/i18n'
 
-  const route: any = useRoute()
+  const route: VabRoute = useRoute()
 
   const settingsStore = useSettingsStore()
   const { theme } = storeToRefs(settingsStore)

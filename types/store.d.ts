@@ -1,3 +1,5 @@
+import { VabRouteRecord } from '/#/router'
+
 declare interface AclModuleType {
   admin: boolean
   role: string[]
@@ -16,7 +18,7 @@ declare interface RoutesModuleType {
   activeMenu: {
     data: string | undefined
   }
-  routes: any[]
+  routes: VabRouteRecord[]
 }
 
 declare type DeviceType = 'mobile' | 'desktop'
