@@ -33,7 +33,7 @@
     "@wangeditor/editor": "^0.15.15",
     "@wangeditor/editor-for-vue": "^5.1.8-6",
     "axios": "^0.26.1",
-    "caniuse-lite": "^1.0.30001317",
+    "caniuse-lite": "^1.0.30001319",
     "core-js": "^3.21.1",
     "count-vue3": "^3.0.0",
     "cropper-vue3": "^3.0.5",
@@ -66,7 +66,7 @@
     "xlsx": "0.18.4"
   },
   "devDependencies": {
-    "@babel/core": "^7.17.7",
+    "@babel/core": "^7.17.8",
     "@stylelint/postcss-css-in-js": "^0.37.2",
     "@types/file-saver": "^2.0.5",
     "@types/node": "^17.0.21",
