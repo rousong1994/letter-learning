@@ -63,7 +63,7 @@
     _handleLock()
     // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
     const el: any = document.getElementsByClassName('vab-side-bar')[0]!
-    el.style.display = 'none'
+    if (el) el.style.display = 'none'
   }
 </script>
 
