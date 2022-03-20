@@ -44,16 +44,15 @@
 
   let lockIcon = true
   const handleUnLock = () => {
-    formRef.value.validate(async (valid: any) => {
+    formRef.value.validate(async (valid: boolean) => {
       if (valid) {
         lockIcon = false
         setTimeout(async () => {
           await _handleUnLock()
           lockIcon = true
           await randomBackground()
-          // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
-          const el: any = document.getElementsByClassName('vab-side-bar')[0]!
-          if (el) el.style.display = ''
+          const el = document.querySelector('.vab-side-bar') as HTMLElement
+          if (el) el.removeAttribute('style')
         }, 500)
       }
     })
@@ -61,8 +60,7 @@
 
   const handleLock = () => {
     _handleLock()
-    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
-    const el: any = document.getElementsByClassName('vab-side-bar')[0]!
+    const el = document.querySelector('.vab-side-bar') as HTMLElement
     if (el) el.style.display = 'none'
   }
 </script>

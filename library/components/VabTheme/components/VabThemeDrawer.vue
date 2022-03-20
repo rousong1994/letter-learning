@@ -1,7 +1,6 @@
 <script lang="ts" setup>
-  import { useSettingsStore } from '@/store/modules/settings'
   import { translateTitle } from '@/utils/i18n'
-  import _ from 'lodash'
+  import { useSettingsStore } from '@/store/modules/settings'
 
   const $sub: any = inject('$sub')
   const $unsub: any = inject('$unsub')
@@ -34,11 +33,15 @@
     state.drawerVisible = false
   }
 
+  const shuffle = (val: string | boolean, list: (string | boolean)[]) =>
+    list.filter((_) => _ !== val)[(Math.random() * (list.length - 1)) | 0]
+
   const randomTheme = async () => {
     const loading = $baseLoading(0)
     // 随机换肤重置移除主题，防止代码更新影响样式
     await resetTheme()
-    const themeNameArray = [
+
+    theme.value.themeName = shuffle(theme.value.themeName, [
       'blue-black',
       'blue-white',
       'ocean',
@@ -48,57 +51,43 @@
       'purple-white',
       'red-black',
       'red-white',
-    ]
+    ])
+    theme.value.columnStyle = shuffle(theme.value.columnStyle, [
+      'vertical',
+      'horizontal',
+      'card',
+      'arrow',
+    ])
+    theme.value.background = shuffle(theme.value.background, [
+      'none',
+      'vab-background',
+    ])
+    theme.value.tabsBarStyle = shuffle(theme.value.tabsBarStyle, [
+      'card',
+      'smart',
+      'smooth',
+    ])
+    theme.value.showTabsIcon = shuffle(theme.value.showTabsIcon, [true, false])
+    theme.value.layout =
+      device.value === 'desktop'
+        ? shuffle(theme.value.layout, [
+            'horizontal',
+            'vertical',
+            'column',
+            'comprehensive',
+            'common',
+            'float',
+          ])
+        : 'vertical'
 
-    theme.value.themeName = _.shuffle(
-      // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-      // @ts-ignore
-      _.pull(themeNameArray, [theme.value.themeName])
-    )[0]
-    const columnStyleArray = ['vertical', 'horizontal', 'card', 'arrow']
-    theme.value.columnStyle = _.shuffle(
-      // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-      // @ts-ignore
-      _.pull(columnStyleArray, [theme.value.columnStyle])
-    )[0]
-    const backgroundArray = ['none', 'vab-background']
-    theme.value.background = _.shuffle(
-      // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-      // @ts-ignore
-      _.pull(backgroundArray, [theme.value.background])
-    )[0]
-    const tabsBarStyleArray = ['card', 'smart', 'smooth']
-    theme.value.tabsBarStyle = _.shuffle(
-      // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-      // @ts-ignore
-      _.pull(tabsBarStyleArray, [theme.value.tabsBarStyle])
-    )[0]
-    const showTabsIconArray = [true, false]
-    theme.value.showTabsIcon = _.shuffle(
-      // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-      // @ts-ignore
-      _.pull(showTabsIconArray, [theme.value.showTabsIcon])
-    )[0]
-    if (device.value === 'desktop') {
-      const layoutArray = [
-        'horizontal',
-        'vertical',
-        'column',
-        'comprehensive',
-        'common',
-        'float',
-      ]
-      theme.value.layout = _.shuffle(
-        // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-        // @ts-ignore
-        _.pull(layoutArray, [theme.value.layout])
-      )[0]
-    } else theme.value.layout = 'vertical'
-    await updateTheme()
-    await saveTheme()
-    setTimeout(() => {
-      loading.close()
-    }, 1000)
+    try {
+      await updateTheme()
+      await saveTheme()
+    } finally {
+      setTimeout(() => {
+        loading.close()
+      }, 1000)
+    }
   }
 
   $sub('theme', () => {
