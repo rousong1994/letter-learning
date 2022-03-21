@@ -50,11 +50,7 @@ const CODE_MESSAGE: any = {
  * @param config
  * @returns {any}
  */
-const requestConf: any = (config: {
-  headers: { [x: string]: string }
-  data: string
-  url: string | string[]
-}) => {
+const requestConf: any = (config: any) => {
   const userStore = useUserStore()
   const { token } = userStore
   // 不规范写法 可根据setting.config.js tokenName配置随意自定义headers
@@ -70,7 +66,7 @@ const requestConf: any = (config: {
   )
     config.data = qs.stringify(config.data)
   if (debounce.some((item) => config.url.includes(item)))
-    loadingInstance = gp.$baseLoading(undefined, '')
+    loadingInstance = gp.$baseLoading()
   return config
 }
 

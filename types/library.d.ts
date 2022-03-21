@@ -1,19 +1,19 @@
 import { VNode } from 'vue'
 
 declare interface globalPropertiesType {
-  $baseLoading(index: string | undefined, text: string): void
-  $baseColorfullLoading(index: number | undefined, text: string): void
+  $baseLoading(index?: string | undefined, text?: string): any
+  $baseColorfullLoading(index: number | undefined, text: string): any
   $baseMessage(
     message: string | VNode,
     type?: 'success' | 'warning' | 'info' | 'error',
     customClass?: string,
     dangerouslyUseHTMLString?: boolean
-  ): void
+  ): any
   $baseAlert(
     content: string | VNode,
     title: string,
     callback: (() => unknown) | undefined
-  ): void
+  ): any
   $baseConfirm(
     content: string | VNode,
     title: string,
@@ -21,14 +21,14 @@ declare interface globalPropertiesType {
     callback2: any,
     confirmButtonText: string,
     cancelButtonText: string
-  ): void
+  ): any
   $baseNotify(
     message: string,
     title: string,
     type?: 'success' | 'warning' | 'info' | 'error',
     position?: 'top-right' | 'top-left' | 'bottom-right' | 'bottom-left',
     duration?: number
-  ): void
+  ): any
   $baseTableHeight(formType: number | unknown): number
   $pub(...args: any[]): void
   $sub(): void
