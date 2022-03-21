@@ -40,7 +40,7 @@
   const left = ref(0)
 
   const isActive = (path: string) => path === handleActivePath(route, true)
-  const isNoCLosable = (tag: any) => tag.meta && tag.meta.noClosable
+  const isNoCLosable = (tag: any) => tag.meta.noClosable
   const handleTabClick = (tab: any) => {
     if (!isActive(tab.name)) router.push(visitedRoutes.value[tab.index])
   }
@@ -49,7 +49,7 @@
   }
   const initNoCLosableTabs = (routes: VabRouteRecord[]) => {
     routes.forEach((_route) => {
-      if (_route.meta && _route.meta.noClosable) addTabs(_route)
+      if (_route.meta.noClosable) addTabs(_route)
       if (_route.children) initNoCLosableTabs(_route.children)
     })
   }

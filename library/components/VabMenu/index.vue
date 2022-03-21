@@ -1,9 +1,5 @@
 <template>
-  <component
-    :is="menuComponent"
-    v-if="item.meta && !item.meta.hidden"
-    :item-or-menu="item"
-  >
+  <component :is="menuComponent" v-if="!item.meta.hidden" :item-or-menu="item">
     <template v-if="item.children && item.children.length">
       <el-scrollbar
         v-if="
@@ -60,7 +56,7 @@
       const menuComponent = computed(() =>
         props.item.children &&
         props.item.children.some((_route: any) => {
-          return _route.meta && _route.meta.hidden !== true
+          return _route.meta.hidden !== true
         })
           ? 'VabSubMenu'
           : 'VabMenuItem'

@@ -43,12 +43,10 @@ export function filterRoutes(
 ): VabRouteRecord[] {
   return routes
     .filter((route: VabRouteRecord) =>
-      rolesControl && route.meta && route.meta.guard
-        ? hasPermission(route.meta.guard)
-        : true
+      rolesControl && route.meta.guard ? hasPermission(route.meta.guard) : true
     )
     .flatMap((route: VabRouteRecord) =>
-      baseUrl !== '/' && route.children && route.meta && route.meta.levelHidden
+      baseUrl !== '/' && route.children && route.meta.levelHidden
         ? [...route.children]
         : route
     )
@@ -98,7 +96,7 @@ export function handleMatched(
  * 生成单个多标签元素，可用于同步/异步添加多标签
  * @param tag route页信息
  */
-export function handleTabs(tag: VabRoute | VabRouteRecord) {
+export function handleTabs(tag: VabRoute | VabRouteRecord): any {
   let parentIcon = null
   if ('matched' in tag)
     for (let i = tag.matched.length - 2; i >= 0; i--)
@@ -106,12 +104,12 @@ export function handleTabs(tag: VabRoute | VabRouteRecord) {
         parentIcon = tag.matched[i].meta.icon
   if (!parentIcon) parentIcon = 'menu-line'
   const path = handleActivePath(<VabRoute>tag, true)
-  if (tag.name && tag.meta && tag.meta.tabHidden !== true) {
+  if (tag.name && tag.meta.tabHidden !== true) {
     return {
       path: path,
-      query: 'query' in tag ? tag.query : undefined,
-      params: 'params' in tag ? tag.params : undefined,
-      name: tag.name,
+      query: 'query' in tag ? tag.query : {},
+      params: 'params' in tag ? tag.params : {},
+      name: tag.name as string,
       parentIcon,
       meta: { ...tag.meta },
     }

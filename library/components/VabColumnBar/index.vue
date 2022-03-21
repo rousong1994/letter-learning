@@ -106,7 +106,7 @@
         {{ translateTitle(tabMenu ? tabMenu.meta.title : '') }}
       </el-divider>
       <template v-for="item in partialRoutes" :key="item.path">
-        <vab-menu v-if="item.meta && !item.meta.hidden" :item="item" />
+        <vab-menu v-if="!item.meta.hidden" :item="item" />
       </template>
     </el-menu>
   </el-scrollbar>

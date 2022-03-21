@@ -15,7 +15,7 @@
   <el-sub-menu :index="itemOrMenu.path" popper-append-to-body>
     <template #title>
       <vab-icon
-        v-if="itemOrMenu.meta && itemOrMenu.meta.icon"
+        v-if="itemOrMenu.meta.icon"
         :icon="itemOrMenu.meta.icon"
         :is-custom-svg="itemOrMenu.meta.isCustomSvg"
         :title="translateTitle(itemOrMenu.meta.title)"

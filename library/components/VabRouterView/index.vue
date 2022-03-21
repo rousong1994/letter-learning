@@ -4,7 +4,7 @@
   import { handleActivePath } from '@/utils/routes'
   import { keepAliveMaxNum } from '@/config'
   import { useHead } from '@vueuse/head'
-  import { VabRoute } from '/#/router'
+  import { VabRoute, VabRouteRecord } from '/#/router'
   import VabProgress from 'nprogress'
 
   const route: VabRoute = useRoute()
@@ -36,9 +36,10 @@
   const updateKeepAliveNameList = (refreshRouteName = null) => {
     keepAliveNameList.value = visitedRoutes.value
       .filter(
-        (item: any) => !item.meta.noKeepAlive && item.name !== refreshRouteName
+        (item: VabRouteRecord) =>
+          !item.meta.noKeepAlive && item.name !== refreshRouteName
       )
-      .flatMap((item: any) => item.name)
+      .flatMap((item: VabRouteRecord) => item.name)
   }
 
   // 更新KeepAlive缓存页面

@@ -41,9 +41,7 @@ export const useRoutesStore = defineStore('routes', {
         : { meta: { title: '' } },
     getActiveMenu: (state) => state.activeMenu,
     getRoutes: (state) =>
-      state.routes.filter(
-        (_route) => _route.meta && _route.meta.hidden !== true
-      ),
+      state.routes.filter((_route) => _route.meta.hidden !== true),
     getPartialRoutes: (state) =>
       state.routes.find((route) => route.name === state.tab.data)?.children ||
       [],

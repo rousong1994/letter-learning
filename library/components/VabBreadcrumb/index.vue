@@ -14,7 +14,7 @@
       (item: any) => !item.meta.breadcrumbHidden
     )
   )
-  const handleTo = (path = '') => {
+  const handleTo = (path: string | undefined = '') => {
     return { path }
   }
 </script>
@@ -26,7 +26,7 @@
       :key="index"
       :to="handleTo(item.redirect)"
     >
-      <vab-icon v-if="item.meta && item.meta.icon" :icon="item.meta.icon" />
+      <vab-icon v-if="item.meta.icon" :icon="item.meta.icon" />
       <span>{{ translateTitle(item.meta.title) }}</span>
     </el-breadcrumb-item>
   </el-breadcrumb>

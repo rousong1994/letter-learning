@@ -24,6 +24,7 @@ declare interface VabRouteRecordRaw
 declare interface VabRoute extends Omit<_RouteLocationBase, 'meta'> {
   meta: VabRouteMeta
   matched: VabRouteRecordRaw[]
+  parentIcon?: string
 }
 
 declare interface VabRouteMeta {

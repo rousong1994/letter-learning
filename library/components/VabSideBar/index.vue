@@ -24,9 +24,7 @@
     return props.layout === 'comprehensive'
       ? partialRoutes.value
       : routes.value.flatMap((route: any) =>
-          route.meta && route.meta.levelHidden && route.children
-            ? [...route.children]
-            : route
+          route.meta.levelHidden && route.children ? [...route.children] : route
         )
   })
 </script>
@@ -56,7 +54,7 @@
       :unique-opened="uniqueOpened"
     >
       <template v-for="(item, index) in handleRoutes" :key="index + item.name">
-        <vab-menu v-if="item.meta && !item.meta.hidden" :item="item" />
+        <vab-menu v-if="!item.meta.hidden" :item="item" />
       </template>
     </el-menu>
   </el-scrollbar>
