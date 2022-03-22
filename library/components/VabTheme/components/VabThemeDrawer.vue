@@ -58,10 +58,10 @@
       'card',
       'arrow',
     ])
-    theme.value.background = shuffle(theme.value.background, [
-      'none',
-      'vab-background',
-    ])
+    // theme.value.background = shuffle(theme.value.background, [
+    //   'none',
+    //   'vab-background',
+    // ])
     theme.value.tabsBarStyle = shuffle(theme.value.tabsBarStyle, [
       'card',
       'smart',
