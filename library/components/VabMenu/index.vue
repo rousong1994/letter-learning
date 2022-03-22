@@ -26,6 +26,9 @@
 </template>
 
 <script lang="ts">
+  /* 防止偶发性自动导入失败 */
+  import { computed, defineComponent } from 'vue'
+  import { storeToRefs } from 'pinia'
   import { useSettingsStore } from '@/store/modules/settings'
 
   const imports = require.context('./components', true, /\.vue$/)
