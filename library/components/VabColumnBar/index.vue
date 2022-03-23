@@ -3,7 +3,7 @@
   import { isExternal } from '@/utils/validate'
   import { translateTitle } from '@/utils/i18n'
   import { useRoutesStore } from '@/store/modules/routes'
-  import { defaultOpeneds, uniqueOpened } from '@/config'
+  import { defaultOpeneds, openFirstMenu, uniqueOpened } from '@/config'
   import { useSettingsStore } from '@/store/modules/settings'
   import variables from '@vab/styles/variables/variables.module.scss'
 
@@ -20,7 +20,7 @@
     getActiveMenu: activeMenu,
     getRoutes: routes,
     getPartialRoutes: partialRoutes,
-  } = storeToRefs(routesStore)
+  }: any = storeToRefs(routesStore)
 
   const handleTabClick = () => {
     if (isExternal(tabMenu.value.path)) {
@@ -28,7 +28,7 @@
       setTimeout(() => {
         router.push('/')
       }, 1000)
-    } else if (tabMenu.value) {
+    } else if (tabMenu.value && openFirstMenu) {
       const { redirect } = tabMenu.value
       router.push(redirect ? redirect : tabMenu.value)
     }
