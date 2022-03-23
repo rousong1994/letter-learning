@@ -230,7 +230,6 @@
           border: 2px dashed #c0ccda;
 
           .ri-add-line {
-            margin-top: 50px;
             font-size: 24px;
           }
         }
