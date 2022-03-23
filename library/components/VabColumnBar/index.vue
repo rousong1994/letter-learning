@@ -35,8 +35,9 @@
   }
 
   watchEffect(() => {
-    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
-    const foldUnfold: any = document.querySelector('.fold-unfold')!
+    const foldUnfold: any = document.querySelector(
+      '.fold-unfold'
+    ) as HTMLElement
     if (theme.value.layout === 'column' && route.meta.noColumn) {
       foldSideBar()
       if (foldUnfold) foldUnfold.style = 'display:none'
@@ -45,18 +46,6 @@
       if (foldUnfold) foldUnfold.style = ''
     }
   })
-
-  // const menuShow = ref(true)
-  // watch(
-  //   tab,
-  //   () => {
-  //     menuShow.value = false
-  //     nextTick(() => {
-  //       menuShow.value = true
-  //     })
-  //   },
-  //   { deep: true }
-  // )
 </script>
 
 <template>

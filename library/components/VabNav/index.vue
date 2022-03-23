@@ -26,7 +26,7 @@
       setTimeout(() => {
         router.push('/')
       }, 1000)
-    } else if (tabMenu.value & openFirstMenu) {
+    } else if (tabMenu.value && openFirstMenu) {
       const { redirect } = tabMenu.value
       router.push(redirect ? redirect : tabMenu.value)
     }
