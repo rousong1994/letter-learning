@@ -202,10 +202,13 @@ export function isNum(value: string) {
  * @returns {boolean}
  */
 export function isJson(value: string | null) {
-  if (typeof value === 'string') {
-    const obj = JSON.parse(value)
-    return !!(typeof obj === 'object' && obj)
-  }
+  if (typeof value === 'string')
+    try {
+      const obj = JSON.parse(value)
+      return !!(typeof obj === 'object' && obj)
+    } catch (e) {
+      return false
+    }
   return false
 }
 
