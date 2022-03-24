@@ -145,6 +145,8 @@ export const useUserStore = defineStore('user', {
     async logout() {
       await logout()
       await this.resetAll()
+      // 解决横向布局退出登录显示不全的bug
+      location.reload()
     },
     /**
      * @description 重置token、roles、permission、router、tabsBar等
