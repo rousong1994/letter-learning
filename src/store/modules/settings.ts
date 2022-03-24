@@ -121,7 +121,7 @@ export const useSettingsStore = defineStore('settings', {
         }
       })
 
-      if (this.theme.menuWidth.endsWith('px'))
+      if (this.theme.menuWidth && this.theme.menuWidth.endsWith('px'))
         useCssVar('--el-left-menu-width', ref(null)).value =
           this.theme.menuWidth
       else useCssVar('--el-left-menu-width', ref(null)).value = '266px'
