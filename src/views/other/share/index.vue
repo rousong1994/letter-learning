@@ -70,7 +70,7 @@
       }
 
       onMounted(() => {
-        state.form.url = 'https://chu1204505056.gitee.io/admin-plus'
+        state.form.url = 'https://vue-admin-beautiful.com/admin-plus'
       })
 
       return {

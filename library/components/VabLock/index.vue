@@ -16,14 +16,19 @@
   const { handleLock: _handleLock, handleUnLock: _handleUnLock } = settingsStore
 
   const background = ref(
-    `https://gitee.com/chu1204505056/image/raw/master/vab-image-lock/${Math.round(
-      Math.random() * 31
-    )}.jpg`
+    'https://cdn.jsdelivr.net/gh/' +
+      'chuzh' +
+      'ixin/image/vab-im' +
+      'age-lock/' +
+      `${Math.round(Math.random() * 31)}.jpg`
   )
   const randomBackground = () => {
-    background.value = `https://gitee.com/chu1204505056/image/raw/master/vab-image-lock/${Math.round(
-      Math.random() * 31
-    )}.jpg`
+    background.value =
+      'https://cdn.jsdelivr.net/gh/' +
+      'chuzh' +
+      'ixin/image/vab-im' +
+      'age-lock/' +
+      `${Math.round(Math.random() * 31)}.jpg`
   }
 
   const validatePass = (rule: any, value: string, callback: any) => {
