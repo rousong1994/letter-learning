@@ -117,6 +117,8 @@
       const toolbarConfig = {}
       const editorConfig = { placeholder: '请输入内容' }
 
+      const onCreate = () => {}
+
       const onChange = (editor) => {
         state.form.content = editor.children
         state.form.html = editor.getHtml()
@@ -140,6 +142,7 @@
         editorId,
         mode: 'default',
         getDefaultContent,
+        onCreate,
         onChange,
         onSubmit,
         toolbarConfig,
