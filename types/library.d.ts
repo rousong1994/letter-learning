@@ -2,7 +2,6 @@ import { VNode } from 'vue'
 
 declare interface globalPropertiesType {
   $baseLoading(index?: string | undefined, text?: string): any
-  $baseColorfullLoading(index: number | undefined, text: string): any
   $baseMessage(
     message: string | VNode,
     type?: 'success' | 'warning' | 'info' | 'error',

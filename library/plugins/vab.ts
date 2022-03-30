@@ -28,36 +28,6 @@ export function setup(app: App<Element>) {
       })
     },
     /**
-     * @description 全局多彩加载层
-     * @param {number} index 自定义加载图标类名ID
-     * @param {string} text 显示在加载图标下方的加载文案
-     */
-    $baseColorfullLoading: (index = undefined, text = loadingText) => {
-      let loading
-      if (!index) {
-        loading = ElLoading.service({
-          lock: true,
-          text,
-          spinner: 'dots-loader',
-          background: 'hsla(0,0%,100%,.8)',
-        })
-      } else {
-        const spinnerDict: { [key: number]: string } = {
-          1: 'dots',
-          2: 'gauge',
-          3: 'inner-circles',
-          4: 'plus',
-        }
-        loading = ElLoading.service({
-          lock: true,
-          text,
-          spinner: spinnerDict[index] + '-loader',
-          background: 'hsla(0,0%,100%,.8)',
-        })
-      }
-      return loading
-    },
-    /**
      * @description 全局Message
      * @param {string} message 消息文字
      * @param {'success'|'warning'|'info'|'error'} type 主题
@@ -188,6 +158,8 @@ export function setup(app: App<Element>) {
   const _emitter = mitt()
   Object.keys(gp).forEach((key) => {
     app.provide(key, gp[key as keyof typeof gp])
+    // 允许vue3下继续使用vue2中的this调用vab方法
+    app.config.globalProperties[key] = gp[key as keyof typeof gp]
   })
 
   if (process.env['NODE_' + 'ENV'] !== `${'deve' + 'lopme' + 'nt'}`) {
