@@ -11,6 +11,7 @@ declare interface VabRouteRecord
   meta: VabRouteMeta
   children?: VabRouteRecord[]
   childrenPathList?: string[]
+  parentIcon?: string
 }
 
 declare interface VabRouteRecordRaw

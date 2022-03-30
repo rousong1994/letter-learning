@@ -13,6 +13,8 @@
     },
   })
 
+  const $pub: any = inject('$pub')
+
   const route: VabRoute = useRoute()
   const router = useRouter()
 
@@ -89,6 +91,13 @@
         closeAllTabs()
         break
     }
+  }
+  /**
+   * 刷新当前标签页
+   * @returns {Promise<void>}
+   */
+  const refreshThisTab = () => {
+    $pub('reload-router-view')
   }
   /**
    * 删除其他标签页
@@ -186,23 +195,23 @@
     >
       <el-tab-pane
         v-for="item in visitedRoutes"
-        :key="item['path']"
+        :key="item.path"
         :closable="!isNoCLosable(item)"
-        :name="item['path']"
+        :name="item.path"
       >
         <template #label>
           <span style="display: inline-block" @contextmenu.prevent="openMenu">
             <template v-if="theme.showTabsIcon">
               <vab-icon
-                v-if="item['meta'] && item['meta']['icon']"
-                :icon="item['meta']['icon']"
-                :is-custom-svg="item['meta']['isCustomSvg']"
+                v-if="item.meta && item.meta.icon"
+                :icon="item.meta.icon"
+                :is-custom-svg="item.meta.isCustomSvg"
               />
               <!--  如果没有图标那么取第二级的图标 -->
-              <vab-icon v-else :icon="item['parentIcon']" />
+              <vab-icon v-else :icon="item.parentIcon" />
             </template>
-            <span>
-              {{ translateTitle(item['meta']['title']) }}
+            <span v-if="item.meta && item.meta.title">
+              {{ translateTitle(item.meta.title) }}
             </span>
           </span>
         </template>
@@ -223,6 +232,12 @@
       </span>
       <template #dropdown>
         <el-dropdown-menu class="tabs-more">
+          <el-dropdown-item command="refreshThisTab">
+            <vab-icon icon="refresh-line" />
+            <span>
+              {{ translateTitle('刷新') }}
+            </span>
+          </el-dropdown-item>
           <el-dropdown-item command="closeOthersTabs">
             <vab-icon icon="close-line" />
             <span>
@@ -252,9 +267,13 @@
     </el-dropdown>
     <ul
       v-if="visible"
-      class="contextmenu el-dropdown-menu el-dropdown-menu--small"
+      class="contextmenu el-dropdown-menu"
       :style="{ left: left + 'px', top: top + 'px' }"
     >
+      <li class="el-dropdown-menu__item" @click="refreshThisTab">
+        <vab-icon icon="refresh-line" />
+        <span>{{ translateTitle('刷新') }}</span>
+      </li>
       <li
         class="el-dropdown-menu__item"
         :class="{ 'is-disabled': visitedRoutes.length === 1 }"
@@ -491,6 +510,10 @@
       top: 0;
       left: 0;
       z-index: 10;
+      .el-dropdown-menu__item:hover {
+        color: var(--el-color-primary);
+        background: var(--el-color-primary-light-9);
+      }
     }
 
     &-more {
