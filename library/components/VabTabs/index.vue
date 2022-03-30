@@ -78,6 +78,9 @@
   }
   const handleCommand = (command: string) => {
     switch (command) {
+      case 'refreshThisTab':
+        refreshThisTab()
+        break
       case 'closeOthersTabs':
         closeOthersTabs()
         break
