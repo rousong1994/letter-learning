@@ -27,7 +27,7 @@
       :to="handleTo(item.redirect)"
     >
       <vab-icon v-if="item.meta.icon" :icon="item.meta.icon" />
-      <span>{{ translateTitle(item.meta.title) }}</span>
+      <span v-if="item.meta.title">{{ translateTitle(item.meta.title) }}</span>
     </el-breadcrumb-item>
   </el-breadcrumb>
 </template>

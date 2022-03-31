@@ -9,8 +9,8 @@
 
   const route: VabRoute = useRoute()
 
-  const $sub = inject('$sub')
-  const $unsub = inject('$unsub')
+  const $sub: any = inject('$sub')
+  const $unsub: any = inject('$unsub')
 
   const settingsStore = useSettingsStore()
   const { theme } = storeToRefs(settingsStore)
@@ -57,7 +57,7 @@
     )
   })
 
-  $sub('reload-router-view', (refreshRouteName = route.name) => {
+  $sub('reload-router-view', (refreshRouteName: any = route.name) => {
     if (theme.value.showProgressBar) VabProgress.start()
     const cacheActivePath = routerKey.value
     routerKey.value = null
