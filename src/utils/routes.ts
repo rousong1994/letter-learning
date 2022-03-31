@@ -50,7 +50,7 @@ export function filterRoutes(
         ? [...route.children]
         : route
     )
-    .map((route: any) => {
+    .map((route: VabRouteRecord) => {
       route = { ...route }
       route.path =
         route.path !== '*' && !isExternal(route.path)
@@ -60,7 +60,7 @@ export function filterRoutes(
         route.children = filterRoutes(route.children, rolesControl, route.path)
         if (route.children.length > 0) {
           route.childrenPathList = route.children.flatMap(
-            (_: { childrenPathList: any }) => _.childrenPathList
+            (_) => <string[]>_.childrenPathList
           )
           if (!route.redirect)
             route.redirect = route.children[0].redirect
@@ -106,7 +106,7 @@ export function handleTabs(tag: VabRoute | VabRouteRecord): any {
   const path = handleActivePath(<VabRoute>tag, true)
   if (tag.name && tag.meta.tabHidden !== true) {
     return {
-      path: path,
+      path,
       query: 'query' in tag ? tag.query : {},
       params: 'params' in tag ? tag.params : {},
       name: tag.name as string,
