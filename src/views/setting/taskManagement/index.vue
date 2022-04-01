@@ -2,12 +2,7 @@
   <div class="task-management-container">
     <vab-query-form class="page-header">
       <vab-query-form-top-panel>
-        <el-form
-          :inline="true"
-          label-width="60px"
-          :model="queryForm"
-          @submit.prevent
-        >
+        <el-form inline label-width="60px" :model="queryForm" @submit.prevent>
           <el-form-item label="任务名">
             <el-input
               v-model.trim="queryForm.taskName"

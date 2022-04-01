@@ -8,12 +8,7 @@
     />
     <vab-query-form>
       <vab-query-form-top-panel>
-        <el-form
-          :inline="true"
-          label-width="49px"
-          :model="queryForm"
-          @submit.prevent
-        >
+        <el-form inline label-width="49px" :model="queryForm" @submit.prevent>
           <el-form-item label="标题">
             <el-input v-model="queryForm.title" placeholder="请输入标题" />
           </el-form-item>
