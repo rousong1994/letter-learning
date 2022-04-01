@@ -13,13 +13,15 @@ import { recordRoute } from '@/config'
 export function convertRouter(asyncRoutes: VabRouteRecord[]) {
   return asyncRoutes.map((route: any) => {
     if (route.component) {
-      if (route.component === 'Layout') {
-        route.component = () => import('@vab/layouts/index.vue')
+      const component = route.component.match(/(?<=^@)\S+|^Layout$/)
+      if (component) {
+        if (component[0] === 'Layout') {
+          route.component = () => import('@vab/layouts/index.vue')
+        } else {
+          route.component = () => import(`@/${component[0]}.vue`)
+        }
       } else {
-        const index = route.component.indexOf('views')
-        const path =
-          index > 0 ? route.component.slice(index) : `views/${route.component}`
-        route.component = () => import(`@/${path}.vue`)
+        throw `后端路由加载失败，请输入'Layout'或以'@/'开头的本地组件地址: ${route.component}`
       }
     }
     if (route.children && route.children.length)
