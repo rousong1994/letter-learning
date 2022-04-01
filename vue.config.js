@@ -60,7 +60,7 @@ module.exports = defineConfig({
     // 1、这里配置了跨域及代理只针对开发环境生效
     // 2、不建议你在前端配置跨域，建议你后端配置Allow-Origin,Method,Headers，放行token字段，一步到位
     // 3、后端配置了跨域，就不需要前端再配置，会发生Origin冲突
-    // 4、webpack5版本前端配置代理无法与mock通用，需注释setupMiddlewares: require('./mock')
+    // 4、webpack5版本前端配置代理无法与mockt同时使用，如果一定要用前端代理，需注释setupMiddlewares: require('./mock')
     // proxy: {
     //   [baseURL]: {
     //     target: `https://xxx.com`,
