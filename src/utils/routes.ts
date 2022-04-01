@@ -65,9 +65,8 @@ export function filterRoutes(
             (_) => <string[]>_.childrenPathList
           )
           if (!route.redirect)
-            route.redirect = route.children[0].redirect
-              ? route.children[0].redirect
-              : route.children[0].path
+            route.redirect =
+              route.children[0].redirect || route.children[0].path
         }
       } else route.childrenPathList = [route.path]
       return route
