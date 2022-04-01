@@ -489,13 +489,17 @@ html {
       }
     }
 
-    /* el-dialog、el-message-box、el-popover */
+    /* el-dialog、el-message-box、el-popover、el-button、el-tag */
     @media (max-width: 576px) {
       .el-dialog,
       .el-message-box,
       .el-popover.el-popper {
         width: auto !important;
         margin: 5vw;
+      }
+
+      .el-button {
+        margin-bottom: 10px;
       }
     }
     /* el-card卡片 */
