@@ -32,7 +32,7 @@ process.env.VUE_APP_AUTHOR = pkg.author
 process.env.VUE_APP_INFO = JSON.stringify(info)
 process.env.VUE_APP_UPDATE_TIME = info.lastBuildTime
 process.env.VUE_APP_GITHUB_USER_NAME = process.env.VUE_GITHUB_USER_NAME
-process.env.VUE_APP_RANDOM = `${dayjs()}-${process.env.VUE_GITHUB_USER_NAME}`
+process.env.VUE_APP_RANDOM = `${info.lastBuildTime}-${process.env.VUE_GITHUB_USER_NAME}`
 
 module.exports = defineConfig({
   publicPath,
@@ -82,7 +82,7 @@ module.exports = defineConfig({
     appleMobileWebAppCapable: 'yes',
     appleMobileWebAppStatusBarStyle: 'black',
     manifestOptions: {
-      name: 'Vue Admin Beautiful - Admin Plus',
+      name: 'Vue Admin Better - Admin Plus',
       short_name: 'Admin Plus',
       background_color: '#ffffff',
     },
