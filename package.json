@@ -1,6 +1,6 @@
 {
   "name": "admin-plus",
-  "version": "6.0.14",
+  "version": "6.0.15",
   "private": true,
   "author": "chuzhixin",
   "scripts": {
@@ -29,11 +29,11 @@
     "@types/lodash-es": "^4.17.6",
     "@vueuse/core": "^8.2.5",
     "@vueuse/head": "^0.7.5",
-    "@wangeditor/core": "^0.14.18",
-    "@wangeditor/editor": "^0.15.19",
+    "@wangeditor/core": "^0.14.19",
+    "@wangeditor/editor": "^0.15.20",
     "@wangeditor/editor-for-vue": "^5.1.9",
     "axios": "^0.26.1",
-    "caniuse-lite": "^1.0.30001325",
+    "caniuse-lite": "^1.0.30001327",
     "core-js": "^3.21.1",
     "count-vue3": "^3.0.0",
     "cropper-vue3": "^3.0.5",
@@ -97,7 +97,7 @@
     "postcss-syntax": "^0.36.2",
     "prettier": "^2.6.2",
     "raw-loader": "^4.0.2",
-    "sass": "^1.49.11",
+    "sass": "^1.50.0",
     "sass-loader": "^12.6.0",
     "stylelint": "^14.6.1",
     "stylelint-config-prettier": "^9.0.3",
@@ -109,8 +109,8 @@
     "vab-templates-vue3": "^0.0.7",
     "vue-eslint-parser": "^8.3.0",
     "vue-global-api": "^0.4.1",
-    "vue-unplugin": "^1.0.3",
-    "webpack": "^5.71.0",
+    "vue-unplugin": "^1.0.5",
+    "webpack": "^5.72.0",
     "webpackbar": "^5.0.2"
   },
   "gitHooks": {
