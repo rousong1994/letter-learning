@@ -14,21 +14,20 @@ export function convertRouter(asyncRoutes: VabRouteRecord[]) {
   return asyncRoutes.map((route: any) => {
     if (route.component) {
       const component = route.component.match(/^@\S+|^Layout$/)
-      if (component) {
-        if (component[0] === 'Layout') {
-          route.component = () => import('@vab/layouts/index.vue')
-        } else {
-          route.component = () =>
-            import(`@/${component[0].replace(/@\/*/, '')}.vue`)
-        }
-      } else {
+      if (component)
+        component[0] === 'Layout'
+          ? (route.component = () => import('@vab/layouts/index.vue'))
+          : (route.component = () =>
+              import(`@/${component[0].replace(/@\/*/, '')}.vue`))
+      else
         throw `后端路由加载失败，请输入'Layout'或以'@/'开头的本地组件地址: ${route.component}`
-      }
     }
 
-    if (route.children && route.children.length)
-      route.children = convertRouter(route.children)
-    if (route.children && route.children.length === 0) delete route.children
+    if (route.children)
+      route.children.length
+        ? (route.children = convertRouter(route.children))
+        : delete route.children
+
     return route
   })
 }
@@ -107,7 +106,7 @@ export function handleTabs(tag: VabRoute | VabRouteRecord): any {
         parentIcon = tag.matched[i].meta.icon
   if (!parentIcon) parentIcon = 'menu-line'
   const path = handleActivePath(<VabRoute>tag, true)
-  if (tag.name && tag.meta.tabHidden !== true) {
+  if (tag.name && tag.meta.tabHidden !== true)
     return {
       path,
       query: 'query' in tag ? tag.query : {},
@@ -116,7 +115,6 @@ export function handleTabs(tag: VabRoute | VabRouteRecord): any {
       parentIcon,
       meta: { ...tag.meta },
     }
-  }
 }
 
 /**
