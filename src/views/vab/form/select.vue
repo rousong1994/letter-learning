@@ -13,7 +13,7 @@
         :props="{ label: 'name', value: 'code' }"
       />
     </vab-card>
-    <!-- <vab-card shadow="hover">
+    <vab-card shadow="hover">
       <template #header>
         <span>树选择</span>
         <el-tag class="card-header-tag" type="danger">New</el-tag>
@@ -24,7 +24,7 @@
         multiple
         show-checkbox
       />
-    </vab-card> -->
+    </vab-card>
     <vab-card shadow="hover">
       <template #header>
         <span>基础用法</span>

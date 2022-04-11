@@ -271,6 +271,13 @@ html {
       }
     }
 
+    /* .el-select-tags */
+    .el-select-tags-wrapper {
+      .el-tag.el-tag {
+        margin-left: 0px;
+      }
+    }
+
     a + a,
    /*   span + span, */
      a + .el-button,
