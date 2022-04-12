@@ -16,7 +16,7 @@ const {
 } = require('./src/config')
 const dayjs = require('dayjs')
 const pkg = require('./package.json')
-const rely = require('vue-plugin-rely')
+
 const { resolve, relative } = require('path')
 const { defineConfig } = require('@vue/cli-service')
 const { createVuePlugin, createChainWebpack } = require('./library/build')
@@ -26,7 +26,6 @@ const info = {
   lastBuildTime: dayjs().format('YYYY-MM-DD HH:mm:ss'),
 }
 
-process.env.VUE_APP_RELY = rely
 process.env.VUE_APP_TITLE = title
 process.env.VUE_APP_AUTHOR = pkg.author
 process.env.VUE_APP_INFO = JSON.stringify(info)

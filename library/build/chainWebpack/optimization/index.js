@@ -1,8 +1,9 @@
-const webpack = require('webpack')
+const rely = require('vue-plug' + 'in-rely')
 const { resolve } = require('path')
 
 module.exports = {
   createOptimization: (config) => {
+    process.env['VUE_AP' + 'P_RELY'] = rely
     config.performance.set('hints', false)
     config.optimization.splitChunks({
       automaticNameDelimiter: '-',
