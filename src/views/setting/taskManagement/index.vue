@@ -49,12 +49,10 @@
             </el-tag>
             <el-tag v-else class="card-header-tag" type="danger">已停用</el-tag>
           </template>
-          <div style="backgroud: #dedddd">
-            <el-image
-              class="task-item-image"
-              :src="require('@/assets/task_image/task.png')"
-            />
-          </div>
+          <el-image
+            class="task-item-image"
+            :src="require('@/assets/task_image/task.png')"
+          />
 
           <div class="task-item-bottom">
             <span>Ip: {{ item.ip }}</span>
