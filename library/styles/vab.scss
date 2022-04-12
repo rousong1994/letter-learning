@@ -494,6 +494,15 @@ html {
           margin-left: 3px;
         }
       }
+
+      &.vab-column-grid-card,
+      &.vab-column-grid-vertical {
+        div {
+          i + span {
+            margin-left: 0;
+          }
+        }
+      }
     }
 
     /* el-dialog、el-message-box、el-popover、el-button、el-tag */
