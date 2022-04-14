@@ -19,7 +19,10 @@ const pkg = require('./package.json')
 
 const { resolve, relative } = require('path')
 const { defineConfig } = require('@vue/cli-service')
-const { createVuePlugin, createChainWebpack } = require('./library/build')
+const {
+  createVuePlugin,
+  createChainWebpack,
+} = require('./library/build/index.ts')
 
 const info = {
   ...pkg,
