@@ -1,6 +1,6 @@
 {
   "name": "admin-plus",
-  "version": "6.0.20",
+  "version": "6.0.21",
   "private": true,
   "author": "chuzhixin",
   "scripts": {
@@ -24,8 +24,8 @@
   },
   "dependencies": {
     "@element-plus/icons-vue": "^1.1.4",
-    "@logicflow/core": "^1.1.12",
-    "@logicflow/extension": "^1.1.12",
+    "@logicflow/core": "^1.1.13",
+    "@logicflow/extension": "^1.1.13",
     "@types/lodash-es": "^4.17.6",
     "@vueuse/core": "^8.2.6",
     "@vueuse/head": "^0.7.6",
@@ -88,7 +88,7 @@
     "eslint-plugin-vue": "^8.6.0",
     "filemanager-webpack-plugin": "^6.1.7",
     "image-webpack-loader": "^8.1.0",
-    "lint-staged": "^12.3.7",
+    "lint-staged": "^12.3.8",
     "plop": "^3.0.5",
     "postcss": "^8.4.12",
     "postcss-html": "^1.4.1",
@@ -99,7 +99,7 @@
     "raw-loader": "^4.0.2",
     "sass": "^1.50.0",
     "sass-loader": "^12.6.0",
-    "stylelint": "^14.6.1",
+    "stylelint": "^14.7.0",
     "stylelint-config-prettier": "^9.0.3",
     "stylelint-config-recess-order": "^3.0.0",
     "svg-sprite-loader": "^6.0.11",
