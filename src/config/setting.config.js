@@ -8,7 +8,7 @@ module.exports = {
   titleSeparator: ' - ',
   // 标题是否反转
   // 如果为false: "page - title"
-  // 如果为ture : "title - page"
+  // 如果为true : "title - page"
   titleReverse: false,
   // 简写
   abbreviation: 'vab-admin-plus',
