@@ -1,10 +1,14 @@
 // @ts-ignore
 const Webpack = require('webpack')
+const { buildOptimize } = require('../../../../src/config')
 
 module.exports = {
-  createMinChunkSizePlugin: () => [
-    new Webpack.optimize.MinChunkSizePlugin({
-      minChunkSize: 1024 * 300,
-    }),
-  ],
+  createMinChunkSizePlugin: () =>
+    buildOptimize
+      ? []
+      : [
+          new Webpack.optimize.MinChunkSizePlugin({
+            minChunkSize: 1024 * 300,
+          }),
+        ],
 }
