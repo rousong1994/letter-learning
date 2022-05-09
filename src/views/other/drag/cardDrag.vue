@@ -62,7 +62,6 @@
           .map((icon, index) => {
             return { icon, color: randomHexColor(), order: index + 1 }
           })
-        console.log(state.iconList)
       }
       const sort = () => {
         state.iconList = state.iconList.sort((a, b) => a.order - b.order)
