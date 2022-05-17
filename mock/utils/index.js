@@ -5,14 +5,14 @@ const { Random } = require('mockjs')
  * @description 随机生成图片url。
  * @returns {string}
  */
-function handleRandomImage(/* width = 50, height = 50 */) {
-  //return `https://picsum.photos/${width}/${height}?random=${Random.guid()}`
-  return (
-    'https://cdn.jsdelivr.net/gh/' +
-    'chuzh' +
-    'ixin/image' +
-    `/table/vab-image-${Random.integer(1, 38)}.jpg`
-  )
+function handleRandomImage(width = 50, height = 50) {
+  return `https://picsum.photos/${width}/${height}?random=${Random.guid()}`
+  // return (
+  //   'https://cdn.jsdelivr.net/gh/' +
+  //   'chuzh' +
+  //   'ixin/image' +
+  //   `/table/vab-image-${Random.integer(1, 38)}.jpg`
+  // )
 }
 
 /**
