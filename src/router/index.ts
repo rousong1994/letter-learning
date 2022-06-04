@@ -96,6 +96,16 @@ export const asyncRoutes: VabRouteRecord[] = [
           dot: true,
         },
       },
+      {
+        path: 'store',
+        name: 'Store',
+        component: () => import('@/views/index/store.vue'),
+        meta: {
+          title: '仓库',
+          icon: 'app-store-line',
+          dot: true,
+        },
+      },
     ],
   },
   {
