@@ -42,8 +42,8 @@
           </div>
         </div>
         <div class="medal-list-item-left">
-          <div class="item-title">Title-{{ index }}</div>
-          <div class="item-type">Type</div>
+          <div class="item-title">title-{{ index }}</div>
+          <div class="item-type">type</div>
         </div>
       </div>
     </div>
@@ -113,7 +113,7 @@
 
       &-rank {
         position: absolute;
-        top: 28px;
+        top: 26px;
         left: 20px;
         width: 24px;
         height: 24px;

@@ -11,6 +11,9 @@
   const StoreCard = defineAsyncComponent(
     () => import('./components/StoreCard.vue')
   )
+  const StoreCarousel = defineAsyncComponent(
+    () => import('./components/StoreCarousel.vue')
+  )
   const StoreList = defineAsyncComponent(
     () => import('./components/StoreList.vue')
   )
@@ -18,13 +21,14 @@
 
 <template>
   <div class="store-container">
-    <store-header />
     <el-row :gutter="20">
       <el-col :lg="18" :md="12" :sm="24" :xl="18" :xs="24">
+        <store-header />
         <store-left />
       </el-col>
       <el-col :lg="6" :md="12" :sm="24" :xl="6" :xs="24">
         <store-card />
+        <store-carousel />
         <store-list />
       </el-col>
     </el-row>
