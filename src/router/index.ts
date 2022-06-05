@@ -3,7 +3,6 @@
  */
 import type { RouteRecordName, RouteRecordRaw } from 'vue-router'
 import type { VabRouteRecord } from '/#/router'
-import type { App } from 'vue'
 import {
   createRouter,
   createWebHashHistory,
@@ -1073,7 +1072,7 @@ export function resetRouter(routes: VabRouteRecord[] = constantRoutes) {
   addRouter(routes)
 }
 
-export function setupRouter(app: App<Element>) {
+export function setupRouter(app: any) {
   if (authentication === 'intelligence') addRouter(asyncRoutes)
   setupPermissions(router)
   app.use(router)
