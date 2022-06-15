@@ -61,10 +61,10 @@
       const screenHeight = document.documentElement.clientHeight
       const dragDomWidth = dragDom.offsetWidth
       const dragDomHeight = dragDom.offsetHeight
-      let minDragDomLeft = -dragDom.offsetLeft
-      let maxDragDomLeft = screenWidth - dragDom.offsetLeft - dragDomWidth
-      let minDragDomTop = -dragDom.offsetTop
-      let maxDragDomTop = screenHeight - dragDom.offsetTop - dragDomHeight
+      const minDragDomLeft = -dragDom.offsetLeft
+      const maxDragDomLeft = screenWidth - dragDom.offsetLeft - dragDomWidth
+      const minDragDomTop = -dragDom.offsetTop
+      const maxDragDomTop = screenHeight - dragDom.offsetTop - dragDomHeight
 
       if (screenHeight < dragDomHeight) {
         return false
