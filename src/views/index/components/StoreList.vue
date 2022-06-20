@@ -98,6 +98,7 @@
         height: 56px;
         margin: auto;
         line-height: 56px;
+        text-align: center;
         border-radius: 12px;
 
         i {
