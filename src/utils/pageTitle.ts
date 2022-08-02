@@ -10,6 +10,7 @@ import { titleReverse, titleSeparator } from '@/config'
  */
 export default function getPageTitle(pageTitle: string | undefined) {
   const { getTitle } = useSettingsStore(pinia)
+  // @ts-ignore
   const { t, te } = i18n.global
   if (te(`vabI18n.${pageTitle}`)) pageTitle = t(`vabI18n.${pageTitle}`)
   let newTitles = []
