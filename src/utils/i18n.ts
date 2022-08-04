@@ -1,8 +1,5 @@
-import i18n from '@/i18n'
-
 export function translateTitle(title: string) {
-  // @ts-ignore
-  const { t, te } = i18n.global
+  const { t, te } = useI18n()
   if (te(`vabI18n.${title}`)) return t(`vabI18n.${title}`)
   return title
 }
