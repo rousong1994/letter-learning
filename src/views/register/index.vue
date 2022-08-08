@@ -94,6 +94,7 @@
 </template>
 
 <script>
+  import { onBeforeRouteLeave } from 'vue-router'
   import { translateTitle } from '@/utils/i18n'
   import { isPassword, isPhone } from '@/utils/validate'
   import { register } from '@/api/user'
@@ -141,7 +142,7 @@
       const state = reactive({
         registerFormRef: null,
         isGetPhone: false,
-        getPhoneInterval: null,
+        timer: null,
         phoneCode: translateTitle('获取验证码'),
         showRegister: false,
         form: {},
@@ -189,14 +190,14 @@
         }
         state.isGetPhone = true
         let n = 60
-        state.getPhoneInterval = setInterval(() => {
+        state.timer = setInterval(() => {
           if (n > 0) {
             n--
             state.phoneCode = translateTitle('获取验证码 ') + n + 's'
           } else {
-            clearInterval(state.getPhoneInterval)
+            clearInterval(state.timer)
             state.phoneCode = translateTitle('获取验证码')
-            state.getPhoneInterval = null
+            state.timer = null
             state.isGetPhone = false
           }
         }, 1000)
@@ -221,9 +222,9 @@
         })
       }
 
-      onUnmounted(() => {
-        clearInterval(state.getPhoneInterval)
-        state.getPhoneInterval = null
+      onBeforeRouteLeave((to, from, next) => {
+        clearInterval(state.timer)
+        next()
       })
 
       return {
