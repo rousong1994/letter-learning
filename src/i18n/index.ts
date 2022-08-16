@@ -5,7 +5,6 @@ import { LanguageType } from '/#/store'
 import en from './locales/en.json'
 import enLocale from 'element-plus/lib/locale/lang/en'
 import zhLocale from 'element-plus/lib/locale/lang/zh-cn'
-import { gp } from '@gp'
 
 const messages: Record<LanguageType, any> = {
   en: {
@@ -22,7 +21,7 @@ function getLanguage() {
   return getLanguage
 }
 
-export const i18n = createI18n<[object], LanguageType>({
+export const i18n = createI18n({
   legacy: false,
   locale: getLanguage(),
   fallbackLocale: 'zh',
