@@ -1,6 +1,6 @@
 {
   "name": "admin-plus",
-  "version": "8.1.0",
+  "version": "8.1.5",
   "private": true,
   "author": "vue-admin-better",
   "scripts": {
@@ -28,7 +28,7 @@
     "@logicflow/core": "^1.1.28",
     "@logicflow/extension": "^1.1.28",
     "@vueuse/core": "^9.2.0",
-    "@vueuse/head": "^0.7.11",
+    "@vueuse/head": "^0.7.12",
     "@wangeditor/editor": "^5.1.18",
     "@wangeditor/editor-for-vue": "^5.1.9",
     "axios": "^0.27.2",
