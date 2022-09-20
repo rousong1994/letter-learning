@@ -462,6 +462,17 @@ const List = [
         },
       },
       {
+        path: 'watermark',
+        name: 'Watermark',
+        component: '@/views/other/watermark/index',
+        meta: {
+          title: '水印',
+          guard: ['Admin'],
+          icon: 'water-flash-line',
+          dot: true,
+        },
+      },
+      {
         path: 'share',
         name: 'Share',
         component: '@/views/other/share/index',

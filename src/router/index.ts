@@ -516,6 +516,17 @@ export const asyncRoutes: VabRouteRecord[] = [
         },
       },
       {
+        path: 'watermark',
+        name: 'Watermark',
+        component: () => import('@/views/other/watermark/index.vue'),
+        meta: {
+          title: '水印',
+          guard: ['Admin'],
+          icon: 'water-flash-line',
+          dot: true,
+        },
+      },
+      {
         path: 'share',
         name: 'Share',
         component: () => import('@/views/other/share/index.vue'),
