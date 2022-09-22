@@ -892,6 +892,16 @@ const List = [
         },
       },
       {
+        path: 'dictionaryManagement',
+        name: 'DictionaryManagement',
+        component: '@/views/setting/dictionaryManagement/index',
+        meta: {
+          title: '字典管理',
+          icon: 'book-2-line',
+          dot: true,
+        },
+      },
+      {
         path: 'taskManagement',
         name: 'TaskManagement',
         component: '@/views/setting/taskManagement/index',

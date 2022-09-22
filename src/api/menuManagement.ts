@@ -2,7 +2,7 @@ import request from '@/utils/request'
 
 export function getTree(params: any) {
   return request({
-    url: '/menuManagement/getList',
+    url: '/menuManagement/getTree',
     method: 'get',
     params,
   })

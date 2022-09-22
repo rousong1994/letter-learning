@@ -951,6 +951,17 @@ export const asyncRoutes: VabRouteRecord[] = [
         },
       },
       {
+        path: 'dictionaryManagement',
+        name: 'DictionaryManagement',
+        component: () =>
+          import('@/views/setting/dictionaryManagement/index.vue'),
+        meta: {
+          title: '字典管理',
+          icon: 'book-2-line',
+          dot: true,
+        },
+      },
+      {
         path: 'taskManagement',
         name: 'TaskManagement',
         component: () => import('@/views/setting/taskManagement/index.vue'),
