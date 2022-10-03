@@ -10,12 +10,7 @@
   )
 </script>
 <template>
-  <el-config-provider
-    :button="{
-      autoInsertSpace: true,
-    }"
-    :locale="locale"
-  >
+  <el-config-provider :locale="locale">
     <router-view v-slot="{ Component }">
       <component :is="Component" />
     </router-view>
