@@ -43,6 +43,7 @@ module.exports = defineConfig({
   lintOnSave,
   transpileDependencies,
   devServer: {
+    compress: true,
     client: {
       progress: true,
       overlay: {
