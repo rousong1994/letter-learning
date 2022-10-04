@@ -157,7 +157,6 @@ export default {
     }
 
     const _emitter = mitt()
-    console.log('==============', gp)
     Object.keys(gp).forEach((key) => {
       app.provide(key, gp[key as keyof typeof gp])
       // 允许vue3下继续使用vue2中的this调用vab方法
