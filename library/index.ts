@@ -10,6 +10,10 @@ import '@/icon'
 // 加载全局样式样式
 import './styles/vab.scss'
 
+// 加载elementPlus样式
+import 'element-plus/dist/index.css'
+import 'element-plus/theme-chalk/display.css'
+
 // 加载VabIcon
 import VabIcon from 'vab-icons'
 import 'vab-icons/lib/vab-icons.css'
