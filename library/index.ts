@@ -10,15 +10,21 @@ import '@/icon'
 // 加载全局样式样式
 import './styles/vab.scss'
 
-// 加载VabIcon
+import { createHead } from '@vueuse/head'
+
+// 加载Icon
 import VabIcon from 'vab-icons'
 import 'vab-icons/lib/vab-icons.css'
-import { createHead } from '@vueuse/head'
+import * as ElementPlusIconsVue from '@element-plus/icons-vue'
 
 export function setupVab(app: App<Element>) {
   if ((noTest && noEmpty && !dev && VabIcon) || (dev && VabIcon)) {
     app.use(createHead())
+
     app.component('VabIcon', VabIcon)
+    for (const [key, component] of Object.entries(ElementPlusIconsVue)) {
+      app.component(key, component)
+    }
 
     // 加载背景
     const Themes = require.context('./styles/background', false, /\.scss$/)
