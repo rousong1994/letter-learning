@@ -1,6 +1,6 @@
 {
   "name": "admin-plus",
-  "version": "8.7.0",
+  "version": "8.7.5",
   "private": true,
   "author": "vue-admin-better",
   "scripts": {
@@ -70,7 +70,7 @@
     "@types/file-saver": "^2.0.5",
     "@types/js-cookie": "^3.0.2",
     "@types/lodash-es": "^4.17.6",
-    "@types/node": "^18.8.4",
+    "@types/node": "18.8.3",
     "@types/nprogress": "^0.2.0",
     "@vue/cli-plugin-babel": "^5.0.8",
     "@vue/cli-plugin-eslint": "^5.0.8",
