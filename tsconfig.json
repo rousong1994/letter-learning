@@ -38,5 +38,5 @@
     "library/**/*.tsx",
     "library/**/*.vue"
   ],
-  "exclude": ["node_modules"]
+  "exclude": ["node_modules", "library/build/chainWebpack"]
 }
