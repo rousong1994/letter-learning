@@ -1,6 +1,6 @@
 {
   "name": "admin-plus",
-  "version": "8.9.5",
+  "version": "9.0.0",
   "private": true,
   "author": "vue-admin-better",
   "scripts": {
@@ -33,7 +33,7 @@
     "@wangeditor/editor": "^5.1.22",
     "@wangeditor/editor-for-vue": "^5.1.9",
     "axios": "^1.1.3",
-    "core-js": "^3.25.5",
+    "core-js": "^3.26.0",
     "count-vue3": "^3.2.40",
     "cropper-vue3": "^3.2.41",
     "dayjs": "^1.11.6",
@@ -88,7 +88,7 @@
     "chalk-next": "^6.1.5",
     "chokidar-next": "^4.0.14",
     "compression-webpack-plugin": "^10.0.0",
-    "eslint": "^8.25.0",
+    "eslint": "^8.26.0",
     "eslint-config-prettier": "^8.5.0",
     "eslint-plugin-prettier": "^4.2.1",
     "eslint-plugin-vue": "^9.6.0",
