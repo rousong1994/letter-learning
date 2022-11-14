@@ -108,41 +108,41 @@ export const useSettingsStore = defineStore('settings', {
       this.updateTheme()
     },
     updateTheme() {
+      const index = this.theme.themeName.indexOf('-')
+      const themeName = this.theme.themeName.substring(0, index) || 'blue'
+
+      let variables = require(`@vab/styles/variables/vab-${themeName}-variables.module.scss`)
+      if (variables.default) variables = variables.default
+
+      Object.keys(variables).forEach((key) => {
+        if (key.startsWith('vab-')) {
+          useCssVar(key.replace('vab-', '--el-'), ref(null)).value =
+            variables[key]
+        }
+      })
+
+      this.echartsGraphic1 = [
+        variables['vab-color-transition'],
+        variables['vab-color-primary'],
+      ]
+
+      this.echartsGraphic2 = [
+        variables['vab-color-primary-light-5'],
+        variables['vab-color-primary'],
+      ]
+
+      const menuBackground =
+        this.theme.themeName.split('-')[1] || this.theme.themeName
+      document.getElementsByTagName(
+        'body'
+      )[0].className = `vab-theme-${menuBackground}`
+
+      if (this.theme.background !== 'none')
+        document
+          .getElementsByTagName('body')[0]
+          .classList.add(this.theme.background)
+
       nextTick(() => {
-        const index = this.theme.themeName.indexOf('-')
-        const themeName = this.theme.themeName.substring(0, index) || 'blue'
-
-        let variables = require(`@vab/styles/variables/vab-${themeName}-variables.module.scss`)
-        if (variables.default) variables = variables.default
-
-        Object.keys(variables).forEach((key) => {
-          if (key.startsWith('vab-')) {
-            useCssVar(key.replace('vab-', '--el-'), ref(null)).value =
-              variables[key]
-          }
-        })
-
-        this.echartsGraphic1 = [
-          variables['vab-color-transition'],
-          variables['vab-color-primary'],
-        ]
-
-        this.echartsGraphic2 = [
-          variables['vab-color-primary-light-5'],
-          variables['vab-color-primary'],
-        ]
-
-        const menuBackground =
-          this.theme.themeName.split('-')[1] || this.theme.themeName
-        document.getElementsByTagName(
-          'body'
-        )[0].className = `vab-theme-${menuBackground}`
-
-        if (this.theme.background !== 'none')
-          document
-            .getElementsByTagName('body')[0]
-            .classList.add(this.theme.background)
-
         const el = ref(null)
         if (this.theme.menuWidth && this.theme.menuWidth.endsWith('px'))
           useCssVar('--el-left-menu-width', el).value = this.theme.menuWidth
