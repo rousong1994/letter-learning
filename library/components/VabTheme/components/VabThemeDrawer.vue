@@ -26,11 +26,13 @@
     await resetTheme()
     await updateTheme()
     state.drawerVisible = false
+    if (document.body.getBoundingClientRect().width - 1 < 992) location.reload()
   }
 
   const handleSaveTheme = async () => {
     await saveTheme()
     state.drawerVisible = false
+    if (document.body.getBoundingClientRect().width - 1 < 992) location.reload()
   }
 
   const shuffle = (val: string | boolean, list: (string | boolean)[]) =>
