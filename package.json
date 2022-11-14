@@ -1,6 +1,6 @@
 {
   "name": "admin-plus",
-  "version": "9.3.0",
+  "version": "9.3.5",
   "private": true,
   "author": "vue-admin-better",
   "scripts": {
