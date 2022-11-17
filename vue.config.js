@@ -47,7 +47,7 @@ module.exports = defineConfig({
     client: {
       progress: true,
       overlay: {
-        warnings: true,
+        warnings: false,
         errors: true,
       },
     },
@@ -115,10 +115,10 @@ module.exports = defineConfig({
   chainWebpack(config) {
     createChainWebpack(process.env.NODE_ENV, config)
   },
-  runtimeCompiler: true,
+  runtimeCompiler: false,
   productionSourceMap: false,
   css: {
-    sourceMap: true,
+    sourceMap: false,
     extract:
       process.env.NODE_ENV === 'production'
         ? {
