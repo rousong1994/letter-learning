@@ -1,6 +1,6 @@
 {
   "name": "admin-plus",
-  "version": "9.4.5",
+  "version": "9.5.0",
   "private": true,
   "author": "vue-admin-better",
   "scripts": {
@@ -38,7 +38,7 @@
     "cropper-vue3": "^3.2.45",
     "dayjs": "^1.11.6",
     "echarts": "^5.4.0",
-    "element-plus": "^2.2.21",
+    "element-plus": "^2.2.22",
     "file-saver": "^2.0.5",
     "image-conversion": "^2.1.1",
     "js-cookie": "^3.0.1",
