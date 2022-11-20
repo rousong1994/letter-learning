@@ -1,6 +1,6 @@
 {
   "name": "admin-plus",
-  "version": "9.5.0",
+  "version": "9.5.5",
   "private": true,
   "author": "vue-admin-better",
   "scripts": {
@@ -88,7 +88,7 @@
     "chalk-next": "^6.1.5",
     "chokidar-next": "^4.0.14",
     "compression-webpack-plugin": "^10.0.0",
-    "eslint": "^8.27.0",
+    "eslint": "^8.28.0",
     "eslint-config-prettier": "^8.5.0",
     "eslint-plugin-prettier": "^4.2.1",
     "eslint-plugin-vue": "^9.7.0",
@@ -115,7 +115,7 @@
     "unplugin-auto-import": "^0.11.4",
     "unplugin-element-plus": "^0.4.1",
     "unplugin-vue-components": "^0.22.9",
-    "unplugin-vue-define-options": "^0.12.7",
+    "unplugin-vue-define-options": "^0.12.8",
     "vab-templates-vue3": "^0.0.8",
     "vue-eslint-parser": "^9.1.0",
     "vue-global-api": "^0.4.1",
