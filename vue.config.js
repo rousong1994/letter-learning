@@ -45,7 +45,7 @@ module.exports = defineConfig({
   devServer: {
     compress: true,
     client: {
-      progress: true,
+      progress: false,
       overlay: {
         warnings: false,
         errors: true,
@@ -135,7 +135,7 @@ module.exports = defineConfig({
             'library/styles/variables/variables.module.scss'
           )
             return (
-              '@use "sass:math";@use "~@vab/styles/variables/variables.module.scss" as *;' +
+              '@use "~@vab/styles/variables/variables.module.scss" as *;' +
               content
             )
           return content

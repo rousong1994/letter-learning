@@ -353,6 +353,7 @@
 </template>
 
 <style lang="scss">
+  @use 'sass:math';
   .vab-drawer {
     .el-drawer__header {
       padding: $base-padding $base-padding 0 $base-padding;
