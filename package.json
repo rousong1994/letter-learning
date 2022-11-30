@@ -1,6 +1,6 @@
 {
   "name": "admin-plus",
-  "version": "9.7.0",
+  "version": "9.7.5",
   "private": true,
   "author": "vue-admin-better",
   "scripts": {
@@ -65,7 +65,7 @@
     "xlsx": "0.18.5"
   },
   "devDependencies": {
-    "@babel/core": "^7.20.2",
+    "@babel/core": "^7.20.5",
     "@stylelint/postcss-css-in-js": "^0.38.0",
     "@types/file-saver": "^2.0.5",
     "@types/jest": "^29.2.3",
