@@ -1,11 +1,5 @@
 import { App } from 'vue'
 import { loadingText, messageDuration } from '@/config'
-import {
-  ElLoading,
-  ElMessage,
-  ElMessageBox,
-  ElNotification,
-} from 'element-plus'
 import mitt from 'mitt'
 import _ from 'lodash'
 import { globalPropertiesType } from '/#/library'
