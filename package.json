@@ -80,7 +80,7 @@
     "@vue/test-utils": "^2.2.7",
     "body-parser": "^1.20.1",
     "chalk": "^4.1.2",
-    "chokidar-next": "^4.0.14",
+    "chokidar": "^3.5.3",
     "compression-webpack-plugin": "^10.0.0",
     "cropper-vue3": "^3.2.45",
     "eslint": "^8.31.0",
