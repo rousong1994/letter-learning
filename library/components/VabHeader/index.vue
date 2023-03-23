@@ -30,8 +30,8 @@
               :default-active="activeMenu.data"
               menu-trigger="hover"
               mode="horizontal"
-              popper-append-to-body
               style="width: 100%"
+              teleported
               :text-color="variables['menu-color']"
             >
               <template
@@ -227,7 +227,7 @@
 </style>
 
 <!--由于element-plus
-bug使用popper-append-to-body=false会导致多级路由无法显示，故所有菜单必须生成至body下，样式必须放到body下-->
+bug使用teleported=false会导致多级路由无法显示，故所有菜单必须生成至body下，样式必须放到body下-->
 <style lang="scss">
   @use 'sass:math';
   @mixin menuActiveHover {

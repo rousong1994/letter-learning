@@ -12,7 +12,7 @@
 </script>
 
 <template>
-  <el-sub-menu :index="itemOrMenu.path" popper-append-to-body>
+  <el-sub-menu :index="itemOrMenu.path" teleported>
     <template #title>
       <vab-icon
         v-if="itemOrMenu.meta.icon"
