@@ -12,7 +12,7 @@
 </script>
 
 <template>
-  <el-sub-menu :index="itemOrMenu.path" teleported>
+  <el-sub-menu :index="itemOrMenu.path" :teleported="false">
     <template #title>
       <vab-icon
         v-if="itemOrMenu.meta.icon"

@@ -1,7 +1,7 @@
 <template>
   <component :is="menuComponent" v-if="!item.meta.hidden" :item-or-menu="item">
     <template v-if="item.children && item.children.length">
-      <el-scrollbar
+      <!-- <el-scrollbar
         v-if="
           (layout === 'horizontal' && item.children.length > 18) ||
           (layout !== 'horizontal' && collapse && item.children.length > 18)
@@ -13,14 +13,12 @@
           :key="route.path"
           :item="route"
         />
-      </el-scrollbar>
-      <template v-else>
-        <vab-menu
-          v-for="route in item.children"
-          :key="route.path"
-          :item="route"
-        />
-      </template>
+      </el-scrollbar> -->
+      <vab-menu
+        v-for="route in item.children"
+        :key="route.path"
+        :item="route"
+      />
     </template>
   </component>
 </template>
