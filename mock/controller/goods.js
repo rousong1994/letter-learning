@@ -1,6 +1,16 @@
 const List = [
   {
     uuid: '@uuid',
+    icon: 'vuejs-line',
+    title: 'Dash' + 'board Pro',
+    price: '敬请期待',
+    label: ['极简', 'vite'],
+    company: 'vdp',
+    url: 'https://vue-admin-bea' + 'utiful.com/shop-vite',
+    description: '全新一代前端框架',
+  },
+  {
+    uuid: '@uuid',
     icon: 'dashboard-2-line',
     title: 'Dash' + 'board Pro',
     price: 'Admin Pro + Admin Plus 1299版' + '本赠品',
