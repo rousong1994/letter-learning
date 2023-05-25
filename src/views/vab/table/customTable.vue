@@ -283,8 +283,8 @@
         handleHeight()
       }
       const handleHeight = () => {
-        if (state.isFullscreen) state.height = proxy.$baseTableHeight(1) + 210
-        else state.height = proxy.$baseTableHeight(1)
+        if (state.isFullscreen) state.height = $baseTableHeight(1) + 210
+        else state.height = $baseTableHeight(1)
       }
 
       const setSelectRows = (val) => {

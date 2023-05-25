@@ -1,6 +1,6 @@
 {
   "name": "admin-plus",
-  "version": "11.6.5",
+  "version": "11.7.0",
   "private": true,
   "author": "vue-admin-better",
   "scripts": {
@@ -107,7 +107,7 @@
     "vue-eslint-parser": "^9.3.0",
     "vue-global-api": "^0.4.1",
     "vue-unplugins": "^1.0.6",
-    "webpack": "^5.83.1",
+    "webpack": "^5.84.0",
     "webpackbar": "^5.0.2"
   },
   "gitHooks": {
