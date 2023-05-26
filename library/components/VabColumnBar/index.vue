@@ -1,5 +1,4 @@
 <script lang="ts" setup>
-  import { VabRoute } from '/#/router'
   import { isExternal } from '@/utils/validate'
   import { translate } from '@/i18n'
   import { useRoutesStore } from '@/store/modules/routes'
@@ -7,7 +6,7 @@
   import { useSettingsStore } from '@/store/modules/settings'
   import variables from '@vab/styles/variables/variables.module.scss'
 
-  const route: VabRoute = useRoute()
+  const route = useRoute()
   const router = useRouter()
 
   const settingsStore = useSettingsStore()
