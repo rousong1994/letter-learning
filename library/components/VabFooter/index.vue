@@ -10,8 +10,8 @@
 
   onMounted(() => {
     if (
-      document.domain === 'vue-admin-beautiful.com' ||
-      document.domain === 'chu1204505056.gitee.io'
+      location.hostname === 'vue-admin-beautiful.com' ||
+      location.hostname === 'chu1204505056.gitee.io'
     ) {
       beianShow.value = true
     }
