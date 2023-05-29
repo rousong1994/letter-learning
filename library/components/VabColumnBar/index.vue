@@ -130,16 +130,6 @@
     background: $base-column-second-menu-background;
     box-shadow: $base-box-shadow;
 
-    :deep() {
-      * {
-        transition: $base-transition;
-      }
-
-      .el-tabs {
-        box-shadow: $base-box-shadow;
-      }
-    }
-
     &-vertical,
     &-card,
     &-arrow {
@@ -296,12 +286,17 @@
     }
 
     :deep() {
+      * {
+        transition: $base-transition;
+      }
+
       .el-scrollbar__wrap {
         overflow-x: hidden;
       }
 
       .el-tabs {
         position: fixed;
+        box-shadow: $base-box-shadow;
 
         .el-tabs__header.is-left {
           margin-right: 0 !important;
