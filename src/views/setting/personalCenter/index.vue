@@ -304,7 +304,7 @@
         list-style: none;
 
         h5 {
-          margin: -20px 0 5px 0;
+          margin: -20px 0 5px;
         }
 
         :deep() {

@@ -297,7 +297,7 @@
         position: relative;
 
         .title {
-          margin: 0 auto 40px auto;
+          margin: 0 auto 40px;
           font-size: 34px;
           font-weight: bold;
           color: var(--el-color-primary);

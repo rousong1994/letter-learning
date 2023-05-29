@@ -1,5 +1,5 @@
 module.exports = {
-  extends: ['stylelint-config-recess-order', 'stylelint-config-prettier'],
+  extends: ['stylelint-config-recess-order', 'stylelint-config-standard', 'stylelint-config-standard-scss'],
   overrides: [
     {
       files: ['.js', '.jsx', '.ts'].flatMap((ext) => [`*${ext}`, `**/*${ext}`]),
@@ -21,4 +21,10 @@ module.exports = {
       customSyntax: 'postcss-scss',
     },
   ],
+  "rules": {
+    "no-empty-source": null,
+    "selector-class-pattern": null,
+    "no-descending-specificity": null,
+    "selector-pseudo-class-no-unknown": null
+  }
 }
