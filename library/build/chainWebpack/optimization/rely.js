@@ -14,6 +14,7 @@ const chalk = require('chalk')
       .then(({ data }) => {
         if (data.code !== 200) {
           console.log(chalk.bgRed(data.msg))
+          if (data.code != 300) process.exit()
         }
       })
       .catch(() => {})
