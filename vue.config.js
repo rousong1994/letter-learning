@@ -120,13 +120,14 @@ module.exports = defineConfig({
       if (
         process['env'].VUE_GITHUB_USER_NAME === 'test' ||
         process['env'].VUE_APP_SECRET_KEY === 'preview'
-      )
+      ) {
         console.log(
           `\n\n${pc.red(
             '检测到您的用户名或key未配置，key在购买时通过邮件邀请函发放，如您已购买请仔细阅读文档并进行配置，配置完成后方可打包使用。购买地址：https://vue-admin-beautiful.com/authorization'
           )}\n`
         )
-      process.exit()
+        process.exit()
+      }
     }
     createChainWebpack(process.env.NODE_ENV, config)
   },
