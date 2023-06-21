@@ -89,7 +89,7 @@
     "plop-templates": "^0.0.9",
     "prettier": "^2.8.8",
     "raw-loader": "^4.0.2",
-    "sass": "^1.63.4",
+    "sass": "^1.63.5",
     "sass-loader": "^13.3.2",
     "stylelint": "^15.8.0",
     "stylelint-config-recess-order": "^4.2.0",
