@@ -1,6 +1,6 @@
 {
   "name": "admin-plus",
-  "version": "12.0.5",
+  "version": "12.1.0",
   "private": true,
   "author": "vue-admin-better",
   "scripts": {
@@ -59,12 +59,12 @@
     "xlsx": "0.18.5"
   },
   "devDependencies": {
-    "@babel/core": "^7.22.8",
+    "@babel/core": "^7.22.9",
     "@rushstack/eslint-patch": "^1.3.2",
     "@types/file-saver": "^2.0.5",
     "@types/js-cookie": "^3.0.3",
     "@types/lodash-es": "^4.17.7",
-    "@types/node": "^20.4.1",
+    "@types/node": "^20.4.2",
     "@types/nprogress": "^0.2.0",
     "@vue/cli-plugin-babel": "^5.0.8",
     "@vue/cli-plugin-eslint": "^5.0.8",
