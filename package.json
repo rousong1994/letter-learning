@@ -1,6 +1,6 @@
 {
   "name": "admin-plus",
-  "version": "12.3.5",
+  "version": "12.4.0",
   "private": true,
   "author": "vue-admin-better",
   "scripts": {
@@ -35,7 +35,7 @@
     "core-js": "^3.32.0",
     "dayjs": "^1.11.9",
     "echarts": "^5.4.3",
-    "element-plus": "^2.3.8",
+    "element-plus": "^2.3.9",
     "file-saver": "^2.0.5",
     "image-conversion": "^2.1.1",
     "js-cookie": "^3.0.5",
