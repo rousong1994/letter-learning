@@ -111,7 +111,9 @@ export const useSettingsStore = defineStore('settings', {
       const index = this.theme.themeName.indexOf('-')
       const themeName = this.theme.themeName.substring(0, index) || 'blue'
 
-      let variables = require(`@vab/styles/variables/vab-${themeName}-variables.module.scss`)
+      let variables = require(
+        `@vab/styles/variables/vab-${themeName}-variables.module.scss`
+      )
       if (variables.default) variables = variables.default
 
       Object.keys(variables).forEach((key) => {
