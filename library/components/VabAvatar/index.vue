@@ -24,6 +24,9 @@
       case 'personalCenter':
         await router.push('/setting/personalCenter')
         break
+      case 'shop':
+        await window.open('https://www.vue-admin-beautiful.com/shop-vite')
+        break
     }
   }
 </script>
@@ -46,6 +49,10 @@
         <el-dropdown-item command="personalCenter">
           <vab-icon icon="user-line" />
           <span>{{ translate('个人中心') }}</span>
+        </el-dropdown-item>
+        <el-dropdown-item command="shop">
+          <vab-icon icon="vuejs-line" />
+          <span>{{ translate('shop演示地址') }}</span>
         </el-dropdown-item>
         <el-dropdown-item command="logout">
           <vab-icon icon="logout-circle-r-line" />
