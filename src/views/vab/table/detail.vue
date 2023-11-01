@@ -71,7 +71,6 @@
     components: { VabJsonViewer },
     setup() {
       const route = useRoute()
-      const router = useRouter()
 
       const $pub = inject('$pub')
 
@@ -88,8 +87,8 @@
       })
 
       const goBack = async () => {
-        await router.push('/vab/table/comprehensiveTable')
         await delVisitedRoute(handleActivePath(route, true))
+        history.back()
       }
 
       const handleRefreshMainPage = () => {
