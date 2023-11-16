@@ -111,8 +111,8 @@
   export default defineComponent({
     name: 'UserManagement',
     components: {
-      Edit: defineAsyncComponent(() =>
-        import('./components/UserManagementEdit')
+      Edit: defineAsyncComponent(
+        () => import('./components/UserManagementEdit')
       ),
     },
     setup() {

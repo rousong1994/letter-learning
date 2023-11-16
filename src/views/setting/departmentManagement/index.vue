@@ -88,8 +88,8 @@
   export default defineComponent({
     name: 'DepartmentManagement',
     components: {
-      Edit: defineAsyncComponent(() =>
-        import('./components/DepartmentManagementEdit')
+      Edit: defineAsyncComponent(
+        () => import('./components/DepartmentManagementEdit')
       ),
     },
     setup() {

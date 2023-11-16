@@ -145,8 +145,8 @@ const handleData = async ({ config, data, status, statusText }: any) => {
     data && data[messageName]
       ? data[messageName]
       : CODE_MESSAGE[code]
-      ? CODE_MESSAGE[code]
-      : statusText
+        ? CODE_MESSAGE[code]
+        : statusText
   }`
   // 是否显示高亮错误(与errorHandler钩子触发逻辑一致)
   gp.$baseMessage(errMsg, 'error', 'vab-hey-message-error', false)

@@ -107,8 +107,8 @@
   export default defineComponent({
     name: 'RoleManagement',
     components: {
-      Edit: defineAsyncComponent(() =>
-        import('./components/RoleManagementEdit')
+      Edit: defineAsyncComponent(
+        () => import('./components/RoleManagementEdit')
       ),
     },
     setup() {

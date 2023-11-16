@@ -135,9 +135,8 @@ export const useSettingsStore = defineStore('settings', {
 
       const menuBackground =
         this.theme.themeName.split('-')[1] || this.theme.themeName
-      document.getElementsByTagName(
-        'body'
-      )[0].className = `vab-theme-${menuBackground}`
+      document.getElementsByTagName('body')[0].className =
+        `vab-theme-${menuBackground}`
 
       if (this.theme.background !== 'none')
         document
