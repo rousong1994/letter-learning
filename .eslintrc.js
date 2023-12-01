@@ -6,7 +6,6 @@ module.exports = {
     node: true,
   },
   extends: [
-    'vue-global-api',
     'eslint:recommended',
     'plugin:vue/vue3-recommended',
     '@vue/typescript/recommended',
