@@ -299,6 +299,11 @@ html {
       }
     }
 
+      /* el-select */
+      .el-select {
+        min-width: 115px;
+      }
+
     a + a,
    /*   span + span, */
      a + .el-button,
