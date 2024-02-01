@@ -43,5 +43,4 @@ public/video
 *.zip
 *.7z
 *.rar
-/library/styles/variables/vab-red-variables.module.scss
 /.history
