@@ -23,38 +23,31 @@
   </el-row>
 </template>
 
-<script>
-  export default defineComponent({
-    setup() {
-      const list = [
-        {
-          title: '学习必备',
-          description: '查看更多 >>>',
-          colorFrom: '#1890ffb3',
-          colorTo: '#1890ff',
-          icon: 'mac-line',
-          url: 'https://vue-admin-beautiful.com/' + 'authorization',
-        },
-        {
-          title: '分享讨论',
-          description: '查看更多 >>> ',
-          colorFrom: '#1bea7ab3',
-          colorTo: '#1bea7a',
-          icon: 'chat-heart-line',
-          url: 'https://vue-admin-beautiful.com/' + 'authorization',
-        },
-      ]
-
-      const handleOpenWindow = (url) => {
-        window.open(url)
-      }
-
-      return {
-        list,
-        handleOpenWindow,
-      }
-    },
+<script setup>
+  defineOptions({
+    name: 'StoreHeader',
   })
+  const list = ref([
+    {
+      title: '学习必备',
+      description: '查看更多 >>>',
+      colorFrom: '#1890ffb3',
+      colorTo: '#1890ff',
+      icon: 'mac-line',
+      url: 'https://vue-admin-beautiful.com/' + 'authorization',
+    },
+    {
+      title: '分享讨论',
+      description: '查看更多 >>> ',
+      colorFrom: '#1bea7ab3',
+      colorTo: '#1bea7a',
+      icon: 'chat-heart-line',
+      url: 'https://vue-admin-beautiful.com/' + 'authorization',
+    },
+  ])
+  const handleOpenWindow = (url) => {
+    window.open(url)
+  }
 </script>
 
 <style lang="scss" scoped>
