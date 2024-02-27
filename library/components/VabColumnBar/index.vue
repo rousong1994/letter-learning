@@ -264,10 +264,10 @@
         > div {
           svg {
             position: relative;
-            top: 8px;
             display: block;
-            width: $base-font-size-default + 4;
-            height: $base-font-size-default + 4;
+            width: $base-font-size-default + 2;
+            height: $base-font-size-default + 2;
+            margin: auto !important;
           }
 
           [class*='ri-'] {
