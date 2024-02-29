@@ -306,7 +306,7 @@
       const statusFilter = (status) => {
         const statusMap = {
           published: 'success',
-          draft: '',
+          draft: 'primary',
           deleted: 'danger',
         }
         return statusMap[status]
