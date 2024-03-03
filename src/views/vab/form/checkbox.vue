@@ -12,11 +12,11 @@
     <vab-card shadow="hover">
       <template #header><span>多选框组</span></template>
       <el-checkbox-group v-model="checkList">
-        <el-checkbox label="复选框 A" />
-        <el-checkbox label="复选框 B" />
-        <el-checkbox label="复选框 C" />
-        <el-checkbox disabled label="禁用" />
-        <el-checkbox disabled label="选中且禁用" />
+        <el-checkbox label="复选框 A" value="复选框 A" />
+        <el-checkbox label="复选框 B" value="复选框 B" />
+        <el-checkbox label="复选框 C" value="复选框 C" />
+        <el-checkbox disabled label="禁用" value="禁用" />
+        <el-checkbox disabled label="选中且禁用" value="选中且禁用" />
       </el-checkbox-group>
     </vab-card>
     <vab-card shadow="hover">

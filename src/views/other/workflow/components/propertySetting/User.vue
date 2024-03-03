@@ -33,10 +33,14 @@
       </el-form-item>
       <el-form-item label="活动性质">
         <el-checkbox-group v-model="form.type">
-          <el-checkbox label="美食/餐厅线上活动" name="type" />
-          <el-checkbox label="地推活动" name="type" />
-          <el-checkbox label="线下主题活动" name="type" />
-          <el-checkbox label="单纯品牌曝光" name="type" />
+          <el-checkbox
+            label="美食/餐厅线上活动"
+            value="美食/餐厅线上活动"
+            name="type"
+          />
+          <el-checkbox label="地推活动" value="地推活动" name="type" />
+          <el-checkbox label="线下主题活动" value="线下主题活动" name="type" />
+          <el-checkbox label="单纯品牌曝光" value="单纯品牌曝光" name="type" />
         </el-checkbox-group>
       </el-form-item>
       <el-form-item label="特殊资源">

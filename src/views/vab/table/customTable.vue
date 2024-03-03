@@ -82,6 +82,7 @@
                   <el-checkbox
                     :disabled="element.disableCheck === true"
                     :label="element.label"
+                    :value="element.label"
                   >
                     {{ element.label }}
                   </el-checkbox>

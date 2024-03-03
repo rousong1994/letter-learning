@@ -17,8 +17,8 @@
       </el-form-item>
       <el-form-item label="角色" prop="roles">
         <el-checkbox-group v-model="form.roles">
-          <el-checkbox label="admin" />
-          <el-checkbox label="editor" />
+          <el-checkbox label="admin" value="admin" />
+          <el-checkbox label="editor" value="editor" />
         </el-checkbox-group>
       </el-form-item>
     </el-form>

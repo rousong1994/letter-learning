@@ -40,6 +40,7 @@
             v-for="item in btnRoles"
             :key="item.value"
             :label="item.value"
+            :value="item.value"
           >
             {{ item.lable }}
           </el-checkbox>
