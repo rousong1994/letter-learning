@@ -230,8 +230,12 @@
             "
             @change="updateTheme"
           >
-            <el-radio-button class="none" label="none" />
-            <el-radio-button class="vab-background" label="vab-background" />
+            <el-radio-button class="none" label="none" value="none" />
+            <el-radio-button
+              class="vab-background"
+              label="vab-background"
+              value="vab-background"
+            />
           </el-radio-group>
         </el-form-item>
         <el-form-item :label="translate('菜单宽度')">

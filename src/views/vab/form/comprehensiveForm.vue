@@ -11,9 +11,15 @@
         <vab-query-form>
           <vab-query-form-left-panel>
             <el-radio-group v-model="labelPosition">
-              <el-radio-button label="left">左对齐</el-radio-button>
-              <el-radio-button label="right">右对齐</el-radio-button>
-              <el-radio-button label="top">顶部对齐</el-radio-button>
+              <el-radio-button label="left" value="left">
+                左对齐
+              </el-radio-button>
+              <el-radio-button label="right" value="right">
+                右对齐
+              </el-radio-button>
+              <el-radio-button label="top" value="top">
+                顶部对齐
+              </el-radio-button>
             </el-radio-group>
           </vab-query-form-left-panel>
         </vab-query-form>

@@ -19,9 +19,9 @@
         <span>单选框组</span>
       </template>
       <el-radio-group v-model="radio3">
-        <el-radio :label="3">备选项</el-radio>
-        <el-radio :label="6">备选项</el-radio>
-        <el-radio :label="9">备选项</el-radio>
+        <el-radio :label="3" value="3">备选项</el-radio>
+        <el-radio :label="6" value="6">备选项</el-radio>
+        <el-radio :label="9" value="9">备选项</el-radio>
       </el-radio-group>
     </vab-card>
     <vab-card shadow="hover">
@@ -29,10 +29,10 @@
         <span>按钮样式</span>
       </template>
       <el-radio-group v-model="radio4">
-        <el-radio-button label="上海" />
-        <el-radio-button label="北京" />
-        <el-radio-button label="广州" />
-        <el-radio-button label="深圳" />
+        <el-radio-button label="上海" value="上海" />
+        <el-radio-button label="北京" value="北京" />
+        <el-radio-button label="广州" value="广州" />
+        <el-radio-button label="深圳" value="深圳" />
       </el-radio-group>
     </vab-card>
     <vab-card shadow="hover">
