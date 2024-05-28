@@ -27,7 +27,7 @@
     "@element-plus/icons-vue": "^2.3.1",
     "@logicflow/core": "^1.2.27",
     "@logicflow/extension": "^1.2.27",
-    "@vueuse/core": "^10.9.0",
+    "@vueuse/core": "^10.10.0",
     "@vueuse/head": "^2.0.0",
     "@wangeditor/editor": "^5.1.23",
     "@wangeditor/editor-for-vue": "^5.1.12",
