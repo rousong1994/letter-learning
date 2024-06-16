@@ -105,7 +105,7 @@
         {
           icon: 'code-box-line',
           title: '源码',
-          link: 'https://github.com/chuzhixin',
+          link: 'https://github.com/zxwk1998',
           color: '#b37feb',
         },
         {

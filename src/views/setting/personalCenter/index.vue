@@ -12,7 +12,7 @@
               {{ form.description }}
             </div>
             <div class="personal-center-user-info-follow">
-              <a href="https://github.com/chuzhixin" target="_blank">
+              <a href="https://github.com/zxwk1998" target="_blank">
                 <el-button round type="primary">
                   <vab-icon icon="group-line" />
                   Follow me

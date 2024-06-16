@@ -73,7 +73,7 @@
               <el-button type="primary">购买源码 ￥799</el-button>
             </a>
             <a
-              href="https://github.com/chuzhixin/vue-admin-better/"
+              href="https://github.com/zxwk1998/vue-admin-better/"
               target="_blank"
             >
               <el-button type="warning">开源免费版</el-button>

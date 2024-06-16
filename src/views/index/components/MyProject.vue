@@ -41,7 +41,7 @@
           colorTo: 'var(--el-color-transition)',
           icon: 'vuejs-line',
           url:
-            'https://github.com/chuzhixin/' +
+            'https://github.com/zxwk1998/' +
             'vue-admin-better/' +
             'tree/master',
         },
@@ -57,7 +57,7 @@
           colorTo: 'var(--el-color-primary)',
           icon: 'dashboard-line',
           url:
-            'https://github.com/chuzhixin/' +
+            'https://github.com/zxwk1998/' +
             'vue-admin-better/tree/vue3.0-antdv',
         },
         {

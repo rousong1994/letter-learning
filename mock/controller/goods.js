@@ -29,7 +29,7 @@ const List = [
     price: '免费',
     label: ['vue3', 'arco-design', 'MIT协议'],
     company: 'vab',
-    url: 'https://github.com/chuzhixin/vue-admin-arco',
+    url: 'https://github.com/zxwk1998/vue-admin-arco',
     description:
       '在字节跳动' +
       'arco-desi' +
@@ -44,7 +44,7 @@ const List = [
     price: '免费',
     label: ['vue', 'element-ui', 'MIT协议'],
     company: 'vab',
-    url: 'https://github.com/chuzhixin/vue-admin-better',
+    url: 'https://github.com/zxwk1998/vue-admin-better',
     description: '绝佳的开源、' + '企业级、' + '中后台前端框架',
   },
   {
