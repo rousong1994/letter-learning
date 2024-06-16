@@ -39,11 +39,7 @@ const List = [
   },
   {
     uuid: '@uuid',
-    svg:
-      'https://fastly.jsdelivr.net/gh/' +
-      'chuzh' +
-      'ixin/image' +
-      '/logo/vab.svg',
+    svg: 'https://gcore.jsdelivr.net/gh/chuzhixin/image/logo/vab.svg',
     title: 'vue-admin-better',
     price: '免费',
     label: ['vue', 'element-ui', 'MIT协议'],
@@ -53,16 +49,12 @@ const List = [
   },
   {
     uuid: '@uuid',
-    svg:
-      'https://fastly.jsdelivr.net/gh/' +
-      'chuzh' +
-      'ixin/image' +
-      '/logo/vdb.svg',
+    svg: 'https://gcore.jsdelivr.net/gh/chuzhixin/image/logo/vdb.svg',
     title: 'vue-datav-beautiful-pro',
     price: 'Admin Pro + Adm' + 'in Plus 1299版本赠品',
     label: ['数据大屏'],
     company: 'vdb',
-    url: 'https://github.com/vue-' + 'datav-beautiful',
+    url: 'https://github.com/vue-datav-beautiful',
     description: '立志做' + '国内最好' + '的数据大屏应用',
   },
   {

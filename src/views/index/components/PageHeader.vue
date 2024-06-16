@@ -15,7 +15,7 @@
       },
       {
         avatar:
-          'https://fastly.jsdelivr.net/gh/' +
+          'https://gcore.jsdelivr.net/gh/' +
           'chuzh' +
           'ixin/image' +
           '/user/fwfmiao.gif',
