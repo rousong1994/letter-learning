@@ -39,7 +39,7 @@ const List = [
   },
   {
     uuid: '@uuid',
-    svg: 'https://gcore.jsdelivr.net/gh/chuzhixin/image/logo/vab.svg',
+    svg: 'https://gcore.jsdelivr.net/gh/zxwk1998/image/logo/vab.svg',
     title: 'vue-admin-better',
     price: '免费',
     label: ['vue', 'element-ui', 'MIT协议'],
@@ -49,7 +49,7 @@ const List = [
   },
   {
     uuid: '@uuid',
-    svg: 'https://gcore.jsdelivr.net/gh/chuzhixin/image/logo/vdb.svg',
+    svg: 'https://gcore.jsdelivr.net/gh/zxwk1998/image/logo/vdb.svg',
     title: 'vue-datav-beautiful-pro',
     price: 'Admin Pro + Adm' + 'in Plus 1299版本赠品',
     label: ['数据大屏'],

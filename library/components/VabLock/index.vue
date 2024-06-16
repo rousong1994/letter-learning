@@ -16,12 +16,12 @@
   const { handleLock: _handleLock, handleUnLock: _handleUnLock } = settingsStore
 
   const background = ref(
-    'https://gcore.jsdelivr.net/gh/chuzhixin/image/vab-image-lock/' +
+    'https://gcore.jsdelivr.net/gh/zxwk1998/image/vab-image-lock/' +
       `${Math.round(Math.random() * 31)}.jpg`
   )
   const randomBackground = () => {
     background.value =
-      'https://gcore.jsdelivr.net/gh/chuzhixin/image/vab-image-lock/' +
+      'https://gcore.jsdelivr.net/gh/zxwk1998/image/vab-image-lock/' +
       `${Math.round(Math.random() * 31)}.jpg`
   }
 
