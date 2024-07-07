@@ -166,7 +166,7 @@
         passwordType: 'password',
         redirect: undefined,
         timer: 0,
-        codeUrl: 'https://www.oschina.net/action/user/captcha',
+        codeUrl: '//www.oschina.net/action/user/captcha',
         previewText: '',
       })
 
@@ -196,7 +196,7 @@
         })
       }
       const changeCode = () => {
-        state.codeUrl = `https://www.oschina.net/action/user/captcha?timestamp=${new Date().getTime()}`
+        state.codeUrl = `//www.oschina.net/action/user/captcha?timestamp=${new Date().getTime()}`
       }
 
       // 国家法律法规要求显示备案号 实际项目请自行为自己的备案信息及域名

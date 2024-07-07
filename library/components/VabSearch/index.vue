@@ -53,7 +53,7 @@
     if (item.url) {
       window.open(item.url)
     } else {
-      window.open(`https://www.baidu.com/s?wd=${item.value}`)
+      window.open(`//www.baidu.com/s?wd=${item.value}`)
     }
   }
 </script>

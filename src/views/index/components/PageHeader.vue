@@ -10,19 +10,19 @@
     description: '',
     avatarList: [
       {
-        avatar: 'https://i.gtimg.cn/club/item/face/img/2/15922_100.gif',
+        avatar: '//i.gtimg.cn/club/item/face/img/2/15922_100.gif',
         username: 'good luck',
       },
       {
         avatar:
-          'https://gcore.jsdelivr.net/gh/' +
+          '//gcore.jsdelivr.net/gh/' +
           'chuzh' +
           'ixin/image' +
           '/user/fwfmiao.gif',
         username: 'FlowPea' + 'kFish',
       },
       {
-        avatar: 'https://i.gtimg.cn/club/item/face/img/3/15643_100.gif',
+        avatar: '//i.gtimg.cn/club/item/face/img/3/15643_100.gif',
         username: '嘻嘻',
       },
     ],

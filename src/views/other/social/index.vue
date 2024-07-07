@@ -25,7 +25,7 @@
 
       const handleSocialLogin = () => {
         const loading = $baseLoading()
-        login(`https://github.com/login/oauth/authorize`, {
+        login(`//github.com/login/oauth/authorize`, {
           client_id:
             process.env.NODE_ENV === 'development'
               ? 'bb8dfd34f6c6a57367e3'

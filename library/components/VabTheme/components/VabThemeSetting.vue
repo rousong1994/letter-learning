@@ -15,7 +15,7 @@
     $pub('random-theme')
   }
   const buy = () => {
-    window.open('https://vue-admin-beautiful.com/authorization')
+    window.open('//vue-admin-beautiful.com/authorization')
   }
   const getCode = () => {
     if (process.env.NODE_ENV === 'development') $pub('get-code')

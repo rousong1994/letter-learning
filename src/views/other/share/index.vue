@@ -70,7 +70,7 @@
       }
 
       onMounted(() => {
-        state.form.url = 'https://vue-admin-beautiful.com/admin-plus'
+        state.form.url = '//vue-admin-beautiful.com/admin-plus'
       })
 
       return {

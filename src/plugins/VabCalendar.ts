@@ -1,5 +1,5 @@
 /** @type {*}
- * https://github.com/jjonline/calendar.js/blob/master/calendar.js
+ * //github.com/jjonline/calendar.js/blob/master/calendar.js
  */
 
 const VabCalendar: any = {
