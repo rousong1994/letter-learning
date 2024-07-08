@@ -11,7 +11,7 @@
     "build:report": "vue-cli-service build --report",
     "build:test": "vue-cli-service build --mode test",
     "global:install": "npm install -g nrm,cnpm,npm-check-updates,rimraf --registry=https://registry.npmmirror.com",
-    "globle:update": "ncu -g",
+    "global:update": "ncu -g",
     "lint:eslint": "eslint {src,mock,library}/**/*.{vue,js,ts} --fix",
     "lint:prettier": "prettier {src,mock,library}/**/*.{html,vue,css,sass,scss,js,ts,md} --write",
     "lint:stylelint": "stylelint {src,mock,library}/**/*.{vue,css,sass,scss} --fix --cache --cache-location node_modules/.cache/stylelint/",
