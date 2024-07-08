@@ -34,7 +34,7 @@
       colorFrom: '#1890ffb3',
       colorTo: '#1890ff',
       icon: 'mac-line',
-      url: '//vue-admin-beautiful.com/' + 'authorization',
+      url: '//vuejs-core.cn/' + 'authorization',
     },
     {
       title: '分享讨论',
@@ -42,7 +42,7 @@
       colorFrom: '#1bea7ab3',
       colorTo: '#1bea7a',
       icon: 'chat-heart-line',
-      url: '//vue-admin-beautiful.com/' + 'authorization',
+      url: '//vuejs-core.cn/' + 'authorization',
     },
   ])
   const handleOpenWindow = (url) => {

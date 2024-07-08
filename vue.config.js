@@ -122,7 +122,7 @@ module.exports = defineConfig({
       ) {
         console.log(
           `\n\n${pc.red(
-            '检测到您的用户名或key未配置，key在购买时通过邮件邀请函发放，如您已购买请仔细阅读文档并进行配置，配置完成后方可打包使用。购买地址：https://vue-admin-beautiful.com/authorization'
+            '检测到您的用户名或key未配置，key在购买时通过邮件邀请函发放，如您已购买请仔细阅读文档并进行配置，配置完成后方可打包使用。购买地址：//vuejs-core.cn/authorization'
           )}\n`
         )
         process.exit()

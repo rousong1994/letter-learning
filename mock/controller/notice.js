@@ -9,13 +9,13 @@ const List = [
     email: '@email',
     image: '//i.gtimg.cn/club/item/face/img/0/15640_100.gif',
     notice:
-      'Admin Pro：<a target="_blank" href="//vue-admin-beautiful.com/admin-pro">点我</a>',
+      'Admin Pro：<a target="_blank" href="//vuejs-core.cn/admin-pro">点我</a>',
   },
   {
     email: '@email',
     image: '//i.gtimg.cn/club/item/face/img/9/15919_100.gif',
     notice:
-      'Admin Plus：<a target="_blank" href="//vue-admin-beautiful.com/admin-plus">点我</a>',
+      'Admin Plus：<a target="_blank" href="//vuejs-core.cn/admin-plus">点我</a>',
   },
 ]
 

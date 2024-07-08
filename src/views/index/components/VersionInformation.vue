@@ -66,7 +66,7 @@
         <tr>
           <td>授权渠道</td>
           <td colspan="3">
-            <a href="//vue-admin-beautiful.com/authorization" target="_blank">
+            <a href="//vuejs-core.cn/authorization" target="_blank">
               <el-button type="primary">购买源码 ￥799</el-button>
             </a>
             <a href="//github.com/zxwk1998/vue-admin-better/" target="_blank">
