@@ -14,12 +14,8 @@
         username: 'good luck',
       },
       {
-        avatar:
-          '//gcore.jsdelivr.net/gh/' +
-          'chuzh' +
-          'ixin/image' +
-          '/user/fwfmiao.gif',
-        username: 'FlowPea' + 'kFish',
+        avatar: '//gcore.jsdelivr.net/gh/chuzhixin/image/user/fwfmiao.gif',
+        username: 'FlowPeakFish',
       },
       {
         avatar: '//i.gtimg.cn/club/item/face/img/3/15643_100.gif',
@@ -48,14 +44,7 @@
   }
 
   onMounted(() => {
-    // 仅在开发坏境和演示地址调用首页更新提示AD，防止正式环境触发更新推广
-    if (
-      location.hostname.includes('vue-admin-beautiful') ||
-      location.hostname.includes('chu1204505056') ||
-      location.hostname.includes('localhost') ||
-      location.hostname.includes('127.0.0.1')
-    )
-      fetchData()
+    fetchData()
   })
 </script>
 
