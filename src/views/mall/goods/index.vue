@@ -55,10 +55,7 @@
               {{ item.description }}
             </div>
             <div class="goods-detail">
-              <a
-                :href="item.url + '?hmsr=admin-plus&hmpl=&hmcu=&hmkw=&hmci='"
-                target="_blank"
-              >
+              <a :href="item.url" target="_blank">
                 <el-button text type="primary">查看详情</el-button>
               </a>
             </div>
