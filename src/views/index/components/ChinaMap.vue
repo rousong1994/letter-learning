@@ -44,7 +44,8 @@
 
       const getMap = async () => {
         const { data } = await axios({
-          url: 'json/china.json',
+          // url: 'json/china.json',
+          url: 'https://unpkg.com/echarts@4.9.0/map/json/china.json',
           method: 'get',
         })
         VabChart.registerMap('china', data)
