@@ -318,7 +318,6 @@
     position: relative;
     box-sizing: border-box;
     display: flex;
-    align-content: center;
     align-items: center;
     justify-content: space-between;
     min-height: $base-tabs-height;
@@ -356,6 +355,7 @@
           }
 
           .el-tabs__header {
+            margin: 0 0 1px 0;
             border-bottom: 0;
 
             .el-tabs__nav {
@@ -397,6 +397,7 @@
           }
 
           .el-tabs__header {
+            margin: 0 0 1px 0;
             border-bottom: 0;
 
             .el-tabs__nav {
@@ -456,6 +457,7 @@
           }
 
           .el-tabs__header {
+            margin: 0 0 -1px 0;
             border-bottom: 0;
 
             .el-tabs__nav {
