@@ -6,7 +6,7 @@ const { Random } = require('mockjs')
  * @returns {string}
  */
 function handleRandomImage(/* width = 50, height = 50 */) {
-  //return `//picsum.photos/${width}/${height}?random=${Random.guid()}`
+  //return `https://picsum.photos/${width}/${height}?random=${Random.guid()}`
   return (
     'https://gcore.jsdelivr.net/gh/' +
     'chuzh' +

@@ -2,7 +2,7 @@
   const { dependencies, devDependencies, lastBuildTime, version } = __APP_INFO__
 
   const handleUrl = (name: string) => {
-    window.open(`//github.com/${name}/releases`)
+    window.open(`https://github.com/${name}/releases`)
   }
 </script>
 
