@@ -115,7 +115,7 @@
   "gitHooks": {
     "pre-commit": "lint-staged"
   },
-  "homepage": "https://chu1204505056.gitee.io/admin-plus",
+  "homepage": "https://vuejs-core.cn/admin-plus",
   "license": "Mozilla Public License Version 2.0",
   "lint-staged": {
     "*.{js,jsx,vue}": [
@@ -128,6 +128,6 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/vue-admin-beautiful/admin-plus.git"
+    "url": "git+https://github.com/zxwk2024/admin-plus.git"
   }
 }

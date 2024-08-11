@@ -38,7 +38,7 @@
   // 获取源码地址
   $sub('get-code', () => {
     window.open(
-      `https://github.com/vue-admin-beautiful/admin-plus/blob/main/${componentRef.value.$options.__source}`
+      `https://github.com/zxwk2024/admin-plus/blob/main/${componentRef.value.$options.__source}`
     )
   })
 

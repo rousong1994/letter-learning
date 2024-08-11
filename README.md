@@ -10,9 +10,9 @@
 - 如果您经过 qq 群聊天记录、翻阅文档、百度后努力尝试仍无法解决问题，可通过 vip 群寻求帮助，讨论时间法定工作日 10 点-16 点。
 - 2021 年 3 月 6 日后，main 分支支持 ts、js 混合开发，建议不熟悉 ts 的用户继续使用 js，熟悉 ts 用户可自行选择开发语言。
 - 对于热心回答群内其他成员问题的用户，所提建议将优先被采纳，并可获得部分内测版本体验资格。
-- 关于举报盗版侵权：请发送举报材料至zhangwenjia@vue-admin-beautiful.cn，一经查实，官司所得收入 20%归举报人所有，80%归律师事务所所有。
-- 关于客服人员满意度评价以及相关建议：请发送材料至zhangwenjia@vue-admin-beautiful.cn，邮件标题：满意度评价，邮件正文：评价依据，我们必将认真对待每一位客户的诉求。
-- 关于 bug 反馈：请发送材料至zhangwenjia@vue-admin-beautiful.cn，邮件标题：bug 反馈，邮件正文：bug 截图及描述。
+- 关于举报盗版侵权：请发送举报材料至fanhuihui1998@126.com，一经查实，官司所得收入 20%归举报人所有，80%归律师事务所所有。
+- 关于客服人员满意度评价以及相关建议：请发送材料至fanhuihui1998@126.com，邮件标题：满意度评价，邮件正文：评价依据，我们必将认真对待每一位客户的诉求。
+- 关于 bug 反馈：请发送材料至fanhuihui1998@126.com，邮件标题：bug 反馈，邮件正文：bug 截图及描述。
 
 ## 🔈 框架使用约定
 
@@ -37,7 +37,7 @@
 
 - 💻 常规版演示地址：[admin-plus](//vuejs-core.cn/admin-plus/)
 - 📝 使用文档：(文档地址及密码请查看 vip 群群公告第一条)
-- 🗃 更新日志：[Releases](https://github.com/vue-admin-beautiful/admin-plus/releases)
+- 🗃 更新日志：[Releases](https://github.com/zxwk2024/admin-plus/releases)
 - 📌 付费版及 vip 群购买地址：[购买地址](//vuejs-core.cn/authorization/)
 
 ## 🌱 版本
@@ -46,13 +46,13 @@
 
 - 对于感兴趣的提交(commit)，可使用精选(Cherry-Pick)复制到自己的项目中
 
-| 分支名                                                                                      | 是否精简提交 | 是否精简功能 | 是否支持多国语言 | 同步时间 |                                                                                                    维护人                                                                                                    |
-| ------------------------------------------------------------------------------------------- | :----------: | :----------: | :--------------: | :------: | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
-| [dev](https://github.com/vue-admin-beautiful/admin-plus/tree/webpack5)                      |      ❌      |      ❌      |        ✔        |   即时   |                                                                                                     All                                                                                                      |
-| [main](https://github.com/vue-admin-beautiful/admin-plus/)                                  |      ❌      |      ❌      |        ✔        | 10-30 天 |   <a href="https://github.com/zxwk1998" target="_blank"><img style="border-radius:999px" src="https://avatars3.githubusercontent.com/u/26647258?s=50&u=753921fb23f418996dffd6196e89729fcb2329ed&v=4"/></a>   |
-| [release/main](https://github.com/vue-admin-beautiful/admin-plus/tree/release/main)         |      ✔      |      ❌      |        ✔        | 40-60 天 | <a href="https://github.com/FlowPeakFish" target="_blank"><img style="border-radius:999px" src="https://avatars3.githubusercontent.com/u/29328241?s=50&u=bb0977b405ccf1a101ce4e18e4fb8d958854ca60&v=4"/></a> |
-| [release/template](https://github.com/vue-admin-beautiful/admin-plus/tree/release/template) |      ✔      |      ✔      |        ✔        | 40-60 天 | <a href="https://github.com/FlowPeakFish" target="_blank"><img style="border-radius:999px" src="https://avatars3.githubusercontent.com/u/29328241?s=50&u=bb0977b405ccf1a101ce4e18e4fb8d958854ca60&v=4"/></a> |
-| [release/seed](https://github.com/vue-admin-beautiful/admin-plus/tree/release/seed)         |      ✔      |      ✔      |        ❌        | 40-60 天 | <a href="https://github.com/FlowPeakFish" target="_blank"><img style="border-radius:999px" src="https://avatars3.githubusercontent.com/u/29328241?s=50&u=bb0977b405ccf1a101ce4e18e4fb8d958854ca60&v=4"/></a> |
+| 分支名                                                                           | 是否精简提交 | 是否精简功能 | 是否支持多国语言 | 同步时间 |                                                                                                    维护人                                                                                                    |
+| -------------------------------------------------------------------------------- | :----------: | :----------: | :--------------: | :------: | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
+| [dev](https://github.com/zxwk2024/admin-plus/tree/webpack5)                      |      ❌      |      ❌      |        ✔        |   即时   |                                                                                                     All                                                                                                      |
+| [main](https://github.com/zxwk2024/admin-plus/)                                  |      ❌      |      ❌      |        ✔        | 10-30 天 |   <a href="https://github.com/zxwk1998" target="_blank"><img style="border-radius:999px" src="https://avatars3.githubusercontent.com/u/26647258?s=50&u=753921fb23f418996dffd6196e89729fcb2329ed&v=4"/></a>   |
+| [release/main](https://github.com/zxwk2024/admin-plus/tree/release/main)         |      ✔      |      ❌      |        ✔        | 40-60 天 | <a href="https://github.com/FlowPeakFish" target="_blank"><img style="border-radius:999px" src="https://avatars3.githubusercontent.com/u/29328241?s=50&u=bb0977b405ccf1a101ce4e18e4fb8d958854ca60&v=4"/></a> |
+| [release/template](https://github.com/zxwk2024/admin-plus/tree/release/template) |      ✔      |      ✔      |        ✔        | 40-60 天 | <a href="https://github.com/FlowPeakFish" target="_blank"><img style="border-radius:999px" src="https://avatars3.githubusercontent.com/u/29328241?s=50&u=bb0977b405ccf1a101ce4e18e4fb8d958854ca60&v=4"/></a> |
+| [release/seed](https://github.com/zxwk2024/admin-plus/tree/release/seed)         |      ✔      |      ✔      |        ❌        | 40-60 天 | <a href="https://github.com/FlowPeakFish" target="_blank"><img style="border-radius:999px" src="https://avatars3.githubusercontent.com/u/29328241?s=50&u=bb0977b405ccf1a101ce4e18e4fb8d958854ca60&v=4"/></a> |
 
 ## ✅ 版权须知
 

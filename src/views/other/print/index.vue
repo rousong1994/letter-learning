@@ -67,7 +67,7 @@
         ElMessageBox.prompt('', '自定义打印', {
           inputType: 'textarea',
           inputValue: `<h1>Vue Admin Plus</h1>
-<p>vue-admin-beautiful.com</p>`,
+<p>veujs-core.cn</p>`,
           inputErrorMessage: 'Invalid Email',
           confirmButtonText: '打印',
         })
