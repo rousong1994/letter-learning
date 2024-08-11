@@ -669,7 +669,7 @@ const List = [
       //   },
       // },
       {
-        path: '//github.com/chuzhixin/vue-admin-beautiful?utm_source=gold_browser_extension',
+        path: 'https://github.com/zxwk1998/vue-admin-better',
         name: 'ExternalLink',
         meta: {
           title: '外链',
@@ -925,7 +925,7 @@ const List = [
     ],
   },
   {
-    path: '//github.com/chuzhixin/vue-admin-beautiful?utm_source=gold_browser_extension',
+    path: 'https://github.com/zxwk1998/vue-admin-better',
     name: 'Github',
     component: 'Layout',
     meta: {
@@ -938,7 +938,7 @@ const List = [
     },
     children: [
       {
-        path: '//github.com/chuzhixin/vue-admin-beautiful?utm_source=gold_browser_extension',
+        path: 'https://github.com/zxwk1998/vue-admin-better',
         name: 'GithubExternalLink',
         component: '@/views/github/githubExternalLink/index',
         meta: {

@@ -15,7 +15,7 @@
     <img
       ref="imageRef"
       :src="
-        '//gcore.jsdelivr.net/gh/' +
+        'https://gcore.jsdelivr.net/gh/' +
         'chuzh' +
         'ixin/image' +
         '/table/vab-im' +

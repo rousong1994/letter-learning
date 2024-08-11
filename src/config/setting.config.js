@@ -13,7 +13,7 @@ module.exports = {
   // 简写
   abbreviation: 'vab-admin-plus',
   // pro版本copyright可随意修改
-  copyright: 'chuzhixin 1204505056@qq.com',
+  copyright: 'zxwk1998',
   // 缓存路由的最大数量
   keepAliveMaxNum: 20,
   // 路由模式，是否为hash模式

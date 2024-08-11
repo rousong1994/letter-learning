@@ -694,7 +694,7 @@ export const asyncRoutes: VabRouteRecord[] = [
       //   },
       // },
       {
-        path: '//github.com/chuzhixin/vue-admin-beautiful?utm_source=gold_browser_extension',
+        path: 'https://github.com/zxwk1998/vue-admin-better',
         name: 'ExternalLink',
         meta: {
           title: '外链',
@@ -953,7 +953,7 @@ export const asyncRoutes: VabRouteRecord[] = [
     ],
   },
   {
-    path: '//github.com/chuzhixin/vue-admin-beautiful?utm_source=gold_browser_extension',
+    path: 'https://github.com/zxwk1998/vue-admin-better',
     name: 'Github',
     component: Layout,
     meta: {
@@ -966,7 +966,7 @@ export const asyncRoutes: VabRouteRecord[] = [
     },
     children: [
       {
-        path: '//github.com/chuzhixin/vue-admin-beautiful?utm_source=gold_browser_extension',
+        path: 'https://github.com/zxwk1998/vue-admin-better',
         name: 'GithubExternalLink',
         component: () => import('@/views/github/githubExternalLink/index.vue'),
         meta: {

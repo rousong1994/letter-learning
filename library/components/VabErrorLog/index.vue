@@ -11,12 +11,12 @@
   const searchList = [
     {
       title: '百度搜索',
-      url: '//www.baidu.com/baidu?wd=',
+      url: 'https://www.baidu.com/baidu?wd=',
       icon: 'baidu-line',
     },
     {
       title: '谷歌搜索',
-      url: '//www.google.com/search?q=',
+      url: 'https://www.google.com/search?q=',
       icon: 'google-line',
     },
   ]

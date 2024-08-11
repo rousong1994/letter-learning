@@ -1,7 +1,7 @@
 <template>
   <div class="errorLog-container">
     <el-button type="primary" @click="handleError">
-      点击模拟一个chuzhixinjiayou的错误
+      点击模拟一个zxwk1998jiayou的错误
     </el-button>
     <error-test v-if="show" />
   </div>

@@ -40,7 +40,7 @@
           colorFrom: 'var(--el-color-primary)',
           colorTo: 'var(--el-color-transition)',
           icon: 'vuejs-line',
-          url: '//github.com/zxwk1998/vue-admin-better/tree/master',
+          url: 'https://github.com/zxwk1998/vue-admin-better/tree/master',
         },
         {
           title: 'vue-admin-better-antdv(vue3.x)',
@@ -49,7 +49,7 @@
           colorFrom: 'var(--el-color-transition)',
           colorTo: 'var(--el-color-primary)',
           icon: 'dashboard-line',
-          url: '//github.com/zxwk1998/vue-admin-better/tree/vue3.0-antdv',
+          url: 'https://github.com/zxwk1998/vue-admin-better/tree/vue3.0-antdv',
         },
         {
           title: 'vue-admin-arco(vue3.x)',
@@ -58,7 +58,7 @@
           colorFrom: 'var(--el-color-primary)',
           colorTo: 'var(--el-color-transition)',
           icon: 'dashboard-line',
-          url: '//github.com/chuzhixin/vue-admin-arco',
+          url: 'https://github.com/zxwk1998/vue-admin-arco',
         },
       ]
 

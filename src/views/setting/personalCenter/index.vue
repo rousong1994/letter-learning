@@ -12,7 +12,7 @@
               {{ form.description }}
             </div>
             <div class="personal-center-user-info-follow">
-              <a href="//github.com/zxwk1998" target="_blank">
+              <a href="https://github.com/zxwk1998" target="_blank">
                 <el-button round type="primary">
                   <vab-icon icon="group-line" />
                   Follow me
@@ -214,8 +214,8 @@
         vabCropperRef: null,
         activeName: 'first',
         form: {
-          fullName: 'chuzhixin',
-          nickname: 'good luck',
+          fullName: 'zxwk1998',
+          nickname: 'zxwk1998',
           sex: 2,
           description: _description,
         },

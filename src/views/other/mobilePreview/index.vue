@@ -5,7 +5,7 @@
         <div class="mobile-content">
           <iframe
             class="mobile-content-iframe"
-            src="//m.baike.so.com/doc/8246271-8563260.html"
+            src="https://m.baike.so.com/doc/8246271-8563260.html"
           />
         </div>
       </el-col>
@@ -28,7 +28,7 @@
             <p>
               对了这是我知乎对于vue-admin-beautiful项目的回答，骂我可以，但请不要骂我的孩子。
               <a
-                href="//www.zhihu.com/question/423592827/answer/1502779880"
+                href="https://www.zhihu.com/question/423592827/answer/1502779880"
                 target="_blank"
               >
                 //www.zhihu.com/question/423592827/answer/1502779880

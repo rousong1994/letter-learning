@@ -17,7 +17,7 @@ export const useUserStore = defineStore('user', {
   state: (): UserModuleType => ({
     token: getToken() as string,
     username: '游客',
-    avatar: '//i.gtimg.cn/club/item/face/img/2/15922_100.gif',
+    avatar: 'https://i.gtimg.cn/club/item/face/img/2/15922_100.gif',
   }),
   getters: {
     getToken: (state) => state.token,
@@ -54,7 +54,7 @@ export const useUserStore = defineStore('user', {
       const aclStore = useAclStore()
       aclStore.setFull(true)
       this.setUsername('admin(未开启登录拦截)')
-      this.setAvatar('//i.gtimg.cn/club/item/face/img/2/15922_100.gif')
+      this.setAvatar('https://i.gtimg.cn/club/item/face/img/2/15922_100.gif')
     },
     /**
      * @description 设置token并发送提醒
@@ -154,7 +154,7 @@ export const useUserStore = defineStore('user', {
     async resetAll() {
       this.setToken('')
       this.setUsername('游客')
-      this.setAvatar('//i.gtimg.cn/club/item/face/img/2/15922_100.gif')
+      this.setAvatar('https://i.gtimg.cn/club/item/face/img/2/15922_100.gif')
 
       const aclStore = useAclStore()
       const routesStore = useRoutesStore()

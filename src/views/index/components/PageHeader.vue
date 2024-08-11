@@ -10,15 +10,15 @@
     description: '',
     avatarList: [
       {
-        avatar: '//i.gtimg.cn/club/item/face/img/2/15922_100.gif',
+        avatar: 'https://i.gtimg.cn/club/item/face/img/2/15922_100.gif',
         username: 'good luck',
       },
       {
-        avatar: '//gcore.jsdelivr.net/gh/chuzhixin/image/user/fwfmiao.gif',
+        avatar: 'https://gcore.jsdelivr.net/gh/zxwk1998/image/user/fwfmiao.gif',
         username: 'FlowPeakFish',
       },
       {
-        avatar: '//i.gtimg.cn/club/item/face/img/3/15643_100.gif',
+        avatar: 'https://i.gtimg.cn/club/item/face/img/3/15643_100.gif',
         username: '嘻嘻',
       },
     ],

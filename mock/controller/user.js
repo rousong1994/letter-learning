@@ -104,7 +104,7 @@ module.exports = [
           username,
           roles,
           permissions,
-          avatar: '//i.gtimg.cn/club/item/face/img/2/16022_100.gif',
+          avatar: 'https://i.gtimg.cn/club/item/face/img/2/16022_100.gif',
         },
       }
     },

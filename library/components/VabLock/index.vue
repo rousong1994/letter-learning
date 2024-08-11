@@ -16,13 +16,10 @@
   const { handleLock: _handleLock, handleUnLock: _handleUnLock } = settingsStore
 
   const background = ref(
-    '//gcore.jsdelivr.net/gh/zxwk1998/image/vab-image-lock/' +
-      `${Math.round(Math.random() * 31)}.jpg`
+    `https://gcore.jsdelivr.net/gh/zxwk1998/image/vab-image-lock/${Math.round(Math.random() * 31)}.jpg`
   )
   const randomBackground = () => {
-    background.value =
-      '//gcore.jsdelivr.net/gh/zxwk1998/image/vab-image-lock/' +
-      `${Math.round(Math.random() * 31)}.jpg`
+    background.value = `https://gcore.jsdelivr.net/gh/zxwk1998/image/vab-image-lock/${Math.round(Math.random() * 31)}.jpg`
   }
 
   const validatePass = (rule: any, value: string, callback: any) => {

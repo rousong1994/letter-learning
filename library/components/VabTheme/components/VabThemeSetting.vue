@@ -15,7 +15,7 @@
     $pub('random-theme')
   }
   const buy = () => {
-    window.open('//vuejs-core.cn/authorization')
+    window.open('https://vuejs-core.cn/authorization')
   }
   const getCode = () => {
     if (process.env.NODE_ENV === 'development') $pub('get-code')

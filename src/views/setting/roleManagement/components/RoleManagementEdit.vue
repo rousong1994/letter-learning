@@ -21,7 +21,7 @@
               '/mall',
               '/noColumn',
               '/setting',
-              '//github.com/chuzhixin/vue-admin-beautiful?utm_source=gold_browser_extension',
+              'https://github.com/zxwk1998/vue-admin-better',
               '/error',
             ]"
             :default-expanded-keys="[]"

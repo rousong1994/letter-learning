@@ -46,7 +46,7 @@
   <div class="speech-synthesis-container">
     <div v-if="!speech.isSupported">
       Your browser does not support SpeechSynthesis API,
-      <a href="//caniuse.com/mdn-api_speechsynthesis" target="_blank">
+      <a href="https://caniuse.com/mdn-api_speechsynthesis" target="_blank">
         more details
       </a>
     </div>

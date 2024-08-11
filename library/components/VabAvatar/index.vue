@@ -25,7 +25,7 @@
         await router.push('/setting/personalCenter')
         break
       case 'shop':
-        await window.open('//www.vue-admin-beautiful.com/shop-vite')
+        await window.open('https://www.vue-admin-beautiful.com/shop-vite')
         break
     }
   }

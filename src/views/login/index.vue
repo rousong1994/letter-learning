@@ -166,7 +166,7 @@
         passwordType: 'password',
         redirect: undefined,
         timer: 0,
-        codeUrl: '//www.oschina.net/action/user/captcha',
+        codeUrl: 'https://www.oschina.net/action/user/captcha',
         previewText: '',
       })
 

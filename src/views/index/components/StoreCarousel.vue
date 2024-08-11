@@ -5,7 +5,7 @@
     <el-carousel-item v-for="item in 4" :key="item">
       <img
         alt=""
-        :src="'//gcore.jsdelivr.net/gh/chuzhixin/image/table/vab-image-1.jpg'"
+        :src="'https://gcore.jsdelivr.net/gh/zxwk1998/image/table/vab-image-1.jpg'"
       />
     </el-carousel-item>
   </el-carousel>

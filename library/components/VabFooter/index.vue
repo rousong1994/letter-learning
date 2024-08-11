@@ -17,7 +17,7 @@
     <!-- <a
       v-if="beianShow"
       class="beian"
-      href="//beian.miit.gov.cn/#/Integrated/index"
+      href="https://beian.miit.gov.cn/#/Integrated/index"
       target="_blank"
     >
       鲁ICP备2021002317号-1
