@@ -31,10 +31,7 @@ if (process.env.NODE_ENV === 'production') {
       gp.$pub('vab-update')
 
       //如果是演示环境，更新后移除主题，用不到可删除
-      if (
-        location.hostname === 'veujs-core.cn' ||
-        location.hostname === 'chu1204505056.gitee.io'
-      )
+      if (location.hostname === 'veujs-core.cn')
         localStorage.removeItem('theme')
       // gp.$baseNotify(
       //   '更新版本完成，10S后刷新项目',
