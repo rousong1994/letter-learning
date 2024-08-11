@@ -669,7 +669,7 @@ const List = [
       //   },
       // },
       {
-        path: 'https://github.com/zxwk1998/vue-admin-better',
+        path: '//github.com/zxwk1998/vue-admin-better',
         name: 'ExternalLink',
         meta: {
           title: '外链',
@@ -925,7 +925,7 @@ const List = [
     ],
   },
   {
-    path: 'https://github.com/zxwk1998/vue-admin-better',
+    path: '//github.com/zxwk1998/vue-admin-better',
     name: 'Github',
     component: 'Layout',
     meta: {
@@ -938,7 +938,7 @@ const List = [
     },
     children: [
       {
-        path: 'https://github.com/zxwk1998/vue-admin-better',
+        path: '//github.com/zxwk1998/vue-admin-better',
         name: 'GithubExternalLink',
         component: '@/views/github/githubExternalLink/index',
         meta: {

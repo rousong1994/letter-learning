@@ -694,7 +694,7 @@ export const asyncRoutes: VabRouteRecord[] = [
       //   },
       // },
       {
-        path: 'https://github.com/zxwk1998/vue-admin-better',
+        path: '//github.com/zxwk1998/vue-admin-better',
         name: 'ExternalLink',
         meta: {
           title: '外链',
@@ -953,7 +953,7 @@ export const asyncRoutes: VabRouteRecord[] = [
     ],
   },
   {
-    path: 'https://github.com/zxwk1998/vue-admin-better',
+    path: '//github.com/zxwk1998/vue-admin-better',
     name: 'Github',
     component: Layout,
     meta: {
@@ -966,7 +966,7 @@ export const asyncRoutes: VabRouteRecord[] = [
     },
     children: [
       {
-        path: 'https://github.com/zxwk1998/vue-admin-better',
+        path: '//github.com/zxwk1998/vue-admin-better',
         name: 'GithubExternalLink',
         component: () => import('@/views/github/githubExternalLink/index.vue'),
         meta: {
