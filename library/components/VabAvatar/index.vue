@@ -25,7 +25,7 @@
         await router.push('/setting/personalCenter')
         break
       case 'shop':
-        await window.open('https://www.veujs-core.cn/shop-vite')
+        await window.open('https://vuejs-core.cn/shop-vite')
         break
     }
   }
