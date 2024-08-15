@@ -1,17 +1,15 @@
 <template>
   <div class="detail-container">
-    <el-page-header :content="'【' + title + '】详情页面'" @back="goBack" />
-    <el-alert
-      :closable="false"
-      show-icon
-      title="详情页菜单高亮，并缓存详情页，返回上一页再次打开可看到效果，dynamicNewTab可配置详情页只打开一个tab页还是可以根据参数不同无限打开多个，当前展示的是可以打开多个"
-      type="success"
+    <el-page-header
+      :content="'【' + route.query.title + '】详情页'"
+      @back="goBack"
     />
-    <el-form inline :model="form">
+    <el-alert :closable="false" title="当前详情页允许多开" />
+    <el-form inline :model="form" @submit.prevent>
       <el-form-item label="输入框缓存">
-        <el-input v-model="form.text" />
+        <el-input v-model="form.text" clearable style="width: 200px" />
       </el-form-item>
-      <el-form-item :label-width="0">
+      <el-form-item label="操作">
         <el-button
           :icon="Refresh"
           type="primary"
@@ -22,10 +20,7 @@
       </el-form-item>
     </el-form>
 
-    <el-descriptions border :column="3" title="详情">
-      <template #extra>
-        <el-button size="small" type="primary">操作</el-button>
-      </template>
+    <el-descriptions border :column="2" title="详情">
       <el-descriptions-item>
         <template #label>标题</template>
         {{ route.query.title }}
@@ -40,84 +35,64 @@
       </el-descriptions-item>
       <el-descriptions-item>
         <template #label>评级</template>
-        <el-rate v-model="route.query.rate" disabled />
+        <el-rate v-model="rate" disabled />
       </el-descriptions-item>
-
       <el-descriptions-item>
         <template #label>备注</template>
         {{ route.query.description }}
       </el-descriptions-item>
-      <el-descriptions-item>
-        <template #label>
-          <i class="el-icon-office-building"></i>
-          联系地址
-        </template>
-        江苏省苏州市吴中区吴中大道 1188 号
-      </el-descriptions-item>
     </el-descriptions>
-
-    <vab-json-viewer copyable :expand-depth="5" sort :value="route" />
   </div>
 </template>
 
-<script>
+<script lang="ts" setup>
+  import { Refresh } from '@element-plus/icons-vue'
   import { useTabsStore } from '@/store/modules/tabs'
   import { handleActivePath } from '@/utils/routes'
-  import VabJsonViewer from 'vue-json-viewer'
-  import { Refresh } from '@element-plus/icons-vue'
 
-  export default defineComponent({
+  defineOptions({
     name: 'Detail',
-    components: { VabJsonViewer },
-    setup() {
-      const route = useRoute()
+  })
 
-      const $pub = inject('$pub')
+  const route: any = useRoute()
+  const $pub = inject<any>('$pub')
+  const tabsStore = useTabsStore()
+  const { changeTabsMeta, delVisitedRoute } = tabsStore
+  const form = reactive<any>({ text: '' })
+  const rate = ref<number>(Number.parseInt(route.query.rate))
 
-      const tabsStore = useTabsStore()
-      const { changeTabsMeta, delVisitedRoute } = tabsStore
+  const goBack = async () => {
+    await delVisitedRoute(handleActivePath(route, true))
+    history.back()
+  }
 
-      const state = reactive({
-        route: { query: { title: '加载中' } },
-        rate: 0,
-        form: {
-          text: '',
-        },
-        title: '加载中',
-      })
+  const handleRefreshMainPage = () => {
+    $pub('reload-router-view', 'ComprehensiveTable')
+  }
 
-      const goBack = async () => {
-        await delVisitedRoute(handleActivePath(route, true))
-        history.back()
-      }
-
-      const handleRefreshMainPage = () => {
-        $pub('reload-router-view', 'ComprehensiveTable')
-      }
-
-      onMounted(() => {
-        changeTabsMeta({
-          title: '详情页',
-          meta: {
-            title: `${route.query.title} 详情页`,
-          },
-        })
-        state.title = route.query.title
-        state.route = {
-          path: route.path,
-          params: route.params,
-          query: { ...route.query, ...{ rate: parseInt(route.query.rate) } },
-          name: route.name,
-          meta: route.meta,
-        }
-      })
-
-      return {
-        ...toRefs(state),
-        goBack,
-        handleRefreshMainPage,
-        Refresh,
-      }
-    },
+  onMounted(() => {
+    changeTabsMeta({
+      title: '详情页',
+      meta: {
+        title: `${route.query.title} 详情页`,
+      },
+    })
   })
 </script>
+
+<style lang="scss" scoped>
+  .default-table-detail-container {
+    :deep() {
+      .el-form--inline {
+        .el-form-item {
+          margin-right: 10px;
+        }
+      }
+
+      .el-descriptions__label {
+        min-width: 80px !important;
+        text-align: right;
+      }
+    }
+  }
+</style>
