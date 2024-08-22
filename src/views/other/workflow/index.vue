@@ -40,8 +40,8 @@
 <script>
   import { getList } from '@/api/workflow'
   import LogicFlow from '@logicflow/core'
+  import '@logicflow/core/lib/style/index.css'
   import { Menu, Snapshot } from '@logicflow/extension'
-  import '@logicflow/core/dist/index.css'
   import '@logicflow/extension/lib/style/index.css'
   import NodePanel from './components/lFComponents/NodePanel'
   import AddPanel from './components/lFComponents/AddPanel'
