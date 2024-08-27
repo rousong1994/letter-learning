@@ -1,6 +1,6 @@
 {
   "name": "admin-plus",
-  "version": "13.6.0",
+  "version": "13.6.5",
   "private": true,
   "author": "vue-admin-better",
   "scripts": {
@@ -25,18 +25,18 @@
   },
   "dependencies": {
     "@element-plus/icons-vue": "^2.3.1",
-    "@logicflow/core": "^2.0.1",
-    "@logicflow/extension": "^2.0.1",
-    "@vueuse/core": "^11.0.1",
+    "@logicflow/core": "^2.0.3",
+    "@logicflow/extension": "^2.0.4",
+    "@vueuse/core": "^11.0.3",
     "@vueuse/head": "^2.0.0",
     "@wangeditor/editor": "^5.1.23",
     "@wangeditor/editor-for-vue": "^5.1.12",
-    "axios": "^1.7.4",
+    "axios": "^1.7.5",
     "core-js": "^3.38.1",
     "dayjs": "^1.11.13",
     "disable-devtool": "^0.3.7",
     "echarts": "^5.5.1",
-    "element-plus": "^2.8.0",
+    "element-plus": "^2.8.1",
     "file-saver": "^2.0.5",
     "image-conversion": "^2.1.1",
     "js-cookie": "^3.0.5",
@@ -110,7 +110,7 @@
     "vue-eslint-parser": "^9.4.3",
     "vue-global-api": "^0.4.1",
     "vue-unplugins": "^1.0.6",
-    "webpack": "^5.93.0",
+    "webpack": "^5.94.0",
     "webpackbar": "^6.0.1"
   },
   "gitHooks": {
