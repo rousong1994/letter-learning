@@ -17,66 +17,68 @@
     </template>
     <el-scrollbar>
       <table class="table">
-        <tr>
-          <td @dblclick="handleUrl('vuejs/core')">vue</td>
-          <td>
-            {{ dependencies['vue'] }}
-            <el-popover
-              content="已升级至最新版本"
-              placement="top-start"
-              trigger="hover"
-              :width="200"
-            >
-              <template #reference>
-                <vab-icon icon="arrow-up-line" />
-              </template>
-            </el-popover>
-          </td>
-          <td @dblclick="handleUrl('antfu/unplugin-auto-import')">
-            unplugin-auto-import
-          </td>
-          <td>{{ devDependencies['unplugin-auto-import'] }}</td>
-        </tr>
-        <tr>
-          <td @dblclick="handleUrl('vuejs/pinia')">pinia</td>
-          <td>{{ dependencies['pinia'] }}</td>
-          <td>vue-router</td>
-          <td>{{ dependencies['vue-router'] }}</td>
-        </tr>
-        <tr>
-          <td @dblclick="handleUrl('microsoft/TypeScript')">typescript</td>
-          <td>{{ devDependencies['typescript'] }}</td>
-          <td @dblclick="handleUrl('element-plus/element-plus')">
-            element-plus
-          </td>
-          <td>
-            {{ dependencies['element-plus'] }}
-            <el-popover
-              content="已升级至最新版本"
-              placement="top-start"
-              trigger="hover"
-              :width="200"
-            >
-              <template #reference>
-                <vab-icon icon="arrow-up-line" />
-              </template>
-            </el-popover>
-          </td>
-        </tr>
-        <tr>
-          <td>授权渠道</td>
-          <td colspan="3">
-            <a href="https://vuejs-core.cn/authorization" target="_blank">
-              <el-button type="primary">购买源码 ￥799</el-button>
-            </a>
-            <a
-              href="https://github.com/zxwk1998/vue-admin-better/"
-              target="_blank"
-            >
-              <el-button type="warning">开源免费版</el-button>
-            </a>
-          </td>
-        </tr>
+        <tbody>
+          <tr>
+            <td @dblclick="handleUrl('vuejs/core')">vue</td>
+            <td>
+              {{ dependencies['vue'] }}
+              <el-popover
+                content="已升级至最新版本"
+                placement="top-start"
+                trigger="hover"
+                :width="200"
+              >
+                <template #reference>
+                  <vab-icon icon="arrow-up-line" />
+                </template>
+              </el-popover>
+            </td>
+            <td @dblclick="handleUrl('antfu/unplugin-auto-import')">
+              unplugin-auto-import
+            </td>
+            <td>{{ devDependencies['unplugin-auto-import'] }}</td>
+          </tr>
+          <tr>
+            <td @dblclick="handleUrl('vuejs/pinia')">pinia</td>
+            <td>{{ dependencies['pinia'] }}</td>
+            <td>vue-router</td>
+            <td>{{ dependencies['vue-router'] }}</td>
+          </tr>
+          <tr>
+            <td @dblclick="handleUrl('microsoft/TypeScript')">typescript</td>
+            <td>{{ devDependencies['typescript'] }}</td>
+            <td @dblclick="handleUrl('element-plus/element-plus')">
+              element-plus
+            </td>
+            <td>
+              {{ dependencies['element-plus'] }}
+              <el-popover
+                content="已升级至最新版本"
+                placement="top-start"
+                trigger="hover"
+                :width="200"
+              >
+                <template #reference>
+                  <vab-icon icon="arrow-up-line" />
+                </template>
+              </el-popover>
+            </td>
+          </tr>
+          <tr>
+            <td>授权渠道</td>
+            <td colspan="3">
+              <a href="https://vuejs-core.cn/authorization" target="_blank">
+                <el-button type="primary">购买源码 ￥799</el-button>
+              </a>
+              <a
+                href="https://github.com/zxwk1998/vue-admin-better/"
+                target="_blank"
+              >
+                <el-button type="warning">开源免费版</el-button>
+              </a>
+            </td>
+          </tr>
+        </tbody>
       </table>
     </el-scrollbar>
   </vab-card>
