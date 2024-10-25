@@ -265,6 +265,8 @@
 
 <style lang="scss" scoped>
   .order {
+    margin-bottom: $base-margin;
+
     &-card1 {
       &-content {
         text-align: center;
@@ -294,7 +296,5 @@
         }
       }
     }
-
-    margin-bottom: $base-margin;
   }
 </style>
