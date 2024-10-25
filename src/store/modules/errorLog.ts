@@ -1,7 +1,7 @@
 /**
  * @description 异常捕获的状态拦截，请勿修改
  */
-import { ErrorLogModuleType } from '/#/store'
+import type { ErrorLogModuleType } from '/#/store'
 
 export const useErrorLogStore = defineStore('errorLog', {
   state: (): ErrorLogModuleType => ({

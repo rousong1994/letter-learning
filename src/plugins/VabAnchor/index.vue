@@ -52,7 +52,8 @@
         for (let i = 0; i <= this.floorList.length + 1; i++) {
           if (
             val > floorObject[`floor${i}`] &&
-            (val <= floorObject[`floor${parseInt(i + 1)}`] || val <= Infinity)
+            (val <= floorObject[`floor${Number.parseInt(i + 1)}`] ||
+              val <= Number.POSITIVE_INFINITY)
           ) {
             this.step = `${i}`
           }
@@ -61,8 +62,8 @@
     },
     mounted() {
       this.getFloorDistance()
-      document.getElementById('app').addEventListener('scroll', () => {
-        this.scrolltop = document.getElementById('app').scrollTop
+      document.querySelector('#app').addEventListener('scroll', () => {
+        this.scrolltop = document.querySelector('#app').scrollTop
       })
     },
     methods: {
@@ -79,7 +80,7 @@
           const timer = setInterval(() => {
             i++
             distance += smallInterval
-            document.getElementById('app').scrollTop = distance
+            document.querySelector('#app').scrollTop = distance
             if (i == 50) {
               clearInterval(timer)
             }
@@ -90,7 +91,7 @@
           const timer = setInterval(() => {
             i++
             distance -= smallInterval
-            document.getElementById('app').scrollTop = distance
+            document.querySelector('#app').scrollTop = distance
             if (i == 50) {
               clearInterval(timer)
             }

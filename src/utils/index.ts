@@ -13,8 +13,8 @@ export function parseTime(time: string | number | Date, cFormat: string) {
   if (typeof time === 'object') {
     date = time
   } else {
-    if (typeof time === 'string' && /^[0-9]+$/.test(time)) {
-      time = parseInt(time)
+    if (typeof time === 'string' && /^\d+$/.test(time)) {
+      time = Number.parseInt(time)
     }
     if (typeof time === 'number' && time.toString().length === 10) {
       time = time * 1000
@@ -31,7 +31,7 @@ export function parseTime(time: string | number | Date, cFormat: string) {
     a: date.getDay(),
   }
   return format.replace(
-    /{([ymdhisa])+}/g,
+    /{([adhimsy])+}/g,
     (result: string | any[], key: string) => {
       let value = formatObj[key]
       if (key === 'a') {
@@ -53,7 +53,7 @@ export function parseTime(time: string | number | Date, cFormat: string) {
  */
 export function formatTime(time: any | number | Date, option: any) {
   if (`${time}`.length === 10) {
-    time = parseInt(time) * 1000
+    time = Number.parseInt(time) * 1000
   } else {
     time = +time
   }
@@ -153,8 +153,8 @@ export function translateTreeToData(data: any[]) {
       })
       const child = data.children
       if (child) {
-        for (let i = 0; i < child.length; i++) {
-          loop(child[i])
+        for (const element of child) {
+          loop(element)
         }
       }
     }

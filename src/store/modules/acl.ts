@@ -1,4 +1,4 @@
-import { AclModuleType } from '/#/store'
+import type { AclModuleType } from '/#/store'
 
 export const useAclStore = defineStore('acl', {
   state: (): AclModuleType => ({

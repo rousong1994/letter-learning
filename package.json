@@ -61,6 +61,7 @@
   },
   "devDependencies": {
     "@babel/core": "^7.25.9",
+    "@element-plus/eslint-config": "^0.0.20241024",
     "@rushstack/eslint-patch": "^1.10.4",
     "@types/file-saver": "^2.0.7",
     "@types/js-cookie": "^3.0.6",
@@ -82,6 +83,7 @@
     "chokidar": "^4.0.1",
     "compression-webpack-plugin": "^11.1.0",
     "eslint": "^8.57.0",
+    "eslint-define-config": "^2.1.0",
     "eslint-plugin-prettier": "^5.2.1",
     "eslint-plugin-vue": "9.18.1",
     "filemanager-webpack-plugin": "^8.0.0",

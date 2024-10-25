@@ -1,13 +1,13 @@
 import { saveAs } from 'file-saver'
-import { utils, SSF, write, BookType } from 'xlsx'
+import type { BookType } from 'xlsx'
+import { SSF, utils, write } from 'xlsx'
 
 function generateArray(table: any) {
   const out: any[] = []
   const rows = table.querySelectorAll('tr')
   const ranges: any[] = []
-  for (let R = 0; R < rows.length; ++R) {
+  for (const [R, row] of rows.entries()) {
     const outRow: any[] = []
-    const row = rows[R]
     const columns = row.querySelectorAll('td')
     for (const cell of columns) {
       let colspan = cell.getAttribute('colspan')

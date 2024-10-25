@@ -4,7 +4,7 @@ const effects = {}
 const components = {}
 for (const filename of effectList) {
   const name = filename.replace('./', '').replace('.vue', '')
-  const type = name.substring(0, name.indexOf('-'))
+  const type = name.slice(0, Math.max(0, name.indexOf('-')))
   const raw = require(`!!raw-loader!./${name}`).default
   const component = requireEffect(filename).default
   const html = /<template>(.*?)<\/template>/g

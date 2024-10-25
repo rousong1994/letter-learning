@@ -12,11 +12,11 @@ if (isServer) {
   requestAnimationFrame = window.requestAnimationFrame
   cancelAnimationFrame = window.cancelAnimationFrame
   let prefix
-  for (let i = 0; i < prefixes.length; i++) {
+  for (const prefix_ of prefixes) {
     if (requestAnimationFrame && cancelAnimationFrame) {
       break
     }
-    prefix = prefixes[i]
+    prefix = prefix_
     requestAnimationFrame =
       requestAnimationFrame || window[`${prefix}RequestAnimationFrame`]
     cancelAnimationFrame =
@@ -27,7 +27,7 @@ if (isServer) {
 
   if (!requestAnimationFrame || !cancelAnimationFrame) {
     requestAnimationFrame = function (callback) {
-      const currTime = new Date().getTime()
+      const currTime = Date.now()
       const timeToCall = Math.max(0, 16 - (currTime - lastTime))
       const id = window.setTimeout(() => {
         callback(currTime + timeToCall)

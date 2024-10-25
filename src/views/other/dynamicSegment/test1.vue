@@ -30,9 +30,9 @@
             },
           })
 
-          const _route = route.matched[0].children.filter(
+          const _route = route.matched[0].children.find(
             (item) => item.name === 'Test1'
-          )[0]
+          )
           const id = route.path.substring(
             route.path.lastIndexOf('/') + 1,
             route.path.length

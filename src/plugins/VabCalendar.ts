@@ -227,14 +227,14 @@ const VabCalendar: any = {
    */
   Gan: [
     '\u7532',
-    '\u4e59',
-    '\u4e19',
-    '\u4e01',
-    '\u620a',
-    '\u5df1',
-    '\u5e9a',
-    '\u8f9b',
-    '\u58ec',
+    '\u4E59',
+    '\u4E19',
+    '\u4E01',
+    '\u620A',
+    '\u5DF1',
+    '\u5E9A',
+    '\u8F9B',
+    '\u58EC',
     '\u7678',
   ],
 
@@ -245,18 +245,18 @@ const VabCalendar: any = {
    * @return Cn string
    */
   Zhi: [
-    '\u5b50',
-    '\u4e11',
-    '\u5bc5',
-    '\u536f',
-    '\u8fb0',
-    '\u5df3',
+    '\u5B50',
+    '\u4E11',
+    '\u5BC5',
+    '\u536F',
+    '\u8FB0',
+    '\u5DF3',
     '\u5348',
-    '\u672a',
+    '\u672A',
     '\u7533',
     '\u9149',
-    '\u620c',
-    '\u4ea5',
+    '\u620C',
+    '\u4EA5',
   ],
 
   /**
@@ -266,18 +266,18 @@ const VabCalendar: any = {
    * @return Cn string
    */
   Animals: [
-    '\u9f20',
-    '\u725b',
-    '\u864e',
+    '\u9F20',
+    '\u725B',
+    '\u864E',
     '\u5154',
-    '\u9f99',
-    '\u86c7',
-    '\u9a6c',
-    '\u7f8a',
+    '\u9F99',
+    '\u86C7',
+    '\u9A6C',
+    '\u7F8A',
     '\u7334',
-    '\u9e21',
-    '\u72d7',
-    '\u732a',
+    '\u9E21',
+    '\u72D7',
+    '\u732A',
   ],
 
   /**
@@ -359,30 +359,30 @@ const VabCalendar: any = {
    * @return Cn string
    */
   solarTerm: [
-    '\u5c0f\u5bd2',
-    '\u5927\u5bd2',
-    '\u7acb\u6625',
-    '\u96e8\u6c34',
-    '\u60ca\u86f0',
+    '\u5C0F\u5BD2',
+    '\u5927\u5BD2',
+    '\u7ACB\u6625',
+    '\u96E8\u6C34',
+    '\u60CA\u86F0',
     '\u6625\u5206',
-    '\u6e05\u660e',
-    '\u8c37\u96e8',
-    '\u7acb\u590f',
-    '\u5c0f\u6ee1',
-    '\u8292\u79cd',
-    '\u590f\u81f3',
-    '\u5c0f\u6691',
+    '\u6E05\u660E',
+    '\u8C37\u96E8',
+    '\u7ACB\u590F',
+    '\u5C0F\u6EE1',
+    '\u8292\u79CD',
+    '\u590F\u81F3',
+    '\u5C0F\u6691',
     '\u5927\u6691',
-    '\u7acb\u79cb',
+    '\u7ACB\u79CB',
     '\u5904\u6691',
-    '\u767d\u9732',
-    '\u79cb\u5206',
-    '\u5bd2\u9732',
-    '\u971c\u964d',
-    '\u7acb\u51ac',
-    '\u5c0f\u96ea',
-    '\u5927\u96ea',
-    '\u51ac\u81f3',
+    '\u767D\u9732',
+    '\u79CB\u5206',
+    '\u5BD2\u9732',
+    '\u971C\u964D',
+    '\u7ACB\u51AC',
+    '\u5C0F\u96EA',
+    '\u5927\u96EA',
+    '\u51AC\u81F3',
   ],
 
   /**
@@ -601,16 +601,16 @@ const VabCalendar: any = {
    * @return Cn string
    */
   nStr1: [
-    '\u65e5',
-    '\u4e00',
-    '\u4e8c',
-    '\u4e09',
-    '\u56db',
-    '\u4e94',
-    '\u516d',
-    '\u4e03',
-    '\u516b',
-    '\u4e5d',
+    '\u65E5',
+    '\u4E00',
+    '\u4E8C',
+    '\u4E09',
+    '\u56DB',
+    '\u4E94',
+    '\u516D',
+    '\u4E03',
+    '\u516B',
+    '\u4E5D',
     '\u5341',
   ],
 
@@ -620,7 +620,7 @@ const VabCalendar: any = {
    * @trans ['初','十','廿','卅']
    * @return Cn string
    */
-  nStr2: ['\u521d', '\u5341', '\u5eff', '\u5345'],
+  nStr2: ['\u521D', '\u5341', '\u5EFF', '\u5345'],
 
   /**
    * 月份转农历称呼速查表
@@ -629,18 +629,18 @@ const VabCalendar: any = {
    * @return Cn string
    */
   nStr3: [
-    '\u6b63',
-    '\u4e8c',
-    '\u4e09',
-    '\u56db',
-    '\u4e94',
-    '\u516d',
-    '\u4e03',
-    '\u516b',
-    '\u4e5d',
+    '\u6B63',
+    '\u4E8C',
+    '\u4E09',
+    '\u56DB',
+    '\u4E94',
+    '\u516D',
+    '\u4E03',
+    '\u516B',
+    '\u4E5D',
     '\u5341',
-    '\u51ac',
-    '\u814a',
+    '\u51AC',
+    '\u814A',
   ],
 
   /**
@@ -649,7 +649,7 @@ const VabCalendar: any = {
    * @return Number
    * @eg:var count = calendar.lYearDays(1987) ;//count=387
    */
-  lYearDays: function (y: number) {
+  lYearDays(y: number) {
     let i,
       sum = 348
     for (i = 0x8000; i > 0x8; i >>= 1) {
@@ -664,7 +664,7 @@ const VabCalendar: any = {
    * @return Number (0-12)
    * @eg:var leapMonth = calendar.leapMonth(1987) ;//leapMonth=6
    */
-  leapMonth: function (y: number) {
+  leapMonth(y: number) {
     //闰字编码 \u95f0
     return this.lunarInfo[y - 1900] & 0xf
   },
@@ -675,7 +675,7 @@ const VabCalendar: any = {
    * @return Number (0、29、30)
    * @eg:var leapMonthDay = calendar.leapDays(1987) ;//leapMonthDay=29
    */
-  leapDays: function (y: number) {
+  leapDays(y: number) {
     if (this.leapMonth(y)) {
       return this.lunarInfo[y - 1900] & 0x10000 ? 30 : 29
     }
@@ -689,7 +689,7 @@ const VabCalendar: any = {
    * @return Number (-1、29、30)
    * @eg:var MonthDay = calendar.monthDays(1987,9) ;//MonthDay=29
    */
-  monthDays: function (y: number, m: number) {
+  monthDays(y: number, m: number) {
     if (m > 12 || m < 1) {
       return -1
     } //月份参数从1至12，参数错误返回-1
@@ -703,7 +703,7 @@ const VabCalendar: any = {
    * @return Number (-1、28、29、30、31)
    * @eg:var solarMonthDay = calendar.leapDays(1987) ;//solarMonthDay=30
    */
-  solarDays: function (y: number, m: number) {
+  solarDays(y: number, m: number) {
     if (m > 12 || m < 1) {
       return -1
     } //若参数错误 返回-1
@@ -721,7 +721,7 @@ const VabCalendar: any = {
    * @param  lYear 农历年的年份数
    * @return Cn string
    */
-  toGanZhiYear: function (lYear: number) {
+  toGanZhiYear(lYear: number) {
     let ganKey = (lYear - 3) % 10
     let zhiKey = (lYear - 3) % 12
     if (ganKey === 0) ganKey = 10 //如果余数为0则为最后一个天干
@@ -735,14 +735,14 @@ const VabCalendar: any = {
    * @param  cDay [description]
    * @return Cn string
    */
-  toAstro: function (cMonth: number, cDay: number) {
+  toAstro(cMonth: number, cDay: number) {
     const s =
-      '\u9b54\u7faf\u6c34\u74f6\u53cc\u9c7c\u767d\u7f8a\u91d1\u725b\u53cc\u5b50\u5de8\u87f9\u72ee\u5b50\u5904\u5973\u5929\u79e4\u5929\u874e\u5c04\u624b\u9b54\u7faf'
+      '\u9B54\u7FAF\u6C34\u74F6\u53CC\u9C7C\u767D\u7F8A\u91D1\u725B\u53CC\u5B50\u5DE8\u87F9\u72EE\u5B50\u5904\u5973\u5929\u79E4\u5929\u874E\u5C04\u624B\u9B54\u7FAF'
     const arr = [20, 19, 21, 21, 21, 22, 23, 23, 23, 23, 22, 22]
     return `${s.substring(
       cMonth * 2 - (cDay < arr[cMonth - 1] ? 2 : 0),
       2
-    )}\u5ea7` //座
+    )}\u5EA7` //座
   },
 
   /**
@@ -750,7 +750,7 @@ const VabCalendar: any = {
    * @param offset 相对甲子的偏移量
    * @return Cn string
    */
-  toGanZhi: function (offset: number) {
+  toGanZhi(offset: number) {
     return this.Gan[offset % 10] + this.Zhi[offset % 12]
   },
 
@@ -761,7 +761,7 @@ const VabCalendar: any = {
    * @return day Number
    * @eg:var _24 = calendar.getTerm(1987,3) ;//_24=4;意即1987年2月4日立春
    */
-  getTerm: function (y: number, n: number) {
+  getTerm(y: number, n: number) {
     if (y < 1900 || y > 2100) {
       return -1
     }
@@ -770,45 +770,45 @@ const VabCalendar: any = {
     }
     const _table = this.sTermInfo[y - 1900]
     const _info = [
-      parseInt(`0x${_table.substring(0, 5)}`).toString(),
-      parseInt(`0x${_table.substring(5, 5)}`).toString(),
-      parseInt(`0x${_table.substring(10, 5)}`).toString(),
-      parseInt(`0x${_table.substring(15, 5)}`).toString(),
-      parseInt(`0x${_table.substring(20, 5)}`).toString(),
-      parseInt(`0x${_table.substring(25, 5)}`).toString(),
+      Number.parseInt(`0x${_table.slice(0, 5)}`).toString(),
+      Number.parseInt(`0x${_table.slice(5, 5)}`).toString(),
+      Number.parseInt(`0x${_table.slice(5, 10)}`).toString(),
+      Number.parseInt(`0x${_table.slice(5, 15)}`).toString(),
+      Number.parseInt(`0x${_table.slice(5, 20)}`).toString(),
+      Number.parseInt(`0x${_table.slice(5, 25)}`).toString(),
     ]
     const _calcDay = [
-      _info[0].substring(0, 1),
-      _info[0].substring(1, 2),
-      _info[0].substring(3, 1),
-      _info[0].substring(4, 2),
+      _info[0].slice(0, 1),
+      _info[0].slice(1, 2),
+      _info[0].slice(1, 3),
+      _info[0].slice(2, 4),
 
-      _info[1].substring(0, 1),
-      _info[1].substring(1, 2),
-      _info[1].substring(3, 1),
-      _info[1].substring(4, 2),
+      _info[1].slice(0, 1),
+      _info[1].slice(1, 2),
+      _info[1].slice(1, 3),
+      _info[1].slice(2, 4),
 
-      _info[2].substring(0, 1),
-      _info[2].substring(1, 2),
-      _info[2].substring(3, 1),
-      _info[2].substring(4, 2),
+      _info[2].slice(0, 1),
+      _info[2].slice(1, 2),
+      _info[2].slice(1, 3),
+      _info[2].slice(2, 4),
 
-      _info[3].substring(0, 1),
-      _info[3].substring(1, 2),
-      _info[3].substring(3, 1),
-      _info[3].substring(4, 2),
+      _info[3].slice(0, 1),
+      _info[3].slice(1, 2),
+      _info[3].slice(1, 3),
+      _info[3].slice(2, 4),
 
-      _info[4].substring(0, 1),
-      _info[4].substring(1, 2),
-      _info[4].substring(3, 1),
-      _info[4].substring(4, 2),
+      _info[4].slice(0, 1),
+      _info[4].slice(1, 2),
+      _info[4].slice(1, 3),
+      _info[4].slice(2, 4),
 
-      _info[5].substring(0, 1),
-      _info[5].substring(1, 2),
-      _info[5].substring(3, 1),
-      _info[5].substring(4, 2),
+      _info[5].slice(0, 1),
+      _info[5].slice(1, 2),
+      _info[5].slice(1, 3),
+      _info[5].slice(2, 4),
     ]
-    return parseInt(_calcDay[n - 1])
+    return Number.parseInt(_calcDay[n - 1])
   },
 
   /**
@@ -817,7 +817,7 @@ const VabCalendar: any = {
    * @return Cn string
    * @eg:var cnMonth = calendar.toChinaMonth(12) ;//cnMonth='腊月'
    */
-  toChinaMonth: function (m: number) {
+  toChinaMonth(m: number) {
     // 月 => \u6708
     if (m > 12 || m < 1) {
       return -1
@@ -833,18 +833,18 @@ const VabCalendar: any = {
    * @return Cn string
    * @eg:var cnDay = calendar.toChinaDay(21) ;//cnMonth='廿一'
    */
-  toChinaDay: function (d: number) {
+  toChinaDay(d: number) {
     //日 => \u65e5
     let s
     switch (d) {
       case 10:
-        s = '\u521d\u5341'
+        s = '\u521D\u5341'
         break
       case 20:
-        s = '\u4e8c\u5341'
+        s = '\u4E8C\u5341'
         break
       case 30:
-        s = '\u4e09\u5341'
+        s = '\u4E09\u5341'
         break
       default:
         s = this.nStr2[Math.floor(d / 10)]
@@ -859,7 +859,7 @@ const VabCalendar: any = {
    * @return Cn string
    * @eg:var animal = calendar.getAnimal(1987) ;//animal='兔'
    */
-  getAnimal: function (y: number) {
+  getAnimal(y: number) {
     return this.Animals[(y - 4) % 12]
   },
 
@@ -872,10 +872,10 @@ const VabCalendar: any = {
    * @return JSON object
    * @eg:console.log(calendar.solar2lunar(1987,11,01));
    */
-  solar2lunar: function (yPara: string, mPara: string, dPara: string) {
-    let y: any = parseInt(yPara)
-    let m: any = parseInt(mPara)
-    let d: any = parseInt(dPara)
+  solar2lunar(yPara: string, mPara: string, dPara: string) {
+    let y: any = Number.parseInt(yPara)
+    let m: any = Number.parseInt(mPara)
+    let d: any = Number.parseInt(dPara)
     //年份限定、上限
     if (y < 1900 || y > 2100) {
       return -1 // undefined转换为数字变为NaN
@@ -890,7 +890,7 @@ const VabCalendar: any = {
     if (!y) {
       objDate = new Date()
     } else {
-      objDate = new Date(y, parseInt(m) - 1, d)
+      objDate = new Date(y, Number.parseInt(m) - 1, d)
     }
     let i,
       leap = 0,
@@ -1010,7 +1010,7 @@ const VabCalendar: any = {
 
     return {
       date: solarDate,
-      lunarDate: lunarDate,
+      lunarDate,
       festival: festival[festivalDate] ? festival[festivalDate].title : null,
       lunarFestival: lFestival[lunarFestivalDate]
         ? lFestival[lunarFestivalDate].title
@@ -1019,7 +1019,7 @@ const VabCalendar: any = {
       lMonth: month,
       lDay: day,
       Animal: this.getAnimal(year),
-      IMonthCn: (isLeap ? '\u95f0' : '') + this.toChinaMonth(month),
+      IMonthCn: (isLeap ? '\u95F0' : '') + this.toChinaMonth(month),
       IDayCn: this.toChinaDay(day),
       cYear: y,
       cMonth: m,
@@ -1027,13 +1027,13 @@ const VabCalendar: any = {
       gzYear: gzY,
       gzMonth: gzM,
       gzDay: gzD,
-      isToday: isToday,
-      isLeap: isLeap,
-      nWeek: nWeek,
-      ncWeek: `\u661f\u671f${cWeek}`,
-      isTerm: isTerm,
-      Term: Term,
-      astro: astro,
+      isToday,
+      isLeap,
+      nWeek,
+      ncWeek: `\u661F\u671F${cWeek}`,
+      isTerm,
+      Term,
+      astro,
     }
   },
 
@@ -1047,10 +1047,10 @@ const VabCalendar: any = {
    * @return JSON object
    * @eg:console.log(calendar.lunar2solar(1987,9,10));
    */
-  lunar2solar: function (y: any, m: any, d: any, isLeapMonth: boolean) {
-    y = parseInt(y)
-    m = parseInt(m)
-    d = parseInt(d)
+  lunar2solar(y: any, m: any, d: any, isLeapMonth: boolean) {
+    y = Number.parseInt(y)
+    m = Number.parseInt(m)
+    d = Number.parseInt(d)
     isLeapMonth = !!isLeapMonth
     const leapMonth = this.leapMonth(y)
     if (isLeapMonth && leapMonth !== m) {
@@ -1083,12 +1083,13 @@ const VabCalendar: any = {
       isAdd = false
     for (i = 1; i < m; i++) {
       leap = this.leapMonth(y)
-      if (!isAdd) {
-        //处理闰月
-        if (leap <= i && leap > 0) {
-          offset += this.leapDays(y)
-          isAdd = true
-        }
+      if (
+        !isAdd && //处理闰月
+        leap <= i &&
+        leap > 0
+      ) {
+        offset += this.leapDays(y)
+        isAdd = true
       }
       offset += this.monthDays(y, i)
     }

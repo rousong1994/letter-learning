@@ -1,6 +1,6 @@
 import qs from 'qs'
 import { resolve } from 'path'
-import { VabRoute, VabRouteRecord } from '/#/router'
+import type { VabRoute, VabRouteRecord } from '/#/router'
 import { hasPermission } from '@/utils/permission'
 import { isExternal } from '@/utils/validate'
 import { recordRoute } from '@/config'
@@ -24,7 +24,7 @@ export function convertRouter(asyncRoutes: VabRouteRecord[]) {
     }
 
     if (route.children)
-      route.children.length
+      route.children.length > 0
         ? (route.children = convertRouter(route.children))
         : delete route.children
 
@@ -129,7 +129,7 @@ export function handleActivePath(route: VabRoute, isTab = false) {
     ? route.matched[route.matched.length - 1].path
     : path
   const fullPath =
-    route.query && Object.keys(route.query).length
+    route.query && Object.keys(route.query).length > 0
       ? `${route.path}?${qs.stringify(route.query)}`
       : route.path
   if (isTab) return meta.dynamicNewTab ? fullPath : rawPath

@@ -1,13 +1,13 @@
 <template>
   <div class="workflow-container">
     <!-- 辅助工具栏 -->
-    <Control v-if="lf" class="vab-control" :lf="lf" @cat-data="catData" />
+    <control v-if="lf" class="vab-control" :lf="lf" @cat-data="catData" />
     <!-- 节点面板 -->
-    <NodePanel :lf="lf" />
+    <node-panel :lf="lf" />
     <!-- 画布 -->
     <div id="container" ref="container"></div>
     <!-- 用户节点自定义操作面板 -->
-    <AddPanel
+    <add-panel
       v-if="showAddPanel"
       class="add-panel"
       :lf="lf"
@@ -23,7 +23,7 @@
       size="400px"
       title="设置节点属性"
     >
-      <PropertyDialog
+      <property-dialog
         v-if="dialogVisible"
         :lf="lf"
         :node-data="clickNode"
@@ -32,7 +32,7 @@
     </el-drawer>
     <!-- 数据查看面板 -->
     <el-dialog v-model="dataVisible" title="数据" width="50%">
-      <DataDialog :graph-data="graphData" />
+      <data-dialog :graph-data="graphData" />
     </el-dialog>
   </div>
 </template>

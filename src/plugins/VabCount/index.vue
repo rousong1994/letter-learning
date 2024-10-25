@@ -4,8 +4,8 @@
 </template>
 <script>
   import {
-    requestAnimationFrame,
     cancelAnimationFrame,
+    requestAnimationFrame,
   } from './requestAnimationFrame'
   export default {
     name: 'VabCount',
@@ -66,7 +66,7 @@
       easingFn: {
         type: Function,
         default(t, b, c, d) {
-          return (c * (-Math.pow(2, (-10 * t) / d) + 1) * 1024) / 1023 + b
+          return (c * (-(2 ** ((-10 * t) / d)) + 1) * 1024) / 1023 + b
         },
       },
     },
@@ -195,7 +195,7 @@
         }
       },
       isNumber(val) {
-        return !isNaN(parseFloat(val))
+        return !isNaN(Number.parseFloat(val))
       },
       formatNumber(num) {
         num = num.toFixed(this.decimals)

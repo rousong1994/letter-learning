@@ -64,7 +64,7 @@
       <el-button :icon="Search" type="primary">搜索</el-button>
       <el-button type="primary">
         上传
-        <el-icon class="el-icon--right"><Upload /></el-icon>
+        <el-icon class="el-icon--right"><upload /></el-icon>
       </el-button>
     </vab-card>
 
@@ -95,7 +95,7 @@
         <el-button :icon="ArrowLeft" type="primary">上一页</el-button>
         <el-button type="primary">
           下一页
-          <el-icon class="el-icon--right"><ArrowRight /></el-icon>
+          <el-icon class="el-icon--right"><arrow-right /></el-icon>
         </el-button>
       </el-button-group>
       <el-button-group>

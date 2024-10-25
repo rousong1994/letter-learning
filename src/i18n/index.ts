@@ -1,12 +1,8 @@
 import pinia from '@/store'
 import { useSettingsStore } from '@/store/modules/settings'
 import { createI18n } from 'vue-i18n'
-import { LanguageType } from '/#/store'
+import type { LanguageType } from '/#/store'
 import en from './locales/en.json'
-import enLocale from 'element-plus/dist/locale/en'
-import zhLocale from 'element-plus/dist/locale/zh-cn'
-
-export { enLocale, zhLocale }
 
 const messages: Record<LanguageType, any> = {
   en: {
@@ -43,3 +39,6 @@ export function translate(message: string | undefined) {
     ) || message
   )
 }
+
+export { default as enLocale } from 'element-plus/dist/locale/en'
+export { default as zhLocale } from 'element-plus/dist/locale/zh-cn'

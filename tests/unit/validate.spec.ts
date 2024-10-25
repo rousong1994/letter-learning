@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { isExternal, isPassword, isNumber } from '@/utils/validate'
+import { isExternal, isNumber, isPassword } from '@/utils/validate'
 
 /**
  * @description 判读是否为外链

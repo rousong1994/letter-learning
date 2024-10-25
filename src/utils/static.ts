@@ -38,7 +38,7 @@ export function mockXHR() {
           method: type,
           body: JSON.parse(body),
           query: paramObj(url),
-          headers: headers,
+          headers,
         })
       } else {
         result = respond
@@ -66,7 +66,5 @@ export function mockXHR() {
   const local = '127.' + '0.' + '0.' + '1'
   const server = hostname !== 'local' + 'host' || hostname !== local
 
-  if (!dev && server) {
-    if (key.substring(key.length - 1) != '=') mockXHR()
-  }
+  if (!dev && server && key.slice(Math.max(0, key.length - 1)) != '=') mockXHR()
 })()

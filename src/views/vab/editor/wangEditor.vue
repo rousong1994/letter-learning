@@ -1,7 +1,7 @@
 <template>
   <div class="wang-editor-container">
-    <Toolbar :editor="editorRef" style="border-bottom: 1px solid #e8e8e8" />
-    <Editor
+    <toolbar :editor="editorRef" style="border-bottom: 1px solid #e8e8e8" />
+    <editor
       v-model="html"
       class="wang-editor-content"
       :default-config="editorConfig"
@@ -16,7 +16,7 @@
 
 <script lang="ts">
   import '@wangeditor/editor/dist/css/style.css'
-  import { IDomEditor } from '@wangeditor/editor'
+  import type { IDomEditor } from '@wangeditor/editor'
   import { Editor, Toolbar } from '@wangeditor/editor-for-vue'
 
   export default defineComponent({
@@ -25,7 +25,7 @@
     setup() {
       const $baseMessage: any = inject('$baseMessage')
       const $baseAlert: any = inject('$baseAlert')
-      const editorRef = shallowRef<IDomEditor | undefined>(undefined)
+      const editorRef = shallowRef<IDomEditor | undefined>()
       const html = ref(
         '<h1>一级标题</h1><h2>二级标题</h2><h3>三级标题</h3><p>hello world ~~~ </p><blockquote>blockquote</blockquote><pre><code class="language-javascript">const a = 100;</code></pre><p><img src="https://gcore.jsdelivr.net/gh/zxwk1998/image/table/vab-image-1.jpg" alt="" data-href="" style=""/></p>'
       )

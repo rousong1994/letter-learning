@@ -4,11 +4,11 @@
 import { asyncRoutes, constantRoutes, resetRouter } from '@/router'
 import { convertRouter, filterRoutes } from '@/utils/routes'
 import { authentication, rolesControl } from '@/config'
-import { OptionType, RoutesModuleType } from '/#/store'
+import type { OptionType, RoutesModuleType } from '/#/store'
 import { isArray } from '@/utils/validate'
 import { getList } from '@/api/router'
 import { gp } from '@gp'
-import { VabRouteRecord } from '/#/router'
+import type { VabRouteRecord } from '/#/router'
 
 export const useRoutesStore = defineStore('routes', {
   state: (): RoutesModuleType => ({
@@ -92,7 +92,7 @@ export const useRoutesStore = defineStore('routes', {
         return routes.map((route) => {
           if (route.name === options.name)
             Object.assign(route.meta, options.meta)
-          if (route.children && route.children.length)
+          if (route.children && route.children.length > 0)
             route.children = handleRoutes(route.children)
           return route
         })

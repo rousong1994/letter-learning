@@ -1,8 +1,8 @@
 /**
  * @description tabsBar标签页逻辑，如无必要请勿修改
  */
-import { OptionType, TabsModuleType } from '/#/store'
-import { VabRouteRecord } from '/#/router'
+import type { OptionType, TabsModuleType } from '/#/store'
+import type { VabRouteRecord } from '/#/router'
 
 export const useTabsStore = defineStore('tabs', {
   state: (): TabsModuleType => ({
@@ -102,7 +102,7 @@ export const useTabsStore = defineStore('tabs', {
         return visitedRoutes.map((route: VabRouteRecord) => {
           if (route.name === options.name || route.meta.title === options.title)
             Object.assign(route.meta, options.meta)
-          if (route.children && route.children.length)
+          if (route.children && route.children.length > 0)
             route.children = handleVisitedRoutes(route.children)
           return route
         })

@@ -1,12 +1,12 @@
 <template>
   <div class="property-dialog">
-    <User
+    <user
       v-if="nodeData.type === 'user'"
       :lf="lf"
       :node-data="nodeData"
       @on-close="handleClose"
     />
-    <CommonProperty
+    <common-property
       v-else
       :lf="lf"
       :node-data="nodeData"

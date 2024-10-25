@@ -344,9 +344,9 @@
           })
         } else {
           if (state.selectRows.length > 0) {
-            const ids = state.selectRows.map((item) => item.id).join()
+            const ids = state.selectRows.map((item) => item.id).join(',')
             $baseConfirm('你确定要删除选中项吗', null, async () => {
-              const { msg } = await doDelete({ ids: ids })
+              const { msg } = await doDelete({ ids })
               $baseMessage(msg, 'success', 'vab-hey-message-success')
               await fetchData()
             })
@@ -379,7 +379,7 @@
             path: '/vab/table/detail',
             query: {
               ...row,
-              timestamp: new Date().getTime(), //允许同一个详情页同时打开多次，否则会触发路由被缓存下次无法刷新的bug
+              timestamp: Date.now(), //允许同一个详情页同时打开多次，否则会触发路由被缓存下次无法刷新的bug
             },
           })
         else {
@@ -388,7 +388,7 @@
               path: '/vab/table/detail',
               query: {
                 ...state.selectRows[0],
-                timestamp: new Date().getTime(), //允许同一个详情页同时打开多次，否则会触发路由被缓存下次无法刷新的bug
+                timestamp: Date.now(), //允许同一个详情页同时打开多次，否则会触发路由被缓存下次无法刷新的bug
               },
             })
           } else {

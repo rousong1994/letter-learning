@@ -81,7 +81,7 @@
         state.multipleSelection = val
       }
       const handleDownload = () => {
-        if (state.multipleSelection.length) {
+        if (state.multipleSelection.length > 0) {
           state.downloadLoading = true
           import('@/utils/excel').then((excel) => {
             const tHeader = ['Id', 'Title', 'Author', 'Readings', 'Date']

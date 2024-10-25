@@ -24,7 +24,7 @@ let requests: (() => void)[] = []
 // 操作正常Code数组
 const codeVerificationArray = isArray(successCode)
   ? [...successCode]
-  : [...[successCode]]
+  : [successCode]
 
 const CODE_MESSAGE: any = {
   200: '服务器成功返回请求数据',
@@ -152,7 +152,7 @@ const handleData = async ({ config, data, status, statusText }: any) => {
   gp.$baseMessage(errMsg, 'error', 'vab-hey-message-error', false)
   if (needErrorLog())
     addErrorLog({ message: errMsg, stack: data, isRequest: true })
-  return Promise.reject(data)
+  throw data
 }
 
 /**

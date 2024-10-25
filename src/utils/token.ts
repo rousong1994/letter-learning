@@ -7,14 +7,19 @@ import cookie from 'js-cookie'
  */
 export function getToken() {
   if (storage) {
-    if ('localStorage' === storage) {
-      return localStorage.getItem(tokenTableName)
-    } else if ('sessionStorage' === storage) {
-      return sessionStorage.getItem(tokenTableName)
-    } else if ('cookie' === storage) {
-      return cookie.get(tokenTableName)
-    } else {
-      return localStorage.getItem(tokenTableName)
+    switch (storage) {
+      case 'localStorage': {
+        return localStorage.getItem(tokenTableName)
+      }
+      case 'sessionStorage': {
+        return sessionStorage.getItem(tokenTableName)
+      }
+      case 'cookie': {
+        return cookie.get(tokenTableName)
+      }
+      default: {
+        return localStorage.getItem(tokenTableName)
+      }
     }
   } else {
     return localStorage.getItem(tokenTableName)
@@ -28,14 +33,19 @@ export function getToken() {
  */
 export function setToken(token: string) {
   if (storage) {
-    if ('localStorage' === storage) {
-      return localStorage.setItem(tokenTableName, token)
-    } else if ('sessionStorage' === storage) {
-      return sessionStorage.setItem(tokenTableName, token)
-    } else if ('cookie' === storage) {
-      return cookie.set(tokenTableName, token)
-    } else {
-      return localStorage.setItem(tokenTableName, token)
+    switch (storage) {
+      case 'localStorage': {
+        return localStorage.setItem(tokenTableName, token)
+      }
+      case 'sessionStorage': {
+        return sessionStorage.setItem(tokenTableName, token)
+      }
+      case 'cookie': {
+        return cookie.set(tokenTableName, token)
+      }
+      default: {
+        return localStorage.setItem(tokenTableName, token)
+      }
     }
   } else {
     return localStorage.setItem(tokenTableName, token)
@@ -48,14 +58,19 @@ export function setToken(token: string) {
  */
 export function removeToken() {
   if (storage) {
-    if ('localStorage' === storage) {
-      return localStorage.removeItem(tokenTableName)
-    } else if ('sessionStorage' === storage) {
-      return sessionStorage.clear()
-    } else if ('cookie' === storage) {
-      return cookie.remove(tokenTableName)
-    } else {
-      return localStorage.removeItem(tokenTableName)
+    switch (storage) {
+      case 'localStorage': {
+        return localStorage.removeItem(tokenTableName)
+      }
+      case 'sessionStorage': {
+        return sessionStorage.clear()
+      }
+      case 'cookie': {
+        return cookie.remove(tokenTableName)
+      }
+      default: {
+        return localStorage.removeItem(tokenTableName)
+      }
     }
   } else {
     return localStorage.removeItem(tokenTableName)

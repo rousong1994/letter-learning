@@ -41,9 +41,9 @@ watermark.set = (str: any) => {
       id = setWatermark(str)
     }
   }, 500)
-  window.onresize = () => {
+  window.addEventListener('resize', () => {
     setWatermark(str)
-  }
+  })
 }
 
 export default watermark

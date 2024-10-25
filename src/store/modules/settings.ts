@@ -1,32 +1,32 @@
 /**
  * @description 所有全局配置的状态管理，如无必要请勿修改
  */
-import { SettingsModuleType } from '/#/store'
+import type { SettingsModuleType } from '/#/store'
 import { isJson } from '@/utils/validate'
 import {
   logo as _logo,
   title as _title,
-  i18n,
-  layout,
-  themeName,
   background,
   columnStyle,
   fixedHeader,
   foldSidebar,
+  i18n,
+  layout,
   menuWidth,
-  showProgressBar,
-  showTabs,
-  showTabsIcon,
+  showFullScreen,
   showLanguage,
+  showLock,
+  showNotice,
+  showPageTransition,
+  showProgressBar,
   showRefresh,
   showSearch,
+  showTabs,
+  showTabsIcon,
   showTheme,
-  showNotice,
-  showFullScreen,
   showThemeSetting,
-  showPageTransition,
-  showLock,
   tabsBarStyle,
+  themeName,
 } from '@/config'
 
 const defaultTheme: ThemeType = {
@@ -109,7 +109,8 @@ export const useSettingsStore = defineStore('settings', {
     },
     updateTheme() {
       const index = this.theme.themeName.indexOf('-')
-      const themeName = this.theme.themeName.substring(0, index) || 'blue'
+      const themeName =
+        this.theme.themeName.slice(0, Math.max(0, index)) || 'blue'
 
       let variables = require(
         `@vab/styles/variables/vab-${themeName}-variables.module.scss`
@@ -135,12 +136,12 @@ export const useSettingsStore = defineStore('settings', {
 
       const menuBackground =
         this.theme.themeName.split('-')[1] || this.theme.themeName
-      document.getElementsByTagName('body')[0].className =
+      document.querySelectorAll('body')[0].className =
         `vab-theme-${menuBackground}`
 
       if (this.theme.background !== 'none')
         document
-          .getElementsByTagName('body')[0]
+          .querySelectorAll('body')[0]
           .classList.add(this.theme.background)
 
       const el = ref(null)
