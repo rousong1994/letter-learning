@@ -6,6 +6,7 @@
   "scripts": {
     "serve": "vue-cli-service serve",
     "build": "vue-cli-service build",
+    "build:website": "cross-env VAB_VARIABLE=website vue-cli-service build",
     "test:unit": "vue-cli-service test:unit --detectOpenHandles",
     "lint": "vue-cli-service lint",
     "build:report": "vue-cli-service build --report",
@@ -82,6 +83,7 @@
     "chalk": "4.1.2",
     "chokidar": "^4.0.3",
     "compression-webpack-plugin": "^11.1.0",
+    "cross-env": "^7.0.3",
     "eslint": "^8.57.0",
     "eslint-define-config": "^2.1.0",
     "eslint-plugin-prettier": "^5.2.3",

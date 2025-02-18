@@ -15,7 +15,8 @@ module.exports = {
     if (env === 'production') {
       if (build7z) createBuild7z(config)
       if (buildGzip) createGzip(config)
-      if (imageCompression) createImageCompression(config)
+      if (imageCompression && process.env.VAB_VARIABLE !== 'website')
+        createImageCompression(config)
       createOptimization(config)
     }
     if (env === 'development') config.devtool('cheap-module-source-map')
