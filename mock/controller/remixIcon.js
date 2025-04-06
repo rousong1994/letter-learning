@@ -2278,9 +2278,7 @@ module.exports = [
     type: 'get',
     response(config) {
       const { title, pageNo = 1, pageSize = 72 } = config.query
-      const mockList = List.filter(
-        (item) => !(title && item.indexOf(title) < 0)
-      )
+      const mockList = List.filter((item) => !(title && !item.includes(title)))
       const list = mockList.filter(
         (item, index) =>
           index < pageSize * pageNo && index >= pageSize * (pageNo - 1)

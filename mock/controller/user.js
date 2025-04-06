@@ -1,8 +1,8 @@
 const { Random } = require('mockjs')
 const tokens = {
-  admin: `admin-token-${Random.guid()}-${new Date().getTime()}`,
-  editor: `editor-token-${Random.guid()}-${new Date().getTime()}`,
-  test: `test-token-${Random.guid()}-${new Date().getTime()}`,
+  admin: `admin-token-${Random.guid()}-${Date.now()}`,
+  editor: `editor-token-${Random.guid()}-${Date.now()}`,
+  test: `test-token-${Random.guid()}-${Date.now()}`,
 }
 const username2role = {
   admin: ['Admin'],

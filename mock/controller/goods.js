@@ -6,7 +6,7 @@ const List = [
     price: '敬请期待',
     label: ['极简', 'vite'],
     company: 'vdp',
-    url: 'https://vue-admin-bea' + 'utiful.com/shop-vite',
+    url: 'https://vuejs-core.cn/shop-vite',
     description: '全新一代前端框架',
   },
   {
@@ -16,7 +16,7 @@ const List = [
     price: 'Admin Pro + Admin Plus 1299版' + '本赠品',
     label: ['敬请期待', '人工智能', '科技风'],
     company: 'vdp',
-    url: 'https://vue-admin-bea' + 'utiful.com/dashboard-pro',
+    url: 'https://vuejs-core.cn/dashboard-pro',
     description: 'Admin Pro + Adm' + 'in Plus 1299版本赠品',
   },
   {
@@ -117,7 +117,7 @@ module.exports = [
     response(config) {
       const { title, pageNo = 1, pageSize = 20 } = config.query
       const mockList = List.filter(
-        (item) => !(title && item.title.indexOf(title) < 0)
+        (item) => !(title && !item.title.includes(title))
       )
       const list = mockList.filter(
         (item, index) =>

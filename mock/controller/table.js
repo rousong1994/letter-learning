@@ -30,7 +30,7 @@ module.exports = [
     response(config) {
       const { title, pageNo = 1, pageSize = 20 } = config.query
       const mockList = List.filter(
-        (item) => !(title && item.title.indexOf(title) < 0)
+        (item) => !(title && !item.title.includes(title))
       )
       const list = mockList.filter(
         (item, index) =>

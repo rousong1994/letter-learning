@@ -18,7 +18,7 @@ module.exports = [
     response(config) {
       const { role, pageNo = 1, pageSize = 20 } = config.query
       const mockList = List.filter(
-        (item) => !(role && item.title.indexOf(role) < 0)
+        (item) => !(role && !item.title.includes(role))
       )
       const list = mockList.filter(
         (item, index) =>

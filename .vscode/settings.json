@@ -55,5 +55,18 @@
     "@": "${workspaceRoot}/src"
   },
   "files.eol": "\n",
-  "vue.codeActions.enabled": false
+  "vue.codeActions.enabled": false,
+  "cSpell.words": [
+    "cnpm",
+    "filemanager",
+    "jsencrypt",
+    "logicflow",
+    "rushstack",
+    "taobao",
+    "unplugin",
+    "unplugins",
+    "vueuse",
+    "wangeditor",
+    "webpackbar"
+  ]
 }

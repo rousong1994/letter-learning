@@ -14,7 +14,7 @@ module.exports = {
           test: /[\\/]node_modules[\\/]/,
           minSize: 131072,
           maxSize: 524288,
-          chunks: 'async',
+          chunks: 'initial',
           minChunks: 2,
           priority: 10,
         },
@@ -24,15 +24,25 @@ module.exports = {
           chunks: 'initial',
           priority: 20,
         },
-        elementUI: {
+        elementPlus: {
           name: 'element-plus',
-          test: /[\\/]node_modules[\\/]element-plus(.*)[\\/]/,
+          test: /[\\/]node_modules[\\/]_?element-plus(.*)/,
           priority: 30,
         },
         extra: {
           name: 'vab-plugins',
           test: resolve('src/plugins'),
           priority: 40,
+        },
+        components: {
+          name: 'vab-components',
+          test: resolve('library/components'),
+          priority: 50,
+        },
+        xlsx: {
+          name: 'xlsx',
+          test: /[\\/]node_modules[\\/]_?xlsx(.*)/,
+          priority: 60,
         },
         // 根据使用模块抽取公共代码
         // echarts: {

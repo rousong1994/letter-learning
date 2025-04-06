@@ -10,7 +10,7 @@ module.exports = [
       const arr = authorization.split('-')
       const tokenTime = parseInt(arr[arr.length - 1])
 
-      if (new Date().getTime() - tokenTime > 5000)
+      if (Date.now() - tokenTime > 5000)
         return {
           code: 402,
           msg: '令牌已过期',
@@ -30,11 +30,11 @@ module.exports = [
         config.headers.authorization || config.headers.Authorization
       let token = ''
       if (authorization.includes('admin-token'))
-        token = `admin-token-${Random.guid()}-${new Date().getTime()}`
+        token = `admin-token-${Random.guid()}-${Date.now()}`
       if (authorization.includes('editor-token'))
-        token = `editor-token-${Random.guid()}-${new Date().getTime()}`
+        token = `editor-token-${Random.guid()}-${Date.now()}`
       if (authorization.includes('test-token'))
-        token = `test-token-${Random.guid()}-${new Date().getTime()}`
+        token = `test-token-${Random.guid()}-${Date.now()}`
 
       return {
         code: 200,
