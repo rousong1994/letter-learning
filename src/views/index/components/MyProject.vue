@@ -43,15 +43,6 @@
           url: 'https://github.com/zxwk1998/vue-admin-better/tree/master',
         },
         {
-          title: 'vue-admin-better-antdv(vue3.x)',
-          description:
-            '一款基于vue3.x + ant-design-vue的绝佳的中后台前端开发管理框架',
-          colorFrom: 'var(--el-color-transition)',
-          colorTo: 'var(--el-color-primary)',
-          icon: 'dashboard-line',
-          url: 'https://github.com/zxwk1998/vue-admin-better/tree/vue3.0-antdv',
-        },
-        {
           title: 'vue-admin-arco(vue3.x)',
           description:
             '一款基于vue3.x + vite + ts + arco-design-pro-vue修改的前端框架',
