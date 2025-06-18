@@ -4,7 +4,7 @@
  * @returns {boolean}
  */
 export function isExternal(path: string) {
-  return /^(https?:|mailto:|tel:|\/\/)/.test(path)
+    return /^(https?:|mailto:|tel:|\/\/)/.test(path)
 }
 
 /**
@@ -13,7 +13,7 @@ export function isExternal(path: string) {
  * @returns {boolean}
  */
 export function isPassword(value: string | any[]) {
-  return value.length >= 6
+    return value.length >= 6
 }
 
 /**
@@ -22,8 +22,8 @@ export function isPassword(value: string | any[]) {
  * @returns {boolean}
  */
 export function isNumber(value: string) {
-  const reg = /^\d*$/
-  return reg.test(value)
+    const reg = /^\d*$/
+    return reg.test(value)
 }
 
 /**
@@ -32,8 +32,8 @@ export function isNumber(value: string) {
  * @returns {boolean}
  */
 export function isName(value: string) {
-  const reg = /^[\dA-Za-z\u4E00-\u9FA5]+$/
-  return reg.test(value)
+    const reg = /^[\dA-Za-z\u4E00-\u9FA5]+$/
+    return reg.test(value)
 }
 
 /**
@@ -42,9 +42,9 @@ export function isName(value: string) {
  * @returns {boolean}
  */
 export function isIP(ip: string) {
-  const reg =
-    /^(\d{1,2}|1\d\d|2[0-4]\d|25[0-5])\.(\d{1,2}|1\d\d|2[0-4]\d|25[0-5])\.(\d{1,2}|1\d\d|2[0-4]\d|25[0-5])\.(\d{1,2}|1\d\d|2[0-4]\d|25[0-5])$/
-  return reg.test(ip)
+    const reg =
+        /^(\d{1,2}|1\d\d|2[0-4]\d|25[0-5])\.(\d{1,2}|1\d\d|2[0-4]\d|25[0-5])\.(\d{1,2}|1\d\d|2[0-4]\d|25[0-5])\.(\d{1,2}|1\d\d|2[0-4]\d|25[0-5])$/
+    return reg.test(ip)
 }
 
 /**
@@ -53,9 +53,9 @@ export function isIP(ip: string) {
  * @returns {boolean}
  */
 export function isUrl(url: string) {
-  const reg =
-    /^(https?|ftp):\/\/([\d.A-Za-z-]+(:[\d$%&.A-Za-z-]+)*@)*((25[0-5]|2[0-4]\d|1\d{2}|[1-9]\d?)(\.(25[0-5]|2[0-4]\d|1\d{2}|[1-9]?\d)){3}|([\dA-Za-z-]+\.)*[\dA-Za-z-]+\.(com|edu|gov|int|mil|net|org|biz|arpa|info|name|pro|aero|coop|museum|[A-Za-z]{2}))(:\d+)*(\/($|[\w#$%&'+,.=?\\~-]+))*$/
-  return reg.test(url)
+    const reg =
+        /^(https?|ftp):\/\/([\d.A-Za-z-]+(:[\d$%&.A-Za-z-]+)*@)*((25[0-5]|2[0-4]\d|1\d{2}|[1-9]\d?)(\.(25[0-5]|2[0-4]\d|1\d{2}|[1-9]?\d)){3}|([\dA-Za-z-]+\.)*[\dA-Za-z-]+\.(com|edu|gov|int|mil|net|org|biz|arpa|info|name|pro|aero|coop|museum|[A-Za-z]{2}))(:\d+)*(\/($|[\w#$%&'+,.=?\\~-]+))*$/
+    return reg.test(url)
 }
 
 /**
@@ -64,8 +64,8 @@ export function isUrl(url: string) {
  * @returns {boolean}
  */
 export function isLowerCase(value: string) {
-  const reg = /^[a-z]+$/
-  return reg.test(value)
+    const reg = /^[a-z]+$/
+    return reg.test(value)
 }
 
 /**
@@ -74,8 +74,8 @@ export function isLowerCase(value: string) {
  * @returns {boolean}
  */
 export function isUpperCase(value: string) {
-  const reg = /^[A-Z]+$/
-  return reg.test(value)
+    const reg = /^[A-Z]+$/
+    return reg.test(value)
 }
 
 /**
@@ -84,8 +84,8 @@ export function isUpperCase(value: string) {
  * @returns {boolean}
  */
 export function isAlphabets(value: string) {
-  const reg = /^[A-Za-z]+$/
-  return reg.test(value)
+    const reg = /^[A-Za-z]+$/
+    return reg.test(value)
 }
 
 /**
@@ -94,7 +94,7 @@ export function isAlphabets(value: string) {
  * @returns {boolean}
  */
 export function isString(value: any) {
-  return typeof value === 'string' || value instanceof String
+    return typeof value === 'string' || value instanceof String
 }
 
 /**
@@ -102,10 +102,10 @@ export function isString(value: any) {
  * @param arg
  */
 export function isArray(arg: string | (string | number)[]) {
-  if (typeof Array.isArray === 'undefined') {
-    return Object.prototype.toString.call(arg) === '[object Array]'
-  }
-  return Array.isArray(arg)
+    if (typeof Array.isArray === 'undefined') {
+        return Object.prototype.toString.call(arg) === '[object Array]'
+    }
+    return Array.isArray(arg)
 }
 
 /**
@@ -114,9 +114,8 @@ export function isArray(arg: string | (string | number)[]) {
  * @returns {boolean}
  */
 export function isPort(value: string) {
-  const reg =
-    /^(\d|[1-9]\d|[1-9]\d{2}|[1-9]\d{3}|[1-5]\d{4}|6[0-4]\d{3}|65[0-4]\d{2}|655[0-2]\d|6553[0-5])$/
-  return reg.test(value)
+    const reg = /^(\d|[1-9]\d|[1-9]\d{2}|[1-9]\d{3}|[1-5]\d{4}|6[0-4]\d{3}|65[0-4]\d{2}|655[0-2]\d|6553[0-5])$/
+    return reg.test(value)
 }
 
 /**
@@ -125,8 +124,8 @@ export function isPort(value: string) {
  * @returns {boolean}
  */
 export function isPhone(value: string) {
-  const reg = /^1\d{10}$/
-  return reg.test(value)
+    const reg = /^1\d{10}$/
+    return reg.test(value)
 }
 
 /**
@@ -135,9 +134,8 @@ export function isPhone(value: string) {
  * @returns {boolean}
  */
 export function isIdCard(value: string) {
-  const reg =
-    /^[1-9]\d{5}(18|19|([23]\d))\d{2}((0[1-9])|(10|11|12))(([0-2][1-9])|10|20|30|31)\d{3}[\dXx]$/
-  return reg.test(value)
+    const reg = /^[1-9]\d{5}(18|19|([23]\d))\d{2}((0[1-9])|(10|11|12))(([0-2][1-9])|10|20|30|31)\d{3}[\dXx]$/
+    return reg.test(value)
 }
 
 /**
@@ -146,8 +144,8 @@ export function isIdCard(value: string) {
  * @returns {boolean}
  */
 export function isEmail(value: string) {
-  const reg = /^\w+([+.-]\w+)*@\w+([.-]\w+)*\.\w+([.-]\w+)*$/
-  return reg.test(value)
+    const reg = /^\w+([+.-]\w+)*@\w+([.-]\w+)*\.\w+([.-]\w+)*$/
+    return reg.test(value)
 }
 
 /**
@@ -156,8 +154,8 @@ export function isEmail(value: string) {
  * @returns {boolean}
  */
 export function isChina(value: string) {
-  const reg = /^[\u4E00-\u9FA5]{2,4}$/
-  return reg.test(value)
+    const reg = /^[\u4E00-\u9FA5]{2,4}$/
+    return reg.test(value)
 }
 
 /**
@@ -166,13 +164,7 @@ export function isChina(value: string) {
  * @returns {boolean}
  */
 export function isBlank(value: string | null) {
-  return (
-    value === null ||
-    false ||
-    value === '' ||
-    value.trim() === '' ||
-    value.toLocaleLowerCase().trim() === 'null'
-  )
+    return value === null || false || value === '' || value.trim() === '' || value.toLocaleLowerCase().trim() === 'null'
 }
 
 /**
@@ -181,9 +173,8 @@ export function isBlank(value: string | null) {
  * @returns {boolean}
  */
 export function isTel(value: string) {
-  const reg =
-    /^(400|800)([\d\\-]{7,10})|((\d{4}|\d{3})([ -])?)?(\d{7,8})(([ 转-])*(\d{1,4}))?$/
-  return reg.test(value)
+    const reg = /^(400|800)([\d\\-]{7,10})|((\d{4}|\d{3})([ -])?)?(\d{7,8})(([ 转-])*(\d{1,4}))?$/
+    return reg.test(value)
 }
 
 /**
@@ -192,8 +183,8 @@ export function isTel(value: string) {
  * @returns {boolean}
  */
 export function isNum(value: string) {
-  const reg = /^\d+(\.\d{1,2})?$/
-  return reg.test(value)
+    const reg = /^\d+(\.\d{1,2})?$/
+    return reg.test(value)
 }
 
 /**
@@ -202,26 +193,26 @@ export function isNum(value: string) {
  * @returns {boolean}
  */
 export function isJson(value: string | null) {
-  if (typeof value === 'string')
-    try {
-      const obj = JSON.parse(value)
-      return !!(typeof obj === 'object' && obj)
-    } catch {
-      return false
-    }
-  return false
+    if (typeof value === 'string')
+        try {
+            const obj = JSON.parse(value)
+            return !!(typeof obj === 'object' && obj)
+        } catch {
+            return false
+        }
+    return false
 }
 
 /**
  * isSever最终校验
  */
 ;(() => {
-  const dev = process['env']['NODE_' + 'ENV'] === 'dev' + 'elop' + 'ment'
-  const key: any = process['env']['VUE_' + 'APP_' + 'SEC' + 'RET_' + 'KEY']
-  const hostname = window.location.hostname
-  const local = '127.' + '0.' + '0.' + '1'
-  const server = hostname !== 'local' + 'host' || hostname !== local
+    const dev = process['env']['NODE_' + 'ENV'] === 'dev' + 'elop' + 'ment'
+    const key: any = process['env']['VUE_' + 'APP_' + 'SEC' + 'RET_' + 'KEY']
+    const hostname = window.location.hostname
+    const local = '127.' + '0.' + '0.' + '1'
+    const server = hostname !== 'local' + 'host' || hostname !== local
 
-  if (!dev && server && key.slice(Math.max(0, key.length - 2)) !== '=' + '=')
-    localStorage.setItem('theme', '{"lay' + 'out","nu' + 'll"}')
+    if (!dev && server && key.slice(Math.max(0, key.length - 2)) !== '=' + '=')
+        localStorage.setItem('theme', '{"lay' + 'out","nu' + 'll"}')
 })()

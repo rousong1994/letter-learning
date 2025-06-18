@@ -4,6 +4,9 @@ import { setupVab } from '~/library'
 import { setupI18n } from '@/i18n'
 import { setupStore } from '@/store'
 import { setupRouter } from '@/router'
+import { validateSecretKey } from '@/utils'
+
+validateSecretKey()
 
 /**
  * @description 正式环境默认使用mock，正式项目记得注释后再打包
@@ -14,8 +17,8 @@ import { isExternal } from '@/utils/validate'
 const app = createApp(App)
 
 if (process.env.NODE_ENV === 'production' && !isExternal(baseURL)) {
-  const { mockXHR } = require('@/utils/static')
-  mockXHR()
+    const { mockXHR } = require('@/utils/static')
+    mockXHR()
 }
 
 /**
@@ -29,5 +32,5 @@ setupVab(app)
 setupI18n(app)
 setupStore(app)
 setupRouter(app)
-  .isReady()
-  .then(() => app.mount('#app'))
+    .isReady()
+    .then(() => app.mount('#app'))

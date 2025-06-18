@@ -6,29 +6,22 @@ import { useAclStore } from '@/store/modules/acl'
  * @returns {boolean} 满足访问条件
  */
 export function hasPermission(targetRoleOrPermission: string[] | GuardType) {
-  const { getAdmin, getRole, getPermission } = useAclStore()
-  //如需userInfo接口的permissons:["*"]放行全部权限解除注释即可 强烈不建议使用
-  //if (getPermission[0] == '*') return true
-  if (getAdmin) return true
-  if (Array.isArray(targetRoleOrPermission)) {
-    return can([...getRole, ...getPermission], {
-      permission: targetRoleOrPermission,
-      mode: 'oneOf',
-    })
-  } else {
-    const {
-      role = [],
-      permission = [],
-      mode = 'oneOf',
-    } = targetRoleOrPermission
-    return can([mode !== 'except'], {
-      permission: [
-        can(getRole, { permission: role, mode }),
-        can(getPermission, { permission, mode }),
-      ],
-      mode,
-    })
-  }
+    const { getAdmin, getRole, getPermission } = useAclStore()
+    //如需userInfo接口的permissons:["*"]放行全部权限解除注释即可 强烈不建议使用
+    //if (getPermission[0] == '*') return true
+    if (getAdmin) return true
+    if (Array.isArray(targetRoleOrPermission)) {
+        return can([...getRole, ...getPermission], {
+            permission: targetRoleOrPermission,
+            mode: 'oneOf',
+        })
+    } else {
+        const { role = [], permission = [], mode = 'oneOf' } = targetRoleOrPermission
+        return can([mode !== 'except'], {
+            permission: [can(getRole, { permission: role, mode }), can(getPermission, { permission, mode })],
+            mode,
+        })
+    }
 }
 
 /**
@@ -38,19 +31,10 @@ export function hasPermission(targetRoleOrPermission: string[] | GuardType) {
  * @returns {boolean} 满足访问条件
  */
 function can(roleOrPermission: (string | boolean)[], target: CanType): boolean {
-  let hasRole = false
-  const { permission = [], mode = 'oneOf' } = target
-  if (mode === 'allOf')
-    hasRole = permission.every((item: string | boolean) =>
-      roleOrPermission.includes(item)
-    )
-  if (mode === 'oneOf')
-    hasRole = permission.some((item: string | boolean) =>
-      roleOrPermission.includes(item)
-    )
-  if (mode === 'except')
-    hasRole = !permission.every((item: string | boolean) =>
-      roleOrPermission.includes(item)
-    )
-  return hasRole
+    let hasRole = false
+    const { permission = [], mode = 'oneOf' } = target
+    if (mode === 'allOf') hasRole = permission.every((item: string | boolean) => roleOrPermission.includes(item))
+    if (mode === 'oneOf') hasRole = permission.some((item: string | boolean) => roleOrPermission.includes(item))
+    if (mode === 'except') hasRole = !permission.every((item: string | boolean) => roleOrPermission.includes(item))
+    return hasRole
 }

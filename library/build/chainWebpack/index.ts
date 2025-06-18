@@ -8,18 +8,17 @@ const { createImageCompression } = require('./imageCompression/index.ts')
 const { build7z, buildGzip, imageCompression } = require('../../../src/config')
 
 module.exports = {
-  createChainWebpack: (env, config) => {
-    config.resolve.symlinks(true)
-    createBanner(config)
-    createSvgSprite(config)
-    if (env === 'production') {
-      if (build7z) createBuild7z(config)
-      if (buildGzip) createGzip(config)
-      if (imageCompression && process.env.VAB_VARIABLE !== 'website')
-        createImageCompression(config)
-      createOptimization(config)
-    }
-    if (env === 'development') config.devtool('cheap-module-source-map')
-    createSourceInjector(config)
-  },
+    createChainWebpack: (env, config) => {
+        config.resolve.symlinks(true)
+        createBanner(config)
+        createSvgSprite(config)
+        if (env === 'production') {
+            if (build7z) createBuild7z(config)
+            if (buildGzip) createGzip(config)
+            if (imageCompression && process.env.VAB_VARIABLE !== 'website') createImageCompression(config)
+            createOptimization(config)
+        }
+        if (env === 'development') config.devtool('cheap-module-source-map')
+        createSourceInjector(config)
+    },
 }

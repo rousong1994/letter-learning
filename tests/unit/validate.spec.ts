@@ -7,10 +7,10 @@ import { isExternal, isNumber, isPassword } from '@/utils/validate'
  * @returns {boolean}
  */
 describe('Utils:isExternal', () => {
-  it('isExternal', () => {
-    expect(isExternal('https://baidu.com')).toBe(true)
-    expect(isExternal('baidu.com')).toBe(false)
-  })
+    it('isExternal', () => {
+        expect(isExternal('https://baidu.com')).toBe(true)
+        expect(isExternal('baidu.com')).toBe(false)
+    })
 })
 
 /**
@@ -19,10 +19,10 @@ describe('Utils:isExternal', () => {
  * @returns {boolean}
  */
 describe('Utils:isPassword', () => {
-  it('isPassword', () => {
-    expect(isPassword('123456')).toBe(true)
-    expect(isPassword('12345')).toBe(false)
-  })
+    it('isPassword', () => {
+        expect(isPassword('123456')).toBe(true)
+        expect(isPassword('12345')).toBe(false)
+    })
 })
 
 /**
@@ -32,8 +32,8 @@ describe('Utils:isPassword', () => {
  */
 
 describe('Utils:isNumber', () => {
-  it('isNumber', () => {
-    expect(isNumber('123456')).toBe(true)
-    expect(isNumber('abcd')).toBe(false)
-  })
+    it('isNumber', () => {
+        expect(isNumber('123456')).toBe(true)
+        expect(isNumber('abcd')).toBe(false)
+    })
 })

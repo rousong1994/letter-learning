@@ -11,25 +11,21 @@ import { recordRoute } from '@/config'
  * @returns {*}
  */
 export function convertRouter(asyncRoutes: VabRouteRecord[]) {
-  return asyncRoutes.map((route: any) => {
-    if (route.component) {
-      const component = route.component.match(/^@\S+|^Layout$/)
-      if (component)
-        component[0] === 'Layout'
-          ? (route.component = () => import('@vab/layouts/index.vue'))
-          : (route.component = () =>
-              import(`@/${component[0].replace(/@\/*/, '')}.vue`))
-      else
-        throw `后端路由加载失败，请输入'Layout'或以'@/'开头的本地组件地址: ${route.component}`
-    }
+    return asyncRoutes.map((route: any) => {
+        if (route.component) {
+            const component = route.component.match(/^@\S+|^Layout$/)
+            if (component)
+                component[0] === 'Layout'
+                    ? (route.component = () => import('@vab/layouts/index.vue'))
+                    : (route.component = () => import(`@/${component[0].replace(/@\/*/, '')}.vue`))
+            else throw `后端路由加载失败，请输入'Layout'或以'@/'开头的本地组件地址: ${route.component}`
+        }
 
-    if (route.children)
-      route.children.length > 0
-        ? (route.children = convertRouter(route.children))
-        : delete route.children
+        if (route.children)
+            route.children.length > 0 ? (route.children = convertRouter(route.children)) : delete route.children
 
-    return route
-  })
+        return route
+    })
 }
 
 /**
@@ -39,39 +35,24 @@ export function convertRouter(asyncRoutes: VabRouteRecord[]) {
  * @param baseUrl 基础路由
  * @returns {[]}
  */
-export function filterRoutes(
-  routes: VabRouteRecord[],
-  rolesControl: boolean,
-  baseUrl = '/'
-): VabRouteRecord[] {
-  return routes
-    .filter((route: VabRouteRecord) =>
-      rolesControl && route.meta.guard ? hasPermission(route.meta.guard) : true
-    )
-    .flatMap((route: VabRouteRecord) =>
-      baseUrl !== '/' && route.children && route.meta.levelHidden
-        ? [...route.children]
-        : route
-    )
-    .map((route: VabRouteRecord) => {
-      route = { ...route }
-      route.path =
-        route.path !== '*' && !isExternal(route.path)
-          ? resolve(baseUrl, route.path)
-          : route.path
-      if (route.children && route.children.length > 0) {
-        route.children = filterRoutes(route.children, rolesControl, route.path)
-        if (route.children.length > 0) {
-          route.childrenPathList = route.children.flatMap(
-            (_) => <string[]>_.childrenPathList
-          )
-          if (!route.redirect)
-            route.redirect =
-              route.children[0].redirect || route.children[0].path
-        }
-      } else route.childrenPathList = [route.path]
-      return route
-    })
+export function filterRoutes(routes: VabRouteRecord[], rolesControl: boolean, baseUrl = '/'): VabRouteRecord[] {
+    return routes
+        .filter((route: VabRouteRecord) => (rolesControl && route.meta.guard ? hasPermission(route.meta.guard) : true))
+        .flatMap((route: VabRouteRecord) =>
+            baseUrl !== '/' && route.children && route.meta.levelHidden ? [...route.children] : route
+        )
+        .map((route: VabRouteRecord) => {
+            route = { ...route }
+            route.path = route.path !== '*' && !isExternal(route.path) ? resolve(baseUrl, route.path) : route.path
+            if (route.children && route.children.length > 0) {
+                route.children = filterRoutes(route.children, rolesControl, route.path)
+                if (route.children.length > 0) {
+                    route.childrenPathList = route.children.flatMap((_) => <string[]>_.childrenPathList)
+                    if (!route.redirect) route.redirect = route.children[0].redirect || route.children[0].path
+                }
+            } else route.childrenPathList = [route.path]
+            return route
+        })
 }
 
 /**
@@ -80,18 +61,12 @@ export function filterRoutes(
  * @param path 路径
  * @returns {*} matched
  */
-export function handleMatched(
-  routes: VabRouteRecord[],
-  path: string
-): VabRouteRecord[] {
-  return routes
-    .filter(
-      (route: VabRouteRecord) =>
-        (route?.childrenPathList || []).indexOf(path) + 1
-    )
-    .flatMap((route: VabRouteRecord) =>
-      route.children ? [route, ...handleMatched(route.children, path)] : [route]
-    )
+export function handleMatched(routes: VabRouteRecord[], path: string): VabRouteRecord[] {
+    return routes
+        .filter((route: VabRouteRecord) => (route?.childrenPathList || []).indexOf(path) + 1)
+        .flatMap((route: VabRouteRecord) =>
+            route.children ? [route, ...handleMatched(route.children, path)] : [route]
+        )
 }
 
 /**
@@ -99,22 +74,21 @@ export function handleMatched(
  * @param tag route页信息
  */
 export function handleTabs(tag: VabRoute | VabRouteRecord): any {
-  let parentIcon = null
-  if ('matched' in tag)
-    for (let i = tag.matched.length - 2; i >= 0; i--)
-      if (!parentIcon && tag.matched[i].meta.icon)
-        parentIcon = tag.matched[i].meta.icon
-  if (!parentIcon) parentIcon = 'menu-line'
-  const path = handleActivePath(<VabRoute>tag, true)
-  if (tag.name && tag.meta.tabHidden !== true)
-    return {
-      path,
-      query: 'query' in tag ? tag.query : {},
-      params: 'params' in tag ? tag.params : {},
-      name: tag.name as string,
-      parentIcon,
-      meta: { ...tag.meta },
-    }
+    let parentIcon = null
+    if ('matched' in tag)
+        for (let i = tag.matched.length - 2; i >= 0; i--)
+            if (!parentIcon && tag.matched[i].meta.icon) parentIcon = tag.matched[i].meta.icon
+    if (!parentIcon) parentIcon = 'menu-line'
+    const path = handleActivePath(<VabRoute>tag, true)
+    if (tag.name && tag.meta.tabHidden !== true)
+        return {
+            path,
+            query: 'query' in tag ? tag.query : {},
+            params: 'params' in tag ? tag.params : {},
+            name: tag.name as string,
+            parentIcon,
+            meta: { ...tag.meta },
+        }
 }
 
 /**
@@ -124,17 +98,13 @@ export function handleTabs(tag: VabRoute | VabRouteRecord): any {
  * @returns {string|*}
  */
 export function handleActivePath(route: VabRoute, isTab = false) {
-  const { meta, path } = route
-  const rawPath = route.matched
-    ? route.matched[route.matched.length - 1].path
-    : path
-  const fullPath =
-    route.query && Object.keys(route.query).length > 0
-      ? `${route.path}?${qs.stringify(route.query)}`
-      : route.path
-  if (isTab) return meta.dynamicNewTab ? fullPath : rawPath
-  if (meta.activeMenu) return meta.activeMenu
-  return fullPath
+    const { meta, path } = route
+    const rawPath = route.matched ? route.matched[route.matched.length - 1].path : path
+    const fullPath =
+        route.query && Object.keys(route.query).length > 0 ? `${route.path}?${qs.stringify(route.query)}` : route.path
+    if (isTab) return meta.dynamicNewTab ? fullPath : rawPath
+    if (meta.activeMenu) return meta.activeMenu
+    return fullPath
 }
 
 /**
@@ -142,13 +112,13 @@ export function handleActivePath(route: VabRoute, isTab = false) {
  * @param currentPath 当前页面地址
  */
 export function toLoginRoute(currentPath: string) {
-  if (recordRoute && currentPath !== '/')
-    return {
-      path: '/login',
-      query: { redirect: currentPath },
-      replace: true,
-    }
-  else return { path: '/login', replace: true }
+    if (recordRoute && currentPath !== '/')
+        return {
+            path: '/login',
+            query: { redirect: currentPath },
+            replace: true,
+        }
+    else return { path: '/login', replace: true }
 }
 
 /**
@@ -157,10 +127,10 @@ export function toLoginRoute(currentPath: string) {
  * @returns {*} Name数组
  */
 export function getNames(routes: VabRouteRecord[]): string[] {
-  return routes.flatMap((route: VabRouteRecord) => {
-    const names = []
-    if (route.name) names.push(route.name)
-    if (route.children) names.push(...getNames(route.children))
-    return names
-  })
+    return routes.flatMap((route: VabRouteRecord) => {
+        const names = []
+        if (route.name) names.push(route.name)
+        if (route.children) names.push(...getNames(route.children))
+        return names
+    })
 }

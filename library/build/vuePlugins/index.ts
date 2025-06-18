@@ -7,13 +7,13 @@ const { createMinChunkSizePlugin } = require('./minChunkSizePlugin/index.ts')
 
 const dev = process.env.NODE_ENV === 'development'
 module.exports = {
-  createVuePlugin: () => [
-    ...createDefineOptions(),
-    ...createUnPlugin(),
-    require('unplugin-element-plus/webpack')(),
-    ...createWebpackBar(),
-    ...createDefinePlugin(),
-    ...createProvidePlugin(),
-    ...(dev ? [] : createMinChunkSizePlugin()),
-  ],
+    createVuePlugin: () => [
+        ...createDefineOptions(),
+        ...createUnPlugin(),
+        require('unplugin-element-plus/webpack')(),
+        ...createWebpackBar(),
+        ...createDefinePlugin(),
+        ...createProvidePlugin(),
+        ...(dev ? [] : createMinChunkSizePlugin()),
+    ],
 }

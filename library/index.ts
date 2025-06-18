@@ -18,22 +18,22 @@ import 'vab-icons/lib/vab-icons.css'
 import * as ElementPlusIconsVue from '@element-plus/icons-vue'
 
 export function setupVab(app: App<Element>) {
-  if ((noTest && noEmpty && !dev && VabIcon) || (dev && VabIcon)) {
-    app.use(createHead())
+    if ((noTest && noEmpty && !dev && VabIcon) || (dev && VabIcon)) {
+        app.use(createHead())
 
-    app.component('VabIcon', VabIcon)
-    for (const [key, component] of Object.entries(ElementPlusIconsVue)) {
-      app.component(key, component)
+        app.component('VabIcon', VabIcon)
+        for (const [key, component] of Object.entries(ElementPlusIconsVue)) {
+            app.component(key, component)
+        }
+
+        // 加载背景
+        const Themes = require.context('./styles/background', false, /\.scss$/)
+        Themes.keys().map(Themes)
+
+        // 加载插件
+        const Plugins = require.context('./plugins', true, /\.ts$/)
+        Plugins.keys().forEach((key) => {
+            app.use(Plugins(key).default)
+        })
     }
-
-    // 加载背景
-    const Themes = require.context('./styles/background', false, /\.scss$/)
-    Themes.keys().map(Themes)
-
-    // 加载插件
-    const Plugins = require.context('./plugins', true, /\.ts$/)
-    Plugins.keys().forEach((key) => {
-      app.use(Plugins(key).default)
-    })
-  }
 }

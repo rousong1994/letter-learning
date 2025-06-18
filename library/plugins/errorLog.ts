@@ -5,26 +5,22 @@ import { errorLog } from '@/config'
 import { isArray, isString } from '@/utils/validate'
 
 export const needErrorLog = () => {
-  const errorLogArray = isArray(errorLog)
-    ? [...errorLog]
-    : isString(errorLog)
-      ? [...[errorLog]]
-      : []
-  return errorLogArray.includes(process.env.NODE_ENV as string)
+    const errorLogArray = isArray(errorLog) ? [...errorLog] : isString(errorLog) ? [...[errorLog]] : []
+    return errorLogArray.includes(process.env.NODE_ENV as string)
 }
 
 export const addErrorLog = (err: any) => {
-  // eslint-disable-next-line no-console
-  if (!err.isRequest) console.error('vue-admin-better错误拦截:', err)
-  const url = window.location.href
-  const { addErrorLog } = useErrorLogStore(pinia)
-  addErrorLog({ err, url })
+    // eslint-disable-next-line no-console
+    if (!err.isRequest) console.error('vue-admin-better错误拦截:', err)
+    const url = window.location.href
+    const { addErrorLog } = useErrorLogStore(pinia)
+    addErrorLog({ err, url })
 }
 
 export default {
-  install(app: App<Element>) {
-    if (needErrorLog()) {
-      app.config.errorHandler = addErrorLog
-    }
-  },
+    install(app: App<Element>) {
+        if (needErrorLog()) {
+            app.config.errorHandler = addErrorLog
+        }
+    },
 }
