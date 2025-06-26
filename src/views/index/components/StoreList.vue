@@ -1,36 +1,67 @@
 <script lang="ts" setup>
-    const iconList = [
+    const appList = ref([
         {
-            icon: 'apple-line',
-            color: '#464A4E',
+            icon: 'vuejs-fill',
+            color: '#42b883',
+            title: 'Vue.js Admin',
+            type: '管理后台',
+            downloads: '12.5k',
+            rating: 4.8,
+            description: '基于Vue3的管理系统模板',
         },
         {
-            icon: 'qq-line',
-            color: '#69c0ff',
+            icon: 'reactjs-line',
+            color: '#61dafb',
+            title: 'React Dashboard',
+            type: '数据面板',
+            downloads: '8.9k',
+            rating: 4.6,
+            description: 'React数据可视化面板',
         },
         {
-            icon: 'wechat-line',
-            color: '#95de64',
+            icon: 'angularjs-line',
+            color: '#dd0031',
+            title: 'Angular Admin',
+            type: '企业应用',
+            downloads: '6.2k',
+            rating: 4.4,
+            description: 'Angular企业级管理系统',
         },
         {
-            icon: 'twitter-line',
-            color: '#1890FF',
+            icon: 'flutter-line',
+            color: '#02569b',
+            title: 'Flutter App',
+            type: '移动应用',
+            downloads: '15.3k',
+            rating: 4.9,
+            description: '跨平台移动应用框架',
         },
         {
-            icon: 'twitch-line',
-            color: '#ffc069',
+            icon: 'nodejs-line',
+            color: '#339933',
+            title: 'Node.js API',
+            type: '后端服务',
+            downloads: '18.7k',
+            rating: 4.7,
+            description: '高性能Node.js后端服务',
         },
-    ]
+    ])
+
+    const getRatingColor = (rating: number) => {
+        if (rating >= 4.5) return '#52c41a'
+        if (rating >= 4.0) return '#faad14'
+        return '#f5222d'
+    }
 </script>
 
 <template>
     <vab-card shadow="hover">
         <template #header>
             <vab-icon icon="medal-line" />
-            榜单
+            热门应用
         </template>
         <div class="medal-list">
-            <div v-for="(item, index) in iconList" :key="index" class="medal-list-item">
+            <div v-for="(item, index) in appList" :key="index" class="medal-list-item">
                 <div class="medal-list-item-rank"></div>
                 <div class="medal-list-item-img">
                     <div :style="{ background: item.color }">
@@ -38,8 +69,17 @@
                     </div>
                 </div>
                 <div class="medal-list-item-left">
-                    <div class="item-title">title-{{ index }}</div>
-                    <div class="item-type">type</div>
+                    <div class="item-title">{{ item.title }}</div>
+                    <div class="item-stats">
+                        <span class="downloads">
+                            <vab-icon icon="download-line" />
+                            {{ item.downloads }}
+                        </span>
+                        <span class="rating" :style="{ color: getRatingColor(item.rating) }">
+                            <vab-icon icon="star-fill" />
+                            {{ item.rating }}
+                        </span>
+                    </div>
                 </div>
             </div>
         </div>
@@ -50,10 +90,10 @@
     .medal-list {
         &-item {
             position: relative;
+            clear: both;
             display: block;
             width: 100%;
             height: 80px;
-            clear: both;
             background: #fff;
             border-radius: 0;
 
@@ -127,20 +167,29 @@
                     width: 175px;
                     margin-bottom: 10px;
                     overflow: hidden;
+                    text-overflow: ellipsis;
                     font-size: 20px;
                     color: #333;
-                    text-overflow: ellipsis;
                     white-space: nowrap;
                 }
 
-                .item-type {
-                    display: inline-block;
-                    padding: 0 8px;
-                    font-size: 14px;
-                    line-height: 20px;
-                    color: #999;
-                    background: rgb(153 153 153 / 10%);
-                    border-radius: 1px;
+                .item-stats {
+                    display: flex;
+                    gap: 16px;
+                    margin-top: 8px;
+
+                    .downloads,
+                    .rating {
+                        display: flex;
+                        align-items: center;
+                        font-size: 12px;
+                        color: #666;
+
+                        i {
+                            margin-right: 4px;
+                            font-size: 14px;
+                        }
+                    }
                 }
             }
         }

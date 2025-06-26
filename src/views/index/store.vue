@@ -10,6 +10,7 @@
     // })
     const StoreHeader = defineAsyncComponent(() => import('./components/StoreHeader.vue'))
     const StoreLeft = defineAsyncComponent(() => import('./components/StoreLeft.vue'))
+    const StoreActivity = defineAsyncComponent(() => import('./components/StoreActivity.vue'))
     const StoreCard = defineAsyncComponent(() => import('./components/StoreCard.vue'))
     const StoreCarousel = defineAsyncComponent(() => import('./components/StoreCarousel.vue'))
     const StoreList = defineAsyncComponent(() => import('./components/StoreList.vue'))
@@ -21,6 +22,7 @@
             <el-col :lg="16" :md="12" :sm="24" :xl="16" :xs="24">
                 <store-header />
                 <store-left />
+                <store-activity />
             </el-col>
             <el-col :lg="8" :md="12" :sm="24" :xl="8" :xs="24">
                 <store-card />

@@ -7,7 +7,7 @@
                 :icon="item.icon"
                 shadow="hover"
                 :title="item.title"
-                @click="handleOpenWindow(item.url)"
+                @click="handleOpenWindow(item.url, item.isExternal)"
             >
                 <div class="project-card-description">{{ item.description }}</div>
             </vab-colorful-card>
@@ -16,29 +16,41 @@
 </template>
 
 <script setup>
+    import { useRouter } from 'vue-router'
+
     defineOptions({
         name: 'StoreHeader',
     })
+
+    const router = useRouter()
+
     const list = ref([
         {
             title: '学习必备',
-            description: '查看更多 >>>',
+            description: 'Vue3 + TypeScript 开发指南',
             colorFrom: '#1890ffb3',
             colorTo: '#1890ff',
             icon: 'mac-line',
-            url: 'https://vuejs-core.cn/' + 'authorization',
+            url: '/vab/table/comprehensiveTable',
+            isExternal: false,
         },
         {
             title: '分享讨论',
-            description: '查看更多 >>> ',
+            description: '技术交流与经验分享',
             colorFrom: '#1bea7ab3',
             colorTo: '#1bea7a',
             icon: 'chat-heart-line',
-            url: 'https://vuejs-core.cn/' + 'authorization',
+            url: '/other/notice',
+            isExternal: false,
         },
     ])
-    const handleOpenWindow = (url) => {
-        window.open(url)
+
+    const handleOpenWindow = (url, isExternal) => {
+        if (isExternal) {
+            window.open(url, '_blank')
+        } else {
+            router.push(url)
+        }
     }
 </script>
 
