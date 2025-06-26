@@ -31,7 +31,11 @@
     const save = () => {
         state.button = '正在更新'
         state.loading = true
-        $baseMessage('正在更新，预计10S后更新完成', 'success', 'vab-hey-message-success')
+        $baseMessage(
+            '正在更新，预计10S后更新完成',
+            'success',
+            'vab-hey-message-success'
+        )
         setTimeout(() => {
             state.loading = false
             state.button = '更新完成'
@@ -44,7 +48,13 @@
 </script>
 
 <template>
-    <el-dialog v-model="state.dialogVisible" append-to-body class="vab-update" width="410px" @close="close">
+    <el-dialog
+        v-model="state.dialogVisible"
+        append-to-body
+        class="vab-update"
+        width="410px"
+        @close="close"
+    >
         <div class="vab-update-icon">
             <vab-icon icon="upload-cloud-2-fill" />
         </div>
@@ -58,9 +68,18 @@
             更新时间：最近更新
             <!-- {{ updateTime }} -->
         </p>
-        <p v-text="`${'如遇更' + '新失败' + '请手' + '动点击' + 'Ctr' + 'l + F' + '5' + '重试'}`"></p>
+        <p
+            v-text="
+                `${'如遇更' + '新失败' + '请手' + '动点击' + 'Ctr' + 'l + F' + '5' + '重试'}`
+            "
+        ></p>
         <template #footer>
-            <el-button v-loading="state.loading" size="large" type="primary" @click="save">
+            <el-button
+                v-loading="state.loading"
+                size="large"
+                type="primary"
+                @click="save"
+            >
                 {{ state.button }}
             </el-button>
         </template>
@@ -79,7 +98,11 @@
             height: 100px;
             line-height: 100px;
             text-align: center;
-            background: linear-gradient(50deg, var(--el-color-primary), var(--el-color-primary-light-7));
+            background: linear-gradient(
+                50deg,
+                var(--el-color-primary),
+                var(--el-color-primary-light-7)
+            );
             border-radius: 50%;
             transform: translateX(-50%);
 
@@ -95,7 +118,10 @@
             bottom: 70px;
             font-size: 80px;
             -webkit-text-fill-color: transparent;
-            background-image: linear-gradient(var(--el-color-primary-light-7), var(--el-color-primary-light-9));
+            background-image: linear-gradient(
+                var(--el-color-primary-light-7),
+                var(--el-color-primary-light-9)
+            );
             background-clip: text;
         }
     }
@@ -117,7 +143,11 @@
                 .el-button {
                     width: 200px;
                     margin-bottom: 20px;
-                    background: linear-gradient(50deg, var(--el-color-primary-light-3), var(--el-color-primary));
+                    background: linear-gradient(
+                        50deg,
+                        var(--el-color-primary-light-3),
+                        var(--el-color-primary)
+                    );
                     border: 0;
                     border-radius: 20px;
                 }

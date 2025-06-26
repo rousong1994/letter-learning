@@ -11,9 +11,15 @@
                 <vab-query-form>
                     <vab-query-form-left-panel>
                         <el-radio-group v-model="labelPosition">
-                            <el-radio-button label="left" value="left">左对齐</el-radio-button>
-                            <el-radio-button label="right" value="right">右对齐</el-radio-button>
-                            <el-radio-button label="top" value="top">顶部对齐</el-radio-button>
+                            <el-radio-button label="left" value="left">
+                                左对齐
+                            </el-radio-button>
+                            <el-radio-button label="right" value="right">
+                                右对齐
+                            </el-radio-button>
+                            <el-radio-button label="top" value="top">
+                                顶部对齐
+                            </el-radio-button>
                         </el-radio-group>
                     </vab-query-form-left-panel>
                 </vab-query-form>
@@ -29,23 +35,46 @@
                         <el-input v-model="form.name" />
                     </el-form-item>
                     <el-form-item label="活动区域" prop="region">
-                        <el-select v-model="form.region" placeholder="请选择活动区域">
+                        <el-select
+                            v-model="form.region"
+                            placeholder="请选择活动区域"
+                        >
                             <el-option label="区域一" value="shanghai" />
                             <el-option label="区域二" value="beijing" />
                         </el-select>
                     </el-form-item>
                     <el-form-item label="活动时间" prop="date">
-                        <el-date-picker v-model="form.date" placeholder="选择日期时间" type="datetime" />
+                        <el-date-picker
+                            v-model="form.date"
+                            placeholder="选择日期时间"
+                            type="datetime"
+                        />
                     </el-form-item>
                     <el-form-item label="即时配送" prop="delivery">
                         <el-switch v-model="form.delivery" />
                     </el-form-item>
                     <el-form-item label="活动性质" prop="type">
                         <el-checkbox-group v-model="form.type">
-                            <el-checkbox label="美食/餐厅线上活动" name="type" value="美食/餐厅线上活动" />
-                            <el-checkbox label="地推活动" name="type" value="地推活动" />
-                            <el-checkbox label="线下主题活动" name="type" value="线下主题活动" />
-                            <el-checkbox label="单纯品牌曝光" name="type" value="单纯品牌曝光" />
+                            <el-checkbox
+                                label="美食/餐厅线上活动"
+                                name="type"
+                                value="美食/餐厅线上活动"
+                            />
+                            <el-checkbox
+                                label="地推活动"
+                                name="type"
+                                value="地推活动"
+                            />
+                            <el-checkbox
+                                label="线下主题活动"
+                                name="type"
+                                value="线下主题活动"
+                            />
+                            <el-checkbox
+                                label="单纯品牌曝光"
+                                name="type"
+                                value="单纯品牌曝光"
+                            />
                         </el-checkbox-group>
                     </el-form-item>
                     <el-form-item label="特殊资源" prop="resource">
@@ -79,8 +108,15 @@
                         />
                     </el-form-item>
                     <el-form-item>
-                        <el-button type="primary" @click="submitForm('formRef')">立即创建</el-button>
-                        <el-button @click="resetForm('formRef')">重置</el-button>
+                        <el-button
+                            type="primary"
+                            @click="submitForm('formRef')"
+                        >
+                            立即创建
+                        </el-button>
+                        <el-button @click="resetForm('formRef')">
+                            重置
+                        </el-button>
                     </el-form-item>
                 </el-form>
             </el-col>
@@ -127,7 +163,11 @@
                 areaOptions: [],
                 rules: {
                     name: [
-                        { required: true, message: '请输入活动名称', trigger: 'blur' },
+                        {
+                            required: true,
+                            message: '请输入活动名称',
+                            trigger: 'blur',
+                        },
                         {
                             min: 3,
                             max: 5,
@@ -135,7 +175,13 @@
                             trigger: 'blur',
                         },
                     ],
-                    region: [{ required: true, message: '请选择活动区域', trigger: 'change' }],
+                    region: [
+                        {
+                            required: true,
+                            message: '请选择活动区域',
+                            trigger: 'change',
+                        },
+                    ],
                     date: [
                         {
                             type: 'date',
@@ -152,8 +198,20 @@
                             trigger: 'change',
                         },
                     ],
-                    resource: [{ required: true, message: '请选择活动资源', trigger: 'change' }],
-                    description: [{ required: true, message: '请填写活动形式', trigger: 'blur' }],
+                    resource: [
+                        {
+                            required: true,
+                            message: '请选择活动资源',
+                            trigger: 'change',
+                        },
+                    ],
+                    description: [
+                        {
+                            required: true,
+                            message: '请填写活动形式',
+                            trigger: 'blur',
+                        },
+                    ],
                 },
                 data: generateData(),
                 filterMethod(query, item) {

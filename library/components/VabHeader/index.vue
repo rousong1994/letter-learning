@@ -10,7 +10,8 @@
     })
 
     const routesStore = useRoutesStore()
-    const { getActiveMenu: activeMenu, getRoutes: routes } = storeToRefs(routesStore)
+    const { getActiveMenu: activeMenu, getRoutes: routes } =
+        storeToRefs(routesStore)
 </script>
 
 <template>
@@ -33,14 +34,19 @@
                             :text-color="variables['menu-color']"
                         >
                             <template
-                                v-for="(item, index) in routes.flatMap((route) =>
-                                    route['meta'] && route['meta']['levelHidden'] && route['children']
-                                        ? [...route['children']]
-                                        : route
+                                v-for="(item, index) in routes.flatMap(
+                                    (route) =>
+                                        route['meta'] &&
+                                        route['meta']['levelHidden'] &&
+                                        route['children']
+                                            ? [...route['children']]
+                                            : route
                                 )"
                             >
                                 <vab-menu
-                                    v-if="item['meta'] && !item['meta']['hidden']"
+                                    v-if="
+                                        item['meta'] && !item['meta']['hidden']
+                                    "
                                     :key="index + item['name']"
                                     :item="item"
                                     :layout="layout"
@@ -111,7 +117,11 @@
 
                             .vab-dot {
                                 float: right;
-                                margin-top: #{math.div($base-header-height - 6, 2)} + 1;
+                                margin-top: #{math.div(
+                                        $base-header-height - 6,
+                                        2
+                                    )} +
+                                    1;
                             }
 
                             @media only screen and (max-width: 1199px) {

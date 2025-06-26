@@ -81,7 +81,12 @@ module.exports = [
                 code: 200,
                 msg: 'success',
                 data: {
-                    list: !key || key === 'root' ? [] : key === 'sex' ? list1 : list2,
+                    list:
+                        !key || key === 'root'
+                            ? []
+                            : key === 'sex'
+                              ? list1
+                              : list2,
                 },
             }
         },

@@ -16,7 +16,10 @@
 </script>
 
 <template>
-    <el-sub-menu :index="itemOrMenu.path" :teleported="theme.layout != 'horizontal'">
+    <el-sub-menu
+        :index="itemOrMenu.path"
+        :teleported="theme.layout != 'horizontal'"
+    >
         <template #title>
             <vab-icon
                 v-if="itemOrMenu.meta.icon"

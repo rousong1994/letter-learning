@@ -3,9 +3,16 @@
         <template #header>
             <vab-icon icon="road-map-line" />
             中国地图
-            <el-tag class="card-header-tag" type="warning">我爱你中国，亲爱的母亲</el-tag>
+            <el-tag class="card-header-tag" type="warning">
+                我爱你中国，亲爱的母亲
+            </el-tag>
         </template>
-        <vab-chart :init-options="initOptions" :option="option" style="height: 283px" theme="vab-echarts-theme" />
+        <vab-chart
+            :init-options="initOptions"
+            :option="option"
+            style="height: 283px"
+            theme="vab-echarts-theme"
+        />
     </vab-card>
 </template>
 
@@ -95,7 +102,11 @@
                                 { name: '河北', value: 24515.76 },
                                 { name: '河南', value: 26931.03 },
                                 { name: '浙江', value: 32318.85 },
-                                { name: '山东', value: 45361.85, selected: true },
+                                {
+                                    name: '山东',
+                                    value: 45361.85,
+                                    selected: true,
+                                },
                                 { name: '江苏', value: 49110.27 },
                                 { name: '广东', value: 53210.28 },
                             ],

@@ -2,7 +2,12 @@
     <div class="dynamic-table-container">
         <el-form ref="formRef" :model="form">
             <el-form-item :label-width="0" prop="list">
-                <vab-form-table v-model="form.list" drag :row-template="rowTemplate" style="width: 100%">
+                <vab-form-table
+                    v-model="form.list"
+                    drag
+                    :row-template="rowTemplate"
+                    style="width: 100%"
+                >
                     <el-table-column align="center" label="标题" prop="title">
                         <template #default="{ row }">
                             <el-input v-model="row.title" />
@@ -18,12 +23,23 @@
                             <el-rate v-model="row.rate" />
                         </template>
                     </el-table-column>
-                    <el-table-column align="center" label="点击量" prop="pageViews">
+                    <el-table-column
+                        align="center"
+                        label="点击量"
+                        prop="pageViews"
+                    >
                         <template #default="{ row }">
-                            <el-input-number v-model="row.pageViews" type="number" />
+                            <el-input-number
+                                v-model="row.pageViews"
+                                type="number"
+                            />
                         </template>
                     </el-table-column>
-                    <el-table-column align="center" label="时间" prop="datetime">
+                    <el-table-column
+                        align="center"
+                        label="时间"
+                        prop="datetime"
+                    >
                         <template #default="{ row }">
                             <el-date-picker v-model="row.datetime" />
                         </template>
@@ -40,7 +56,12 @@
                             </el-select>
                         </template>
                     </el-table-column>
-                    <el-table-column align="center" label="开关" prop="switch" width="80">
+                    <el-table-column
+                        align="center"
+                        label="开关"
+                        prop="switch"
+                        width="80"
+                    >
                         <template #default="{ row }">
                             <el-switch v-model="row.switch" />
                         </template>

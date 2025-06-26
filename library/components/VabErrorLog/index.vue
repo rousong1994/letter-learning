@@ -29,7 +29,11 @@
 
 <template>
     <div v-if="errorLogs.length > 0">
-        <el-badge type="danger" :value="errorLogs.length" @click="state.dialogVisible = true">
+        <el-badge
+            type="danger"
+            :value="errorLogs.length"
+            @click="state.dialogVisible = true"
+        >
             <vab-icon icon="bug-line" />
         </el-badge>
 
@@ -79,7 +83,9 @@
                 </el-table-column>
             </el-table>
             <template #footer>
-                <el-button @click="state.dialogVisible = false">取 消</el-button>
+                <el-button @click="state.dialogVisible = false">
+                    取 消
+                </el-button>
                 <el-button type="danger" @click="clearAll">暂不显示</el-button>
             </template>
         </el-dialog>

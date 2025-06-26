@@ -1,6 +1,12 @@
 <template>
     <div class="upload-container">
-        <vab-upload ref="vabUploadRef" :limit="50" name="file" :size="2" url="/upload" />
+        <vab-upload
+            ref="vabUploadRef"
+            :limit="50"
+            name="file"
+            :size="2"
+            url="/upload"
+        />
         <el-button type="primary" @click="handleShow()">模拟上传</el-button>
     </div>
 </template>

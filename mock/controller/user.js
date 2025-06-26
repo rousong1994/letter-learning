@@ -82,7 +82,8 @@ module.exports = [
         url: '/userInfo',
         type: 'get',
         response(config) {
-            const authorization = config.headers.authorization || config.headers.Authorization
+            const authorization =
+                config.headers.authorization || config.headers.Authorization
             if (!authorization.startsWith('Bearer '))
                 return {
                     code: 401,
@@ -90,9 +91,13 @@ module.exports = [
                 }
             const _authorization = authorization.replace('Bearer ', '')
             const isTrue = _authorization.includes('-token-')
-            const username = isTrue ? _authorization.split('-token-')[0] : 'admin'
+            const username = isTrue
+                ? _authorization.split('-token-')[0]
+                : 'admin'
             const roles = username2role[username] || []
-            const permissions = [...new Set(roles.flatMap((role) => role2permission[role]))]
+            const permissions = [
+                ...new Set(roles.flatMap((role) => role2permission[role])),
+            ]
 
             return {
                 code: 200,

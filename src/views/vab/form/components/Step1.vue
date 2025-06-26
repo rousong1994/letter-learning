@@ -19,9 +19,13 @@
         </div>
         <el-alert :closable="false">
             <h3>转账到支付宝</h3>
-            <p>生活好，支付宝。生活好，支付宝。生活好，支付宝。生活好，支付宝。</p>
+            <p>
+                生活好，支付宝。生活好，支付宝。生活好，支付宝。生活好，支付宝。
+            </p>
             <h3>转账到微信</h3>
-            <p>微不可挡，万众一信。微不可挡，万众一信。微不可挡，万众一信。微不可挡，万众一信。</p>
+            <p>
+                微不可挡，万众一信。微不可挡，万众一信。微不可挡，万众一信。微不可挡，万众一信。
+            </p>
         </el-alert>
     </div>
 </template>
@@ -40,15 +44,42 @@
                     price: '100',
                 },
                 rules: {
-                    payAccount: [{ required: true, message: '请选择付款账户', trigger: 'blur' }],
-                    gatheringAccount: [
-                        { required: true, message: '请输入收款账户', trigger: 'blur' },
-                        { required: true, message: '账户名应为邮箱格式', trigger: 'blur' },
+                    payAccount: [
+                        {
+                            required: true,
+                            message: '请选择付款账户',
+                            trigger: 'blur',
+                        },
                     ],
-                    gatheringName: [{ required: true, message: '请输入收款人姓名', trigger: 'blur' }],
+                    gatheringAccount: [
+                        {
+                            required: true,
+                            message: '请输入收款账户',
+                            trigger: 'blur',
+                        },
+                        {
+                            required: true,
+                            message: '账户名应为邮箱格式',
+                            trigger: 'blur',
+                        },
+                    ],
+                    gatheringName: [
+                        {
+                            required: true,
+                            message: '请输入收款人姓名',
+                            trigger: 'blur',
+                        },
+                    ],
                     price: [
-                        { required: true, message: '请输入转账金额', trigger: 'blur' },
-                        { pattern: /^(\d+)((?:\.\d+)?)$/, message: '请输入合法金额数字' },
+                        {
+                            required: true,
+                            message: '请输入转账金额',
+                            trigger: 'blur',
+                        },
+                        {
+                            pattern: /^(\d+)((?:\.\d+)?)$/,
+                            message: '请输入合法金额数字',
+                        },
                     ],
                 },
             })

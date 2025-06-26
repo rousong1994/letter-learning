@@ -61,7 +61,11 @@
             热门应用
         </template>
         <div class="medal-list">
-            <div v-for="(item, index) in appList" :key="index" class="medal-list-item">
+            <div
+                v-for="(item, index) in appList"
+                :key="index"
+                class="medal-list-item"
+            >
                 <div class="medal-list-item-rank"></div>
                 <div class="medal-list-item-img">
                     <div :style="{ background: item.color }">
@@ -75,7 +79,10 @@
                             <vab-icon icon="download-line" />
                             {{ item.downloads }}
                         </span>
-                        <span class="rating" :style="{ color: getRatingColor(item.rating) }">
+                        <span
+                            class="rating"
+                            :style="{ color: getRatingColor(item.rating) }"
+                        >
                             <vab-icon icon="star-fill" />
                             {{ item.rating }}
                         </span>

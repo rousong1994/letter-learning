@@ -148,7 +148,9 @@
      * 跳转最后一个标签页
      */
     const toLastTab = async () => {
-        const latestView = visitedRoutes.value.filter((_: any) => _.path !== handleActivePath(route, true)).slice(-1)[0]
+        const latestView = visitedRoutes.value
+            .filter((_: any) => _.path !== handleActivePath(route, true))
+            .slice(-1)[0]
         if (latestView) await router.push(latestView)
         else await router.push('/')
     }
@@ -201,7 +203,10 @@
                 :name="item.path"
             >
                 <template #label>
-                    <span style="display: inline-block" @contextmenu.prevent="openMenu">
+                    <span
+                        style="display: inline-block"
+                        @contextmenu.prevent="openMenu"
+                    >
                         <template v-if="theme.showTabsIcon">
                             <vab-icon
                                 v-if="item.meta && item.meta.icon"
@@ -225,7 +230,10 @@
             @command="handleCommand"
             @visible-change="handleVisibleChange"
         >
-            <span class="vab-tabs-more" :class="{ 'vab-tabs-more-active': active }">
+            <span
+                class="vab-tabs-more"
+                :class="{ 'vab-tabs-more-active': active }"
+            >
                 <span class="vab-tabs-more-icon">
                     <i class="box box-t"></i>
                     <i class="box box-b"></i>
@@ -266,7 +274,11 @@
                 </el-dropdown-menu>
             </template>
         </el-dropdown>
-        <ul v-if="visible" class="contextmenu el-dropdown-menu" :style="{ left: left + 'px', top: top + 'px' }">
+        <ul
+            v-if="visible"
+            class="contextmenu el-dropdown-menu"
+            :style="{ left: left + 'px', top: top + 'px' }"
+        >
             <li class="el-dropdown-menu__item" @click="refreshThisTab">
                 <vab-icon icon="refresh-line" />
                 <span>{{ translate('刷新') }}</span>
@@ -290,7 +302,9 @@
             <li
                 class="el-dropdown-menu__item"
                 :class="{
-                    'is-disabled': visitedRoutes.indexOf(hoverRoute) === visitedRoutes.length - 1,
+                    'is-disabled':
+                        visitedRoutes.indexOf(hoverRoute) ===
+                        visitedRoutes.length - 1,
                 }"
                 @click="closeRightTabs"
             >
@@ -362,7 +376,8 @@
                             line-height: $base-tag-item-height;
                             border: 1px solid $base-border-color !important;
                             border-radius: $base-border-radius;
-                            transition: padding 0.3s cubic-bezier(0.645, 0.045, 0.355, 1) !important;
+                            transition: padding 0.3s
+                                cubic-bezier(0.645, 0.045, 0.355, 1) !important;
 
                             &.is-active {
                                 color: var(--el-color-primary);
@@ -403,7 +418,8 @@
                             line-height: $base-tag-item-height;
                             border: 0;
                             outline: none;
-                            transition: padding 0.3s cubic-bezier(0.645, 0.045, 0.355, 1) !important;
+                            transition: padding 0.3s
+                                cubic-bezier(0.645, 0.045, 0.355, 1) !important;
 
                             &.is-active {
                                 background: var(--el-color-primary-light-9);
@@ -460,13 +476,18 @@
                         .el-tabs__item {
                             height: $base-tag-item-height + 4;
                             padding: 0 30px 0 30px;
-                            margin-top: #{math.div($base-tabs-height - $base-tag-item-height - 4.1, 2)};
+                            margin-top: #{math.div(
+                                    $base-tabs-height - $base-tag-item-height -
+                                        4.1,
+                                    2
+                                )};
                             margin-right: -18px;
                             line-height: $base-tag-item-height + 4;
                             text-align: center;
                             border: 0;
                             outline: none;
-                            transition: padding 0.3s cubic-bezier(0.645, 0.045, 0.355, 1) !important;
+                            transition: padding 0.3s
+                                cubic-bezier(0.645, 0.045, 0.355, 1) !important;
                             &.is-closable:hover {
                                 padding: 0 30px 0 30px;
                             }

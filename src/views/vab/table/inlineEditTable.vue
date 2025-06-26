@@ -1,14 +1,27 @@
 <template>
     <div class="inline-edit-table-container">
-        <el-alert :closable="false" show-icon title="三级路由【不缓存路由并且不固定表格高度】的示例" type="success" />
+        <el-alert
+            :closable="false"
+            show-icon
+            title="三级路由【不缓存路由并且不固定表格高度】的示例"
+            type="success"
+        />
         <vab-query-form>
             <vab-query-form-right-panel :span="24">
                 <el-form inline :model="queryForm" @submit.prevent>
                     <el-form-item>
-                        <el-input v-model="queryForm.title" placeholder="标题" />
+                        <el-input
+                            v-model="queryForm.title"
+                            placeholder="标题"
+                        />
                     </el-form-item>
                     <el-form-item>
-                        <el-button :icon="Search" native-type="submit" type="primary" @click="queryData">
+                        <el-button
+                            :icon="Search"
+                            native-type="submit"
+                            type="primary"
+                            @click="queryData"
+                        >
                             查询
                         </el-button>
                     </el-form-item>
@@ -16,26 +29,64 @@
             </vab-query-form-right-panel>
         </vab-query-form>
         <el-table v-loading="listLoading" border :data="list">
-            <el-table-column align="center" show-overflow-tooltip type="selection" width="55" />
-            <el-table-column align="center" label="序号" show-overflow-tooltip width="200">
+            <el-table-column
+                align="center"
+                show-overflow-tooltip
+                type="selection"
+                width="55"
+            />
+            <el-table-column
+                align="center"
+                label="序号"
+                show-overflow-tooltip
+                width="200"
+            >
                 <template #default="{ $index }">
                     {{ $index + 1 }}
                 </template>
             </el-table-column>
-            <el-table-column align="center" label="标题" min-width="300px" show-overflow-tooltip>
+            <el-table-column
+                align="center"
+                label="标题"
+                min-width="300px"
+                show-overflow-tooltip
+            >
                 <template #default="{ row }">
                     <template v-if="row.edit">
                         <el-input v-model="row.title" style="width: 300px" />
-                        <el-button style="margin-left: 10px" @click="cancelEdit(row)">取消</el-button>
+                        <el-button
+                            style="margin-left: 10px"
+                            @click="cancelEdit(row)"
+                        >
+                            取消
+                        </el-button>
                     </template>
                     <span v-else>{{ row.title }}</span>
                 </template>
             </el-table-column>
-            <el-table-column align="center" label="作者" prop="author" show-overflow-tooltip />
-            <el-table-column align="center" label="操作" show-overflow-tooltip width="150">
+            <el-table-column
+                align="center"
+                label="作者"
+                prop="author"
+                show-overflow-tooltip
+            />
+            <el-table-column
+                align="center"
+                label="操作"
+                show-overflow-tooltip
+                width="150"
+            >
                 <template #default="{ row }">
-                    <el-button v-if="row.edit" type="primary" @click="confirmEdit(row)">保存</el-button>
-                    <el-button v-else @click="row.edit = !row.edit">编辑</el-button>
+                    <el-button
+                        v-if="row.edit"
+                        type="primary"
+                        @click="confirmEdit(row)"
+                    >
+                        保存
+                    </el-button>
+                    <el-button v-else @click="row.edit = !row.edit">
+                        编辑
+                    </el-button>
                 </template>
             </el-table-column>
             <template #empty>

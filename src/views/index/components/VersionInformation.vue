@@ -1,5 +1,6 @@
 <script lang="ts" setup>
-    const { dependencies, devDependencies, lastBuildTime, version } = __APP_INFO__
+    const { dependencies, devDependencies, lastBuildTime, version } =
+        __APP_INFO__
 
     const handleUrl = (name: string) => {
         window.open(`https://github.com/${name}/releases`)
@@ -11,7 +12,9 @@
         <template #header>
             <vab-icon icon="information-line" />
             信息
-            <el-tag class="card-header-tag">当前版本：V{{ version }} &nbsp; 部署时间：{{ lastBuildTime }}</el-tag>
+            <el-tag class="card-header-tag">
+                当前版本：V{{ version }} &nbsp; 部署时间：{{ lastBuildTime }}
+            </el-tag>
         </template>
         <el-scrollbar>
             <table class="table">
@@ -20,13 +23,20 @@
                         <td @dblclick="handleUrl('vuejs/core')">vue</td>
                         <td>
                             {{ dependencies['vue'] }}
-                            <el-popover content="已升级至最新版本" placement="top-start" trigger="hover" :width="200">
+                            <el-popover
+                                content="已升级至最新版本"
+                                placement="top-start"
+                                trigger="hover"
+                                :width="200"
+                            >
                                 <template #reference>
                                     <vab-icon icon="arrow-up-line" />
                                 </template>
                             </el-popover>
                         </td>
-                        <td @dblclick="handleUrl('antfu/unplugin-auto-import')">unplugin-auto-import</td>
+                        <td @dblclick="handleUrl('antfu/unplugin-auto-import')">
+                            unplugin-auto-import
+                        </td>
                         <td>{{ devDependencies['unplugin-auto-import'] }}</td>
                     </tr>
                     <tr>
@@ -36,12 +46,21 @@
                         <td>{{ dependencies['vue-router'] }}</td>
                     </tr>
                     <tr>
-                        <td @dblclick="handleUrl('microsoft/TypeScript')">typescript</td>
+                        <td @dblclick="handleUrl('microsoft/TypeScript')">
+                            typescript
+                        </td>
                         <td>{{ devDependencies['typescript'] }}</td>
-                        <td @dblclick="handleUrl('element-plus/element-plus')">element-plus</td>
+                        <td @dblclick="handleUrl('element-plus/element-plus')">
+                            element-plus
+                        </td>
                         <td>
                             {{ dependencies['element-plus'] }}
-                            <el-popover content="已升级至最新版本" placement="top-start" trigger="hover" :width="200">
+                            <el-popover
+                                content="已升级至最新版本"
+                                placement="top-start"
+                                trigger="hover"
+                                :width="200"
+                            >
                                 <template #reference>
                                     <vab-icon icon="arrow-up-line" />
                                 </template>
@@ -51,10 +70,18 @@
                     <tr>
                         <td>授权渠道</td>
                         <td colspan="3">
-                            <a href="https://vuejs-core.cn/authorization" target="_blank">
-                                <el-button type="primary">购买源码 ￥799</el-button>
+                            <a
+                                href="https://vuejs-core.cn/authorization"
+                                target="_blank"
+                            >
+                                <el-button type="primary">
+                                    购买源码 ￥799
+                                </el-button>
                             </a>
-                            <a href="https://github.com/zxwk1998/vue-admin-better/" target="_blank">
+                            <a
+                                href="https://github.com/zxwk1998/vue-admin-better/"
+                                target="_blank"
+                            >
                                 <el-button type="warning">开源免费版</el-button>
                             </a>
                         </td>

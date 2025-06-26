@@ -30,7 +30,12 @@ const List = [
         label: ['vue3', 'arco-design', 'MIT协议'],
         company: 'vab',
         url: 'https://github.com/zxwk1998/vue-admin-arco',
-        description: '在字节跳动' + 'arco-desi' + 'gn-pro-vue基础上修改的' + 'vue3版本，仅供学' + '习参考',
+        description:
+            '在字节跳动' +
+            'arco-desi' +
+            'gn-pro-vue基础上修改的' +
+            'vue3版本，仅供学' +
+            '习参考',
     },
     {
         uuid: '@uuid',
@@ -60,7 +65,9 @@ const List = [
         label: ['uniapp', '跨平台', '组件'],
         company: '言信网络',
         url: 'http://uviewui.com',
-        description: '跨 7 端移动端框架，全面的组件和便' + '捷的工具会让您信手拈来，如鱼得水',
+        description:
+            '跨 7 端移动端框架，全面的组件和便' +
+            '捷的工具会让您信手拈来，如鱼得水',
     },
     {
         uuid: '@uuid',
@@ -110,8 +117,14 @@ module.exports = [
         type: 'get',
         response(config) {
             const { title, pageNo = 1, pageSize = 20 } = config.query
-            const mockList = List.filter((item) => !(title && !item.title.includes(title)))
-            const list = mockList.filter((item, index) => index < pageSize * pageNo && index >= pageSize * (pageNo - 1))
+            const mockList = List.filter(
+                (item) => !(title && !item.title.includes(title))
+            )
+            const list = mockList.filter(
+                (item, index) =>
+                    index < pageSize * pageNo &&
+                    index >= pageSize * (pageNo - 1)
+            )
             return {
                 code: 200,
                 msg: 'success',

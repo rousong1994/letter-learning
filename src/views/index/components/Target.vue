@@ -1,20 +1,42 @@
 <template>
     <div class="target">
-        <vab-card class="target-card1" shadow="hover" skeleton :skeleton-rows="7" style="height: 380px">
+        <vab-card
+            class="target-card1"
+            shadow="hover"
+            skeleton
+            :skeleton-rows="7"
+            style="height: 380px"
+        >
             <template #header>
                 <vab-icon icon="body-scan-line" />
                 小目标
             </template>
-            <vab-chart class="target-echart1" :init-option="initOptions" :option="option" theme="vab-echarts-theme" />
+            <vab-chart
+                class="target-echart1"
+                :init-option="initOptions"
+                :option="option"
+                theme="vab-echarts-theme"
+            />
         </vab-card>
-        <vab-card class="target-card2" shadow="hover" skeleton :skeleton-rows="5" style="height: 305px">
+        <vab-card
+            class="target-card2"
+            shadow="hover"
+            skeleton
+            :skeleton-rows="5"
+            style="height: 305px"
+        >
             <template #header>
                 <span>
                     <vab-icon icon="money-cny-box-line" />
                     销售额
                 </span>
             </template>
-            <vab-chart class="target-echart2" :init-options="initOptions" :option="option2" theme="vab-echarts-theme" />
+            <vab-chart
+                class="target-echart2"
+                :init-options="initOptions"
+                :option="option2"
+                theme="vab-echarts-theme"
+            />
         </vab-card>
     </div>
 </template>
@@ -27,7 +49,13 @@
             VabChart,
         },
         setup() {
-            const colorList = ['#9E87FF', '#73DDFF', '#fe9a8b', '#F56948', '#9E87FF']
+            const colorList = [
+                '#9E87FF',
+                '#73DDFF',
+                '#fe9a8b',
+                '#F56948',
+                '#9E87FF',
+            ]
 
             return {
                 initOptions: {
@@ -66,7 +94,14 @@
                             axisTick: {
                                 show: false,
                             },
-                            data: ['莱山区', '高新区', '芝罘区', '牟平区', '蓬莱区', '开发区'],
+                            data: [
+                                '莱山区',
+                                '高新区',
+                                '芝罘区',
+                                '牟平区',
+                                '蓬莱区',
+                                '开发区',
+                            ],
                         },
                     ],
                     series: [
@@ -90,10 +125,12 @@
                                     0,
                                     1,
                                     0,
-                                    ['#3ED572', '#399efd'].map((color, offset) => ({
-                                        color,
-                                        offset,
-                                    }))
+                                    ['#3ED572', '#399efd'].map(
+                                        (color, offset) => ({
+                                            color,
+                                            offset,
+                                        })
+                                    )
                                 ),
                             },
                             data: [320, 302, 341, 374, 390, 650],
@@ -203,7 +240,10 @@
                         {
                             name: '销售额',
                             type: 'line',
-                            data: [1905, 1020, 3330, 512, 4463, 2214, 3330, 5412, 1205, 820, 5330, 1112],
+                            data: [
+                                1905, 1020, 3330, 512, 4463, 2214, 3330, 5412,
+                                1205, 820, 5330, 1112,
+                            ],
                             symbolSize: 1,
                             symbol: 'circle',
                             smooth: true,
@@ -211,16 +251,22 @@
                             showSymbol: false,
                             lineStyle: {
                                 width: 5,
-                                color: new VabChart.graphic.LinearGradient(1, 1, 0, 0, [
-                                    {
-                                        offset: 0,
-                                        color: '#73DD39',
-                                    },
-                                    {
-                                        offset: 1,
-                                        color: '#73DDFF',
-                                    },
-                                ]),
+                                color: new VabChart.graphic.LinearGradient(
+                                    1,
+                                    1,
+                                    0,
+                                    0,
+                                    [
+                                        {
+                                            offset: 0,
+                                            color: '#73DD39',
+                                        },
+                                        {
+                                            offset: 1,
+                                            color: '#73DDFF',
+                                        },
+                                    ]
+                                ),
                                 shadowColor: 'rgba(115,221,255, 0.3)',
                                 shadowBlur: 10,
                                 shadowOffsetY: 20,

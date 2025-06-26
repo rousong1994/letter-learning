@@ -14,20 +14,38 @@
     const settingsStore = useSettingsStore()
     const { collapse } = storeToRefs(settingsStore)
     const routesStore = useRoutesStore()
-    const { getRoutes: routes, getActiveMenu: activeMenu, getPartialRoutes: partialRoutes } = storeToRefs(routesStore)
+    const {
+        getRoutes: routes,
+        getActiveMenu: activeMenu,
+        getPartialRoutes: partialRoutes,
+    } = storeToRefs(routesStore)
 
     const handleRoutes = computed(() => {
         return props.layout === 'comprehensive'
             ? partialRoutes.value
             : routes.value.flatMap((route: any) =>
-                  route.meta.levelHidden && route.children ? [...route.children] : route
+                  route.meta.levelHidden && route.children
+                      ? [...route.children]
+                      : route
               )
     })
 </script>
 
 <template>
-    <el-scrollbar class="vab-side-bar" :class="{ 'is-collapse': collapse, 'side-bar-common': layout === 'common' }">
-        <vab-logo v-if="layout === 'vertical' || layout === 'comprehensive' || layout === 'float'" />
+    <el-scrollbar
+        class="vab-side-bar"
+        :class="{
+            'is-collapse': collapse,
+            'side-bar-common': layout === 'common',
+        }"
+    >
+        <vab-logo
+            v-if="
+                layout === 'vertical' ||
+                layout === 'comprehensive' ||
+                layout === 'float'
+            "
+        />
         <el-menu
             :active-text-color="variables['menu-color-active']"
             :background-color="variables['menu-background']"
@@ -40,7 +58,10 @@
             :text-color="variables['menu-color']"
             :unique-opened="uniqueOpened"
         >
-            <template v-for="(item, index) in handleRoutes" :key="index + item.name">
+            <template
+                v-for="(item, index) in handleRoutes"
+                :key="index + item.name"
+            >
                 <vab-menu v-if="!item.meta.hidden" :item="item" />
             </template>
         </el-menu>

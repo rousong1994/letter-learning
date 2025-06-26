@@ -1,13 +1,22 @@
 <template>
     <div class="detail-container">
-        <el-page-header :content="'【' + route.query.title + '】详情页'" @back="goBack" />
+        <el-page-header
+            :content="'【' + route.query.title + '】详情页'"
+            @back="goBack"
+        />
         <el-alert :closable="false" title="当前详情页允许多开" />
         <el-form inline :model="form" @submit.prevent>
             <el-form-item label="输入框缓存">
                 <el-input v-model="form.text" clearable style="width: 200px" />
             </el-form-item>
             <el-form-item label="操作">
-                <el-button :icon="Refresh" type="primary" @click="handleRefreshMainPage">刷新综合表格页面</el-button>
+                <el-button
+                    :icon="Refresh"
+                    type="primary"
+                    @click="handleRefreshMainPage"
+                >
+                    刷新综合表格页面
+                </el-button>
             </el-form-item>
         </el-form>
 

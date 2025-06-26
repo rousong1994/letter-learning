@@ -4,15 +4,29 @@
             <template #header="{ date }">
                 <span>
                     {{ date }}
-                    {{ solar2lunar(dayjs(calendar.date).format('YYYY-MM-DD')).gzYear }}年
-                    {{ solar2lunar(dayjs(calendar.date).format('YYYY-MM-DD')).gzMonth }}月
+                    {{
+                        solar2lunar(dayjs(calendar.date).format('YYYY-MM-DD'))
+                            .gzYear
+                    }}年
+                    {{
+                        solar2lunar(dayjs(calendar.date).format('YYYY-MM-DD'))
+                            .gzMonth
+                    }}月
                 </span>
                 <el-button-group>
-                    <el-button @click="selectDate('prev-year')">上一年</el-button>
-                    <el-button @click="selectDate('prev-month')">上一月</el-button>
+                    <el-button @click="selectDate('prev-year')">
+                        上一年
+                    </el-button>
+                    <el-button @click="selectDate('prev-month')">
+                        上一月
+                    </el-button>
                     <el-button @click="selectDate('today')">今天</el-button>
-                    <el-button @click="selectDate('next-month')">下一月</el-button>
-                    <el-button @click="selectDate('next-year')">下一年</el-button>
+                    <el-button @click="selectDate('next-month')">
+                        下一月
+                    </el-button>
+                    <el-button @click="selectDate('next-year')">
+                        下一年
+                    </el-button>
                 </el-button-group>
             </template>
             <template #dateCell="{ data }">

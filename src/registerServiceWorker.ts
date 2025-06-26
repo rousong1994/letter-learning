@@ -6,7 +6,8 @@ if (process.env.NODE_ENV === 'production') {
     register(`${process.env.BASE_URL}service-worker.js`, {
         ready() {
             console.log(
-                'App is being served from cache by a service worker.\n' + 'For more details, visit //goo.gl/AFskqB'
+                'App is being served from cache by a service worker.\n' +
+                    'For more details, visit //goo.gl/AFskqB'
             )
         },
         registered() {
@@ -30,7 +31,8 @@ if (process.env.NODE_ENV === 'production') {
             gp.$pub('vab-update')
 
             //如果是演示环境，更新后移除主题，用不到可删除
-            if (location.hostname === 'veujs-core.cn') localStorage.removeItem('theme')
+            if (location.hostname === 'veujs-core.cn')
+                localStorage.removeItem('theme')
             // gp.$baseNotify(
             //   '更新版本完成，10S后刷新项目',
             //   '温馨提示',
@@ -43,7 +45,9 @@ if (process.env.NODE_ENV === 'production') {
             // }, 10000)
         },
         offline() {
-            console.log('No internet connection found. App is running in offline mode.')
+            console.log(
+                'No internet connection found. App is running in offline mode.'
+            )
         },
         error(error) {
             console.error('Error during service worker registration:', error)

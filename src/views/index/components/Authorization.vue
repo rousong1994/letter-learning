@@ -5,7 +5,11 @@
             授权数
             <el-tag class="card-header-tag" type="warning">周</el-tag>
         </template>
-        <vab-chart :init-options="initOptions" :option="option" theme="vab-echarts-theme" />
+        <vab-chart
+            :init-options="initOptions"
+            :option="option"
+            theme="vab-echarts-theme"
+        />
         <div class="bottom">
             <span>
                 授权数:
@@ -18,7 +22,9 @@
                     :start-val="countConfig.startVal"
                     :suffix="countConfig.suffix"
                 />
-                <el-tag class="card-footer-tag" type="success">倒计时 {{ n }}s</el-tag>
+                <el-tag class="card-footer-tag" type="success">
+                    倒计时 {{ n }}s
+                </el-tag>
             </span>
         </div>
     </vab-card>
@@ -70,7 +76,15 @@
                     xAxis: [
                         {
                             type: 'category',
-                            data: ['0时', '4时', '8时', '12时', '16时', '20时', '24时'],
+                            data: [
+                                '0时',
+                                '4时',
+                                '8时',
+                                '12时',
+                                '16时',
+                                '20时',
+                                '24时',
+                            ],
                             axisTick: {
                                 alignWithLabel: true,
                             },
@@ -94,10 +108,12 @@
                                     0,
                                     0,
                                     1,
-                                    echartsGraphic2.value.map((color, offset) => ({
-                                        color,
-                                        offset,
-                                    }))
+                                    echartsGraphic2.value.map(
+                                        (color, offset) => ({
+                                            color,
+                                            offset,
+                                        })
+                                    )
                                 ),
                             },
                         },
@@ -108,16 +124,17 @@
             watch(
                 () => echartsGraphic2.value,
                 () => {
-                    state.option.series[0].itemStyle.color = new VabChart.graphic.LinearGradient(
-                        0,
-                        0,
-                        0,
-                        1,
-                        echartsGraphic2.value.map((color, offset) => ({
-                            color,
-                            offset,
-                        }))
-                    )
+                    state.option.series[0].itemStyle.color =
+                        new VabChart.graphic.LinearGradient(
+                            0,
+                            0,
+                            0,
+                            1,
+                            echartsGraphic2.value.map((color, offset) => ({
+                                color,
+                                offset,
+                            }))
+                        )
                 }
             )
 
@@ -132,7 +149,10 @@
                         state.n--
                     } else {
                         state.option.series[0].type = _.sample(
-                            _.pull(['bar', 'line', 'scatter'], state.option.series[0].type)
+                            _.pull(
+                                ['bar', 'line', 'scatter'],
+                                state.option.series[0].type
+                            )
                         )
                         state.n = 5
                     }

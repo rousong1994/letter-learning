@@ -5,18 +5,31 @@
                 <el-input v-model="form.url" />
             </el-form-item>
             <el-form-item>
-                <el-button native-type="submit" type="primary" @click="copy($event)">
+                <el-button
+                    native-type="submit"
+                    type="primary"
+                    @click="copy($event)"
+                >
                     <vab-icon icon="file-copy-line" />
                     拷贝URL
                 </el-button>
-                <el-popover placement="bottom-start" title="" trigger="hover" :width="220">
+                <el-popover
+                    placement="bottom-start"
+                    title=""
+                    trigger="hover"
+                    :width="220"
+                >
                     <template #reference>
                         <el-button native-type="submit" type="primary">
                             <vab-icon icon="qr-code-line" />
                             生成二维码
                         </el-button>
                     </template>
-                    <vab-qr-code :dot-scale="0.5" :logo-src="require('@/assets/logo.png')" :text="form.url" />
+                    <vab-qr-code
+                        :dot-scale="0.5"
+                        :logo-src="require('@/assets/logo.png')"
+                        :text="form.url"
+                    />
                 </el-popover>
                 <!-- <el-popover
           placement="bottom-start"

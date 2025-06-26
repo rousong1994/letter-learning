@@ -14,7 +14,11 @@
     const router = useRouter()
 
     const routesStore: any = useRoutesStore()
-    const { getTab: tab, getTabMenu: tabMenu, getRoutes: routes } = storeToRefs(routesStore)
+    const {
+        getTab: tab,
+        getTabMenu: tabMenu,
+        getRoutes: routes,
+    } = storeToRefs(routesStore)
 
     const handleTabClick = () => {
         nextTick(() => {
@@ -23,7 +27,8 @@
                 setTimeout(() => {
                     router.push('/')
                 }, 1000)
-            } else if (openFirstMenu) router.push(tabMenu.value.redirect || tabMenu.value)
+            } else if (openFirstMenu)
+                router.push(tabMenu.value.redirect || tabMenu.value)
         })
     }
 </script>
@@ -40,7 +45,10 @@
                         tab-position="top"
                         @tab-click="handleTabClick"
                     >
-                        <template v-for="(item, index) in routes" :key="index + item.name">
+                        <template
+                            v-for="(item, index) in routes"
+                            :key="index + item.name"
+                        >
                             <el-tab-pane :name="item.name">
                                 <template #label>
                                     <vab-icon
@@ -49,7 +57,9 @@
                                         :is-custom-svg="item.meta.isCustomSvg"
                                         style="min-width: 16px"
                                     />
-                                    <span>{{ translate(item.meta.title) }}</span>
+                                    <span>
+                                        {{ translate(item.meta.title) }}
+                                    </span>
                                 </template>
                             </el-tab-pane>
                         </template>

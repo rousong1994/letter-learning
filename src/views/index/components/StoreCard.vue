@@ -63,14 +63,28 @@
         </template>
 
         <el-row :gutter="20">
-            <el-col v-for="(item, index) in iconList" :key="index" :lg="8" :md="8" :sm="8" :xl="8" :xs="12">
-                <vab-card class="icon-panel" shadow="hover" @click="handleClick(item)">
+            <el-col
+                v-for="(item, index) in iconList"
+                :key="index"
+                :lg="8"
+                :md="8"
+                :sm="8"
+                :xl="8"
+                :xs="12"
+            >
+                <vab-card
+                    class="icon-panel"
+                    shadow="hover"
+                    @click="handleClick(item)"
+                >
                     <div :style="{ background: item.color }">
                         <vab-icon :icon="item.icon" />
                     </div>
                     <div class="icon-info">
                         <div class="icon-title">{{ item.title }}</div>
-                        <div class="icon-description">{{ item.description }}</div>
+                        <div class="icon-description">
+                            {{ item.description }}
+                        </div>
                     </div>
                 </vab-card>
             </el-col>

@@ -3,7 +3,11 @@
  */
 import type { RouteRecordName, RouteRecordRaw } from 'vue-router'
 import type { VabRouteRecord } from '/#/router'
-import { createRouter, createWebHashHistory, createWebHistory } from 'vue-router'
+import {
+    createRouter,
+    createWebHashHistory,
+    createWebHistory,
+} from 'vue-router'
 import Layout from '@vab/layouts/index.vue'
 import { setupPermissions } from './permissions'
 import { authentication, isHashRouterMode, publicPath } from '@/config'
@@ -123,7 +127,8 @@ export const asyncRoutes: VabRouteRecord[] = [
                     {
                         path: 'remixIcon',
                         name: 'RemixIcon',
-                        component: () => import('@/views/vab/icon/remixIcon.vue'),
+                        component: () =>
+                            import('@/views/vab/icon/remixIcon.vue'),
                         meta: {
                             title: '小清新图标',
                         },
@@ -131,7 +136,8 @@ export const asyncRoutes: VabRouteRecord[] = [
                     {
                         path: 'iconSelector',
                         name: 'IconSelector',
-                        component: () => import('@/views/vab/icon/iconSelector.vue'),
+                        component: () =>
+                            import('@/views/vab/icon/iconSelector.vue'),
                         meta: {
                             title: '图标选择器',
                         },
@@ -139,7 +145,8 @@ export const asyncRoutes: VabRouteRecord[] = [
                     {
                         path: 'customSvg',
                         name: 'CustomSvg',
-                        component: () => import('@/views/vab/icon/customSvg.vue'),
+                        component: () =>
+                            import('@/views/vab/icon/customSvg.vue'),
                         meta: {
                             title: '自定义图标',
                         },
@@ -172,7 +179,8 @@ export const asyncRoutes: VabRouteRecord[] = [
                     {
                         path: 'comprehensiveTable',
                         name: 'ComprehensiveTable',
-                        component: () => import('@/views/vab/table/comprehensiveTable.vue'),
+                        component: () =>
+                            import('@/views/vab/table/comprehensiveTable.vue'),
                         meta: {
                             title: '综合表格',
                         },
@@ -191,7 +199,8 @@ export const asyncRoutes: VabRouteRecord[] = [
                     {
                         path: 'inlineEditTable',
                         name: 'InlineEditTable',
-                        component: () => import('@/views/vab/table/inlineEditTable.vue'),
+                        component: () =>
+                            import('@/views/vab/table/inlineEditTable.vue'),
                         meta: {
                             title: '行内编辑表格',
                             noKeepAlive: true,
@@ -200,7 +209,8 @@ export const asyncRoutes: VabRouteRecord[] = [
                     {
                         path: 'customTable',
                         name: 'CustomTable',
-                        component: () => import('@/views/vab/table/customTable.vue'),
+                        component: () =>
+                            import('@/views/vab/table/customTable.vue'),
                         meta: {
                             title: '自定义表格',
                         },
@@ -208,7 +218,8 @@ export const asyncRoutes: VabRouteRecord[] = [
                     {
                         path: 'dynamicTable',
                         name: 'DynamicTable',
-                        component: () => import('@/views/vab/table/dynamicTable.vue'),
+                        component: () =>
+                            import('@/views/vab/table/dynamicTable.vue'),
                         meta: {
                             title: '动态表格',
                             badge: 'New',
@@ -259,7 +270,8 @@ export const asyncRoutes: VabRouteRecord[] = [
                     {
                         path: 'wangEditor',
                         name: 'WangEditor',
-                        component: () => import('@/views/vab/editor/wangEditor.vue'),
+                        component: () =>
+                            import('@/views/vab/editor/wangEditor.vue'),
                         meta: {
                             title: '腾讯文档',
                             guard: ['Admin'],
@@ -280,7 +292,8 @@ export const asyncRoutes: VabRouteRecord[] = [
                     {
                         path: 'comprehensiveForm',
                         name: 'ComprehensiveForm',
-                        component: () => import('@/views/vab/form/comprehensiveForm.vue'),
+                        component: () =>
+                            import('@/views/vab/form/comprehensiveForm.vue'),
                         meta: {
                             title: '综合表单',
                         },
@@ -288,7 +301,8 @@ export const asyncRoutes: VabRouteRecord[] = [
                     {
                         path: 'stepForm',
                         name: 'StepForm',
-                        component: () => import('@/views/vab/form/stepForm.vue'),
+                        component: () =>
+                            import('@/views/vab/form/stepForm.vue'),
                         meta: {
                             title: '分步表单',
                         },
@@ -320,7 +334,8 @@ export const asyncRoutes: VabRouteRecord[] = [
                     {
                         path: 'checkbox',
                         name: 'Checkbox',
-                        component: () => import('@/views/vab/form/checkbox.vue'),
+                        component: () =>
+                            import('@/views/vab/form/checkbox.vue'),
                         meta: {
                             title: '多选框',
                         },
@@ -336,7 +351,8 @@ export const asyncRoutes: VabRouteRecord[] = [
                     {
                         path: 'inputNumber',
                         name: 'InputNumber',
-                        component: () => import('@/views/vab/form/inputNumber.vue'),
+                        component: () =>
+                            import('@/views/vab/form/inputNumber.vue'),
                         meta: {
                             title: '计数器',
                         },
@@ -369,7 +385,8 @@ export const asyncRoutes: VabRouteRecord[] = [
                     {
                         path: 'timePicker',
                         name: 'TimePicker',
-                        component: () => import('@/views/vab/form/timePicker.vue'),
+                        component: () =>
+                            import('@/views/vab/form/timePicker.vue'),
                         meta: {
                             title: '时间选择器',
                         },
@@ -377,7 +394,8 @@ export const asyncRoutes: VabRouteRecord[] = [
                     {
                         path: 'datePicker',
                         name: 'DatePicker',
-                        component: () => import('@/views/vab/form/datePicker.vue'),
+                        component: () =>
+                            import('@/views/vab/form/datePicker.vue'),
                         meta: {
                             title: '日期选择器',
                         },
@@ -385,7 +403,8 @@ export const asyncRoutes: VabRouteRecord[] = [
                     {
                         path: 'dateTimePicker',
                         name: 'DateTimePicker',
-                        component: () => import('@/views/vab/form/dateTimePicker.vue'),
+                        component: () =>
+                            import('@/views/vab/form/dateTimePicker.vue'),
                         meta: {
                             title: '日期时间选择器',
                         },
@@ -497,7 +516,8 @@ export const asyncRoutes: VabRouteRecord[] = [
             {
                 path: 'dynamicAnchor',
                 name: 'DynamicAnchor',
-                component: () => import('@/views/other/dynamicAnchor/index.vue'),
+                component: () =>
+                    import('@/views/other/dynamicAnchor/index.vue'),
                 meta: {
                     title: '动态锚点',
                     guard: ['Admin'],
@@ -529,7 +549,8 @@ export const asyncRoutes: VabRouteRecord[] = [
                     {
                         path: 'test1/:id',
                         name: 'Test1',
-                        component: () => import('@/views/other/dynamicSegment/test1.vue'),
+                        component: () =>
+                            import('@/views/other/dynamicSegment/test1.vue'),
                         meta: {
                             hidden: true,
                             title: 'Params',
@@ -539,13 +560,15 @@ export const asyncRoutes: VabRouteRecord[] = [
                     {
                         path: 'test1/1',
                         name: 'test1/1',
-                        component: () => import('@/views/other/dynamicSegment/test1.vue'),
+                        component: () =>
+                            import('@/views/other/dynamicSegment/test1.vue'),
                         meta: { title: 'Params id=1' },
                     },
                     {
                         path: 'test2',
                         name: 'Test2',
-                        component: () => import('@/views/other/dynamicSegment/test2.vue'),
+                        component: () =>
+                            import('@/views/other/dynamicSegment/test2.vue'),
                         meta: {
                             hidden: true,
                             title: 'Query',
@@ -555,7 +578,8 @@ export const asyncRoutes: VabRouteRecord[] = [
                     {
                         path: 'test2?id=1',
                         name: 'test2?id=1',
-                        component: () => import('@/views/other/dynamicSegment/test2.vue'),
+                        component: () =>
+                            import('@/views/other/dynamicSegment/test2.vue'),
                         meta: { title: 'Query id=1' },
                     },
                 ],
@@ -572,7 +596,8 @@ export const asyncRoutes: VabRouteRecord[] = [
                     {
                         path: 'dialogDrag',
                         name: 'DialogDrag',
-                        component: () => import('@/views/other/drag/dialogDrag.vue'),
+                        component: () =>
+                            import('@/views/other/drag/dialogDrag.vue'),
                         meta: {
                             title: '弹窗拖拽',
                             dot: true,
@@ -581,7 +606,8 @@ export const asyncRoutes: VabRouteRecord[] = [
                     {
                         path: 'cardDrag',
                         name: 'CardDrag',
-                        component: () => import('@/views/other/drag/cardDrag.vue'),
+                        component: () =>
+                            import('@/views/other/drag/cardDrag.vue'),
                         meta: {
                             title: '卡片拖拽',
                         },
@@ -716,7 +742,8 @@ export const asyncRoutes: VabRouteRecord[] = [
                     {
                         path: 'view',
                         name: 'IframeView',
-                        component: () => import('@/views/other/iframe/view.vue'),
+                        component: () =>
+                            import('@/views/other/iframe/view.vue'),
                         meta: {
                             hidden: true,
                             title: 'Iframe',
@@ -737,7 +764,8 @@ export const asyncRoutes: VabRouteRecord[] = [
                     {
                         path: 'search',
                         name: 'IframeSearch',
-                        component: () => import('@/views/other/iframe/search.vue'),
+                        component: () =>
+                            import('@/views/other/iframe/search.vue'),
                         meta: {
                             title: '自定义Iframe',
                             icon: 'search-2-line',
@@ -757,7 +785,8 @@ export const asyncRoutes: VabRouteRecord[] = [
                     {
                         path: 'exportExcel',
                         name: 'ExportExcel',
-                        component: () => import('@/views/other/excel/exportExcel.vue'),
+                        component: () =>
+                            import('@/views/other/excel/exportExcel.vue'),
                         meta: {
                             title: '导出Excel',
                         },
@@ -765,7 +794,8 @@ export const asyncRoutes: VabRouteRecord[] = [
                     {
                         path: 'exportSelectedExcel',
                         name: 'SelectExcel',
-                        component: () => import('@/views/other/excel/exportSelectExcel.vue'),
+                        component: () =>
+                            import('@/views/other/excel/exportSelectExcel.vue'),
                         meta: {
                             title: '导出选中行Excel',
                         },
@@ -773,7 +803,10 @@ export const asyncRoutes: VabRouteRecord[] = [
                     {
                         path: 'exportMergeHeaderExcel',
                         name: 'MergeHeaderExcel',
-                        component: () => import('@/views/other/excel/exportMergeHeaderExcel.vue'),
+                        component: () =>
+                            import(
+                                '@/views/other/excel/exportMergeHeaderExcel.vue'
+                            ),
                         meta: {
                             title: '导出合并Excel',
                         },
@@ -819,7 +852,8 @@ export const asyncRoutes: VabRouteRecord[] = [
             {
                 path: 'deleteColumn',
                 name: 'DeleteColumn',
-                component: () => import('@/views/noColumn/deleteColumn/index.vue'),
+                component: () =>
+                    import('@/views/noColumn/deleteColumn/index.vue'),
                 meta: {
                     title: '无分栏',
                     icon: 'delete-column',
@@ -841,7 +875,8 @@ export const asyncRoutes: VabRouteRecord[] = [
             {
                 path: 'personalCenter',
                 name: 'PersonalCenter',
-                component: () => import('@/views/setting/personalCenter/index.vue'),
+                component: () =>
+                    import('@/views/setting/personalCenter/index.vue'),
                 meta: {
                     title: '个人中心',
                     icon: 'map-pin-user-line',
@@ -850,7 +885,8 @@ export const asyncRoutes: VabRouteRecord[] = [
             {
                 path: 'userManagement',
                 name: 'UserManagement',
-                component: () => import('@/views/setting/userManagement/index.vue'),
+                component: () =>
+                    import('@/views/setting/userManagement/index.vue'),
                 meta: {
                     title: '用户管理',
                     icon: 'user-3-line',
@@ -859,7 +895,8 @@ export const asyncRoutes: VabRouteRecord[] = [
             {
                 path: 'roleManagement',
                 name: 'RoleManagement',
-                component: () => import('@/views/setting/roleManagement/index.vue'),
+                component: () =>
+                    import('@/views/setting/roleManagement/index.vue'),
                 meta: {
                     title: '角色管理',
                     icon: 'admin-line',
@@ -868,7 +905,8 @@ export const asyncRoutes: VabRouteRecord[] = [
             {
                 path: 'departmentManagement',
                 name: 'DepartmentManagement',
-                component: () => import('@/views/setting/departmentManagement/index.vue'),
+                component: () =>
+                    import('@/views/setting/departmentManagement/index.vue'),
                 meta: {
                     title: '部门管理',
                     icon: 'group-line',
@@ -877,7 +915,8 @@ export const asyncRoutes: VabRouteRecord[] = [
             {
                 path: 'menuManagement',
                 name: 'MenuManagement',
-                component: () => import('@/views/setting/menuManagement/index.vue'),
+                component: () =>
+                    import('@/views/setting/menuManagement/index.vue'),
                 meta: {
                     title: '菜单管理',
                     icon: 'menu-2-fill',
@@ -886,7 +925,8 @@ export const asyncRoutes: VabRouteRecord[] = [
             {
                 path: 'dictionaryManagement',
                 name: 'DictionaryManagement',
-                component: () => import('@/views/setting/dictionaryManagement/index.vue'),
+                component: () =>
+                    import('@/views/setting/dictionaryManagement/index.vue'),
                 meta: {
                     title: '字典管理',
                     icon: 'book-2-line',
@@ -896,7 +936,8 @@ export const asyncRoutes: VabRouteRecord[] = [
             {
                 path: 'taskManagement',
                 name: 'TaskManagement',
-                component: () => import('@/views/setting/taskManagement/index.vue'),
+                component: () =>
+                    import('@/views/setting/taskManagement/index.vue'),
                 meta: {
                     title: '任务管理',
                     icon: 'task-line',
@@ -960,7 +1001,8 @@ export const asyncRoutes: VabRouteRecord[] = [
             {
                 path: '//github.com/zxwk1998/vue-admin-better',
                 name: 'GithubExternalLink',
-                component: () => import('@/views/github/githubExternalLink/index.vue'),
+                component: () =>
+                    import('@/views/github/githubExternalLink/index.vue'),
                 meta: {
                     title: '外链',
                     icon: 'external-link-line',
@@ -1012,7 +1054,9 @@ export const asyncRoutes: VabRouteRecord[] = [
 ]
 
 const router = createRouter({
-    history: isHashRouterMode ? createWebHashHistory(publicPath) : createWebHistory(publicPath),
+    history: isHashRouterMode
+        ? createWebHashHistory(publicPath)
+        : createWebHistory(publicPath),
     routes: constantRoutes as RouteRecordRaw[],
 })
 
@@ -1024,7 +1068,8 @@ function fatteningRoutes(routes: VabRouteRecord[]): VabRouteRecord[] {
 
 function addRouter(routes: VabRouteRecord[]) {
     routes.forEach((route: VabRouteRecord) => {
-        if (!router.hasRoute(route.name)) router.addRoute(route as RouteRecordRaw)
+        if (!router.hasRoute(route.name))
+            router.addRoute(route as RouteRecordRaw)
         if (route.children) addRouter(route.children)
     })
 }
@@ -1034,7 +1079,8 @@ export function resetRouter(routes: VabRouteRecord[] = constantRoutes) {
         if (route.children) route.children = fatteningRoutes(route.children)
     })
     router.getRoutes().forEach(({ name }) => {
-        router.hasRoute(<RouteRecordName>name) && router.removeRoute(<RouteRecordName>name)
+        router.hasRoute(<RouteRecordName>name) &&
+            router.removeRoute(<RouteRecordName>name)
     })
     addRouter(routes)
 }

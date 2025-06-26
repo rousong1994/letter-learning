@@ -9,7 +9,9 @@
     const { getRoutes: routes } = storeToRefs(routesStore)
 
     const breadcrumbList = computed(() =>
-        handleMatched(routes.value, route.path).filter((item: any) => !item.meta.breadcrumbHidden)
+        handleMatched(routes.value, route.path).filter(
+            (item: any) => !item.meta.breadcrumbHidden
+        )
     )
     const handleTo = (path: string | undefined = '') => {
         return { path }
@@ -18,8 +20,16 @@
 
 <template>
     <el-breadcrumb class="vab-breadcrumb" separator=">">
-        <el-breadcrumb-item v-for="(item, index) in breadcrumbList" :key="index" :to="handleTo(item.redirect)">
-            <vab-icon v-if="item.meta.icon" :icon="item.meta.icon" :is-custom-svg="item.meta.isCustomSvg" />
+        <el-breadcrumb-item
+            v-for="(item, index) in breadcrumbList"
+            :key="index"
+            :to="handleTo(item.redirect)"
+        >
+            <vab-icon
+                v-if="item.meta.icon"
+                :icon="item.meta.icon"
+                :is-custom-svg="item.meta.isCustomSvg"
+            />
             <span v-if="item.meta.title">{{ translate(item.meta.title) }}</span>
         </el-breadcrumb-item>
     </el-breadcrumb>

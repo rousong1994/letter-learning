@@ -19,10 +19,20 @@
                     <el-form-item label="请输入跳转url" prop="url">
                         <el-input v-model="form.url" />
                     </el-form-item>
-                    <el-form-item label="请输入跳转后自动改名的Title" prop="title">
+                    <el-form-item
+                        label="请输入跳转后自动改名的Title"
+                        prop="title"
+                    >
                         <el-input v-model="form.title" />
                     </el-form-item>
-                    <el-button :icon="Search" native-type="submit" type="primary" @click="handleClick">查询</el-button>
+                    <el-button
+                        :icon="Search"
+                        native-type="submit"
+                        type="primary"
+                        @click="handleClick"
+                    >
+                        查询
+                    </el-button>
                 </el-form>
             </el-col>
         </el-row>

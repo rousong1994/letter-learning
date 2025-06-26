@@ -2,11 +2,22 @@
     <div class="merge-header-container">
         <vab-query-form>
             <vab-query-form-top-panel :span="24">
-                <el-button :loading="downloadLoading" type="primary" @click="handleDownload">导出</el-button>
+                <el-button
+                    :loading="downloadLoading"
+                    type="primary"
+                    @click="handleDownload"
+                >
+                    导出
+                </el-button>
             </vab-query-form-top-panel>
         </vab-query-form>
 
-        <el-table ref="multipleTable" v-loading="listLoading" border :data="list">
+        <el-table
+            ref="multipleTable"
+            v-loading="listLoading"
+            border
+            :data="list"
+        >
             <el-table-column align="center" label="序号" width="55">
                 <template #default="{ $index }">
                     {{ $index + 1 }}
@@ -66,9 +77,17 @@
             handleDownload() {
                 this.downloadLoading = true
                 import('@/utils/excel').then((excel) => {
-                    const multiHeader = [['Id', 'Main Information', '', '', 'Date']]
+                    const multiHeader = [
+                        ['Id', 'Main Information', '', '', 'Date'],
+                    ]
                     const header = ['', 'Title', 'Author', 'Readings', '']
-                    const filterVal = ['id', 'title', 'author', 'pageViews', 'datetime']
+                    const filterVal = [
+                        'id',
+                        'title',
+                        'author',
+                        'pageViews',
+                        'datetime',
+                    ]
                     const list = this.list
                     const data = this.formatJson(filterVal, list)
                     const merges = ['A1:A2', 'B1:D1', 'E1:E2']

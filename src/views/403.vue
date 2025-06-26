@@ -14,15 +14,23 @@
             <el-row :gutter="20">
                 <el-col :lg="12" :md="12" :sm="24" :xl="12" :xs="24">
                     <div class="pic-error">
-                        <el-image class="pic-error-parent" :src="require('@/assets/error_images/403.png')" />
-                        <el-image class="pic-error-child left" :src="require('@/assets/error_images/cloud.png')" />
+                        <el-image
+                            class="pic-error-parent"
+                            :src="require('@/assets/error_images/403.png')"
+                        />
+                        <el-image
+                            class="pic-error-child left"
+                            :src="require('@/assets/error_images/cloud.png')"
+                        />
                     </div>
                 </el-col>
 
                 <el-col :lg="12" :md="12" :sm="24" :xl="12" :xs="24">
                     <div class="bullshit">
                         <div class="bullshit-oops">{{ state.oops }}</div>
-                        <div class="bullshit-headline">{{ state.headline }}</div>
+                        <div class="bullshit-headline">
+                            {{ state.headline }}
+                        </div>
                         <div class="bullshit-info">{{ state.info }}</div>
                         <router-link v-slot="{ navigate }" custom to="/">
                             <a class="bullshit-return-home" @click="navigate">

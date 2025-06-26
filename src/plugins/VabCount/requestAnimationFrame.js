@@ -17,7 +17,8 @@ if (isServer) {
             break
         }
         prefix = prefix_
-        requestAnimationFrame = requestAnimationFrame || window[`${prefix}RequestAnimationFrame`]
+        requestAnimationFrame =
+            requestAnimationFrame || window[`${prefix}RequestAnimationFrame`]
         cancelAnimationFrame =
             cancelAnimationFrame ||
             window[`${prefix}CancelAnimationFrame`] ||

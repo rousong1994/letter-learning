@@ -1,6 +1,17 @@
 <template>
-    <el-dialog v-model="dialogFormVisible" :title="title" width="60%" @close="close">
-        <el-form ref="formRef" inline label-width="140px" :model="form" :rules="rules">
+    <el-dialog
+        v-model="dialogFormVisible"
+        :title="title"
+        width="60%"
+        @close="close"
+    >
+        <el-form
+            ref="formRef"
+            inline
+            label-width="140px"
+            :model="form"
+            :rules="rules"
+        >
             <el-form-item label="父级Id" prop="parentId">
                 <el-input v-model="form.parentId" />
             </el-form-item>
@@ -20,7 +31,11 @@
                 <el-input v-model="form.meta.title" />
             </el-form-item>
             <el-form-item label="图标">
-                <el-popover popper-class="icon-selector-popper" trigger="hover" :width="292">
+                <el-popover
+                    popper-class="icon-selector-popper"
+                    trigger="hover"
+                    :width="292"
+                >
                     <template #reference>
                         <el-input v-model="form.meta.icon" />
                     </template>
@@ -87,11 +102,41 @@
                     },
                 },
                 rules: {
-                    parentId: [{ required: true, trigger: 'blur', message: '请输入父级id' }],
-                    name: [{ required: true, trigger: 'blur', message: '请输入name' }],
-                    path: [{ required: true, trigger: 'blur', message: '请输入path' }],
-                    component: [{ required: true, trigger: 'blur', message: '请输入component' }],
-                    'meta.title': [{ required: true, trigger: 'blur', message: '请输入标题' }],
+                    parentId: [
+                        {
+                            required: true,
+                            trigger: 'blur',
+                            message: '请输入父级id',
+                        },
+                    ],
+                    name: [
+                        {
+                            required: true,
+                            trigger: 'blur',
+                            message: '请输入name',
+                        },
+                    ],
+                    path: [
+                        {
+                            required: true,
+                            trigger: 'blur',
+                            message: '请输入path',
+                        },
+                    ],
+                    component: [
+                        {
+                            required: true,
+                            trigger: 'blur',
+                            message: '请输入component',
+                        },
+                    ],
+                    'meta.title': [
+                        {
+                            required: true,
+                            trigger: 'blur',
+                            message: '请输入标题',
+                        },
+                    ],
                 },
                 title: '',
                 dialogFormVisible: false,

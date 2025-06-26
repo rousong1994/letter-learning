@@ -60,7 +60,13 @@
 
     export default defineComponent({
         name: 'Workflow',
-        components: { NodePanel, AddPanel, Control, PropertyDialog, DataDialog },
+        components: {
+            NodePanel,
+            AddPanel,
+            Control,
+            PropertyDialog,
+            DataDialog,
+        },
         data() {
             return {
                 data: [],

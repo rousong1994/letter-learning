@@ -1,17 +1,45 @@
 <template>
-    <div class="custom-table-container" :class="{ 'vab-fullscreen': isFullscreen }">
+    <div
+        class="custom-table-container"
+        :class="{ 'vab-fullscreen': isFullscreen }"
+    >
         <vab-query-form>
             <vab-query-form-left-panel>
-                <el-form inline label-width="0" :model="queryForm" @submit.prevent>
+                <el-form
+                    inline
+                    label-width="0"
+                    :model="queryForm"
+                    @submit.prevent
+                >
                     <el-form-item>
-                        <el-input v-model="queryForm.title" placeholder="标题" />
+                        <el-input
+                            v-model="queryForm.title"
+                            placeholder="标题"
+                        />
                     </el-form-item>
                     <el-form-item>
-                        <el-button :icon="Search" native-type="submit" type="primary" @click="queryData">
+                        <el-button
+                            :icon="Search"
+                            native-type="submit"
+                            type="primary"
+                            @click="queryData"
+                        >
                             查询
                         </el-button>
-                        <el-button :icon="Plus" type="primary" @click="handleAdd">添加</el-button>
-                        <el-button :icon="Delete" type="danger" @click="handleDelete($event)">删除</el-button>
+                        <el-button
+                            :icon="Plus"
+                            type="primary"
+                            @click="handleAdd"
+                        >
+                            添加
+                        </el-button>
+                        <el-button
+                            :icon="Delete"
+                            type="danger"
+                            @click="handleDelete($event)"
+                        >
+                            删除
+                        </el-button>
                     </el-form-item>
                 </el-form>
             </vab-query-form-left-panel>
@@ -22,8 +50,19 @@
                 <div class="border-panel">
                     <el-checkbox v-model="border">边框（可拉伸列）</el-checkbox>
                 </div>
-                <el-button style="margin: 0 10px 10px 0 !important" text type="primary" @click="clickFullScreen">
-                    <vab-icon :icon="isFullscreen ? 'fullscreen-exit-fill' : 'fullscreen-fill'" />
+                <el-button
+                    style="margin: 0 10px 10px 0 !important"
+                    text
+                    type="primary"
+                    @click="clickFullScreen"
+                >
+                    <vab-icon
+                        :icon="
+                            isFullscreen
+                                ? 'fullscreen-exit-fill'
+                                : 'fullscreen-fill'
+                        "
+                    />
                 </el-button>
                 <el-popover popper-class="custom-table-radio" trigger="hover">
                     <el-radio-group v-model="lineHeight">
@@ -32,24 +71,41 @@
                         <el-radio label="small" value="small">小</el-radio>
                     </el-radio-group>
                     <template #reference>
-                        <el-button style="margin: 0 10px 10px 0 !important" text type="primary">
+                        <el-button
+                            style="margin: 0 10px 10px 0 !important"
+                            text
+                            type="primary"
+                        >
                             <vab-icon icon="line-height" />
                         </el-button>
                     </template>
                 </el-popover>
-                <el-popover popper-class="custom-table-checkbox" trigger="hover">
+                <el-popover
+                    popper-class="custom-table-checkbox"
+                    trigger="hover"
+                >
                     <template #reference>
-                        <el-button style="margin: 0 0 10px !important" text type="primary">
+                        <el-button
+                            style="margin: 0 0 10px !important"
+                            text
+                            type="primary"
+                        >
                             <vab-icon icon="settings-line" />
                         </el-button>
                     </template>
                     <el-checkbox-group v-model="checkList">
-                        <vab-draggable v-bind="dragOptions" item-key="{ element }" :list="columns">
+                        <vab-draggable
+                            v-bind="dragOptions"
+                            item-key="{ element }"
+                            :list="columns"
+                        >
                             <template #item="{ element }">
                                 <div>
                                     <vab-icon icon="drag-drop-line" />
                                     <el-checkbox
-                                        :disabled="element.disableCheck === true"
+                                        :disabled="
+                                            element.disableCheck === true
+                                        "
                                         :label="element.label"
                                         :value="element.label"
                                     >
@@ -74,7 +130,12 @@
             @selection-change="setSelectRows"
         >
             <el-table-column align="center" type="selection" width="55" />
-            <el-table-column align="center" label="序号" show-overflow-tooltip width="200">
+            <el-table-column
+                align="center"
+                label="序号"
+                show-overflow-tooltip
+                width="200"
+            >
                 <template #default="{ $index }">
                     {{ $index + 1 }}
                 </template>
@@ -98,10 +159,19 @@
                 </template>
             </el-table-column>
 
-            <el-table-column align="center" label="操作" show-overflow-tooltip width="200">
+            <el-table-column
+                align="center"
+                label="操作"
+                show-overflow-tooltip
+                width="200"
+            >
                 <template #default="{ row }">
-                    <el-button text type="primary" @click="handleEdit(row)">编辑</el-button>
-                    <el-button text type="primary" @click="handleDelete(row)">删除</el-button>
+                    <el-button text type="primary" @click="handleEdit(row)">
+                        编辑
+                    </el-button>
+                    <el-button text type="primary" @click="handleDelete(row)">
+                        删除
+                    </el-button>
                 </template>
             </el-table-column>
 
@@ -199,7 +269,9 @@
                 }
             })
             const finallyColumns = computed(() => {
-                return state.columns.filter((item) => state.checkList.includes(item.label))
+                return state.columns.filter((item) =>
+                    state.checkList.includes(item.label)
+                )
             })
 
             const fetchData = async () => {
@@ -255,14 +327,24 @@
                     })
                 } else {
                     if (state.selectRows.length > 0) {
-                        const ids = state.selectRows.map((item) => item.id).join(',')
+                        const ids = state.selectRows
+                            .map((item) => item.id)
+                            .join(',')
                         $baseConfirm('你确定要删除选中项吗', null, async () => {
                             const { msg } = await doDelete({ ids })
-                            $baseMessage(msg, 'success', 'vab-hey-message-success')
+                            $baseMessage(
+                                msg,
+                                'success',
+                                'vab-hey-message-success'
+                            )
                             await fetchData()
                         })
                     } else {
-                        $baseMessage('未选中任何行', 'error', 'vab-hey-message-error')
+                        $baseMessage(
+                            '未选中任何行',
+                            'error',
+                            'vab-hey-message-error'
+                        )
                     }
                 }
             }

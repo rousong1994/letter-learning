@@ -4,7 +4,11 @@
             <el-col :lg="8" :md="12" :sm="24" :xl="8" :xs="24">
                 <vab-card shadow="hover">
                     <div class="personal-center-user-info">
-                        <el-avatar :size="100" :src="avatar" @click="openDialog" />
+                        <el-avatar
+                            :size="100"
+                            :src="avatar"
+                            @click="openDialog"
+                        />
                         <div class="personal-center-user-info-full-name">
                             {{ form.fullName }}
                         </div>
@@ -12,7 +16,10 @@
                             {{ form.description }}
                         </div>
                         <div class="personal-center-user-info-follow">
-                            <a href="https://github.com/zxwk1998" target="_blank">
+                            <a
+                                href="https://github.com/zxwk1998"
+                                target="_blank"
+                            >
                                 <el-button round type="primary">
                                     <vab-icon icon="group-line" />
                                     Follow me
@@ -60,7 +67,13 @@
                 <vab-card shadow="hover">
                     <el-tabs v-model="activeName">
                         <el-tab-pane label="基本信息" name="first">
-                            <el-col :lg="12" :md="16" :sm="24" :xl="12" :xs="24">
+                            <el-col
+                                :lg="12"
+                                :md="16"
+                                :sm="24"
+                                :xl="12"
+                                :xs="24"
+                            >
                                 <el-form label-width="80px" :model="form">
                                     <el-form-item label="姓名">
                                         <el-input v-model="form.fullName" />
@@ -69,25 +82,40 @@
                                         <el-input v-model="form.nickname" />
                                     </el-form-item>
                                     <el-form-item label="性别">
-                                        <el-select v-model="form.sex" style="width: 100%">
-                                            <el-option label="保密" :value="0" />
+                                        <el-select
+                                            v-model="form.sex"
+                                            style="width: 100%"
+                                        >
+                                            <el-option
+                                                label="保密"
+                                                :value="0"
+                                            />
                                             <el-option label="男" :value="1" />
                                             <el-option label="女" :value="2" />
                                         </el-select>
                                     </el-form-item>
                                     <el-form-item label="个人简介">
-                                        <el-input v-model="form.description" type="textarea" />
+                                        <el-input
+                                            v-model="form.description"
+                                            type="textarea"
+                                        />
                                     </el-form-item>
                                     <el-form-item>
                                         <template #label>
-                                            <div style="margin-bottom: 10px">标签</div>
+                                            <div style="margin-bottom: 10px">
+                                                标签
+                                            </div>
                                         </template>
                                         <el-tag
                                             v-for="tag in dynamicTags"
                                             :key="tag"
                                             closable
                                             :disable-transitions="false"
-                                            style="margin-right: 10px; margin-bottom: 10px; margin-left: 0"
+                                            style="
+                                                margin-right: 10px;
+                                                margin-bottom: 10px;
+                                                margin-left: 0;
+                                            "
                                             @close="handleClose(tag)"
                                         >
                                             {{ tag }}
@@ -97,53 +125,94 @@
                                             ref="inputRef"
                                             v-model="inputValue"
                                             size="small"
-                                            style="width: 100px; margin-bottom: 10px"
+                                            style="
+                                                width: 100px;
+                                                margin-bottom: 10px;
+                                            "
                                             @blur="handleInputConfirm"
                                             @keyup.enter="handleInputConfirm"
                                         />
-                                        <el-button v-else size="small" style="margin-bottom: 10px" @click="showInput">
+                                        <el-button
+                                            v-else
+                                            size="small"
+                                            style="margin-bottom: 10px"
+                                            @click="showInput"
+                                        >
                                             添加
                                         </el-button>
                                     </el-form-item>
                                     <el-form-item>
-                                        <el-button type="primary" @click="onSubmit">保存</el-button>
+                                        <el-button
+                                            type="primary"
+                                            @click="onSubmit"
+                                        >
+                                            保存
+                                        </el-button>
                                     </el-form-item>
                                 </el-form>
                             </el-col>
                         </el-tab-pane>
                         <el-tab-pane label="账号绑定" name="second">
                             <div class="personal-center-item">
-                                <vab-icon icon="qq-line" style="color: #3492ed" />
+                                <vab-icon
+                                    icon="qq-line"
+                                    style="color: #3492ed"
+                                />
                                 <div class="personal-center-item-content">
                                     <div>绑定QQ</div>
-                                    <div class="personal-center-item-content-second">当前未绑定绑定QQ账号</div>
+                                    <div
+                                        class="personal-center-item-content-second"
+                                    >
+                                        当前未绑定绑定QQ账号
+                                    </div>
                                 </div>
                                 <el-link type="primary">更换绑定</el-link>
                             </div>
                             <el-divider />
                             <div class="personal-center-item">
-                                <vab-icon icon="wechat-line" style="color: #4daf29" />
+                                <vab-icon
+                                    icon="wechat-line"
+                                    style="color: #4daf29"
+                                />
                                 <div class="personal-center-item-content">
                                     <div>绑定微信</div>
-                                    <div class="personal-center-item-content-second">当前未绑定绑定微信账号</div>
+                                    <div
+                                        class="personal-center-item-content-second"
+                                    >
+                                        当前未绑定绑定微信账号
+                                    </div>
                                 </div>
                                 <el-link type="primary">更换绑定</el-link>
                             </div>
                             <el-divider />
                             <div class="personal-center-item">
-                                <vab-icon icon="alipay-line" style="color: #1476fe" />
+                                <vab-icon
+                                    icon="alipay-line"
+                                    style="color: #1476fe"
+                                />
                                 <div class="personal-center-item-content">
                                     <div>绑定支付宝</div>
-                                    <div class="personal-center-item-content-second">当前未绑定绑定支付宝账号</div>
+                                    <div
+                                        class="personal-center-item-content-second"
+                                    >
+                                        当前未绑定绑定支付宝账号
+                                    </div>
                                 </div>
                                 <el-link type="primary">更换绑定</el-link>
                             </div>
                             <el-divider />
                             <div class="personal-center-item">
-                                <vab-icon icon="weibo-line" style="color: #ffd440" />
+                                <vab-icon
+                                    icon="weibo-line"
+                                    style="color: #ffd440"
+                                />
                                 <div class="personal-center-item-content">
                                     <div>绑定微博</div>
-                                    <div class="personal-center-item-content-second">当前未绑定绑定微博账号</div>
+                                    <div
+                                        class="personal-center-item-content-second"
+                                    >
+                                        当前未绑定绑定微博账号
+                                    </div>
                                 </div>
                                 <el-link type="primary">更换绑定</el-link>
                             </div>
@@ -152,16 +221,27 @@
                                 <vab-icon icon="github-line" />
                                 <div class="personal-center-item-content">
                                     <div>绑定Github</div>
-                                    <div class="personal-center-item-content-second">当前未绑定绑定Github账号</div>
+                                    <div
+                                        class="personal-center-item-content-second"
+                                    >
+                                        当前未绑定绑定Github账号
+                                    </div>
                                 </div>
                                 <el-link type="primary">更换绑定</el-link>
                             </div>
                             <el-divider />
                             <div class="personal-center-item">
-                                <vab-icon icon="paypal-line" style="color: #012e85" />
+                                <vab-icon
+                                    icon="paypal-line"
+                                    style="color: #012e85"
+                                />
                                 <div class="personal-center-item-content">
                                     <div>绑定Paypal</div>
-                                    <div class="personal-center-item-content-second">当前未绑定绑定Paypal账号</div>
+                                    <div
+                                        class="personal-center-item-content-second"
+                                    >
+                                        当前未绑定绑定Paypal账号
+                                    </div>
                                 </div>
                                 <el-link type="primary">更换绑定</el-link>
                             </div>
@@ -208,7 +288,11 @@
                 state['vabCropperRef'].dialogVisible = true
             }
             const onSubmit = () => {
-                $baseMessage('模拟保存成功', 'success', 'vab-hey-message-success')
+                $baseMessage(
+                    '模拟保存成功',
+                    'success',
+                    'vab-hey-message-success'
+                )
             }
 
             const handleClose = (tag) => {

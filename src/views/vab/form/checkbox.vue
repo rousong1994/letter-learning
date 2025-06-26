@@ -30,7 +30,11 @@
         <vab-card shadow="hover">
             <template #header><span>按钮样式</span></template>
             <el-checkbox-group v-model="checkboxGroup1">
-                <el-checkbox-button v-for="city in cities" :key="city" :label="city">
+                <el-checkbox-button
+                    v-for="city in cities"
+                    :key="city"
+                    :label="city"
+                >
                     {{ city }}
                 </el-checkbox-button>
             </el-checkbox-group>

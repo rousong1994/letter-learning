@@ -12,5 +12,9 @@
 </script>
 
 <template>
-    <vab-icon v-if="theme.showRefresh" icon="refresh-line" @click="refreshRoute" />
+    <vab-icon
+        v-if="theme.showRefresh"
+        icon="refresh-line"
+        @click="refreshRoute"
+    />
 </template>

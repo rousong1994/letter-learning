@@ -5,10 +5,20 @@
                 <vab-query-form-top-panel :span="24">
                     <el-form inline :model="queryForm" @submit.prevent>
                         <el-form-item>
-                            <el-input v-model.trim="queryForm.title" clearable placeholder="请输入标题" />
+                            <el-input
+                                v-model.trim="queryForm.title"
+                                clearable
+                                placeholder="请输入标题"
+                            />
                         </el-form-item>
                         <el-form-item>
-                            <el-button :icon="Search" type="primary" @click="queryData">查询</el-button>
+                            <el-button
+                                :icon="Search"
+                                type="primary"
+                                @click="queryData"
+                            >
+                                查询
+                            </el-button>
                         </el-form-item>
                     </el-form>
                 </vab-query-form-top-panel>
@@ -18,7 +28,11 @@
             </el-col>
             <el-col :span="24">
                 <ul v-loading="listLoading">
-                    <li v-for="(item, index) in list" :key="index" class="list-item">
+                    <li
+                        v-for="(item, index) in list"
+                        :key="index"
+                        class="list-item"
+                    >
                         <div class="list-item-meta">
                             <div class="list-item-meta-avatar">
                                 <el-image :src="item.img" />

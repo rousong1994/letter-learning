@@ -31,7 +31,9 @@ export async function encryptedData(data: any) {
         return data
     }
     const encrypt = new JSEncrypt()
-    encrypt.setPublicKey(`-----BEGIN PUBLIC KEY-----${publicKey}-----END PUBLIC KEY-----`)
+    encrypt.setPublicKey(
+        `-----BEGIN PUBLIC KEY-----${publicKey}-----END PUBLIC KEY-----`
+    )
     let bufTmp: any = ''
     let hexTmp: any = ''
     let result: any = ''
@@ -58,7 +60,9 @@ export async function encryptedData(data: any) {
  */
 export function decryptedData(data: string) {
     const decrypt = new JSEncrypt()
-    decrypt.setPrivateKey(`-----BEGIN RSA PRIVATE KEY-----${privateKey}-----END RSA PRIVATE KEY-----`)
+    decrypt.setPrivateKey(
+        `-----BEGIN RSA PRIVATE KEY-----${privateKey}-----END RSA PRIVATE KEY-----`
+    )
     let bufTmp: any = ''
     let hexTmp: any = ''
     let result: any = ''

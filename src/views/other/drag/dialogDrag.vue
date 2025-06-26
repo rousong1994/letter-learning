@@ -9,7 +9,9 @@
     export default defineComponent({
         name: 'DialogDrag',
         components: {
-            DialogDemo: defineAsyncComponent(() => import('./components/DialogDemo')),
+            DialogDemo: defineAsyncComponent(
+                () => import('./components/DialogDemo')
+            ),
         },
         setup() {
             const state = reactive({

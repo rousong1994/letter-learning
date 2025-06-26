@@ -3,10 +3,18 @@
         <el-row :gutter="20">
             <el-col :lg="4" :md="8" :sm="24" :xl="4" :xs="24">
                 <vab-card shadow="hover">
-                    <el-button class="tree-button" :icon="Plus" type="primary" @click="handleEdit()">
+                    <el-button
+                        class="tree-button"
+                        :icon="Plus"
+                        type="primary"
+                        @click="handleEdit()"
+                    >
                         添加字典分类
                     </el-button>
-                    <el-input v-model="filterText" placeholder="请输入字典名称" />
+                    <el-input
+                        v-model="filterText"
+                        placeholder="请输入字典名称"
+                    />
                     <el-tree
                         ref="treeRef"
                         :data="data"
@@ -45,17 +53,48 @@
                         </vab-query-form-top-panel>
                     </vab-query-form>
                     <el-table v-loading="listLoading" border :data="list">
-                        <el-table-column label="id" prop="id" show-overflow-tooltip />
-                        <el-table-column label="key值" prop="key" show-overflow-tooltip />
-                        <el-table-column label="字典值" prop="value" show-overflow-tooltip />
-                        <el-table-column label="操作" show-overflow-tooltip width="200">
+                        <el-table-column
+                            label="id"
+                            prop="id"
+                            show-overflow-tooltip
+                        />
+                        <el-table-column
+                            label="key值"
+                            prop="key"
+                            show-overflow-tooltip
+                        />
+                        <el-table-column
+                            label="字典值"
+                            prop="value"
+                            show-overflow-tooltip
+                        />
+                        <el-table-column
+                            label="操作"
+                            show-overflow-tooltip
+                            width="200"
+                        >
                             <template #default="{ row }">
-                                <el-button text type="primary" @click="handleEdit(row)">编辑</el-button>
-                                <el-button text type="primary" @click="handleDelete(row)">删除</el-button>
+                                <el-button
+                                    text
+                                    type="primary"
+                                    @click="handleEdit(row)"
+                                >
+                                    编辑
+                                </el-button>
+                                <el-button
+                                    text
+                                    type="primary"
+                                    @click="handleDelete(row)"
+                                >
+                                    删除
+                                </el-button>
                             </template>
                         </el-table-column>
                         <template #empty>
-                            <el-empty class="vab-data-empty" description="暂无数据" />
+                            <el-empty
+                                class="vab-data-empty"
+                                description="暂无数据"
+                            />
                         </template>
                     </el-table>
                 </vab-card>
@@ -71,7 +110,9 @@
     export default defineComponent({
         name: 'DictionaryManagement',
         components: {
-            Edit: defineAsyncComponent(() => import('./components/DictionaryManagementEdit')),
+            Edit: defineAsyncComponent(
+                () => import('./components/DictionaryManagementEdit')
+            ),
         },
         setup() {
             const $baseConfirm = inject('$baseConfirm')
@@ -104,7 +145,9 @@
                 }
             }
             const fetchData = async (data = { key: 'root' }) => {
-                data.key !== 'root' ? (state.isRoot = false) : (state.isRoot = true)
+                data.key !== 'root'
+                    ? (state.isRoot = false)
+                    : (state.isRoot = true)
                 state.parentKey = data.key
 
                 state.listLoading = true

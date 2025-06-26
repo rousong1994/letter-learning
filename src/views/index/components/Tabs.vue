@@ -13,7 +13,10 @@
                             <el-table-column label="邮编" prop="zip" />
                         </el-table-column>
                         <template #empty>
-                            <el-empty class="vab-data-empty" description="暂无数据" />
+                            <el-empty
+                                class="vab-data-empty"
+                                description="暂无数据"
+                            />
                         </template>
                     </el-table>
                 </el-tab-pane>
@@ -28,7 +31,10 @@
                             <el-table-column label="邮编" prop="zip" />
                         </el-table-column>
                         <template #empty>
-                            <el-empty class="vab-data-empty" description="暂无数据" />
+                            <el-empty
+                                class="vab-data-empty"
+                                description="暂无数据"
+                            />
                         </template>
                     </el-table>
                 </el-tab-pane>

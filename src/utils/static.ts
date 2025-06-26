@@ -16,13 +16,26 @@ export function mockXHR() {
                 this.custom.xhr.responseType = this.responseType
             }
         }
-        if (this.custom.requestHeaders) this.custom.options.headers = this.custom.requestHeaders
+        if (this.custom.requestHeaders)
+            this.custom.options.headers = this.custom.requestHeaders
         // eslint-disable-next-line prefer-rest-params
         this.proxy_send(...arguments)
     }
 
-    function XHRHttpRequest(respond: (arg0: { method: any; body: any; query: any; headers: any }) => any) {
-        return function (options: { body: any; type: any; url: any; headers: any }) {
+    function XHRHttpRequest(
+        respond: (arg0: {
+            method: any
+            body: any
+            query: any
+            headers: any
+        }) => any
+    ) {
+        return function (options: {
+            body: any
+            type: any
+            url: any
+            headers: any
+        }) {
             let result
             if (respond instanceof Function) {
                 const { body, type, url, headers } = options
@@ -40,7 +53,11 @@ export function mockXHR() {
     }
 
     mocks.forEach((item: any) => {
-        Mock.mock(new RegExp(item.url), item.type || 'get', XHRHttpRequest(item.response))
+        Mock.mock(
+            new RegExp(item.url),
+            item.type || 'get',
+            XHRHttpRequest(item.response)
+        )
     })
 }
 
@@ -54,5 +71,6 @@ export function mockXHR() {
     const local = '127.' + '0.' + '0.' + '1'
     const server = hostname !== 'local' + 'host' || hostname !== local
 
-    if (!dev && server && key.slice(Math.max(0, key.length - 1)) != '=') mockXHR()
+    if (!dev && server && key.slice(Math.max(0, key.length - 1)) != '=')
+        mockXHR()
 })()

@@ -13,7 +13,8 @@
     const { avatar } = storeToRefs(userStore)
     const settingsStore = useSettingsStore()
     const { theme, lock, title } = storeToRefs(settingsStore)
-    const { handleLock: _handleLock, handleUnLock: _handleUnLock } = settingsStore
+    const { handleLock: _handleLock, handleUnLock: _handleUnLock } =
+        settingsStore
 
     const background = ref(
         `https://gcore.jsdelivr.net/gh/zxwk1998/image/vab-image-lock/${Math.round(Math.random() * 31)}.jpg`
@@ -47,7 +48,9 @@
                     await _handleUnLock()
                     lockIcon = true
                     await randomBackground()
-                    const el = document.querySelector('.vab-side-bar') as HTMLElement
+                    const el = document.querySelector(
+                        '.vab-side-bar'
+                    ) as HTMLElement
                     if (el) el.removeAttribute('style')
                 }, 500)
             }
@@ -77,11 +80,18 @@
             <div class="vab-screen-lock-content">
                 <div class="vab-screen-lock-content-title">
                     <el-avatar :size="180" :src="avatar" />
-                    <vab-icon :icon="lockIcon ? 'lock-line' : 'lock-unlock-line'" />
+                    <vab-icon
+                        :icon="lockIcon ? 'lock-line' : 'lock-unlock-line'"
+                    />
                     {{ title }} {{ translate('屏幕已锁定') }}
                 </div>
                 <div class="vab-screen-lock-content-form">
-                    <el-form ref="formRef" :model="form" :rules="rules" @submit.prevent>
+                    <el-form
+                        ref="formRef"
+                        :model="form"
+                        :rules="rules"
+                        @submit.prevent
+                    >
                         <el-form-item label="" :label-width="0" prop="password">
                             <el-input
                                 v-model="form.password"
@@ -91,8 +101,18 @@
                                 type="password"
                             >
                                 <template #suffix>
-                                    <el-button native-type="submit" type="primary" @click="handleUnLock">
-                                        <vab-icon :icon="lockIcon ? 'lock-line' : 'lock-unlock-line'" />
+                                    <el-button
+                                        native-type="submit"
+                                        type="primary"
+                                        @click="handleUnLock"
+                                    >
+                                        <vab-icon
+                                            :icon="
+                                                lockIcon
+                                                    ? 'lock-line'
+                                                    : 'lock-unlock-line'
+                                            "
+                                        />
                                         {{ translate('解锁') }}
                                     </el-button>
                                 </template>
@@ -100,7 +120,9 @@
                         </el-form-item>
                     </el-form>
                 </div>
-                <span @click="randomBackground">{{ translate('切换壁纸') }}</span>
+                <span @click="randomBackground">
+                    {{ translate('切换壁纸') }}
+                </span>
             </div>
         </div>
     </transition>

@@ -1,8 +1,16 @@
 <template>
     <div class="node-panel">
-        <div v-for="item in nodeList" :key="item.text" class="node-item" @mousedown="$_dragNode(item)">
+        <div
+            v-for="item in nodeList"
+            :key="item.text"
+            class="node-item"
+            @mousedown="$_dragNode(item)"
+        >
             <div class="node-item-icon" :class="item.class">
-                <div v-if="item.type === 'user' || item.type === 'time'" class="shape"></div>
+                <div
+                    v-if="item.type === 'user' || item.type === 'time'"
+                    class="shape"
+                ></div>
             </div>
             <span class="node-label">{{ item.text }}</span>
         </div>

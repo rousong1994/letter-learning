@@ -1,5 +1,10 @@
 <template>
-    <el-dialog v-model="dialogFormVisible" :title="title" width="500px" @close="close">
+    <el-dialog
+        v-model="dialogFormVisible"
+        :title="title"
+        width="500px"
+        @close="close"
+    >
         <el-form ref="formRef" label-width="80px" :model="form" :rules="rules">
             <el-form-item label="父级key值" prop="parentKey">
                 <el-input v-model="form.parentKey" disabled />
@@ -42,7 +47,11 @@
             })
             const showEdit = (row) => {
                 state.title = '添加/编辑'
-                if (row) state.form = { ...JSON.parse(JSON.stringify(row)), id: uuid() }
+                if (row)
+                    state.form = {
+                        ...JSON.parse(JSON.stringify(row)),
+                        id: uuid(),
+                    }
                 else state.form = { id: uuid(), parentKey: 'root' }
                 state.dialogFormVisible = true
             }

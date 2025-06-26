@@ -8,42 +8,85 @@
         />
         <vab-query-form>
             <vab-query-form-top-panel>
-                <el-form inline label-width="49px" :model="queryForm" @submit.prevent>
+                <el-form
+                    inline
+                    label-width="49px"
+                    :model="queryForm"
+                    @submit.prevent
+                >
                     <el-form-item label="标题">
-                        <el-input v-model="queryForm.title" placeholder="请输入标题" />
+                        <el-input
+                            v-model="queryForm.title"
+                            placeholder="请输入标题"
+                        />
                     </el-form-item>
                     <el-form-item label="标题">
-                        <el-input v-model="queryForm.title" placeholder="请输入标题" />
+                        <el-input
+                            v-model="queryForm.title"
+                            placeholder="请输入标题"
+                        />
                     </el-form-item>
                     <el-form-item v-show="!fold" label="标题">
-                        <el-input v-model="queryForm.title" placeholder="请输入标题" />
+                        <el-input
+                            v-model="queryForm.title"
+                            placeholder="请输入标题"
+                        />
                     </el-form-item>
                     <el-form-item v-show="!fold" label="标题">
-                        <el-input v-model="queryForm.title" placeholder="请输入标题" />
+                        <el-input
+                            v-model="queryForm.title"
+                            placeholder="请输入标题"
+                        />
                     </el-form-item>
                     <el-form-item v-show="!fold" label="标题">
-                        <el-input v-model="queryForm.title" placeholder="请输入标题" />
+                        <el-input
+                            v-model="queryForm.title"
+                            placeholder="请输入标题"
+                        />
                     </el-form-item>
                     <el-form-item v-show="!fold" label="标题">
-                        <el-input v-model="queryForm.title" placeholder="请输入标题" />
+                        <el-input
+                            v-model="queryForm.title"
+                            placeholder="请输入标题"
+                        />
                     </el-form-item>
                     <el-form-item v-show="!fold" label="标题">
-                        <el-input v-model="queryForm.title" placeholder="请输入标题" />
+                        <el-input
+                            v-model="queryForm.title"
+                            placeholder="请输入标题"
+                        />
                     </el-form-item>
                     <el-form-item v-show="!fold" label="标题">
-                        <el-input v-model="queryForm.title" placeholder="请输入标题" />
+                        <el-input
+                            v-model="queryForm.title"
+                            placeholder="请输入标题"
+                        />
                     </el-form-item>
                     <el-form-item v-show="!fold" label="标题">
-                        <el-input v-model="queryForm.title" placeholder="请输入标题" />
+                        <el-input
+                            v-model="queryForm.title"
+                            placeholder="请输入标题"
+                        />
                     </el-form-item>
                     <el-form-item v-show="!fold" label="标题">
-                        <el-input v-model="queryForm.title" placeholder="请输入标题" />
+                        <el-input
+                            v-model="queryForm.title"
+                            placeholder="请输入标题"
+                        />
                     </el-form-item>
                     <el-form-item v-show="!fold" label="标题">
-                        <el-input v-model="queryForm.title" placeholder="请输入标题" />
+                        <el-input
+                            v-model="queryForm.title"
+                            placeholder="请输入标题"
+                        />
                     </el-form-item>
                     <el-form-item>
-                        <el-button :icon="Search" native-type="submit" type="primary" @click="queryData">
+                        <el-button
+                            :icon="Search"
+                            native-type="submit"
+                            type="primary"
+                            @click="queryData"
+                        >
                             查询
                         </el-button>
                         <el-button text type="primary" @click="handleFold">
@@ -59,17 +102,37 @@
                 </el-form>
             </vab-query-form-top-panel>
             <vab-query-form-left-panel :span="24">
-                <el-button :icon="Plus" type="primary" @click="handleAdd">添加</el-button>
-                <el-button :icon="Delete" type="danger" @click="handleDelete($event)">删除</el-button>
-                <el-button type="primary" @click="handleMessage">$baseMessage</el-button>
-                <el-button type="primary" @click="handleAlert">$baseAlert</el-button>
-                <el-button type="primary" @click="handleConfirm">$baseConfirm</el-button>
-                <el-button type="primary" @click="handleNotify">$baseNotify</el-button>
+                <el-button :icon="Plus" type="primary" @click="handleAdd">
+                    添加
+                </el-button>
+                <el-button
+                    :icon="Delete"
+                    type="danger"
+                    @click="handleDelete($event)"
+                >
+                    删除
+                </el-button>
+                <el-button type="primary" @click="handleMessage">
+                    $baseMessage
+                </el-button>
+                <el-button type="primary" @click="handleAlert">
+                    $baseAlert
+                </el-button>
+                <el-button type="primary" @click="handleConfirm">
+                    $baseConfirm
+                </el-button>
+                <el-button type="primary" @click="handleNotify">
+                    $baseNotify
+                </el-button>
                 <el-button type="primary" @click="handleDetailStayTable">
                     停留在本页后台打开详情页后（不常用）
                 </el-button>
                 <el-badge class="item" value="New">
-                    <el-button style="margin: 0 0 10px !important" type="primary" @click="handleDetail">
+                    <el-button
+                        style="margin: 0 0 10px !important"
+                        type="primary"
+                        @click="handleDetail"
+                    >
                         详情页支持tab多开并高亮左侧菜单
                     </el-button>
                 </el-badge>
@@ -85,14 +148,34 @@
             @selection-change="setSelectRows"
             @sort-change="tableSortChange"
         >
-            <el-table-column align="center" show-overflow-tooltip type="selection" width="55" />
-            <el-table-column align="center" label="序号" show-overflow-tooltip width="55">
+            <el-table-column
+                align="center"
+                show-overflow-tooltip
+                type="selection"
+                width="55"
+            />
+            <el-table-column
+                align="center"
+                label="序号"
+                show-overflow-tooltip
+                width="55"
+            >
                 <template #default="{ $index }">
                     {{ $index + 1 }}
                 </template>
             </el-table-column>
-            <el-table-column align="center" label="标题" prop="title" show-overflow-tooltip />
-            <el-table-column align="center" label="作者" prop="author" show-overflow-tooltip />
+            <el-table-column
+                align="center"
+                label="标题"
+                prop="title"
+                show-overflow-tooltip
+            />
+            <el-table-column
+                align="center"
+                label="作者"
+                prop="author"
+                show-overflow-tooltip
+            />
             <el-table-column align="center" label="评级">
                 <template #default="{ row }">
                     <el-rate v-model="row.rate" disabled />
@@ -100,12 +183,27 @@
             </el-table-column>
             <el-table-column align="center" label="头像">
                 <template #default="{ row }">
-                    <el-image :preview-src-list="imageList" preview-teleported :src="row.img" />
+                    <el-image
+                        :preview-src-list="imageList"
+                        preview-teleported
+                        :src="row.img"
+                    />
                 </template>
             </el-table-column>
 
-            <el-table-column align="center" label="点击量" prop="pageViews" show-overflow-tooltip sortable />
-            <el-table-column align="center" label="开关" prop="switch" show-overflow-tooltip>
+            <el-table-column
+                align="center"
+                label="点击量"
+                prop="pageViews"
+                show-overflow-tooltip
+                sortable
+            />
+            <el-table-column
+                align="center"
+                label="开关"
+                prop="switch"
+                show-overflow-tooltip
+            >
                 <template #default="{ row }">
                     <el-tooltip
                         :content="row.switch === 0 ? '点击开启' : '点击关闭'"
@@ -118,19 +216,42 @@
             </el-table-column>
             <el-table-column align="center" label="状态" show-overflow-tooltip>
                 <template #default="{ row }">
-                    <el-tooltip class="item" :content="row.status" effect="dark" placement="top-start">
+                    <el-tooltip
+                        class="item"
+                        :content="row.status"
+                        effect="dark"
+                        placement="top-start"
+                    >
                         <el-tag :type="statusFilter(row.status)">
                             {{ row.status }}
                         </el-tag>
                     </el-tooltip>
                 </template>
             </el-table-column>
-            <el-table-column align="center" label="时间" prop="datetime" show-overflow-tooltip width="200" />
-            <el-table-column align="center" fixed="right" label="操作" show-overflow-tooltip width="200">
+            <el-table-column
+                align="center"
+                label="时间"
+                prop="datetime"
+                show-overflow-tooltip
+                width="200"
+            />
+            <el-table-column
+                align="center"
+                fixed="right"
+                label="操作"
+                show-overflow-tooltip
+                width="200"
+            >
                 <template #default="{ row }">
-                    <el-button text type="primary" @click="handleDetail(row)">详情</el-button>
-                    <el-button text type="primary" @click="handleEdit(row)">编辑</el-button>
-                    <el-button text type="primary" @click="handleDelete(row)">删除</el-button>
+                    <el-button text type="primary" @click="handleDetail(row)">
+                        详情
+                    </el-button>
+                    <el-button text type="primary" @click="handleEdit(row)">
+                        编辑
+                    </el-button>
+                    <el-button text type="primary" @click="handleDelete(row)">
+                        删除
+                    </el-button>
                 </template>
             </el-table-column>
             <template #empty>
@@ -269,20 +390,33 @@
                     })
                 } else {
                     if (state.selectRows.length > 0) {
-                        const ids = state.selectRows.map((item) => item.id).join(',')
+                        const ids = state.selectRows
+                            .map((item) => item.id)
+                            .join(',')
                         $baseConfirm('你确定要删除选中项吗', null, async () => {
                             const { msg } = await doDelete({ ids })
-                            $baseMessage(msg, 'success', 'vab-hey-message-success')
+                            $baseMessage(
+                                msg,
+                                'success',
+                                'vab-hey-message-success'
+                            )
                             await fetchData()
                         })
                     } else {
-                        $baseMessage('未选中任何行', 'error', 'vab-hey-message-error')
+                        $baseMessage(
+                            '未选中任何行',
+                            'error',
+                            'vab-hey-message-error'
+                        )
                     }
                 }
             }
             const handleDetailStayTable = async () => {
                 for (let i = 0; i < state.selectRows.length; i++) {
-                    const matched = handleMatched(routes.value, '/vab/table/detail')
+                    const matched = handleMatched(
+                        routes.value,
+                        '/vab/table/detail'
+                    )
                     const tab = handleTabs({
                         ...matched[matched.length - 1],
                         query: state.selectRows[i],
@@ -317,12 +451,21 @@
                             },
                         })
                     } else {
-                        $baseMessage('请选择一行进行详情页跳转', 'error', 'vab-hey-message-error')
+                        $baseMessage(
+                            '请选择一行进行详情页跳转',
+                            'error',
+                            'vab-hey-message-error'
+                        )
                     }
                 }
             }
             const handleMessage = () => {
-                $baseMessage('test1', 'success', false, 'vab-hey-message-success')
+                $baseMessage(
+                    'test1',
+                    'success',
+                    false,
+                    'vab-hey-message-success'
+                )
             }
             const handleAlert = () => {
                 $baseAlert('11')

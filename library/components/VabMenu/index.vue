@@ -1,7 +1,15 @@
 <template>
-    <component :is="menuComponent" v-if="!item.meta.hidden" :item-or-menu="item">
+    <component
+        :is="menuComponent"
+        v-if="!item.meta.hidden"
+        :item-or-menu="item"
+    >
         <template v-if="item.children && item.children.length">
-            <vab-menu v-for="route in item.children" :key="route.path" :item="route" />
+            <vab-menu
+                v-for="route in item.children"
+                :key="route.path"
+                :item="route"
+            />
         </template>
     </component>
 </template>

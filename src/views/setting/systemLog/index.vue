@@ -2,9 +2,18 @@
     <div class="system-log-container">
         <vab-query-form>
             <vab-query-form-top-panel>
-                <el-form inline label-width="60px" :model="queryForm" @submit.prevent>
+                <el-form
+                    inline
+                    label-width="60px"
+                    :model="queryForm"
+                    @submit.prevent
+                >
                     <el-form-item label="账号">
-                        <el-input v-model.trim="queryForm.account" clearable placeholder="请输入账号" />
+                        <el-input
+                            v-model.trim="queryForm.account"
+                            clearable
+                            placeholder="请输入账号"
+                        />
                     </el-form-item>
                     <el-form-item label="周期">
                         <el-date-picker
@@ -15,7 +24,13 @@
                         />
                     </el-form-item>
                     <el-form-item>
-                        <el-button :icon="Search" type="primary" @click="queryData">查询</el-button>
+                        <el-button
+                            :icon="Search"
+                            type="primary"
+                            @click="queryData"
+                        >
+                            查询
+                        </el-button>
                     </el-form-item>
                 </el-form>
             </vab-query-form-top-panel>
@@ -26,7 +41,9 @@
                 <template #default="{ row }">
                     <div class="vab-table-expand">
                         <p>
-                            <span class="vab-table-expand-title">日志类型:</span>
+                            <span class="vab-table-expand-title">
+                                日志类型:
+                            </span>
                             {{ row.type }}
                         </p>
                         <p>
@@ -34,13 +51,19 @@
                             {{ row.account }}
                         </p>
                         <p>
-                            <span class="vab-table-expand-title">执行结果:</span>
+                            <span class="vab-table-expand-title">
+                                执行结果:
+                            </span>
                             <span v-if="row.executeResult === '登录成功'">
-                                <span class="vab-dot vab-dot-success"><span></span></span>
+                                <span class="vab-dot vab-dot-success">
+                                    <span></span>
+                                </span>
                                 {{ row.executeResult }}
                             </span>
                             <span v-else>
-                                <span class="vab-dot vab-dot-error"><span></span></span>
+                                <span class="vab-dot vab-dot-error">
+                                    <span></span>
+                                </span>
                                 {{ row.executeResult }}
                             </span>
                         </p>
@@ -49,18 +72,35 @@
                             {{ row.ip }}
                         </p>
                         <p>
-                            <span class="vab-table-expand-title">访问时间:</span>
+                            <span class="vab-table-expand-title">
+                                访问时间:
+                            </span>
                             {{ row.datetime }}
                         </p>
                     </div>
                 </template>
             </el-table-column>
-            <el-table-column label="日志类型" prop="type" show-overflow-tooltip width="230px" />
-            <el-table-column label="账号" prop="account" show-overflow-tooltip />
-            <el-table-column label="执行结果" prop="executeResult" show-overflow-tooltip>
+            <el-table-column
+                label="日志类型"
+                prop="type"
+                show-overflow-tooltip
+                width="230px"
+            />
+            <el-table-column
+                label="账号"
+                prop="account"
+                show-overflow-tooltip
+            />
+            <el-table-column
+                label="执行结果"
+                prop="executeResult"
+                show-overflow-tooltip
+            >
                 <template #default="{ row }">
                     <span v-if="row.executeResult === '登录成功'">
-                        <span class="vab-dot vab-dot-success"><span></span></span>
+                        <span class="vab-dot vab-dot-success">
+                            <span></span>
+                        </span>
                         {{ row.executeResult }}
                     </span>
                     <span v-else>
@@ -70,7 +110,11 @@
                 </template>
             </el-table-column>
             <el-table-column label="登录IP" prop="ip" />
-            <el-table-column label="访问时间" prop="datetime" show-overflow-tooltip />
+            <el-table-column
+                label="访问时间"
+                prop="datetime"
+                show-overflow-tooltip
+            />
             <template #empty>
                 <el-empty class="vab-data-empty" description="暂无数据" />
             </template>

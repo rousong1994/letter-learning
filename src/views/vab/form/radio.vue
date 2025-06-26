@@ -12,7 +12,9 @@
                 <span>禁用状态</span>
             </template>
             <el-radio v-model="radio2" disabled label="禁用">备选项</el-radio>
-            <el-radio v-model="radio2" disabled label="选中且禁用">备选项</el-radio>
+            <el-radio v-model="radio2" disabled label="选中且禁用">
+                备选项
+            </el-radio>
         </vab-card>
         <vab-card shadow="hover">
             <template #header>

@@ -22,7 +22,10 @@
 
     const updateKeepAliveNameList = (refreshRouteName = null) => {
         keepAliveNameList.value = visitedRoutes.value
-            .filter((item: VabRouteRecord) => !item.meta.noKeepAlive && item.name !== refreshRouteName)
+            .filter(
+                (item: VabRouteRecord) =>
+                    !item.meta.noKeepAlive && item.name !== refreshRouteName
+            )
             .flatMap((item: VabRouteRecord) => item.name)
     }
 
@@ -34,7 +37,9 @@
 
     // 获取源码地址
     $sub('get-code', () => {
-        window.open(`https://github.com/zxwk2024/admin-plus/blob/main/${componentRef.value.$options.__source}`)
+        window.open(
+            `https://github.com/zxwk2024/admin-plus/blob/main/${componentRef.value.$options.__source}`
+        )
     })
 
     $sub('reload-router-view', (refreshRouteName: any = route.name) => {
@@ -59,9 +64,16 @@
 
 <template>
     <router-view v-slot="{ Component }">
-        <transition mode="out-in" :name="theme.showPageTransition ? 'fade-transform' : 'no-transform'">
+        <transition
+            mode="out-in"
+            :name="theme.showPageTransition ? 'fade-transform' : 'no-transform'"
+        >
             <keep-alive :include="keepAliveNameList" :max="keepAliveMaxNum">
-                <component :is="Component" :key="routerKey" ref="componentRef" />
+                <component
+                    :is="Component"
+                    :key="routerKey"
+                    ref="componentRef"
+                />
             </keep-alive>
         </transition>
     </router-view>

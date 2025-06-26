@@ -1,7 +1,15 @@
 <template>
     <div class="cssfx-container">
         <el-row :gutter="20">
-            <el-col v-for="(item, index) in effects" :key="item.name" :lg="4" :md="4" :sm="12" :xl="3" :xs="12">
+            <el-col
+                v-for="(item, index) in effects"
+                :key="item.name"
+                :lg="4"
+                :md="4"
+                :sm="12"
+                :xl="3"
+                :xs="12"
+            >
                 <div class="cssfx-container-card">
                     <component :is="index" />
                 </div>

@@ -46,7 +46,10 @@
                     <div class="notice-list">
                         <el-scrollbar>
                             <ul>
-                                <li v-for="(item, index) in notices" :key="index">
+                                <li
+                                    v-for="(item, index) in notices"
+                                    :key="index"
+                                >
                                     <el-avatar :size="45" :src="item.image" />
                                     <span v-html="item.notice" />
                                 </li>
@@ -58,7 +61,10 @@
                     <div class="notice-list">
                         <el-scrollbar>
                             <ul>
-                                <li v-for="(item, index) in notices" :key="index">
+                                <li
+                                    v-for="(item, index) in notices"
+                                    :key="index"
+                                >
                                     <el-avatar :size="45" :src="item.image" />
                                     <span>{{ item.email }}</span>
                                 </li>

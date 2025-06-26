@@ -4,7 +4,9 @@
         <el-button type="primary" @click="closeLeftTabs">关闭左侧</el-button>
         <el-button type="primary" @click="closeRightTabs">关闭右侧</el-button>
         <el-button type="primary" @click="closeAllTabs">关闭全部</el-button>
-        <el-button type="primary" @click="handleTabRemove(route.path)">关闭当前</el-button>
+        <el-button type="primary" @click="handleTabRemove(route.path)">
+            关闭当前
+        </el-button>
     </div>
 </template>
 
@@ -77,7 +79,9 @@
      * 跳转最后一个标签页
      */
     const toLastTab = async () => {
-        const latestView = visitedRoutes.value.filter((_) => _.path !== handleActivePath(route, true)).slice(-1)[0]
+        const latestView = visitedRoutes.value
+            .filter((_) => _.path !== handleActivePath(route, true))
+            .slice(-1)[0]
         if (latestView) await router.push(latestView)
         else await router.push('/')
     }

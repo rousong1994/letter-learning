@@ -1,5 +1,13 @@
 <template>
-    <el-col v-for="(item, index) in iconList" :key="index" :lg="3" :md="3" :sm="6" :xl="3" :xs="12">
+    <el-col
+        v-for="(item, index) in iconList"
+        :key="index"
+        :lg="3"
+        :md="3"
+        :sm="6"
+        :xl="3"
+        :xs="12"
+    >
         <vab-card
             v-if="item.click && item.click === 'changeTheme'"
             class="icon-panel"

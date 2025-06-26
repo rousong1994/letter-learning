@@ -4,13 +4,21 @@
             <template #header>
                 <span>基础用法</span>
             </template>
-            <el-input v-model="input1" placeholder="请输入内容" width="“200px”" />
+            <el-input
+                v-model="input1"
+                placeholder="请输入内容"
+                width="“200px”"
+            />
         </vab-card>
         <vab-card shadow="hover">
             <template #header>
                 <span>禁用状态</span>
             </template>
-            <el-input v-model="input2" :disabled="true" placeholder="请输入内容" />
+            <el-input
+                v-model="input2"
+                :disabled="true"
+                placeholder="请输入内容"
+            />
         </vab-card>
         <vab-card shadow="hover">
             <template #header>
@@ -28,20 +36,42 @@
             <template #header>
                 <span>带 icon 的输入框</span>
             </template>
-            <el-input v-model="input5" placeholder="请输入内容" style="float: left" :suffix-icon="Search" />
-            <el-input v-model="input6" placeholder="请输入内容" :prefix-icon="Search" style="float: left" />
+            <el-input
+                v-model="input5"
+                placeholder="请输入内容"
+                style="float: left"
+                :suffix-icon="Search"
+            />
+            <el-input
+                v-model="input6"
+                placeholder="请输入内容"
+                :prefix-icon="Search"
+                style="float: left"
+            />
         </vab-card>
         <vab-card shadow="hover">
             <template #header>
                 <span>复合型输入框</span>
             </template>
-            <el-input v-model="input7" placeholder="请输入内容" style="width: 300px">
+            <el-input
+                v-model="input7"
+                placeholder="请输入内容"
+                style="width: 300px"
+            >
                 <template #prepend>Http://</template>
             </el-input>
-            <el-input v-model="input8" placeholder="请输入内容" style="width: 300px">
+            <el-input
+                v-model="input8"
+                placeholder="请输入内容"
+                style="width: 300px"
+            >
                 <template #append>.com</template>
             </el-input>
-            <el-input v-model="input9" placeholder="请输入内容" style="width: 350px">
+            <el-input
+                v-model="input9"
+                placeholder="请输入内容"
+                style="width: 350px"
+            >
                 <template #prepend>
                     <el-select v-model="select" placeholder="请选择">
                         <el-option label="选项1" :value="1" />
@@ -58,7 +88,12 @@
             <template #header>
                 <span>textarea</span>
             </template>
-            <el-input v-model="textarea" placeholder="请输入内容" :rows="2" type="textarea" />
+            <el-input
+                v-model="textarea"
+                placeholder="请输入内容"
+                :rows="2"
+                type="textarea"
+            />
         </vab-card>
     </div>
 </template>

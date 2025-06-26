@@ -31,8 +31,16 @@ $base-color-transition: #77e19d;
     vab-color-error-light: mix($base-color-white, $base-color-error, 80%);
     vab-color-error-lighter: mix($base-color-white, $base-color-error, 90%);
     vab-color-info: $base-color-text-secondary;
-    vab-color-info-light: mix($base-color-white, $base-color-text-secondary, 80%);
-    vab-color-info-lighter: mix($base-color-white, $base-color-text-secondary, 90%);
+    vab-color-info-light: mix(
+        $base-color-white,
+        $base-color-text-secondary,
+        80%
+    );
+    vab-color-info-lighter: mix(
+        $base-color-white,
+        $base-color-text-secondary,
+        90%
+    );
     vab-border-radius-base: 2.5px;
     vab-color-transition: $base-color-transition;
     vab-left-menu-width: $base-left-menu-width;

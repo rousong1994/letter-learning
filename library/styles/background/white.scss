@@ -156,7 +156,9 @@ body.vab-theme-white {
     }
 
     .vab-layout-float {
-        .el-scrollbar__view .el-menu--collapse.el-menu li.el-sub-menu.is-active {
+        .el-scrollbar__view
+            .el-menu--collapse.el-menu
+            li.el-sub-menu.is-active {
             .el-sub-menu__title {
                 background-color: transparent !important;
             }
@@ -207,7 +209,9 @@ body.vab-theme-white {
 
                         > .el-sub-menu.is-active {
                             > .el-sub-menu__title {
-                                background-color: var(--el-color-primary-light-9) !important;
+                                background-color: var(
+                                    --el-color-primary-light-9
+                                ) !important;
                                 @include active;
                             }
                         }
@@ -273,7 +277,9 @@ body.vab-theme-white {
 
                         &:hover {
                             color: var(--el-color-primary) !important;
-                            background: var(--el-color-primary-light-9) !important;
+                            background: var(
+                                --el-color-primary-light-9
+                            ) !important;
                         }
                     }
 

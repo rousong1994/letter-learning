@@ -29,7 +29,12 @@ export default {
              * @param {string} customClass 自定义类名
              * @param {boolean} dangerouslyUseHTMLString 是否将message属性作为HTML片段处理
              */
-            $baseMessage: (message, type = 'info', customClass, dangerouslyUseHTMLString) => {
+            $baseMessage: (
+                message,
+                type = 'info',
+                customClass,
+                dangerouslyUseHTMLString
+            ) => {
                 ElMessage({
                     message,
                     type,
@@ -101,7 +106,13 @@ export default {
              * @param {'top-right'|'top-left'|'bottom-right'|'bottom-left'} position 自定义弹出位置
              * @param duration 显示时间,毫秒
              */
-            $baseNotify: (message, title, type = 'success', position = 'top-right', duration = messageDuration) => {
+            $baseNotify: (
+                message,
+                title,
+                type = 'success',
+                position = 'top-right',
+                duration = messageDuration
+            ) => {
                 ElNotification({
                     title,
                     message,

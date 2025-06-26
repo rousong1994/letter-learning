@@ -225,7 +225,18 @@ const VabCalendar: any = {
      * @Array Of Property trans["甲","乙","丙","丁","戊","己","庚","辛","壬","癸"]
      * @return Cn string
      */
-    Gan: ['\u7532', '\u4E59', '\u4E19', '\u4E01', '\u620A', '\u5DF1', '\u5E9A', '\u8F9B', '\u58EC', '\u7678'],
+    Gan: [
+        '\u7532',
+        '\u4E59',
+        '\u4E19',
+        '\u4E01',
+        '\u620A',
+        '\u5DF1',
+        '\u5E9A',
+        '\u8F9B',
+        '\u58EC',
+        '\u7678',
+    ],
 
     /**
      * 天干地支之地支速查表
@@ -886,7 +897,13 @@ const VabCalendar: any = {
         m = objDate.getMonth() + 1
         d = objDate.getDate()
         let offset =
-            (Date.UTC(objDate.getFullYear(), objDate.getMonth(), objDate.getDate()) - Date.UTC(1900, 0, 31)) / 86400000
+            (Date.UTC(
+                objDate.getFullYear(),
+                objDate.getMonth(),
+                objDate.getDate()
+            ) -
+                Date.UTC(1900, 0, 31)) /
+            86400000
         for (i = 1900; i < 2101 && offset > 0; i++) {
             temp = this.lYearDays(i)
             offset -= temp
@@ -899,7 +916,11 @@ const VabCalendar: any = {
         //是否今天
         const isTodayObj: any = new Date()
         let isToday: any = false
-        if (isTodayObj.getFullYear() === y && isTodayObj.getMonth() + 1 === m && isTodayObj.getDate() === d) {
+        if (
+            isTodayObj.getFullYear() === y &&
+            isTodayObj.getMonth() + 1 === m &&
+            isTodayObj.getDate() === d
+        ) {
             isToday = true
         }
         //星期几
@@ -974,7 +995,8 @@ const VabCalendar: any = {
             Term = this.solarTerm[m * 2 - 1]
         }
         //日柱 当月一日与 1900/1/1 相差天数
-        const dayCyclical = Date.UTC(y, sm, 1, 0, 0, 0, 0) / 86400000 + 25567 + 10
+        const dayCyclical =
+            Date.UTC(y, sm, 1, 0, 0, 0, 0) / 86400000 + 25567 + 10
         const gzD = this.toGanZhi(dayCyclical + d - 1)
         //该日期所属的星座
         const astro = this.toAstro(m, d)
@@ -991,8 +1013,12 @@ const VabCalendar: any = {
         return {
             date: solarDate,
             lunarDate,
-            festival: festival[festivalDate] ? festival[festivalDate].title : null,
-            lunarFestival: lFestival[lunarFestivalDate] ? lFestival[lunarFestivalDate].title : null,
+            festival: festival[festivalDate]
+                ? festival[festivalDate].title
+                : null,
+            lunarFestival: lFestival[lunarFestivalDate]
+                ? lFestival[lunarFestivalDate].title
+                : null,
             lYear: year,
             lMonth: month,
             lDay: day,
@@ -1034,7 +1060,10 @@ const VabCalendar: any = {
         if (isLeapMonth && leapMonth !== m) {
             return -1
         } //传参要求计算该闰月公历 但该年得出的闰月与传参的月份并不同
-        if ((y === 2100 && m === 12 && d > 1) || (y === 1900 && m === 1 && d < 31)) {
+        if (
+            (y === 2100 && m === 12 && d > 1) ||
+            (y === 1900 && m === 1 && d < 31)
+        ) {
             return -1
         } //超出了最大极限值
         const day = this.monthDays(y, m)
@@ -1083,7 +1112,11 @@ const VabCalendar: any = {
     },
 }
 export function solar2lunar(val: string) {
-    return VabCalendar.solar2lunar(val.split('-')[0], val.split('-')[1], val.split('-')[2])
+    return VabCalendar.solar2lunar(
+        val.split('-')[0],
+        val.split('-')[1],
+        val.split('-')[2]
+    )
 }
 
 export default VabCalendar

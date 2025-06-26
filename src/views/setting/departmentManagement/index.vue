@@ -2,16 +2,38 @@
     <div class="department-management-container">
         <vab-query-form>
             <vab-query-form-left-panel :span="12">
-                <el-button :icon="Plus" type="primary" @click="handleEdit($event)">添加</el-button>
-                <el-button :icon="Delete" type="danger" @click="handleDelete($event)">批量删除</el-button>
+                <el-button
+                    :icon="Plus"
+                    type="primary"
+                    @click="handleEdit($event)"
+                >
+                    添加
+                </el-button>
+                <el-button
+                    :icon="Delete"
+                    type="danger"
+                    @click="handleDelete($event)"
+                >
+                    批量删除
+                </el-button>
             </vab-query-form-left-panel>
             <vab-query-form-right-panel :span="12">
                 <el-form inline :model="queryForm" @submit.prevent>
                     <el-form-item>
-                        <el-input v-model.trim="queryForm.name" clearable placeholder="请输入名称" />
+                        <el-input
+                            v-model.trim="queryForm.name"
+                            clearable
+                            placeholder="请输入名称"
+                        />
                     </el-form-item>
                     <el-form-item>
-                        <el-button :icon="Search" type="primary" @click="queryData">查询</el-button>
+                        <el-button
+                            :icon="Search"
+                            type="primary"
+                            @click="queryData"
+                        >
+                            查询
+                        </el-button>
                     </el-form-item>
                 </el-form>
             </vab-query-form-right-panel>
@@ -28,13 +50,28 @@
         >
             <el-table-column show-overflow-tooltip type="selection" />
             <el-table-column label="名称" prop="name" show-overflow-tooltip />
-            <el-table-column label="父节点Id" prop="parentId" show-overflow-tooltip />
+            <el-table-column
+                label="父节点Id"
+                prop="parentId"
+                show-overflow-tooltip
+            />
             <el-table-column label="排序" prop="order" show-overflow-tooltip />
-            <el-table-column label="创建时间" prop="createTime" show-overflow-tooltip />
+            <el-table-column
+                label="创建时间"
+                prop="createTime"
+                show-overflow-tooltip
+            />
             <el-table-column label="操作" width="200">
                 <template #default="{ row }">
-                    <el-button text type="primary" @click="handleEdit(row)">编辑</el-button>
-                    <el-button :disabled="!row.parentId" text type="primary" @click="handleDelete({ row })">
+                    <el-button text type="primary" @click="handleEdit(row)">
+                        编辑
+                    </el-button>
+                    <el-button
+                        :disabled="!row.parentId"
+                        text
+                        type="primary"
+                        @click="handleDelete({ row })"
+                    >
                         删除
                     </el-button>
                 </template>
@@ -67,7 +104,9 @@
     export default defineComponent({
         name: 'DepartmentManagement',
         components: {
-            Edit: defineAsyncComponent(() => import('./components/DepartmentManagementEdit')),
+            Edit: defineAsyncComponent(
+                () => import('./components/DepartmentManagementEdit')
+            ),
         },
         setup() {
             const $baseConfirm = inject('$baseConfirm')
@@ -106,14 +145,24 @@
                     })
                 } else {
                     if (state.selectRows.length > 0) {
-                        const ids = state.selectRows.map((item) => item.id).join(',')
+                        const ids = state.selectRows
+                            .map((item) => item.id)
+                            .join(',')
                         $baseConfirm('你确定要删除选中项吗', null, async () => {
                             const { msg } = await doDelete({ ids })
-                            $baseMessage(msg, 'success', 'vab-hey-message-success')
+                            $baseMessage(
+                                msg,
+                                'success',
+                                'vab-hey-message-success'
+                            )
                             await fetchData()
                         })
                     } else {
-                        $baseMessage('未选中任何行', 'error', 'vab-hey-message-error')
+                        $baseMessage(
+                            '未选中任何行',
+                            'error',
+                            'vab-hey-message-error'
+                        )
                     }
                 }
             }

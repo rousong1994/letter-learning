@@ -22,10 +22,20 @@ const responseFake = (url, type, respond) => {
             res.status(200)
             console.log(chalkNext.green(`\n> 请求地址：${req.path}`))
             if (JSON.stringify(req.body) !== '{}')
-                console.log(chalkNext.green(`> 请求参数(body)：${JSON.stringify(req.body)}`))
+                console.log(
+                    chalkNext.green(
+                        `> 请求参数(body)：${JSON.stringify(req.body)}`
+                    )
+                )
             if (JSON.stringify(req.query) !== '{}')
-                console.log(chalkNext.green(`> 请求参数(query)：${JSON.stringify(req.query)}`))
-            res.json(mock(respond instanceof Function ? respond(req, res) : respond))
+                console.log(
+                    chalkNext.green(
+                        `> 请求参数(query)：${JSON.stringify(req.query)}`
+                    )
+                )
+            res.json(
+                mock(respond instanceof Function ? respond(req, res) : respond)
+            )
         },
     }
 }
@@ -43,7 +53,9 @@ const registerRoutes = (app) => {
         const obj = require(item)
         mocks.push(...obj)
     })
-    const mocksForServer = mocks.map((route) => responseFake(route.url, route.type, route.response))
+    const mocksForServer = mocks.map((route) =>
+        responseFake(route.url, route.type, route.response)
+    )
     const mockRoutesLength = Object.keys(mocksForServer).length
     for (const item of mocksForServer) {
         app[item.type](item.url, item.response)
@@ -84,7 +96,8 @@ module.exports = (middlewares, devServer) => {
                 try {
                     app._router.stack.splice(mockStartIndex, mockRoutesLength)
                     Object.keys(require.cache).forEach((item) => {
-                        if (item.includes(mockDir)) delete require.cache[require.resolve(item)]
+                        if (item.includes(mockDir))
+                            delete require.cache[require.resolve(item)]
                     })
                     const mockRoutes = registerRoutes(app)
                     mockRoutesLength = mockRoutes.mockRoutesLength

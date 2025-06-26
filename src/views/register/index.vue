@@ -5,7 +5,12 @@
                 <div style="color: transparent">占位符</div>
             </el-col>
             <el-col :lg="9" :md="12" :sm="24" :xl="9" :xs="24">
-                <el-form ref="registerFormRef" class="register-form" :model="form" :rules="registerRules">
+                <el-form
+                    ref="registerFormRef"
+                    class="register-form"
+                    :model="form"
+                    :rules="registerRules"
+                >
                     <div class="title">hello !</div>
                     <div class="title-tips">{{ translateTitle('注册') }}</div>
                     <el-form-item prop="username">
@@ -44,7 +49,12 @@
                                 <vab-icon icon="barcode-box-line" />
                             </template>
                         </el-input>
-                        <el-button class="phone-code" :disabled="isGetPhone" type="primary" @click="getPhoneCode">
+                        <el-button
+                            class="phone-code"
+                            :disabled="isGetPhone"
+                            type="primary"
+                            @click="getPhoneCode"
+                        >
                             {{ phoneCode }}
                         </el-button>
                     </el-form-item>
@@ -61,7 +71,11 @@
                         </el-input>
                     </el-form-item>
                     <el-form-item>
-                        <el-button class="register-btn" type="primary" @click.prevent="handleRegister">
+                        <el-button
+                            class="register-btn"
+                            type="primary"
+                            @click.prevent="handleRegister"
+                        >
                             {{ translateTitle('注册') }}
                         </el-button>
                     </el-form-item>
@@ -195,10 +209,14 @@
                             data: { token },
                         } = await register(state.form).catch(() => {})
                         //$baseMessage(msg, 'success', 'vab-hey-message-success')
-                        $baseConfirm(`${msg}，点击确定模拟进入拥有【editor】角色的首页`, null, async () => {
-                            setToken(token)
-                            await router.push('/index')
-                        })
+                        $baseConfirm(
+                            `${msg}，点击确定模拟进入拥有【editor】角色的首页`,
+                            null,
+                            async () => {
+                                setToken(token)
+                                await router.push('/index')
+                            }
+                        )
                     }
                 })
             }
@@ -222,7 +240,8 @@
     .register-container {
         height: 100vh;
         min-height: 700px;
-        background: url('~@/assets/login_images/background.jpg') center center fixed no-repeat;
+        background: url('~@/assets/login_images/background.jpg') center center
+            fixed no-repeat;
         background-size: cover;
 
         .register-form {

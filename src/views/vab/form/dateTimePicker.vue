@@ -4,7 +4,11 @@
             <template #header>
                 <span>日期和时间点</span>
             </template>
-            <el-date-picker v-model="value1" placeholder="选择日期时间" type="datetime" />
+            <el-date-picker
+                v-model="value1"
+                placeholder="选择日期时间"
+                type="datetime"
+            />
         </vab-card>
         <vab-card shadow="hover">
             <template #header>
@@ -39,7 +43,10 @@
         setup() {
             const state = reactive({
                 value1: '',
-                value2: [new Date(2000, 10, 10, 10, 10), new Date(2000, 10, 11, 10, 10)],
+                value2: [
+                    new Date(2000, 10, 10, 10, 10),
+                    new Date(2000, 10, 11, 10, 10),
+                ],
                 value3: '',
             })
 

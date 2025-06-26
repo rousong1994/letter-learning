@@ -5,7 +5,11 @@
             访问量
             <el-tag class="card-header-tag" type="success">日</el-tag>
         </template>
-        <vab-chart :init-options="initOptions" :option="option" theme="vab-echarts-theme" />
+        <vab-chart
+            :init-options="initOptions"
+            :option="option"
+            theme="vab-echarts-theme"
+        />
         <div class="bottom">
             <span>
                 日均访问量:
@@ -92,10 +96,12 @@
                                     0,
                                     1,
                                     0,
-                                    echartsGraphic1.value.map((color, offset) => ({
-                                        color,
-                                        offset,
-                                    }))
+                                    echartsGraphic1.value.map(
+                                        (color, offset) => ({
+                                            color,
+                                            offset,
+                                        })
+                                    )
                                 ),
                             },
                         },
@@ -106,16 +112,17 @@
             watch(
                 () => echartsGraphic1.value,
                 () => {
-                    state.option.series[0].itemStyle.color = new VabChart.graphic.LinearGradient(
-                        0,
-                        0,
-                        1,
-                        0,
-                        echartsGraphic1.value.map((color, offset) => ({
-                            color,
-                            offset,
-                        }))
-                    )
+                    state.option.series[0].itemStyle.color =
+                        new VabChart.graphic.LinearGradient(
+                            0,
+                            0,
+                            1,
+                            0,
+                            echartsGraphic1.value.map((color, offset) => ({
+                                color,
+                                offset,
+                            }))
+                        )
                 }
             )
 
@@ -128,7 +135,11 @@
                 let now = new Date(base)
 
                 const addData = (shift) => {
-                    now = [now.getFullYear(), now.getMonth() + 1, now.getDate()].join('/')
+                    now = [
+                        now.getFullYear(),
+                        now.getMonth() + 1,
+                        now.getDate(),
+                    ].join('/')
                     date.push(now)
                     data.push(_.random(20000, 60000))
 

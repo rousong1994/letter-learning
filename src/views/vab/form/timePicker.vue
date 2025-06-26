@@ -4,7 +4,13 @@
             <template #header>
                 <span>固定时间点</span>
             </template>
-            <el-time-select v-model="value" end="18:30" placeholder="选择时间" start="08:30" step="00:15" />
+            <el-time-select
+                v-model="value"
+                end="18:30"
+                placeholder="选择时间"
+                start="08:30"
+                step="00:15"
+            />
         </vab-card>
         <vab-card shadow="hover">
             <template #header>

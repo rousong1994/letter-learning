@@ -9,10 +9,30 @@
     })
 
     const quickActions = ref([
-        { title: '系统监控', icon: 'dashboard-line', color: '#52c41a', action: 'monitor' },
-        { title: '数据备份', icon: 'cloud-line', color: '#1890ff', action: 'backup' },
-        { title: '日志查看', icon: 'file-list-line', color: '#fa8c16', action: 'logs' },
-        { title: '性能分析', icon: 'speed-line', color: '#eb2f96', action: 'performance' },
+        {
+            title: '系统监控',
+            icon: 'dashboard-line',
+            color: '#52c41a',
+            action: 'monitor',
+        },
+        {
+            title: '数据备份',
+            icon: 'cloud-line',
+            color: '#1890ff',
+            action: 'backup',
+        },
+        {
+            title: '日志查看',
+            icon: 'file-list-line',
+            color: '#fa8c16',
+            action: 'logs',
+        },
+        {
+            title: '性能分析',
+            icon: 'speed-line',
+            color: '#eb2f96',
+            action: 'performance',
+        },
     ])
 
     const handleAction = (action: string) => {
@@ -52,7 +72,9 @@
                     <div class="status-item">
                         <div class="status-label">CPU使用率</div>
                         <el-progress
-                            :color="systemStats.cpu > 80 ? '#f56c6c' : '#67c23a'"
+                            :color="
+                                systemStats.cpu > 80 ? '#f56c6c' : '#67c23a'
+                            "
                             :percentage="systemStats.cpu"
                             :stroke-width="8"
                         />
@@ -62,7 +84,9 @@
                     <div class="status-item">
                         <div class="status-label">内存使用率</div>
                         <el-progress
-                            :color="systemStats.memory > 80 ? '#f56c6c' : '#67c23a'"
+                            :color="
+                                systemStats.memory > 80 ? '#f56c6c' : '#67c23a'
+                            "
                             :percentage="systemStats.memory"
                             :stroke-width="8"
                         />
@@ -74,7 +98,9 @@
                     <div class="status-item">
                         <div class="status-label">磁盘使用率</div>
                         <el-progress
-                            :color="systemStats.disk > 80 ? '#f56c6c' : '#67c23a'"
+                            :color="
+                                systemStats.disk > 80 ? '#f56c6c' : '#67c23a'
+                            "
                             :percentage="systemStats.disk"
                             :stroke-width="8"
                         />
@@ -84,7 +110,9 @@
                     <div class="status-item">
                         <div class="status-label">网络流量</div>
                         <el-progress
-                            :color="systemStats.network > 80 ? '#f56c6c' : '#67c23a'"
+                            :color="
+                                systemStats.network > 80 ? '#f56c6c' : '#67c23a'
+                            "
                             :percentage="systemStats.network"
                             :stroke-width="8"
                         />
@@ -97,13 +125,21 @@
         <div class="quick-actions">
             <h4>快速操作</h4>
             <el-row :gutter="12">
-                <el-col v-for="(action, index) in quickActions" :key="index" :span="12" style="margin-bottom: 12px">
+                <el-col
+                    v-for="(action, index) in quickActions"
+                    :key="index"
+                    :span="12"
+                    style="margin-bottom: 12px"
+                >
                     <div
                         class="action-item"
                         :style="{ borderLeftColor: action.color }"
                         @click="handleAction(action.action)"
                     >
-                        <vab-icon :icon="action.icon" :style="{ color: action.color }" />
+                        <vab-icon
+                            :icon="action.icon"
+                            :style="{ color: action.color }"
+                        />
                         <span>{{ action.title }}</span>
                     </div>
                 </el-col>

@@ -16,7 +16,13 @@
                 <vab-card shadow="hover">
                     <vab-query-form>
                         <vab-query-form-top-panel :span="12">
-                            <el-button :icon="Plus" type="primary" @click="handleEdit()">添加</el-button>
+                            <el-button
+                                :icon="Plus"
+                                type="primary"
+                                @click="handleEdit()"
+                            >
+                                添加
+                            </el-button>
                         </vab-query-form-top-panel>
                     </vab-query-form>
                     <el-table
@@ -25,22 +31,45 @@
                         :data="list"
                         default-expand-all
                         row-key="path"
-                        :tree-props="{ children: 'children', hasChildren: 'hasChildren' }"
+                        :tree-props="{
+                            children: 'children',
+                            hasChildren: 'hasChildren',
+                        }"
                     >
-                        <el-table-column label="标题" prop="meta.title" show-overflow-tooltip />
-                        <el-table-column label="name" prop="name" show-overflow-tooltip />
-                        <el-table-column label="路径" prop="path" show-overflow-tooltip />
+                        <el-table-column
+                            label="标题"
+                            prop="meta.title"
+                            show-overflow-tooltip
+                        />
+                        <el-table-column
+                            label="name"
+                            prop="name"
+                            show-overflow-tooltip
+                        />
+                        <el-table-column
+                            label="路径"
+                            prop="path"
+                            show-overflow-tooltip
+                        />
                         <el-table-column label="是否隐藏" show-overflow-tooltip>
                             <template #default="{ row }">
                                 {{ row.meta.hidden ? '是' : '否' }}
                             </template>
                         </el-table-column>
-                        <el-table-column label="是否隐藏当前节点" show-overflow-tooltip width="100">
+                        <el-table-column
+                            label="是否隐藏当前节点"
+                            show-overflow-tooltip
+                            width="100"
+                        >
                             <template #default="{ row }">
                                 {{ row.meta.levelHidden ? '是' : '否' }}
                             </template>
                         </el-table-column>
-                        <el-table-column label="vue文件路径" prop="component" show-overflow-tooltip />
+                        <el-table-column
+                            label="vue文件路径"
+                            prop="component"
+                            show-overflow-tooltip
+                        />
                         <el-table-column label="重定向" show-overflow-tooltip>
                             <template #default="{ row }">
                                 {{ row.redirect || '无' }}
@@ -48,7 +77,10 @@
                         </el-table-column>
                         <el-table-column label="图标" show-overflow-tooltip>
                             <template #default="{ row }">
-                                <vab-icon v-if="row.meta.icon" :icon="row.meta.icon" />
+                                <vab-icon
+                                    v-if="row.meta.icon"
+                                    :icon="row.meta.icon"
+                                />
                             </template>
                         </el-table-column>
                         <el-table-column label="是否固定" show-overflow-tooltip>
@@ -56,14 +88,22 @@
                                 {{ row.meta.noClosable ? '是' : '否' }}
                             </template>
                         </el-table-column>
-                        <el-table-column label="是否无缓存" show-overflow-tooltip width="120">
+                        <el-table-column
+                            label="是否无缓存"
+                            show-overflow-tooltip
+                            width="120"
+                        >
                             <template #default="{ row }">
                                 {{ row.meta.noKeepAlive ? '是' : '否' }}
                             </template>
                         </el-table-column>
                         <el-table-column label="badge" show-overflow-tooltip>
                             <template #default="{ row }">
-                                <el-tag v-if="row.meta.badge" effect="dark" type="danger">
+                                <el-tag
+                                    v-if="row.meta.badge"
+                                    effect="dark"
+                                    type="danger"
+                                >
                                     {{ row.meta.badge }}
                                 </el-tag>
                             </template>
@@ -73,10 +113,26 @@
                                 {{ row.meta.dot ? '是' : '否' }}
                             </template>
                         </el-table-column>
-                        <el-table-column label="操作" show-overflow-tooltip width="200">
+                        <el-table-column
+                            label="操作"
+                            show-overflow-tooltip
+                            width="200"
+                        >
                             <template #default="{ row }">
-                                <el-button text type="primary" @click="handleEdit(row)">编辑</el-button>
-                                <el-button text type="primary" @click="handleDelete(row)">删除</el-button>
+                                <el-button
+                                    text
+                                    type="primary"
+                                    @click="handleEdit(row)"
+                                >
+                                    编辑
+                                </el-button>
+                                <el-button
+                                    text
+                                    type="primary"
+                                    @click="handleDelete(row)"
+                                >
+                                    删除
+                                </el-button>
                             </template>
                         </el-table-column>
                         <template #empty>
@@ -84,7 +140,10 @@
                 class="vab-data-empty"
                 :src="require('@/assets/empty_images/data_empty.png')"
               /> -->
-                            <el-empty class="vab-data-empty" description="暂无数据" />
+                            <el-empty
+                                class="vab-data-empty"
+                                description="暂无数据"
+                            />
                         </template>
                     </el-table>
                 </vab-card>
@@ -102,7 +161,9 @@
     export default defineComponent({
         name: 'MenuManagement',
         components: {
-            Edit: defineAsyncComponent(() => import('./components/MenuManagementEdit')),
+            Edit: defineAsyncComponent(
+                () => import('./components/MenuManagementEdit')
+            ),
         },
         setup() {
             const $baseConfirm = inject('$baseConfirm')

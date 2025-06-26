@@ -17,12 +17,19 @@
     const router = useRouter()
 
     // 递归平铺所有菜单项
-    function flattenMenus(routes: any[], basePath = '', parentIcon = undefined): any[] {
+    function flattenMenus(
+        routes: any[],
+        basePath = '',
+        parentIcon = undefined
+    ): any[] {
         let result: any[] = []
         routes.forEach((route) => {
             if (route.meta && route.meta.hidden) return
-            const fullPath = route.path.startsWith('/') ? route.path : `${basePath}/${route.path}`
-            const icon = route.meta && route.meta.icon ? route.meta.icon : parentIcon
+            const fullPath = route.path.startsWith('/')
+                ? route.path
+                : `${basePath}/${route.path}`
+            const icon =
+                route.meta && route.meta.icon ? route.meta.icon : parentIcon
             if (route.meta && route.meta.title) {
                 result.push({
                     title: route.meta.title,
@@ -32,7 +39,9 @@
                 })
             }
             if (route.children && route.children.length > 0) {
-                result = result.concat(flattenMenus(route.children, fullPath, icon))
+                result = result.concat(
+                    flattenMenus(route.children, fullPath, icon)
+                )
             }
         })
         return result
@@ -56,7 +65,9 @@
         localStorage.setItem(HISTORY_KEY, JSON.stringify(arr))
     }
     function removeHistory(keyword: string) {
-        searchHistory.value = searchHistory.value.filter((item) => item !== keyword)
+        searchHistory.value = searchHistory.value.filter(
+            (item) => item !== keyword
+        )
         localStorage.setItem(HISTORY_KEY, JSON.stringify(searchHistory.value))
     }
     function clearHistory() {
@@ -70,7 +81,10 @@
         return menuList.value.filter(
             (item) =>
                 item.title.toLowerCase().includes(search.value.toLowerCase()) ||
-                (item.path && item.path.toLowerCase().includes(search.value.toLowerCase()))
+                (item.path &&
+                    item.path
+                        .toLowerCase()
+                        .includes(search.value.toLowerCase()))
         )
     })
 
@@ -120,10 +134,13 @@
                 closeSearch()
             } else if (e.key === 'ArrowDown') {
                 e.preventDefault()
-                activeIndex.value = (activeIndex.value + 1) % filteredMenus.value.length
+                activeIndex.value =
+                    (activeIndex.value + 1) % filteredMenus.value.length
             } else if (e.key === 'ArrowUp') {
                 e.preventDefault()
-                activeIndex.value = (activeIndex.value - 1 + filteredMenus.value.length) % filteredMenus.value.length
+                activeIndex.value =
+                    (activeIndex.value - 1 + filteredMenus.value.length) %
+                    filteredMenus.value.length
             } else if (e.key === 'Enter') {
                 selectMenu(activeIndex.value)
             }
@@ -145,7 +162,12 @@
         selectMenu(idx)
     }
     function onInputKeydown(e: KeyboardEvent) {
-        if (e.key === 'ArrowDown' || e.key === 'ArrowUp' || e.key === 'Enter' || e.key === 'Escape') {
+        if (
+            e.key === 'ArrowDown' ||
+            e.key === 'ArrowUp' ||
+            e.key === 'Enter' ||
+            e.key === 'Escape'
+        ) {
             // 交由全局keydown处理
             e.preventDefault()
         }
@@ -154,32 +176,59 @@
 
 <template>
     <span class="vab-search-trigger">
-        <vab-icon icon="search-line" title="菜单搜索 ({{ isMac ? '⌘+K' : 'Ctrl+K' }})" @click="openSearch" />
+        <vab-icon
+            icon="search-line"
+            title="菜单搜索 ({{ isMac ? '⌘+K' : 'Ctrl+K' }})"
+            @click="openSearch"
+        />
     </span>
     <teleport to="body">
         <transition name="fade">
-            <div v-if="show" class="vab-spotlight-mask" @click.self="closeSearch">
+            <div
+                v-if="show"
+                class="vab-spotlight-mask"
+                @click.self="closeSearch"
+            >
                 <div class="vab-spotlight-card">
                     <div class="vab-spotlight-input-wrap">
-                        <vab-icon class="vab-spotlight-input-icon" icon="search-line" />
+                        <vab-icon
+                            class="vab-spotlight-input-icon"
+                            icon="search-line"
+                        />
                         <input
                             ref="inputRef"
                             v-model="search"
                             autocomplete="off"
                             class="vab-spotlight-input"
-                            :placeholder="isMac ? '搜索菜单… (⌘+K)' : '搜索菜单… (Ctrl+K)'"
+                            :placeholder="
+                                isMac ? '搜索菜单… (⌘+K)' : '搜索菜单… (Ctrl+K)'
+                            "
                             @keydown="onInputKeydown"
                         />
                     </div>
-                    <div v-if="searchHistory.length" class="vab-spotlight-history-wrap">
+                    <div
+                        v-if="searchHistory.length"
+                        class="vab-spotlight-history-wrap"
+                    >
                         <div class="vab-spotlight-history">
                             <div class="vab-spotlight-history-title">
                                 搜索历史
-                                <span class="vab-spotlight-history-clear" @click="clearHistory">清空</span>
+                                <span
+                                    class="vab-spotlight-history-clear"
+                                    @click="clearHistory"
+                                >
+                                    清空
+                                </span>
                             </div>
                             <div class="vab-spotlight-history-list">
-                                <span v-for="item in searchHistory" :key="item" class="vab-spotlight-history-item">
-                                    <span @click="selectHistory(item)">{{ item }}</span>
+                                <span
+                                    v-for="item in searchHistory"
+                                    :key="item"
+                                    class="vab-spotlight-history-item"
+                                >
+                                    <span @click="selectHistory(item)">
+                                        {{ item }}
+                                    </span>
                                     <vab-icon
                                         class="vab-spotlight-history-del"
                                         icon="close-circle-fill"
@@ -193,17 +242,31 @@
                         <li
                             v-for="(item, idx) in filteredMenus"
                             :key="item.path + item.title"
-                            :class="['vab-spotlight-item', { active: idx === activeIndex }]"
+                            :class="[
+                                'vab-spotlight-item',
+                                { active: idx === activeIndex },
+                            ]"
                             @mousedown.prevent="onItemClick(idx)"
                             @mouseenter="activeIndex = idx"
                         >
-                            <vab-icon v-if="item.icon" class="vab-spotlight-item-icon" :icon="item.icon" />
+                            <vab-icon
+                                v-if="item.icon"
+                                class="vab-spotlight-item-icon"
+                                :icon="item.icon"
+                            />
                             <div class="vab-spotlight-item-content">
-                                <div class="vab-spotlight-item-title">{{ item.title }}</div>
-                                <div class="vab-spotlight-item-path">{{ item.path }}</div>
+                                <div class="vab-spotlight-item-title">
+                                    {{ item.title }}
+                                </div>
+                                <div class="vab-spotlight-item-path">
+                                    {{ item.path }}
+                                </div>
                             </div>
                         </li>
-                        <li v-if="filteredMenus.length === 0" class="vab-spotlight-empty">
+                        <li
+                            v-if="filteredMenus.length === 0"
+                            class="vab-spotlight-empty"
+                        >
                             <div v-if="!search">请输入关键词进行搜索</div>
                             <div v-else>无匹配菜单</div>
                         </li>
@@ -211,7 +274,11 @@
                 </div>
             </div>
         </transition>
-        <button class="vab-spotlight-fab" title="菜单搜索 ({{ isMac ? '⌘+K' : 'Ctrl+K' }})" @click="openSearch">
+        <button
+            class="vab-spotlight-fab"
+            title="菜单搜索 ({{ isMac ? '⌘+K' : 'Ctrl+K' }})"
+            @click="openSearch"
+        >
             <vab-icon icon="search-line" />
         </button>
     </teleport>

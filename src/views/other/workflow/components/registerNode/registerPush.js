@@ -25,7 +25,9 @@ export default function registerPush(lf, clickPlus, mouseDownPlus) {
                 // 判断当前节点是否子节点
                 const graphData = lf.getGraphData()
                 const edges = graphData.edges
-                const hasChildNode = edges.some((_) => _.sourceNodeId === model.id)
+                const hasChildNode = edges.some(
+                    (_) => _.sourceNodeId === model.id
+                )
                 if (hasChildNode) {
                     return false
                 }
@@ -59,10 +61,20 @@ export default function registerPush(lf, clickPlus, mouseDownPlus) {
 
             getShape() {
                 const { model } = this.props
-                const { width, height, x, y, fillOpacity, strokeOpacity, points } = model
+                const {
+                    width,
+                    height,
+                    x,
+                    y,
+                    fillOpacity,
+                    strokeOpacity,
+                    points,
+                } = model
                 const style = model.getNodeStyle()
                 const transform = `matrix(1 0 0 1 ${x - width / 2} ${y - height / 2})`
-                const pointsPath = points.map((point) => point.join(',')).join(' ')
+                const pointsPath = points
+                    .map((point) => point.join(','))
+                    .join(' ')
                 return h(
                     'g',
                     {

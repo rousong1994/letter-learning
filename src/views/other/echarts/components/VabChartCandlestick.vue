@@ -4,7 +4,11 @@
             <template #header>
                 <span>{{ title }}</span>
             </template>
-            <vab-chart :init-options="initOptions" :option="option" theme="vab-echarts-theme" />
+            <vab-chart
+                :init-options="initOptions"
+                :option="option"
+                theme="vab-echarts-theme"
+            />
         </vab-card>
     </el-col>
 </template>
@@ -36,7 +40,12 @@
                         left: 40,
                     },
                     xAxis: {
-                        data: ['2017-10-24', '2017-10-25', '2017-10-26', '2017-10-27'],
+                        data: [
+                            '2017-10-24',
+                            '2017-10-25',
+                            '2017-10-26',
+                            '2017-10-27',
+                        ],
                     },
                     yAxis: {},
                     series: [

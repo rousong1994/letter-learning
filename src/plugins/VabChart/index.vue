@@ -94,7 +94,12 @@
                 if (!this.chart) {
                     this.init(option)
                 } else {
-                    this.delegateMethod('setOption', option, notMerge, lazyUpdate)
+                    this.delegateMethod(
+                        'setOption',
+                        option,
+                        notMerge,
+                        lazyUpdate
+                    )
                 }
             },
             appendData(params) {
@@ -152,12 +157,19 @@
                 if (this.chart) {
                     return
                 }
-                const chart = echarts.init(this.$el, this.theme, this.initOptions)
+                const chart = echarts.init(
+                    this.$el,
+                    this.theme,
+                    this.initOptions
+                )
                 if (this.group) {
                     chart.group = this.group
                 }
                 chart.clear()
-                chart.setOption(option || this.manualOptions || this.option || {}, true)
+                chart.setOption(
+                    option || this.manualOptions || this.option || {},
+                    true
+                )
                 Object.keys(this.$attrs).forEach((event) => {
                     const handler = this.$attrs[event]
                     if (event.indexOf('zr:') === 0) {
@@ -173,7 +185,10 @@
                             if (this.lastArea === 0) {
                                 this.mergeOptions({}, true)
                                 this.resize()
-                                this.mergeOptions(this.option || this.manualOptions || {}, true)
+                                this.mergeOptions(
+                                    this.option || this.manualOptions || {},
+                                    true
+                                )
                             } else {
                                 this.resize()
                             }

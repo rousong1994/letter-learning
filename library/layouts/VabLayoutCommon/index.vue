@@ -71,7 +71,10 @@
     .vab-layout-common {
         :deep() {
             .vab-tabs-content {
-                width: calc(100% - 60px - #{$base-font-size-default} - #{$base-padding} - 2px) !important;
+                width: calc(
+                    100% - 60px - #{$base-font-size-default} -
+                        #{$base-padding} - 2px
+                ) !important;
             }
 
             .vab-header {

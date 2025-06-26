@@ -16,14 +16,25 @@
 
         <el-form label-position="top" label-width="140px" :model="form">
             <el-form-item label="账号切换">
-                <el-radio-group v-model="form.account" @change="handleChangeRole">
-                    <el-radio-button label="admin" value="admin">admin</el-radio-button>
-                    <el-radio-button label="editor" value="editor">editor</el-radio-button>
-                    <el-radio-button label="test" value="test">test</el-radio-button>
+                <el-radio-group
+                    v-model="form.account"
+                    @change="handleChangeRole"
+                >
+                    <el-radio-button label="admin" value="admin">
+                        admin
+                    </el-radio-button>
+                    <el-radio-button label="editor" value="editor">
+                        editor
+                    </el-radio-button>
+                    <el-radio-button label="test" value="test">
+                        test
+                    </el-radio-button>
                 </el-radio-group>
             </el-form-item>
             <el-form-item label="过期Token模拟访问(令牌失效5s)">
-                <el-button type="primary" @click="handleRefreshToken">点击模拟token过期访问接口，无痛刷新</el-button>
+                <el-button type="primary" @click="handleRefreshToken">
+                    点击模拟token过期访问接口，无痛刷新
+                </el-button>
             </el-form-item>
             <el-form-item label="当前账号">
                 <el-descriptions border :column="3" direction="vertical">
@@ -42,42 +53,90 @@
                 </el-descriptions>
             </el-form-item>
             <el-form-item label="按钮级角色">
-                <el-button v-permissions="['Admin']" type="primary">拥有["Admin"]角色的按钮</el-button>
-                <el-button v-permissions="{ role: ['Admin'], mode: 'except' }" type="danger">
+                <el-button v-permissions="['Admin']" type="primary">
+                    拥有["Admin"]角色的按钮
+                </el-button>
+                <el-button
+                    v-permissions="{ role: ['Admin'], mode: 'except' }"
+                    type="danger"
+                >
                     未拥有["Admin"]角色的按钮
                 </el-button>
-                <el-button v-permissions="['Editor']" type="primary">拥有["Editor"]角色的按钮</el-button>
-                <el-button v-permissions="{ role: ['Editor'], mode: 'except' }" type="danger">
+                <el-button v-permissions="['Editor']" type="primary">
+                    拥有["Editor"]角色的按钮
+                </el-button>
+                <el-button
+                    v-permissions="{ role: ['Editor'], mode: 'except' }"
+                    type="danger"
+                >
                     未拥有["Editor"]角色的按钮
                 </el-button>
-                <el-button v-permissions="{ role: ['Admin', 'Editor'], mode: 'allOf' }" type="primary">
+                <el-button
+                    v-permissions="{ role: ['Admin', 'Editor'], mode: 'allOf' }"
+                    type="primary"
+                >
                     同时拥有["Admin","Editor"]角色的按钮
                 </el-button>
-                <el-button v-permissions="['Test']" type="primary">拥有["Test"]角色的按钮</el-button>
+                <el-button v-permissions="['Test']" type="primary">
+                    拥有["Test"]角色的按钮
+                </el-button>
             </el-form-item>
             <!--  注意其中roles-代表组件name，这样可以区分到具体页面 -->
             <el-form-item label="按钮级权限点">
-                <el-button v-permissions="{ permission: ['read:system'] }" type="primary">
+                <el-button
+                    v-permissions="{ permission: ['read:system'] }"
+                    type="primary"
+                >
                     拥有["read:system"]权限点的按钮
                 </el-button>
-                <el-button v-permissions="{ permission: ['read:system'], mode: 'except' }" type="danger">
+                <el-button
+                    v-permissions="{
+                        permission: ['read:system'],
+                        mode: 'except',
+                    }"
+                    type="danger"
+                >
                     未拥有["'read:system'"]权限点的按钮
                 </el-button>
-                <el-button v-permissions="{ permission: ['write:system'] }" type="primary">
+                <el-button
+                    v-permissions="{ permission: ['write:system'] }"
+                    type="primary"
+                >
                     拥有["write:system"]权限点的按钮
                 </el-button>
-                <el-button v-permissions="{ permission: ['write:system'], mode: 'except' }" type="danger">
+                <el-button
+                    v-permissions="{
+                        permission: ['write:system'],
+                        mode: 'except',
+                    }"
+                    type="danger"
+                >
                     未拥有["write:system"]权限点的按钮
                 </el-button>
-                <el-button v-permissions="{ permission: ['delete:system'] }" type="primary">
+                <el-button
+                    v-permissions="{ permission: ['delete:system'] }"
+                    type="primary"
+                >
                     拥有["delete:system"]权限点的按钮
                 </el-button>
-                <el-button v-permissions="{ permission: ['delete:system'], mode: 'except' }" type="danger">
+                <el-button
+                    v-permissions="{
+                        permission: ['delete:system'],
+                        mode: 'except',
+                    }"
+                    type="danger"
+                >
                     未拥有["delete:system"]权限点的按钮
                 </el-button>
             </el-form-item>
             <el-form-item label="按钮级角色&权限点">
-                <el-button v-permissions="{ role: ['Admin'], permission: ['delete:system'] }" type="primary">
+                <el-button
+                    v-permissions="{
+                        role: ['Admin'],
+                        permission: ['delete:system'],
+                    }"
+                    type="primary"
+                >
                     拥有["Admin"]角色或者["delete:system"]权限点的按钮
                 </el-button>
                 <el-button
@@ -110,10 +169,25 @@
                     :data="tableData"
                     default-expand-all
                     row-key="path"
-                    :tree-props="{ children: 'children', hasChildren: 'hasChildren' }"
+                    :tree-props="{
+                        children: 'children',
+                        hasChildren: 'hasChildren',
+                    }"
                 >
-                    <el-table-column align="center" label="name" prop="name" show-overflow-tooltip width="220" />
-                    <el-table-column align="center" label="path" prop="path" show-overflow-tooltip width="220" />
+                    <el-table-column
+                        align="center"
+                        label="name"
+                        prop="name"
+                        show-overflow-tooltip
+                        width="220"
+                    />
+                    <el-table-column
+                        align="center"
+                        label="path"
+                        prop="path"
+                        show-overflow-tooltip
+                        width="220"
+                    />
                     <el-table-column
                         align="center"
                         label="component"
@@ -128,47 +202,85 @@
                         show-overflow-tooltip
                         width="220"
                     />
-                    <el-table-column align="center" label="title" prop="meta.title" show-overflow-tooltip />
-                    <el-table-column align="center" label="icon" show-overflow-tooltip>
+                    <el-table-column
+                        align="center"
+                        label="title"
+                        prop="meta.title"
+                        show-overflow-tooltip
+                    />
+                    <el-table-column
+                        align="center"
+                        label="icon"
+                        show-overflow-tooltip
+                    >
                         <template #default="{ row }">
                             <span v-if="row.meta">
-                                <vab-icon v-if="row.meta.icon" :icon="row.meta.icon" />
+                                <vab-icon
+                                    v-if="row.meta.icon"
+                                    :icon="row.meta.icon"
+                                />
                             </span>
                         </template>
                     </el-table-column>
-                    <el-table-column align="center" label="noClosable" show-overflow-tooltip>
+                    <el-table-column
+                        align="center"
+                        label="noClosable"
+                        show-overflow-tooltip
+                    >
                         <template #default="{ row }">
                             <span v-if="row.meta">
                                 {{ row.meta.noClosable || false }}
                             </span>
                         </template>
                     </el-table-column>
-                    <el-table-column align="center" label="noKeepAlive" show-overflow-tooltip width="100">
+                    <el-table-column
+                        align="center"
+                        label="noKeepAlive"
+                        show-overflow-tooltip
+                        width="100"
+                    >
                         <template #default="{ row }">
                             <span v-if="row.meta">
-                                <template v-if="!row.meta.noKeepAlive">false</template>
+                                <template v-if="!row.meta.noKeepAlive">
+                                    false
+                                </template>
                                 <template v-else>true</template>
                             </span>
                         </template>
                     </el-table-column>
-                    <el-table-column align="center" label="badge" show-overflow-tooltip>
+                    <el-table-column
+                        align="center"
+                        label="badge"
+                        show-overflow-tooltip
+                    >
                         <template #default="{ row }">
                             <span v-if="row.meta">
                                 {{ row.meta.badge }}
                             </span>
                         </template>
                     </el-table-column>
-                    <el-table-column align="center" label="isCustomSvg" show-overflow-tooltip width="140">
+                    <el-table-column
+                        align="center"
+                        label="isCustomSvg"
+                        show-overflow-tooltip
+                        width="140"
+                    >
                         <template #default="{ row }">
                             <span v-if="row.meta">
                                 {{ row.meta.isCustomSvg || false }}
                             </span>
                         </template>
                     </el-table-column>
-                    <el-table-column align="center" label="tabHidden" show-overflow-tooltip>
+                    <el-table-column
+                        align="center"
+                        label="tabHidden"
+                        show-overflow-tooltip
+                    >
                         <template #default="{ row }">
                             <span v-if="row.meta">
-                                <template v-if="!row.meta.tabHidden">false</template>
+                                <template v-if="!row.meta.tabHidden">
+                                    false
+                                </template>
                                 <template v-else>true</template>
                             </span>
                         </template>
@@ -182,7 +294,12 @@
 <script>
     import { useAclStore } from '@/store/modules/acl'
     import { useUserStore } from '@/store/modules/user'
-    import { authentication, loginInterception, rolesControl, tokenTableName } from '@/config'
+    import {
+        authentication,
+        loginInterception,
+        rolesControl,
+        tokenTableName,
+    } from '@/config'
     import { getList } from '@/api/router'
     import { filterRoutes } from '@/utils/routes'
     import { expireToken } from '@/api/refreshToken'
@@ -218,12 +335,19 @@
             }
             const handleChangeRole = async () => {
                 $baseLoading(0, '正在切换账号请稍后...')
-                await localStorage.setItem(tokenTableName, `${state.form.account}-token-${Random.guid()}-${Date.now()}`)
+                await localStorage.setItem(
+                    tokenTableName,
+                    `${state.form.account}-token-${Random.guid()}-${Date.now()}`
+                )
                 await location.reload()
             }
             const handleRefreshToken = async () => {
                 const { msg } = await expireToken()
-                $baseMessage(`${msg}: [${token.value}] `, 'success', 'vab-hey-message-success')
+                $baseMessage(
+                    `${msg}: [${token.value}] `,
+                    'success',
+                    'vab-hey-message-success'
+                )
             }
 
             fetchData()

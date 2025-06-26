@@ -93,7 +93,9 @@ export const useSettingsStore = defineStore('settings', {
                 this[key] = obj[key]
                 localStorage.setItem(
                     key,
-                    typeof obj[key] == 'string' ? `{"${key}":"${obj[key]}"}` : `{"${key}":${obj[key]}}`
+                    typeof obj[key] == 'string'
+                        ? `{"${key}":"${obj[key]}"}`
+                        : `{"${key}":${obj[key]}}`
                 )
             })
         },
@@ -107,30 +109,45 @@ export const useSettingsStore = defineStore('settings', {
         },
         updateTheme() {
             const index = this.theme.themeName.indexOf('-')
-            const themeName = this.theme.themeName.slice(0, Math.max(0, index)) || 'blue'
+            const themeName =
+                this.theme.themeName.slice(0, Math.max(0, index)) || 'blue'
 
-            let variables = require(`@vab/styles/variables/vab-${themeName}-variables.module.scss`)
+            let variables = require(
+                `@vab/styles/variables/vab-${themeName}-variables.module.scss`
+            )
             if (variables.default) variables = variables.default
 
             Object.keys(variables).forEach((key) => {
                 if (key.startsWith('vab-')) {
-                    useCssVar(key.replace('vab-', '--el-'), ref(null)).value = variables[key]
+                    useCssVar(key.replace('vab-', '--el-'), ref(null)).value =
+                        variables[key]
                 }
             })
 
-            this.echartsGraphic1 = [variables['vab-color-transition'], variables['vab-color-primary']]
+            this.echartsGraphic1 = [
+                variables['vab-color-transition'],
+                variables['vab-color-primary'],
+            ]
 
-            this.echartsGraphic2 = [variables['vab-color-primary-light-5'], variables['vab-color-primary']]
+            this.echartsGraphic2 = [
+                variables['vab-color-primary-light-5'],
+                variables['vab-color-primary'],
+            ]
 
-            const menuBackground = this.theme.themeName.split('-')[1] || this.theme.themeName
-            document.querySelectorAll('body')[0].className = `vab-theme-${menuBackground}`
+            const menuBackground =
+                this.theme.themeName.split('-')[1] || this.theme.themeName
+            document.querySelectorAll('body')[0].className =
+                `vab-theme-${menuBackground}`
 
             if (this.theme.background !== 'none')
-                document.querySelectorAll('body')[0].classList.add(this.theme.background)
+                document
+                    .querySelectorAll('body')[0]
+                    .classList.add(this.theme.background)
 
             const el = ref(null)
             if (this.theme.menuWidth && this.theme.menuWidth.endsWith('px'))
-                useCssVar('--el-left-menu-width', el).value = this.theme.menuWidth
+                useCssVar('--el-left-menu-width', el).value =
+                    this.theme.menuWidth
             else useCssVar('--el-left-menu-width', el).value = '266px'
         },
         toggleCollapse() {

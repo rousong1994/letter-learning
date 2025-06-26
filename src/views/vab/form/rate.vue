@@ -16,7 +16,13 @@
             <template #header>
                 <span>只读</span>
             </template>
-            <el-rate v-model="value3" disabled score-template="{value}" show-score text-color="#ff9900" />
+            <el-rate
+                v-model="value3"
+                disabled
+                score-template="{value}"
+                show-score
+                text-color="#ff9900"
+            />
         </vab-card>
     </div>
 </template>

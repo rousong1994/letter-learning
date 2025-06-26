@@ -127,7 +127,9 @@ body.vab-theme-ocean {
     }
 
     .vab-layout-float {
-        .el-scrollbar__view .el-menu--collapse.el-menu li.el-sub-menu.is-active {
+        .el-scrollbar__view
+            .el-menu--collapse.el-menu
+            li.el-sub-menu.is-active {
             .el-sub-menu__title {
                 background-color: transparent !important;
             }

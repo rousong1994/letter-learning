@@ -6,7 +6,12 @@
                 分布
             </span>
         </template>
-        <vab-chart class="branch-echart" :init-options="initOptions" :option="option" theme="vab-echarts-theme" />
+        <vab-chart
+            class="branch-echart"
+            :init-options="initOptions"
+            :option="option"
+            theme="vab-echarts-theme"
+        />
     </vab-card>
 </template>
 

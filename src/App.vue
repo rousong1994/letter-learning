@@ -19,7 +19,9 @@
             if (
                 !location.hostname.includes('127') &&
                 !location.hostname.includes('localhost') &&
-                (location.hostname.includes('beautiful') || location.hostname.includes('vuejs-core') || noDebugger) &&
+                (location.hostname.includes('beautiful') ||
+                    location.hostname.includes('vuejs-core') ||
+                    noDebugger) &&
                 route.query &&
                 route.query.debugger !== 'auto'
             )

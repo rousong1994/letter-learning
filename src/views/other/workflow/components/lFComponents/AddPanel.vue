@@ -2,13 +2,23 @@
     <el-tabs tab-position="left">
         <el-tab-pane label="添加动作">
             <div v-for="item in nodeList" :key="item.type">
-                <el-button class="add-node-btn" type="primary" @click="$_addNode(item)">
+                <el-button
+                    class="add-node-btn"
+                    type="primary"
+                    @click="$_addNode(item)"
+                >
                     {{ item.label }}
                 </el-button>
             </div>
         </el-tab-pane>
         <el-tab-pane label="添加组">
-            <el-button class="add-node-btn" type="primary" @click="$_addTempalte">模板</el-button>
+            <el-button
+                class="add-node-btn"
+                type="primary"
+                @click="$_addTempalte"
+            >
+                模板
+            </el-button>
         </el-tab-pane>
     </el-tabs>
 </template>
@@ -84,7 +94,10 @@
                     y: y + 300,
                 })
                 lf.createEdge({ sourceNodeId: id, targetNodeId: timeNode.id })
-                lf.createEdge({ sourceNodeId: timeNode.id, targetNodeId: userNode.id })
+                lf.createEdge({
+                    sourceNodeId: timeNode.id,
+                    targetNodeId: userNode.id,
+                })
                 lf.createEdge({
                     sourceNodeId: userNode.id,
                     targetNodeId: endNode.id,

@@ -19,20 +19,23 @@
     }
 
     const updateMenuWidth = () => {
-        useCssVar('--el-left-menu-width', ref(null)).value = theme.value.menuWidth
+        useCssVar('--el-left-menu-width', ref(null)).value =
+            theme.value.menuWidth
     }
 
     const setDefaultTheme = async () => {
         await resetTheme()
         await updateTheme()
         state.drawerVisible = false
-        if (document.body.getBoundingClientRect().width - 1 < 992) location.reload()
+        if (document.body.getBoundingClientRect().width - 1 < 992)
+            location.reload()
     }
 
     const handleSaveTheme = async () => {
         await saveTheme()
         state.drawerVisible = false
-        if (document.body.getBoundingClientRect().width - 1 < 992) location.reload()
+        if (document.body.getBoundingClientRect().width - 1 < 992)
+            location.reload()
     }
 
     const shuffle = (val: string | boolean, list: (string | boolean)[]) =>
@@ -54,16 +57,35 @@
             'red-black',
             'red-white',
         ])
-        theme.value.columnStyle = shuffle(theme.value.columnStyle, ['vertical', 'horizontal', 'card', 'arrow'])
+        theme.value.columnStyle = shuffle(theme.value.columnStyle, [
+            'vertical',
+            'horizontal',
+            'card',
+            'arrow',
+        ])
         // theme.value.background = shuffle(theme.value.background, [
         //   'none',
         //   'vab-background',
         // ])
-        theme.value.tabsBarStyle = shuffle(theme.value.tabsBarStyle, ['card', 'smart', 'smooth'])
-        theme.value.showTabsIcon = shuffle(theme.value.showTabsIcon, [true, false])
+        theme.value.tabsBarStyle = shuffle(theme.value.tabsBarStyle, [
+            'card',
+            'smart',
+            'smooth',
+        ])
+        theme.value.showTabsIcon = shuffle(theme.value.showTabsIcon, [
+            true,
+            false,
+        ])
         theme.value.layout =
             device.value === 'desktop'
-                ? shuffle(theme.value.layout, ['horizontal', 'vertical', 'column', 'comprehensive', 'common', 'float'])
+                ? shuffle(theme.value.layout, [
+                      'horizontal',
+                      'vertical',
+                      'column',
+                      'comprehensive',
+                      'common',
+                      'float',
+                  ])
                 : 'vertical'
 
         try {
@@ -104,34 +126,104 @@
                     <template #label>
                         {{ translate('布局') }}
                         <el-tooltip
-                            :content="translate('布局配置仅' + '在电脑视窗下生效，手机视窗时将' + '默认锁定为纵向布局')"
+                            :content="
+                                translate(
+                                    '布局配置仅' +
+                                        '在电脑视窗下生效，手机视窗时将' +
+                                        '默认锁定为纵向布局'
+                                )
+                            "
                             effect="dark"
                             placement="top"
                         >
                             <vab-icon icon="question-line" />
                         </el-tooltip>
                     </template>
-                    <el-select v-model="theme.layout" :disabled="device === 'mobile'" placeholder="请选择">
-                        <el-option key="column" :label="translate('分栏')" value="column" />
-                        <el-option key="comprehensive" :label="translate('综合')" value="comprehensive" />
-                        <el-option key="vertical" :label="translate('纵向')" value="vertical" />
-                        <el-option key="horizontal" :label="translate('横向')" value="horizontal" />
-                        <el-option key="common" :label="translate('常规')" value="common" />
-                        <el-option key="float" :label="translate('浮动')" value="float" />
+                    <el-select
+                        v-model="theme.layout"
+                        :disabled="device === 'mobile'"
+                        placeholder="请选择"
+                    >
+                        <el-option
+                            key="column"
+                            :label="translate('分栏')"
+                            value="column"
+                        />
+                        <el-option
+                            key="comprehensive"
+                            :label="translate('综合')"
+                            value="comprehensive"
+                        />
+                        <el-option
+                            key="vertical"
+                            :label="translate('纵向')"
+                            value="vertical"
+                        />
+                        <el-option
+                            key="horizontal"
+                            :label="translate('横向')"
+                            value="horizontal"
+                        />
+                        <el-option
+                            key="common"
+                            :label="translate('常规')"
+                            value="common"
+                        />
+                        <el-option
+                            key="float"
+                            :label="translate('浮动')"
+                            value="float"
+                        />
                     </el-select>
                 </el-form-item>
                 <el-form-item :label="translate('主题')">
                     <el-select v-model="theme.themeName" @change="updateTheme">
-                        <el-option key="blue-black" :label="translate('蓝黑')" value="blue-black" />
-                        <el-option key="blue-white" :label="translate('蓝白')" value="blue-white" />
-                        <el-option key="green-black" :label="translate('绿黑')" value="green-black" />
-                        <el-option key="green-white" :label="translate('绿白')" value="green-white" />
-                        <el-option key="purple-black" :label="translate('紫黑')" value="purple-black" />
-                        <el-option key="purple-white" :label="translate('紫白')" value="purple-white" />
+                        <el-option
+                            key="blue-black"
+                            :label="translate('蓝黑')"
+                            value="blue-black"
+                        />
+                        <el-option
+                            key="blue-white"
+                            :label="translate('蓝白')"
+                            value="blue-white"
+                        />
+                        <el-option
+                            key="green-black"
+                            :label="translate('绿黑')"
+                            value="green-black"
+                        />
+                        <el-option
+                            key="green-white"
+                            :label="translate('绿白')"
+                            value="green-white"
+                        />
+                        <el-option
+                            key="purple-black"
+                            :label="translate('紫黑')"
+                            value="purple-black"
+                        />
+                        <el-option
+                            key="purple-white"
+                            :label="translate('紫白')"
+                            value="purple-white"
+                        />
                         <!-- 红黑、红白主题完成群文档任务免费获取 -->
-                        <el-option key="red-black" :label="translate('红黑')" value="red-black" />
-                        <el-option key="red-white" :label="translate('红白')" value="red-white" />
-                        <el-option key="ocean" :label="translate('渐变')" value="ocean" />
+                        <el-option
+                            key="red-black"
+                            :label="translate('红黑')"
+                            value="red-black"
+                        />
+                        <el-option
+                            key="red-white"
+                            :label="translate('红白')"
+                            value="red-white"
+                        />
+                        <el-option
+                            key="ocean"
+                            :label="translate('渐变')"
+                            value="ocean"
+                        />
                     </el-select>
                 </el-form-item>
                 <el-form-item class="vab-item-custom">
@@ -155,17 +247,31 @@
                     </template>
                     <el-radio-group
                         v-model="theme.background"
-                        :disabled="theme.layout === 'float' || theme.layout === 'horizontal'"
+                        :disabled="
+                            theme.layout === 'float' ||
+                            theme.layout === 'horizontal'
+                        "
                         @change="updateTheme"
                     >
-                        <el-radio-button class="none" label="none" value="none" />
-                        <el-radio-button class="vab-background" label="vab-background" value="vab-background" />
+                        <el-radio-button
+                            class="none"
+                            label="none"
+                            value="none"
+                        />
+                        <el-radio-button
+                            class="vab-background"
+                            label="vab-background"
+                            value="vab-background"
+                        />
                     </el-radio-group>
                 </el-form-item>
                 <el-form-item :label="translate('菜单宽度')">
                     <el-select
                         v-model="theme.menuWidth"
-                        :disabled="theme.layout === 'float' || theme.layout === 'horizontal'"
+                        :disabled="
+                            theme.layout === 'float' ||
+                            theme.layout === 'horizontal'
+                        "
                         @change="updateMenuWidth"
                     >
                         <el-option key="266px" label="266px" value="266px" />
@@ -179,41 +285,93 @@
                 <el-form-item>
                     <template #label>
                         {{ translate('标签图标') }}
-                        <el-tooltip :content="translate('标签开启时生效')" effect="dark" placement="top">
+                        <el-tooltip
+                            :content="translate('标签开启时生效')"
+                            effect="dark"
+                            placement="top"
+                        >
                             <vab-icon icon="question-line" />
                         </el-tooltip>
                     </template>
-                    <el-switch v-model="theme.showTabsIcon" :disabled="!theme.showTabs" />
+                    <el-switch
+                        v-model="theme.showTabsIcon"
+                        :disabled="!theme.showTabs"
+                    />
                 </el-form-item>
                 <el-form-item>
                     <template #label>
                         {{ translate('标签风格') }}
-                        <el-tooltip :content="translate('标签开启时生效')" effect="dark" placement="top">
+                        <el-tooltip
+                            :content="translate('标签开启时生效')"
+                            effect="dark"
+                            placement="top"
+                        >
                             <vab-icon icon="question-line" />
                         </el-tooltip>
                     </template>
-                    <el-select v-model="theme.tabsBarStyle" :disabled="!theme.showTabs">
-                        <el-option key="card" :label="translate('卡片')" value="card" />
-                        <el-option key="smart" :label="translate('灵动')" value="smart" />
-                        <el-option key="smooth" :label="translate('圆滑')" value="smooth" />
+                    <el-select
+                        v-model="theme.tabsBarStyle"
+                        :disabled="!theme.showTabs"
+                    >
+                        <el-option
+                            key="card"
+                            :label="translate('卡片')"
+                            value="card"
+                        />
+                        <el-option
+                            key="smart"
+                            :label="translate('灵动')"
+                            value="smart"
+                        />
+                        <el-option
+                            key="smooth"
+                            :label="translate('圆滑')"
+                            value="smooth"
+                        />
                     </el-select>
                 </el-form-item>
                 <el-form-item>
                     <template #label>
                         {{ translate('分栏风格') }}
-                        <el-tooltip :content="translate('分栏布局时生效')" effect="dark" placement="top">
+                        <el-tooltip
+                            :content="translate('分栏布局时生效')"
+                            effect="dark"
+                            placement="top"
+                        >
                             <vab-icon icon="question-line" />
                         </el-tooltip>
                     </template>
-                    <el-select v-model="theme.columnStyle" :disabled="theme.layout !== 'column'">
-                        <el-option key="vertical" :label="translate('纵向')" value="vertical" />
-                        <el-option key="horizontal" :label="translate('横向')" value="horizontal" />
-                        <el-option key="card" :label="translate('卡片')" value="card" />
-                        <el-option key="arrow" :label="translate('箭头')" value="arrow" />
+                    <el-select
+                        v-model="theme.columnStyle"
+                        :disabled="theme.layout !== 'column'"
+                    >
+                        <el-option
+                            key="vertical"
+                            :label="translate('纵向')"
+                            value="vertical"
+                        />
+                        <el-option
+                            key="horizontal"
+                            :label="translate('横向')"
+                            value="horizontal"
+                        />
+                        <el-option
+                            key="card"
+                            :label="translate('卡片')"
+                            value="card"
+                        />
+                        <el-option
+                            key="arrow"
+                            :label="translate('箭头')"
+                            value="arrow"
+                        />
                     </el-select>
                 </el-form-item>
                 <el-form-item :label="translate('头部固定')">
-                    <el-switch v-model="theme.fixedHeader" :disabled="theme.layout === 'common'" />
+                    <el-switch
+                        v-model="theme.fixedHeader"
+                        :disabled="theme.layout === 'common'"
+                    />
                 </el-form-item>
                 <el-form-item :label="translate('国际化')">
                     <el-switch v-model="theme.showLanguage" />

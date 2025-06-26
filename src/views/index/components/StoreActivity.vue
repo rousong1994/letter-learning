@@ -69,8 +69,15 @@
         </template>
 
         <div class="activity-list">
-            <div v-for="activity in activities" :key="activity.id" class="activity-item">
-                <div class="activity-icon" :style="{ background: activity.color }">
+            <div
+                v-for="activity in activities"
+                :key="activity.id"
+                class="activity-item"
+            >
+                <div
+                    class="activity-icon"
+                    :style="{ background: activity.color }"
+                >
                     <vab-icon :icon="activity.icon" />
                 </div>
                 <div class="activity-content">
@@ -78,8 +85,13 @@
                         <span class="activity-title">{{ activity.title }}</span>
                         <span class="activity-time">{{ activity.time }}</span>
                     </div>
-                    <div class="activity-description">{{ activity.description }}</div>
-                    <div class="activity-status" :style="{ color: activity.color }">
+                    <div class="activity-description">
+                        {{ activity.description }}
+                    </div>
+                    <div
+                        class="activity-status"
+                        :style="{ color: activity.color }"
+                    >
                         {{ getStatusText(activity.type) }}
                     </div>
                 </div>

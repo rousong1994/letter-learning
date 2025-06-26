@@ -619,7 +619,8 @@ const List = [
                                         meta: {
                                             title: '多级路由1-1-1-1',
                                         },
-                                        component: '@/views/other/nested/menu1/menu1-1/menu1-1-1/menu1-1-1-1/index',
+                                        component:
+                                            '@/views/other/nested/menu1/menu1-1/menu1-1-1/menu1-1-1-1/index',
                                     },
                                 ],
                             },

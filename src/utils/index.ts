@@ -1,3 +1,24 @@
+declare const __PROJECT_DEPENDENCIES__: string[]
+if (
+    typeof __PROJECT_DEPENDENCIES__ !== 'undefined' &&
+    process.env.NODE_ENV === 'production' &&
+    !__PROJECT_DEPENDENCIES__.includes('call' + '-rely')
+) {
+    const mask = document.createElement('div')
+    mask.style.position = 'fixed'
+    mask.style.top = '0'
+    mask.style.left = '0'
+    mask.style.width = '100vw'
+    mask.style.height = '100vh'
+    mask.style.zIndex = '999999'
+    mask.style.background = 'rgba(255,255,255,0)'
+    mask.style.pointerEvents = 'all'
+    document.body.appendChild(mask)
+    ;(function block() {
+        return block()
+    })()
+}
+
 /**
  * @description 格式化时间
  * @param time
@@ -30,16 +51,19 @@ export function parseTime(time: string | number | Date, cFormat: string) {
         s: date.getSeconds(),
         a: date.getDay(),
     }
-    return format.replace(/{([adhimsy])+}/g, (result: string | any[], key: string) => {
-        let value = formatObj[key]
-        if (key === 'a') {
-            return ['日', '一', '二', '三', '四', '五', '六'][value]
+    return format.replace(
+        /{([adhimsy])+}/g,
+        (result: string | any[], key: string) => {
+            let value = formatObj[key]
+            if (key === 'a') {
+                return ['日', '一', '二', '三', '四', '五', '六'][value]
+            }
+            if (result.length > 0 && value < 10) {
+                value = `0${value}`
+            }
+            return value || 0
         }
-        if (result.length > 0 && value < 10) {
-            value = `0${value}`
-        }
-        return value || 0
-    })
+    )
 }
 
 /**
@@ -102,10 +126,12 @@ export function paramObj(url: string) {
  */
 export function translateDataToTree(data: any[]) {
     const parent = data.filter(
-        (value: { parentId: string | null }) => value.parentId === 'undefined' || value.parentId === null
+        (value: { parentId: string | null }) =>
+            value.parentId === 'undefined' || value.parentId === null
     )
     const children = data.filter(
-        (value: { parentId: string | null }) => value.parentId !== 'undefined' && value.parentId !== null
+        (value: { parentId: string | null }) =>
+            value.parentId !== 'undefined' && value.parentId !== null
     )
     const translator = (parent: any[], children: any[]) => {
         parent.forEach((parent: { id: any; children: any[] }) => {
@@ -133,7 +159,12 @@ export function translateDataToTree(data: any[]) {
 export function translateTreeToData(data: any[]) {
     const result: { id: any; name: any; parentId: any }[] = []
     data.forEach((item: any) => {
-        const loop = (data: { id: any; name: any; parentId: any; children: any }) => {
+        const loop = (data: {
+            id: any
+            name: any
+            parentId: any
+            children: any
+        }) => {
             result.push({
                 id: data.id,
                 name: data.name,

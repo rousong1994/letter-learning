@@ -3,7 +3,8 @@
  */
 
 body.vab-background > #app {
-    $base-menu-background: url('~@/assets/theme_images/background-1.png') no-repeat;
+    $base-menu-background: url('~@/assets/theme_images/background-1.png')
+        no-repeat;
 
     @mixin container {
         color: $base-color-white !important;

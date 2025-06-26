@@ -67,11 +67,24 @@
                     <span class="el-dialog__title">{{ title }}</span>
                 </slot>
                 <div class="vab-dialog__headerbtn">
-                    <button v-if="showFullscreen" aria-label="fullscreen" type="button" @click="setFullscreen">
-                        <vab-icon v-if="isFullscreen" icon="fullscreen-exit-line" />
+                    <button
+                        v-if="showFullscreen"
+                        aria-label="fullscreen"
+                        type="button"
+                        @click="setFullscreen"
+                    >
+                        <vab-icon
+                            v-if="isFullscreen"
+                            icon="fullscreen-exit-line"
+                        />
                         <vab-icon v-else icon="fullscreen-line" />
                     </button>
-                    <button v-if="showClose" aria-label="close" type="button" @click="closeDialog">
+                    <button
+                        v-if="showClose"
+                        aria-label="close"
+                        type="button"
+                        @click="closeDialog"
+                    >
                         <vab-icon icon="close-circle-line" />
                     </button>
                 </div>

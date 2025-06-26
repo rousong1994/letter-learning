@@ -8,12 +8,24 @@
     // defineOptions({
     //   name: 'Store',
     // })
-    const StoreHeader = defineAsyncComponent(() => import('./components/StoreHeader.vue'))
-    const StoreLeft = defineAsyncComponent(() => import('./components/StoreLeft.vue'))
-    const StoreActivity = defineAsyncComponent(() => import('./components/StoreActivity.vue'))
-    const StoreCard = defineAsyncComponent(() => import('./components/StoreCard.vue'))
-    const StoreCarousel = defineAsyncComponent(() => import('./components/StoreCarousel.vue'))
-    const StoreList = defineAsyncComponent(() => import('./components/StoreList.vue'))
+    const StoreHeader = defineAsyncComponent(
+        () => import('./components/StoreHeader.vue')
+    )
+    const StoreLeft = defineAsyncComponent(
+        () => import('./components/StoreLeft.vue')
+    )
+    const StoreActivity = defineAsyncComponent(
+        () => import('./components/StoreActivity.vue')
+    )
+    const StoreCard = defineAsyncComponent(
+        () => import('./components/StoreCard.vue')
+    )
+    const StoreCarousel = defineAsyncComponent(
+        () => import('./components/StoreCarousel.vue')
+    )
+    const StoreList = defineAsyncComponent(
+        () => import('./components/StoreList.vue')
+    )
 </script>
 
 <template>

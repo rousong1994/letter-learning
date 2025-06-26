@@ -54,7 +54,9 @@ export const useUserStore = defineStore('user', {
             const aclStore = useAclStore()
             aclStore.setFull(true)
             this.setUsername('admin(未开启登录拦截)')
-            this.setAvatar('https://i.gtimg.cn/club/item/face/img/2/15922_100.gif')
+            this.setAvatar(
+                'https://i.gtimg.cn/club/item/face/img/2/15922_100.gif'
+            )
         },
         /**
          * @description 设置token并发送提醒
@@ -76,7 +78,10 @@ export const useUserStore = defineStore('user', {
                             : hour < 18
                               ? '下午好'
                               : '晚上好'
-                gp.$baseNotify(`欢迎登录${settingsStore.title}`, `${thisTime}！`)
+                gp.$baseNotify(
+                    `欢迎登录${settingsStore.title}`,
+                    `${thisTime}！`
+                )
             } else {
                 const err = `登录接口异常，未正确返回${tokenName}...`
                 gp.$baseMessage(err, 'error', 'vab-hey-message-error')
@@ -124,7 +129,8 @@ export const useUserStore = defineStore('user', {
                 (roles && !isArray(roles)) ||
                 (permissions && !isArray(permissions))
             ) {
-                const err = 'getUserInfo核心接口异常，请检查返回JSON格式是否正确'
+                const err =
+                    'getUserInfo核心接口异常，请检查返回JSON格式是否正确'
                 gp.$baseMessage(err, 'error', 'vab-hey-message-error')
                 throw err
             } else {
@@ -154,7 +160,9 @@ export const useUserStore = defineStore('user', {
         async resetAll() {
             this.setToken('')
             this.setUsername('游客')
-            this.setAvatar('https://i.gtimg.cn/club/item/face/img/2/15922_100.gif')
+            this.setAvatar(
+                'https://i.gtimg.cn/club/item/face/img/2/15922_100.gif'
+            )
 
             const aclStore = useAclStore()
             const routesStore = useRoutesStore()

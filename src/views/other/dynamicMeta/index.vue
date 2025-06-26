@@ -6,8 +6,20 @@
                     <template #header>
                         <span>动态标题</span>
                     </template>
-                    <el-button @click="handleMeta('DynamicMeta', { title: 'vab-demo' })">标题变更为 vab-demo</el-button>
-                    <el-button @click="handleMeta('DynamicMeta', { title: '动态Meta' })">还原为默认标题</el-button>
+                    <el-button
+                        @click="
+                            handleMeta('DynamicMeta', { title: 'vab-demo' })
+                        "
+                    >
+                        标题变更为 vab-demo
+                    </el-button>
+                    <el-button
+                        @click="
+                            handleMeta('DynamicMeta', { title: '动态Meta' })
+                        "
+                    >
+                        还原为默认标题
+                    </el-button>
                 </vab-card>
             </el-col>
             <el-col :lg="8" :md="12" :sm="24" :xl="8" :xs="24">
@@ -15,9 +27,19 @@
                     <template #header>
                         <span>动态徽章</span>
                     </template>
-                    <el-button @click="handleBadge('DynamicMeta')">徽章+ 1</el-button>
-                    <el-button @click="resetBadge('DynamicMeta', { badge: '0' })">徽章清零</el-button>
-                    <el-button @click="resetBadge('DynamicMeta', { badge: false })">移除徽章</el-button>
+                    <el-button @click="handleBadge('DynamicMeta')">
+                        徽章+ 1
+                    </el-button>
+                    <el-button
+                        @click="resetBadge('DynamicMeta', { badge: '0' })"
+                    >
+                        徽章清零
+                    </el-button>
+                    <el-button
+                        @click="resetBadge('DynamicMeta', { badge: false })"
+                    >
+                        移除徽章
+                    </el-button>
                 </vab-card>
             </el-col>
             <el-col :lg="8" :md="12" :sm="24" :xl="8" :xs="24">
@@ -25,7 +47,11 @@
                     <template #header>
                         <span>动态图标</span>
                     </template>
-                    <el-popover popper-class="icon-selector-popper" trigger="hover" :width="292">
+                    <el-popover
+                        popper-class="icon-selector-popper"
+                        trigger="hover"
+                        :width="292"
+                    >
                         <template #reference>
                             <el-button>
                                 <vab-icon :icon="icon" />
@@ -42,8 +68,12 @@
                     <template #header>
                         <span>动态高亮菜单</span>
                     </template>
-                    <el-button @click="handleActiveMenu('/other/notice')">修改高亮菜单至通知组件</el-button>
-                    <el-button @click="handleActiveMenu('/other/dynamicMeta')">还原默认高亮菜单</el-button>
+                    <el-button @click="handleActiveMenu('/other/notice')">
+                        修改高亮菜单至通知组件
+                    </el-button>
+                    <el-button @click="handleActiveMenu('/other/dynamicMeta')">
+                        还原默认高亮菜单
+                    </el-button>
                 </vab-card>
             </el-col>
         </el-row>

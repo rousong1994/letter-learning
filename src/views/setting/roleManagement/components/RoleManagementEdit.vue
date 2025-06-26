@@ -1,5 +1,10 @@
 <template>
-    <el-dialog v-model="dialogFormVisible" :title="title" width="500px" @close="close">
+    <el-dialog
+        v-model="dialogFormVisible"
+        :title="title"
+        width="500px"
+        @close="close"
+    >
         <el-form ref="formRef" label-width="80px" :model="form" :rules="rules">
             <el-form-item label="角色码" prop="role">
                 <el-input v-model="form.role" />
@@ -31,7 +36,12 @@
             </el-form-item>
             <el-form-item label="按钮权限">
                 <el-checkbox-group v-model="form.btnRolesCheckedList">
-                    <el-checkbox v-for="item in btnRoles" :key="item.value" :label="item.value" :value="item.value">
+                    <el-checkbox
+                        v-for="item in btnRoles"
+                        :key="item.value"
+                        :label="item.value"
+                        :value="item.value"
+                    >
                         {{ item.lable }}
                     </el-checkbox>
                 </el-checkbox-group>
@@ -61,7 +71,13 @@
                     btnRolesCheckedList: [],
                 },
                 rules: {
-                    role: [{ required: true, trigger: 'blur', message: '请输入角色码' }],
+                    role: [
+                        {
+                            required: true,
+                            trigger: 'blur',
+                            message: '请输入角色码',
+                        },
+                    ],
                 },
                 title: '',
                 dialogFormVisible: false,

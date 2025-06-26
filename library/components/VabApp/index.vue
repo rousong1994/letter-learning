@@ -6,9 +6,13 @@
     const route = useRoute()
     const { locale: language } = useI18n()
 
-    const locale = computed(() => (language.value === 'en' ? enLocale : zhLocale))
+    const locale = computed(() =>
+        language.value === 'en' ? enLocale : zhLocale
+    )
 
-    const VabUpdate = defineAsyncComponent(() => import('@/plugins/VabUpdate/index.vue'))
+    const VabUpdate = defineAsyncComponent(
+        () => import('@/plugins/VabUpdate/index.vue')
+    )
 
     const siteData = reactive({
         description: '',

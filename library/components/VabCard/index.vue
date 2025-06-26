@@ -42,7 +42,12 @@
         <template v-if="$slots.header || header" #header>
             <slot name="header">{{ header }}</slot>
         </template>
-        <el-skeleton v-if="skeleton" animated :loading="skeletonShow" :rows="skeletonRows">
+        <el-skeleton
+            v-if="skeleton"
+            animated
+            :loading="skeletonShow"
+            :rows="skeletonRows"
+        >
             <template #default>
                 <slot class="vab-card-transition" />
             </template>

@@ -5,7 +5,8 @@ module.exports = [
         url: '/expireToken',
         type: 'get',
         response: (config) => {
-            const authorization = config.headers.authorization || config.headers.Authorization
+            const authorization =
+                config.headers.authorization || config.headers.Authorization
             const arr = authorization.split('-')
             const tokenTime = parseInt(arr[arr.length - 1])
 
@@ -25,11 +26,15 @@ module.exports = [
         url: '/refreshToken',
         type: 'get',
         response: (config) => {
-            const authorization = config.headers.authorization || config.headers.Authorization
+            const authorization =
+                config.headers.authorization || config.headers.Authorization
             let token = ''
-            if (authorization.includes('admin-token')) token = `admin-token-${Random.guid()}-${Date.now()}`
-            if (authorization.includes('editor-token')) token = `editor-token-${Random.guid()}-${Date.now()}`
-            if (authorization.includes('test-token')) token = `test-token-${Random.guid()}-${Date.now()}`
+            if (authorization.includes('admin-token'))
+                token = `admin-token-${Random.guid()}-${Date.now()}`
+            if (authorization.includes('editor-token'))
+                token = `editor-token-${Random.guid()}-${Date.now()}`
+            if (authorization.includes('test-token'))
+                token = `test-token-${Random.guid()}-${Date.now()}`
 
             return {
                 code: 200,

@@ -4,15 +4,25 @@
             <vab-query-form-left-panel :span="24">
                 <el-form inline label-width="100px" @submit.prevent>
                     <el-form-item label="文件名">
-                        <el-input v-model="filename" placeholder="请输出要导出文件的名称" />
+                        <el-input
+                            v-model="filename"
+                            placeholder="请输出要导出文件的名称"
+                        />
                     </el-form-item>
                     <el-form-item label="文件类型">
                         <el-select v-model="bookType">
-                            <el-option v-for="item in options" :key="item" :label="item" :value="item" />
+                            <el-option
+                                v-for="item in options"
+                                :key="item"
+                                :label="item"
+                                :value="item"
+                            />
                         </el-select>
                     </el-form-item>
                     <el-form-item>
-                        <el-button type="primary" @click="handleDownload">导出 Excel</el-button>
+                        <el-button type="primary" @click="handleDownload">
+                            导出 Excel
+                        </el-button>
                     </el-form-item>
                 </el-form>
             </vab-query-form-left-panel>
@@ -79,8 +89,20 @@
             handleDownload() {
                 this.downloadLoading = true
                 import('@/utils/excel').then((excel) => {
-                    const tHeader = ['Id', 'Title', 'Author', 'Readings', 'Date']
-                    const filterVal = ['id', 'title', 'author', 'pageViews', 'datetime']
+                    const tHeader = [
+                        'Id',
+                        'Title',
+                        'Author',
+                        'Readings',
+                        'Date',
+                    ]
+                    const filterVal = [
+                        'id',
+                        'title',
+                        'author',
+                        'pageViews',
+                        'datetime',
+                    ]
                     const list = this.list
                     const data = this.formatJson(filterVal, list)
                     excel.export_json_to_excel({

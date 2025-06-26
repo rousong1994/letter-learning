@@ -10,8 +10,16 @@
             shadow="never"
             style="position: fixed; top: 170px; right: 68px"
         >
-            <el-tabs v-model="step" tab-position="right" @tab-click="handleClick">
-                <el-tab-pane v-for="(item, key) in floorList" :key="key" :label="item.title" />
+            <el-tabs
+                v-model="step"
+                tab-position="right"
+                @tab-click="handleClick"
+            >
+                <el-tab-pane
+                    v-for="(item, key) in floorList"
+                    :key="key"
+                    :label="item.title"
+                />
             </el-tabs>
         </vab-card>
     </div>
@@ -48,7 +56,8 @@
                 for (let i = 0; i <= this.floorList.length + 1; i++) {
                     if (
                         val > floorObject[`floor${i}`] &&
-                        (val <= floorObject[`floor${Number.parseInt(i + 1)}`] || val <= Number.POSITIVE_INFINITY)
+                        (val <= floorObject[`floor${Number.parseInt(i + 1)}`] ||
+                            val <= Number.POSITIVE_INFINITY)
                     ) {
                         this.step = `${i}`
                     }
@@ -66,7 +75,10 @@
                 this.anchors(index)
             },
             anchors(item) {
-                this.pulleyRoll(this.floorObject[`floor${item}`], this.scrolltop)
+                this.pulleyRoll(
+                    this.floorObject[`floor${item}`],
+                    this.scrolltop
+                )
             },
             pulleyRoll(top, distance) {
                 if (distance < top) {
@@ -95,7 +107,10 @@
             },
             getFloorDistance() {
                 for (let i = 0; i < this.floorList.length; i++) {
-                    this.floorObject[`floor${i}`] = document.getElementsByClassName(`floor${i}`)[0].offsetTop
+                    this.floorObject[`floor${i}`] =
+                        document.getElementsByClassName(
+                            `floor${i}`
+                        )[0].offsetTop
                 }
             },
         },

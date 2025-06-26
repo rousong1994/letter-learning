@@ -5,9 +5,17 @@
                 <div style="color: transparent">占位符</div>
             </el-col>
             <el-col :lg="9" :md="12" :sm="24" :xl="9" :xs="24">
-                <el-form ref="formRef" class="login-form" label-position="left" :model="form" :rules="rules">
+                <el-form
+                    ref="formRef"
+                    class="login-form"
+                    label-position="left"
+                    :model="form"
+                    :rules="rules"
+                >
                     <div class="title">hello !</div>
-                    <div class="title-tips">{{ translateTitle('欢迎来到') }}{{ title }}！</div>
+                    <div class="title-tips">
+                        {{ translateTitle('欢迎来到') }}{{ title }}！
+                    </div>
                     <el-form-item prop="username">
                         <el-input
                             v-model.trim="form.username"
@@ -34,11 +42,22 @@
                             <template #prefix>
                                 <vab-icon icon="lock-line" />
                             </template>
-                            <template v-if="passwordType === 'password'" #suffix>
-                                <vab-icon class="show-password" icon="eye-off-line" @click="handlePassword" />
+                            <template
+                                v-if="passwordType === 'password'"
+                                #suffix
+                            >
+                                <vab-icon
+                                    class="show-password"
+                                    icon="eye-off-line"
+                                    @click="handlePassword"
+                                />
                             </template>
                             <template v-else #suffix>
-                                <vab-icon class="show-password" icon="eye-line" @click="handlePassword" />
+                                <vab-icon
+                                    class="show-password"
+                                    icon="eye-line"
+                                    @click="handlePassword"
+                                />
                             </template>
                         </el-input>
                     </el-form-item>
@@ -46,7 +65,9 @@
                     <el-form-item prop="verificationCode">
                         <el-input
                             v-model.trim="form.verificationCode"
-                            :placeholder="translateTitle('验证码') + previewText"
+                            :placeholder="
+                                translateTitle('验证码') + previewText
+                            "
                             tabindex="3"
                             type="text"
                         >
@@ -54,10 +75,19 @@
                                 <vab-icon icon="barcode-box-line" />
                             </template>
                         </el-input>
-                        <el-image class="code" :src="codeUrl" @click="changeCode" />
+                        <el-image
+                            class="code"
+                            :src="codeUrl"
+                            @click="changeCode"
+                        />
                     </el-form-item>
                     <el-form-item>
-                        <el-button class="login-btn" :loading="loading" type="primary" @click="handleLogin">
+                        <el-button
+                            class="login-btn"
+                            :loading="loading"
+                            type="primary"
+                            @click="handleLogin"
+                        >
                             {{ translateTitle('登录') }}
                         </el-button>
                     </el-form-item>
@@ -101,11 +131,13 @@
             const login = (form) => userStore.login(form)
 
             const validateUsername = (rule, value, callback) => {
-                if ('' === value) callback(new Error(translate('用户名不能为空')))
+                if ('' === value)
+                    callback(new Error(translate('用户名不能为空')))
                 else callback()
             }
             const validatePassword = (rule, value, callback) => {
-                if (!isPassword(value)) callback(new Error(translate('密码不能少于6位')))
+                if (!isPassword(value))
+                    callback(new Error(translate('密码不能少于6位')))
                 else callback()
             }
 
@@ -149,10 +181,14 @@
             })
 
             const handleRoute = () => {
-                return state.redirect === '/404' || state.redirect === '/403' ? '/' : state.redirect
+                return state.redirect === '/404' || state.redirect === '/403'
+                    ? '/'
+                    : state.redirect
             }
             const handlePassword = () => {
-                state.passwordType === 'password' ? (state.passwordType = '') : (state.passwordType = 'password')
+                state.passwordType === 'password'
+                    ? (state.passwordType = '')
+                    : (state.passwordType = 'password')
                 nextTick(() => {
                     state['passwordRef'].focus()
                 })
@@ -213,7 +249,8 @@
 <style lang="scss" scoped>
     .login-container {
         height: 100vh;
-        background: url('~@/assets/login_images/background.jpg') center center fixed no-repeat;
+        background: url('~@/assets/login_images/background.jpg') center center
+            fixed no-repeat;
         background-size: cover;
 
         .login-form {

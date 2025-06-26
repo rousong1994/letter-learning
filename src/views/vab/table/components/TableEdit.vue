@@ -1,5 +1,10 @@
 <template>
-    <el-dialog v-model="dialogFormVisible" :title="title" width="500px" @close="close">
+    <el-dialog
+        v-model="dialogFormVisible"
+        :title="title"
+        width="500px"
+        @close="close"
+    >
         <el-form ref="formRef" label-width="80px" :model="form" :rules="rules">
             <el-form-item label="标题" prop="title">
                 <el-input v-model.trim="form.title" />
@@ -31,8 +36,20 @@
                     author: '',
                 },
                 rules: {
-                    title: [{ required: true, trigger: 'blur', message: '请输入标题' }],
-                    author: [{ required: true, trigger: 'blur', message: '请输入作者' }],
+                    title: [
+                        {
+                            required: true,
+                            trigger: 'blur',
+                            message: '请输入标题',
+                        },
+                    ],
+                    author: [
+                        {
+                            required: true,
+                            trigger: 'blur',
+                            message: '请输入作者',
+                        },
+                    ],
                 },
                 title: '',
                 dialogFormVisible: false,

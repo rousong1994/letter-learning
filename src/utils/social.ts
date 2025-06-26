@@ -16,7 +16,9 @@ export function login(url: any, options: any) {
         _winTime = setInterval(() => {
             if (_win && _win.closed) {
                 clearInterval(_winTime)
-                const data = JSON.parse(localStorage.getItem('socialData') || '{}')
+                const data = JSON.parse(
+                    localStorage.getItem('socialData') || '{}'
+                )
                 localStorage.removeItem('socialData')
                 // 触发变更通知
                 if (data) {
@@ -31,6 +33,7 @@ export function login(url: any, options: any) {
 
 export function callback() {
     let data: any = router.currentRoute.value.query
-    if (JSON.stringify(data) === '{}') data = qs.parse(document.location.search.slice(1))
+    if (JSON.stringify(data) === '{}')
+        data = qs.parse(document.location.search.slice(1))
     localStorage.setItem('socialData', JSON.stringify(data))
 }

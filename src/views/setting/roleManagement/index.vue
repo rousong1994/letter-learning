@@ -2,33 +2,81 @@
     <div class="role-management-container">
         <vab-query-form>
             <vab-query-form-left-panel :span="12">
-                <el-button :icon="Plus" type="primary" @click="handleEdit($event)">添加</el-button>
-                <el-button :icon="Delete" type="danger" @click="handleDelete($event)">批量删除</el-button>
+                <el-button
+                    :icon="Plus"
+                    type="primary"
+                    @click="handleEdit($event)"
+                >
+                    添加
+                </el-button>
+                <el-button
+                    :icon="Delete"
+                    type="danger"
+                    @click="handleDelete($event)"
+                >
+                    批量删除
+                </el-button>
             </vab-query-form-left-panel>
             <vab-query-form-right-panel :span="12">
                 <el-form inline :model="queryForm" @submit.prevent>
                     <el-form-item>
-                        <el-input v-model.trim="queryForm.role" clearable placeholder="请输入角色" />
+                        <el-input
+                            v-model.trim="queryForm.role"
+                            clearable
+                            placeholder="请输入角色"
+                        />
                     </el-form-item>
                     <el-form-item>
-                        <el-button :icon="Search" type="primary" @click="queryData">查询</el-button>
+                        <el-button
+                            :icon="Search"
+                            type="primary"
+                            @click="queryData"
+                        >
+                            查询
+                        </el-button>
                     </el-form-item>
                 </el-form>
             </vab-query-form-right-panel>
         </vab-query-form>
 
-        <el-table v-loading="listLoading" border :data="list" @selection-change="setSelectRows">
-            <el-table-column align="center" show-overflow-tooltip type="selection" />
+        <el-table
+            v-loading="listLoading"
+            border
+            :data="list"
+            @selection-change="setSelectRows"
+        >
+            <el-table-column
+                align="center"
+                show-overflow-tooltip
+                type="selection"
+            />
             <el-table-column align="center" label="序号" width="55">
                 <template #default="{ $index }">
                     {{ $index + 1 }}
                 </template>
             </el-table-column>
-            <el-table-column align="center" label="id" prop="id" show-overflow-tooltip />
-            <el-table-column align="center" label="角色码" prop="role" show-overflow-tooltip />
-            <el-table-column align="center" label="按钮权限" show-overflow-tooltip>
+            <el-table-column
+                align="center"
+                label="id"
+                prop="id"
+                show-overflow-tooltip
+            />
+            <el-table-column
+                align="center"
+                label="角色码"
+                prop="role"
+                show-overflow-tooltip
+            />
+            <el-table-column
+                align="center"
+                label="按钮权限"
+                show-overflow-tooltip
+            >
                 <template #default="{ row }">
-                    <el-tag v-for="(item, index) in row.btnRolesCheckedList" :key="index">
+                    <el-tag
+                        v-for="(item, index) in row.btnRolesCheckedList"
+                        :key="index"
+                    >
                         {{
                             {
                                 'read:system': '读',
@@ -39,10 +87,19 @@
                     </el-tag>
                 </template>
             </el-table-column>
-            <el-table-column align="center" label="操作" show-overflow-tooltip width="200">
+            <el-table-column
+                align="center"
+                label="操作"
+                show-overflow-tooltip
+                width="200"
+            >
                 <template #default="{ row }">
-                    <el-button text type="primary" @click="handleEdit(row)">编辑</el-button>
-                    <el-button text type="primary" @click="handleDelete(row)">删除</el-button>
+                    <el-button text type="primary" @click="handleEdit(row)">
+                        编辑
+                    </el-button>
+                    <el-button text type="primary" @click="handleDelete(row)">
+                        删除
+                    </el-button>
                 </template>
             </el-table-column>
             <template #empty>
@@ -73,7 +130,9 @@
     export default defineComponent({
         name: 'RoleManagement',
         components: {
-            Edit: defineAsyncComponent(() => import('./components/RoleManagementEdit')),
+            Edit: defineAsyncComponent(
+                () => import('./components/RoleManagementEdit')
+            ),
         },
         setup() {
             const $baseConfirm = inject('$baseConfirm')
@@ -112,14 +171,24 @@
                     })
                 } else {
                     if (state.selectRows.length > 0) {
-                        const ids = state.selectRows.map((item) => item.id).join(',')
+                        const ids = state.selectRows
+                            .map((item) => item.id)
+                            .join(',')
                         $baseConfirm('你确定要删除选中项吗', null, async () => {
                             const { msg } = await doDelete({ ids })
-                            $baseMessage(msg, 'success', 'vab-hey-message-success')
+                            $baseMessage(
+                                msg,
+                                'success',
+                                'vab-hey-message-success'
+                            )
                             await fetchData()
                         })
                     } else {
-                        $baseMessage('未选中任何行', 'error', 'vab-hey-message-error')
+                        $baseMessage(
+                            '未选中任何行',
+                            'error',
+                            'vab-hey-message-error'
+                        )
                     }
                 }
             }

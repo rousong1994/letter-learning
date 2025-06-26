@@ -28,12 +28,15 @@
                 setTimeout(() => {
                     router.push('/')
                 }, 1000)
-            } else if (openFirstMenu) router.push(tabMenu.value.redirect || tabMenu.value)
+            } else if (openFirstMenu)
+                router.push(tabMenu.value.redirect || tabMenu.value)
         })
     }
 
     watchEffect(() => {
-        const foldUnfold: any = document.querySelector('.fold-unfold') as HTMLElement
+        const foldUnfold: any = document.querySelector(
+            '.fold-unfold'
+        ) as HTMLElement
         if (theme.value.layout === 'column' && route.meta.noColumn) {
             foldSideBar()
             if (foldUnfold) foldUnfold.style = 'display:none'
@@ -53,7 +56,11 @@
         }"
     >
         <vab-logo />
-        <el-tabs v-model="tab.data" tab-position="left" @tab-click="handleTabClick">
+        <el-tabs
+            v-model="tab.data"
+            tab-position="left"
+            @tab-click="handleTabClick"
+        >
             <template v-for="(item, index) in routes" :key="index + item.name">
                 <el-tab-pane :name="item.name">
                     <template #label>
@@ -133,7 +140,9 @@
             :deep() {
                 .el-tabs + .el-menu {
                     left: $base-left-menu-width-min;
-                    width: calc(var(--el-left-menu-width) - #{$base-left-menu-width-min});
+                    width: calc(
+                        var(--el-left-menu-width) - #{$base-left-menu-width-min}
+                    );
                     border: 0;
                 }
             }
@@ -153,7 +162,10 @@
 
                 .el-tabs + .el-menu {
                     left: $base-left-menu-width-min * 1.3;
-                    width: calc(var(--el-left-menu-width) - #{$base-left-menu-width-min} * 1.3);
+                    width: calc(
+                        var(--el-left-menu-width) -
+                            #{$base-left-menu-width-min} * 1.3
+                    );
                     border: 0;
                 }
             }
@@ -183,7 +195,10 @@
 
                 .el-tabs + .el-menu {
                     left: $base-left-menu-width-min + 10;
-                    width: calc(var(--el-left-menu-width) - #{$base-left-menu-width-min} - 20px);
+                    width: calc(
+                        var(--el-left-menu-width) -
+                            #{$base-left-menu-width-min} - 20px
+                    );
                 }
 
                 .el-sub-menu .el-sub-menu__title,
@@ -212,7 +227,9 @@
                                     height: 0;
                                     overflow: hidden;
                                     content: '';
-                                    border-color: transparent #{var(--el-color-white)} transparent transparent;
+                                    border-color: transparent
+                                        #{var(--el-color-white)} transparent
+                                        transparent;
                                     border-style: solid dashed dashed;
                                     border-width: 8px;
                                 }
@@ -223,7 +240,10 @@
 
                 .el-tabs + .el-menu {
                     left: $base-left-menu-width-min + 10;
-                    width: calc(var(--el-left-menu-width) - #{$base-left-menu-width-min} - 20px);
+                    width: calc(
+                        var(--el-left-menu-width) -
+                            #{$base-left-menu-width-min} - 20px
+                    );
                 }
 
                 .el-sub-menu .el-sub-menu__title,

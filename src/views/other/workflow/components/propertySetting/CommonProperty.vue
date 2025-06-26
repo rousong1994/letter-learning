@@ -42,7 +42,11 @@
         mounted() {
             const { properties } = this.$props.nodeData
             if (properties) {
-                this.$data.formData = Object.assign({}, this.$data.formData, properties)
+                this.$data.formData = Object.assign(
+                    {},
+                    this.$data.formData,
+                    properties
+                )
             }
         },
         methods: {

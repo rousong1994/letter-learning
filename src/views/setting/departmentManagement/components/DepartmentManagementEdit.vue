@@ -1,9 +1,18 @@
 <template>
-    <el-dialog v-model="dialogFormVisible" :title="title" width="500px" @close="close">
+    <el-dialog
+        v-model="dialogFormVisible"
+        :title="title"
+        width="500px"
+        @close="close"
+    >
         <el-form ref="formRef" label-width="80px" :model="form" :rules="rules">
             <el-form-item label="父节点" prop="parentName">
                 <el-select v-model="form.parentId" placeholder="请选择父节点">
-                    <el-option :label="form.parentName" style="height: auto; padding: 0" :value="form.parentId">
+                    <el-option
+                        :label="form.parentName"
+                        style="height: auto; padding: 0"
+                        :value="form.parentId"
+                    >
                         <el-tree
                             ref="treeRef"
                             :data="treeData"
@@ -49,9 +58,27 @@
                     parentId: '',
                 },
                 rules: {
-                    parentName: [{ required: true, trigger: 'blur', message: '请选择父节点' }],
-                    name: [{ required: true, trigger: 'blur', message: '请输入名称' }],
-                    order: [{ required: true, trigger: 'blur', message: '请输入排序' }],
+                    parentName: [
+                        {
+                            required: true,
+                            trigger: 'blur',
+                            message: '请选择父节点',
+                        },
+                    ],
+                    name: [
+                        {
+                            required: true,
+                            trigger: 'blur',
+                            message: '请输入名称',
+                        },
+                    ],
+                    order: [
+                        {
+                            required: true,
+                            trigger: 'blur',
+                            message: '请输入排序',
+                        },
+                    ],
                 },
                 title: '',
                 dialogFormVisible: false,

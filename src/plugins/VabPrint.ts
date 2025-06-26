@@ -74,7 +74,8 @@ Print.prototype = {
                 const child: any = select.children
                 for (const i in child) {
                     if (child[i].tagName == 'OPTION') {
-                        if (child[i].selected == true) child[i].setAttribute('selected', 'selected')
+                        if (child[i].selected == true)
+                            child[i].setAttribute('selected', 'selected')
                         else child[i].removeAttribute('selected')
                     }
                 }
@@ -88,7 +89,10 @@ Print.prototype = {
         const iframe: any = document.createElement('iframe')
         const f: any = document.body.appendChild(iframe)
         iframe.id = 'myIframe'
-        iframe.setAttribute('style', 'position:absolute;width:0;height:0;top:-10px;left:-10px;')
+        iframe.setAttribute(
+            'style',
+            'position:absolute;width:0;height:0;top:-10px;left:-10px;'
+        )
         const w: any = f.contentWindow || f.contentDocument
         const doc: any = f.contentDocument || f.contentWindow.document
         doc.open()
@@ -105,7 +109,9 @@ Print.prototype = {
 
     toPrint(frameWindow: {
         focus: () => void
-        document: { execCommand: (arg0: string, arg1: boolean, arg2: null) => any }
+        document: {
+            execCommand: (arg0: string, arg1: boolean, arg2: null) => any
+        }
         print: () => void
         close: () => void
     }) {
@@ -113,7 +119,8 @@ Print.prototype = {
             setTimeout(() => {
                 frameWindow.focus()
                 try {
-                    if (!frameWindow.document.execCommand('print', false, null)) frameWindow.print()
+                    if (!frameWindow.document.execCommand('print', false, null))
+                        frameWindow.print()
                 } catch {
                     frameWindow.print()
                 }
@@ -129,7 +136,12 @@ Print.prototype = {
                   return obj instanceof HTMLElement
               }
             : function (obj: { nodeType: number; nodeName: any }) {
-                  return obj && typeof obj === 'object' && obj.nodeType === 1 && typeof obj.nodeName === 'string'
+                  return (
+                      obj &&
+                      typeof obj === 'object' &&
+                      obj.nodeType === 1 &&
+                      typeof obj.nodeName === 'string'
+                  )
               },
 }
 

@@ -4,7 +4,11 @@
             <template #header>
                 <span>{{ title }}</span>
             </template>
-            <vab-chart :init-options="initOptions" :option="option" theme="vab-echarts-theme" />
+            <vab-chart
+                :init-options="initOptions"
+                :option="option"
+                theme="vab-echarts-theme"
+            />
         </vab-card>
     </el-col>
 </template>

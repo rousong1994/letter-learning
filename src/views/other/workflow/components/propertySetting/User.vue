@@ -12,11 +12,20 @@
             </el-form-item>
             <el-form-item label="活动时间">
                 <el-col :span="11">
-                    <el-date-picker v-model="form.date1" placeholder="选择日期" style="width: 100%" type="date" />
+                    <el-date-picker
+                        v-model="form.date1"
+                        placeholder="选择日期"
+                        style="width: 100%"
+                        type="date"
+                    />
                 </el-col>
                 <el-col class="line" :span="2">-</el-col>
                 <el-col :span="11">
-                    <el-time-picker v-model="form.date2" placeholder="选择时间" style="width: 100%" />
+                    <el-time-picker
+                        v-model="form.date2"
+                        placeholder="选择时间"
+                        style="width: 100%"
+                    />
                 </el-col>
             </el-form-item>
             <el-form-item label="即时配送">
@@ -24,10 +33,26 @@
             </el-form-item>
             <el-form-item label="活动性质">
                 <el-checkbox-group v-model="form.type">
-                    <el-checkbox label="美食/餐厅线上活动" name="type" value="美食/餐厅线上活动" />
-                    <el-checkbox label="地推活动" name="type" value="地推活动" />
-                    <el-checkbox label="线下主题活动" name="type" value="线下主题活动" />
-                    <el-checkbox label="单纯品牌曝光" name="type" value="单纯品牌曝光" />
+                    <el-checkbox
+                        label="美食/餐厅线上活动"
+                        name="type"
+                        value="美食/餐厅线上活动"
+                    />
+                    <el-checkbox
+                        label="地推活动"
+                        name="type"
+                        value="地推活动"
+                    />
+                    <el-checkbox
+                        label="线下主题活动"
+                        name="type"
+                        value="线下主题活动"
+                    />
+                    <el-checkbox
+                        label="单纯品牌曝光"
+                        name="type"
+                        value="单纯品牌曝光"
+                    />
                 </el-checkbox-group>
             </el-form-item>
             <el-form-item label="特殊资源">

@@ -7,7 +7,11 @@
 </script>
 
 <template>
-    <vab-icon class="fold-unfold" :icon="collapse ? 'menu-unfold-line' : 'menu-fold-line'" @click="toggleCollapse" />
+    <vab-icon
+        class="fold-unfold"
+        :icon="collapse ? 'menu-unfold-line' : 'menu-fold-line'"
+        @click="toggleCollapse"
+    />
 </template>
 
 <style lang="scss" scoped>

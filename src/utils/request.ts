@@ -1,5 +1,13 @@
 import { useUserStore } from '@/store/modules/user'
-import { baseURL, contentType, debounce, messageName, requestTimeout, statusName, successCode } from '@/config'
+import {
+    baseURL,
+    contentType,
+    debounce,
+    messageName,
+    requestTimeout,
+    statusName,
+    successCode,
+} from '@/config'
 import qs from 'qs'
 import router from '@/router'
 import { isArray } from '@/utils/validate'
@@ -14,7 +22,9 @@ let refreshToking = false
 let requests: (() => void)[] = []
 
 // 操作正常Code数组
-const codeVerificationArray = isArray(successCode) ? [...successCode] : [successCode]
+const codeVerificationArray = isArray(successCode)
+    ? [...successCode]
+    : [successCode]
 
 const CODE_MESSAGE: any = {
     200: '服务器成功返回请求数据',
@@ -48,9 +58,14 @@ const requestConf: any = (config: any) => {
     // 规范写法 不可随意自定义
     if (token) config.headers['Authorization'] = `Bearer ${token}`
 
-    if (config.data && config.headers['Content-Type'] === 'application/x-www-form-urlencoded;charset=UTF-8')
+    if (
+        config.data &&
+        config.headers['Content-Type'] ===
+            'application/x-www-form-urlencoded;charset=UTF-8'
+    )
         config.data = qs.stringify(config.data)
-    if (debounce.some((item) => config.url.includes(item))) loadingInstance = gp.$baseLoading()
+    if (debounce.some((item) => config.url.includes(item)))
+        loadingInstance = gp.$baseLoading()
     return config
 }
 
@@ -127,11 +142,16 @@ const handleData = async ({ config, data, status, statusText }: any) => {
     // 异常处理
     // 若data.msg存在，覆盖默认提醒消息
     const errMsg = `${
-        data && data[messageName] ? data[messageName] : CODE_MESSAGE[code] ? CODE_MESSAGE[code] : statusText
+        data && data[messageName]
+            ? data[messageName]
+            : CODE_MESSAGE[code]
+              ? CODE_MESSAGE[code]
+              : statusText
     }`
     // 是否显示高亮错误(与errorHandler钩子触发逻辑一致)
     gp.$baseMessage(errMsg, 'error', 'vab-hey-message-error', false)
-    if (needErrorLog()) addErrorLog({ message: errMsg, stack: data, isRequest: true })
+    if (needErrorLog())
+        addErrorLog({ message: errMsg, stack: data, isRequest: true })
     throw data
 }
 

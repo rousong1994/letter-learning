@@ -114,7 +114,8 @@ export function isArray(arg: string | (string | number)[]) {
  * @returns {boolean}
  */
 export function isPort(value: string) {
-    const reg = /^(\d|[1-9]\d|[1-9]\d{2}|[1-9]\d{3}|[1-5]\d{4}|6[0-4]\d{3}|65[0-4]\d{2}|655[0-2]\d|6553[0-5])$/
+    const reg =
+        /^(\d|[1-9]\d|[1-9]\d{2}|[1-9]\d{3}|[1-5]\d{4}|6[0-4]\d{3}|65[0-4]\d{2}|655[0-2]\d|6553[0-5])$/
     return reg.test(value)
 }
 
@@ -134,7 +135,8 @@ export function isPhone(value: string) {
  * @returns {boolean}
  */
 export function isIdCard(value: string) {
-    const reg = /^[1-9]\d{5}(18|19|([23]\d))\d{2}((0[1-9])|(10|11|12))(([0-2][1-9])|10|20|30|31)\d{3}[\dXx]$/
+    const reg =
+        /^[1-9]\d{5}(18|19|([23]\d))\d{2}((0[1-9])|(10|11|12))(([0-2][1-9])|10|20|30|31)\d{3}[\dXx]$/
     return reg.test(value)
 }
 
@@ -164,7 +166,13 @@ export function isChina(value: string) {
  * @returns {boolean}
  */
 export function isBlank(value: string | null) {
-    return value === null || false || value === '' || value.trim() === '' || value.toLocaleLowerCase().trim() === 'null'
+    return (
+        value === null ||
+        false ||
+        value === '' ||
+        value.trim() === '' ||
+        value.toLocaleLowerCase().trim() === 'null'
+    )
 }
 
 /**
@@ -173,7 +181,8 @@ export function isBlank(value: string | null) {
  * @returns {boolean}
  */
 export function isTel(value: string) {
-    const reg = /^(400|800)([\d\\-]{7,10})|((\d{4}|\d{3})([ -])?)?(\d{7,8})(([ 转-])*(\d{1,4}))?$/
+    const reg =
+        /^(400|800)([\d\\-]{7,10})|((\d{4}|\d{3})([ -])?)?(\d{7,8})(([ 转-])*(\d{1,4}))?$/
     return reg.test(value)
 }
 

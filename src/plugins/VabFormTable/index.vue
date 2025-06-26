@@ -2,20 +2,42 @@
     <div class="vab-form-table">
         <vab-query-form>
             <vab-query-form-top-panel :span="12">
-                <el-button :icon="Plus" type="primary" @click="handleAdd($event)">添加</el-button>
+                <el-button
+                    :icon="Plus"
+                    type="primary"
+                    @click="handleAdd($event)"
+                >
+                    添加
+                </el-button>
             </vab-query-form-top-panel>
         </vab-query-form>
         <el-table :key="toggleIndex" ref="tableRef" border :data="data">
-            <el-table-column v-if="drag" align="center" label="操作" width="120">
+            <el-table-column
+                v-if="drag"
+                align="center"
+                label="操作"
+                width="120"
+            >
                 <template #default>
-                    <vab-icon class="vab-rank" icon="drag-move-2-line" style="cursor: move" />
+                    <vab-icon
+                        class="vab-rank"
+                        icon="drag-move-2-line"
+                        style="cursor: move"
+                    />
                 </template>
             </el-table-column>
 
             <slot></slot>
             <el-table-column align="center" label="操作" width="120">
                 <template #default="{ $index, row }">
-                    <el-button :icon="Delete" plain type="danger" @click="handleDelete(row, $index)">删除</el-button>
+                    <el-button
+                        :icon="Delete"
+                        plain
+                        type="danger"
+                        @click="handleDelete(row, $index)"
+                    >
+                        删除
+                    </el-button>
                 </template>
             </el-table-column>
             <template #empty>
@@ -54,7 +76,9 @@
             })
 
             const rowDrop = () => {
-                const tbody = state.tableRef.$el.querySelector('.el-table__body-wrapper tbody')
+                const tbody = state.tableRef.$el.querySelector(
+                    '.el-table__body-wrapper tbody'
+                )
                 Sortable.create(tbody, {
                     handle: '.vab-rank',
                     animation: 300,

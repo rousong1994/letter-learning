@@ -7,7 +7,12 @@ const { Random } = require('mockjs')
  */
 function handleRandomImage(/* width = 50, height = 50 */) {
     //return `https://picsum.photos/${width}/${height}?random=${Random.guid()}`
-    return 'https://gcore.jsdelivr.net/gh/' + 'chuzh' + 'ixin/image' + `/table/vab-image-${Random.integer(1, 38)}.jpg`
+    return (
+        'https://gcore.jsdelivr.net/gh/' +
+        'chuzh' +
+        'ixin/image' +
+        `/table/vab-image-${Random.integer(1, 38)}.jpg`
+    )
 }
 
 /**
@@ -20,7 +25,9 @@ function handleMockArray() {
         return files.flatMap((file) => {
             const fPath = `${path}/${file}`
             const stat = fs.statSync(fPath)
-            return stat.isDirectory() ? getFiles(fPath, `${baseUrl}/${file}`) : `${baseUrl}/${file}`
+            return stat.isDirectory()
+                ? getFiles(fPath, `${baseUrl}/${file}`)
+                : `${baseUrl}/${file}`
         })
     }
     return getFiles('mock/controller')

@@ -4,10 +4,18 @@
             <vab-query-form-right-panel :span="24">
                 <el-form ref="form" inline :model="queryForm" @submit.prevent>
                     <el-form-item>
-                        <el-input v-model="queryForm.title" placeholder="请输入商品名称" />
+                        <el-input
+                            v-model="queryForm.title"
+                            placeholder="请输入商品名称"
+                        />
                     </el-form-item>
                     <el-form-item>
-                        <el-button :icon="Search" native-type="submit" type="primary" @click="queryData">
+                        <el-button
+                            :icon="Search"
+                            native-type="submit"
+                            type="primary"
+                            @click="queryData"
+                        >
                             查询
                         </el-button>
                     </el-form-item>
@@ -15,7 +23,15 @@
             </vab-query-form-right-panel>
         </vab-query-form>
         <el-row :gutter="20">
-            <el-col v-for="(item, index) in list" :key="index" :lg="8" :md="8" :sm="8" :xl="6" :xs="24">
+            <el-col
+                v-for="(item, index) in list"
+                :key="index"
+                :lg="8"
+                :md="8"
+                :sm="8"
+                :xl="6"
+                :xs="24"
+            >
                 <vab-card :body-style="{ padding: '0px' }" shadow="hover">
                     <div class="goods-card-body">
                         <div class="goods-tag-group">
@@ -34,7 +50,11 @@
                         <div class="goods-title">{{ item.title }}</div>
                         <div class="goods-price">
                             <el-tag hit type="warning">{{ item.price }}</el-tag>
-                            <el-tag v-for="label in item.label" :key="label" hit>
+                            <el-tag
+                                v-for="label in item.label"
+                                :key="label"
+                                hit
+                            >
                                 {{ label }}
                             </el-tag>
                         </div>
@@ -43,7 +63,9 @@
                         </div>
                         <div class="goods-detail">
                             <a :href="item.url" target="_blank">
-                                <el-button text type="primary">查看详情</el-button>
+                                <el-button text type="primary">
+                                    查看详情
+                                </el-button>
                             </a>
                         </div>
                     </div>
@@ -127,7 +149,12 @@
             .goods-image-group {
                 height: 200px;
                 overflow: hidden;
-                background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+                background: linear-gradient(
+                    to right,
+                    #0f2027,
+                    #203a43,
+                    #2c5364
+                );
 
                 .goods-image {
                     display: flex;

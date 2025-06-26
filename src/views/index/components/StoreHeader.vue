@@ -1,6 +1,14 @@
 <template>
     <el-row :gutter="20">
-        <el-col v-for="(item, index) in list" :key="index" :lg="12" :md="12" :sm="24" :xl="12" :xs="24">
+        <el-col
+            v-for="(item, index) in list"
+            :key="index"
+            :lg="12"
+            :md="12"
+            :sm="24"
+            :xl="12"
+            :xs="24"
+        >
             <vab-colorful-card
                 :color-from="item.colorFrom"
                 :color-to="item.colorTo"
@@ -9,7 +17,9 @@
                 :title="item.title"
                 @click="handleOpenWindow(item.url, item.isExternal)"
             >
-                <div class="project-card-description">{{ item.description }}</div>
+                <div class="project-card-description">
+                    {{ item.description }}
+                </div>
             </vab-colorful-card>
         </el-col>
     </el-row>

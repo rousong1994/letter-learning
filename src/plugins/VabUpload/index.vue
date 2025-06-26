@@ -37,7 +37,11 @@
                 <template #trigger>
                     <vab-icon icon="add-line" />
                 </template>
-                <el-dialog v-model="dialogVisible" append-to-body title="查看大图">
+                <el-dialog
+                    v-model="dialogVisible"
+                    append-to-body
+                    title="查看大图"
+                >
                     <div>
                         <el-image :src="dialogImageUrl" />
                     </div>
@@ -45,11 +49,20 @@
             </el-upload>
         </div>
         <template #footer>
-            <div v-if="show" style="position: absolute; top: 10px; left: 15px; color: #999">
-                正在上传中... 当前上传成功数:{{ imgSuccessNum }}张 当前上传失败数:{{ imgErrorNum }}张
+            <div
+                v-if="show"
+                style="position: absolute; top: 10px; left: 15px; color: #999"
+            >
+                正在上传中... 当前上传成功数:{{ imgSuccessNum }}张
+                当前上传失败数:{{ imgErrorNum }}张
             </div>
             <el-button type="primary" @click="handleClose">关闭</el-button>
-            <el-button :loading="loading" style="margin-left: 10px" type="success" @click="submitUpload">
+            <el-button
+                :loading="loading"
+                style="margin-left: 10px"
+                type="success"
+                @click="submitUpload"
+            >
                 开始上传
             </el-button>
         </template>
@@ -130,7 +143,11 @@
                 state.imgSuccessNum = state.imgSuccessNum + 1
                 if (fileList.length === state.imgNum) {
                     setTimeout(() => {
-                        $baseMessage(`上传完成! 共上传${fileList.length}张图片`, 'success', 'vab-hey-message-success')
+                        $baseMessage(
+                            `上传完成! 共上传${fileList.length}张图片`,
+                            'success',
+                            'vab-hey-message-success'
+                        )
                     }, 1000)
                 }
 

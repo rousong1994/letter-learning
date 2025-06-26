@@ -40,7 +40,12 @@
                 </el-col>
             </el-row>
         </vab-card>
-        <vab-card class="order-card2" shadow="hover" skeleton :skeleton-rows="10">
+        <vab-card
+            class="order-card2"
+            shadow="hover"
+            skeleton
+            :skeleton-rows="10"
+        >
             <template #header>
                 <span>
                     <vab-icon icon="list-unordered" />
@@ -97,7 +102,13 @@
     export default defineComponent({
         components: { VabCount, VabChart },
         setup() {
-            const colorList = ['#9E87FF', '#73DDFF', '#fe9a8b', '#F56948', '#9E87FF']
+            const colorList = [
+                '#9E87FF',
+                '#73DDFF',
+                '#fe9a8b',
+                '#F56948',
+                '#9E87FF',
+            ]
 
             return {
                 countConfig: {
@@ -207,16 +218,22 @@
                             showSymbol: false,
                             lineStyle: {
                                 width: 5,
-                                color: new VabChart.graphic.LinearGradient(0, 1, 0, 0, [
-                                    {
-                                        offset: 0,
-                                        color: '#9effff',
-                                    },
-                                    {
-                                        offset: 1,
-                                        color: '#9E87FF',
-                                    },
-                                ]),
+                                color: new VabChart.graphic.LinearGradient(
+                                    0,
+                                    1,
+                                    0,
+                                    0,
+                                    [
+                                        {
+                                            offset: 0,
+                                            color: '#9effff',
+                                        },
+                                        {
+                                            offset: 1,
+                                            color: '#9E87FF',
+                                        },
+                                    ]
+                                ),
                                 shadowColor: 'rgba(158,135,255, 0.3)',
                                 shadowBlur: 10,
                                 shadowOffsetY: 20,
@@ -237,16 +254,22 @@
                             showSymbol: false,
                             lineStyle: {
                                 width: 5,
-                                color: new VabChart.graphic.LinearGradient(1, 1, 0, 0, [
-                                    {
-                                        offset: 0,
-                                        color: '#73DD39',
-                                    },
-                                    {
-                                        offset: 1,
-                                        color: '#73DDFF',
-                                    },
-                                ]),
+                                color: new VabChart.graphic.LinearGradient(
+                                    1,
+                                    1,
+                                    0,
+                                    0,
+                                    [
+                                        {
+                                            offset: 0,
+                                            color: '#73DD39',
+                                        },
+                                        {
+                                            offset: 1,
+                                            color: '#73DDFF',
+                                        },
+                                    ]
+                                ),
                                 shadowColor: 'rgba(115,221,255, 0.3)',
                                 shadowBlur: 10,
                                 shadowOffsetY: 20,

@@ -105,7 +105,7 @@
                 margin-top: 5px;
                 color: #595959;
                 text-align: left;
-                border-top: 1px solid $base-border-color;
+                border-top: 1px solid #{$base-border-color};
             }
         }
     }

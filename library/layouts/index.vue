@@ -23,7 +23,8 @@
         .keys()
         .filter((key) => key !== './index.vue')
         .forEach((key) => {
-            Components[key.replace(/(\/|\.|index.vue)/g, '')] = imports(key).default
+            Components[key.replace(/(\/|\.|index.vue)/g, '')] =
+                imports(key).default
         })
 
     export default defineComponent({
@@ -32,13 +33,15 @@
         setup() {
             const settingsStore = useSettingsStore()
             const { device, collapse, theme } = storeToRefs(settingsStore)
-            const { toggleDevice, foldSideBar, openSideBar, updateTheme } = settingsStore
+            const { toggleDevice, foldSideBar, openSideBar, updateTheme } =
+                settingsStore
 
             const mobile = ref(false)
             let oldLayout = theme.value.layout
 
             const resizeBody = () => {
-                mobile.value = document.body.getBoundingClientRect().width - 1 < 992
+                mobile.value =
+                    document.body.getBoundingClientRect().width - 1 < 992
             }
 
             watch(mobile, (val) => {

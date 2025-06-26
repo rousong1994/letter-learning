@@ -4,7 +4,13 @@
             <vab-icon class="pay-success" icon="checkbox-circle-line" />
             <p>支付成功</p>
         </div>
-        <el-form ref="formRef" class="pay-bottom" label-width="100px" :model="form" :rules="rules">
+        <el-form
+            ref="formRef"
+            class="pay-bottom"
+            label-width="100px"
+            :model="form"
+            :rules="rules"
+        >
             <el-form-item label="付款账户">
                 {{ infoData.payAccount }}
             </el-form-item>
@@ -43,7 +49,13 @@
                     password: '123456',
                 },
                 rules: {
-                    password: [{ required: true, message: '请输入支付密码', trigger: 'blur' }],
+                    password: [
+                        {
+                            required: true,
+                            message: '请输入支付密码',
+                            trigger: 'blur',
+                        },
+                    ],
                 },
                 loading: false,
             })

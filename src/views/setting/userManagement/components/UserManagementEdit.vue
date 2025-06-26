@@ -1,5 +1,10 @@
 <template>
-    <el-dialog v-model="dialogFormVisible" :title="title" width="500px" @close="close">
+    <el-dialog
+        v-model="dialogFormVisible"
+        :title="title"
+        width="500px"
+        @close="close"
+    >
         <el-form ref="formRef" label-width="80px" :model="form" :rules="rules">
             <el-form-item label="用户名" prop="username">
                 <el-input v-model.trim="form.username" />
@@ -39,10 +44,34 @@
                     roles: [],
                 },
                 rules: {
-                    username: [{ required: true, trigger: 'blur', message: '请输入用户名' }],
-                    password: [{ required: true, trigger: 'blur', message: '请输入密码' }],
-                    email: [{ required: true, trigger: 'blur', message: '请输入邮箱' }],
-                    roles: [{ required: true, trigger: 'blur', message: '请选择角色' }],
+                    username: [
+                        {
+                            required: true,
+                            trigger: 'blur',
+                            message: '请输入用户名',
+                        },
+                    ],
+                    password: [
+                        {
+                            required: true,
+                            trigger: 'blur',
+                            message: '请输入密码',
+                        },
+                    ],
+                    email: [
+                        {
+                            required: true,
+                            trigger: 'blur',
+                            message: '请输入邮箱',
+                        },
+                    ],
+                    roles: [
+                        {
+                            required: true,
+                            trigger: 'blur',
+                            message: '请选择角色',
+                        },
+                    ],
                 },
                 title: '',
                 dialogFormVisible: false,

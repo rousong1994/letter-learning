@@ -7,7 +7,12 @@
                         <el-input v-model="queryForm.title" />
                     </el-form-item>
                     <el-form-item label-width="0">
-                        <el-button :icon="Search" native-type="submit" type="primary" @click="queryData">
+                        <el-button
+                            :icon="Search"
+                            native-type="submit"
+                            type="primary"
+                            @click="queryData"
+                        >
                             查询
                         </el-button>
 
@@ -21,7 +26,11 @@
                             px
                         </el-form-item>
                         <el-form-item :label-width="0">
-                            <el-checkbox v-model="queryForm.colorful" label="多彩图标" @change="queryData" />
+                            <el-checkbox
+                                v-model="queryForm.colorful"
+                                label="多彩图标"
+                                @change="queryData"
+                            />
                         </el-form-item>
                     </el-form-item>
                 </el-form>
@@ -29,17 +38,33 @@
             <el-col v-if="emptyShow" :span="24">
                 <el-empty class="vab-data-empty" description="暂无数据" />
             </el-col>
-            <el-col v-for="(item, index) in queryIcon" :key="index" :lg="2" :md="3" :sm="8" :xl="2" :xs="6">
-                <vab-card shadow="hover" @click="handleCopyIcon(item.icon, $event)">
+            <el-col
+                v-for="(item, index) in queryIcon"
+                :key="index"
+                :lg="2"
+                :md="3"
+                :sm="8"
+                :xl="2"
+                :xs="6"
+            >
+                <vab-card
+                    shadow="hover"
+                    @click="handleCopyIcon(item.icon, $event)"
+                >
                     <vab-icon
                         :icon="item.icon"
                         :style="{
-                            color: queryForm.colorful ? item.color : 'var(--el-color-grey)',
+                            color: queryForm.colorful
+                                ? item.color
+                                : 'var(--el-color-grey)',
                             fontSize: queryForm.num + 'px',
                         }"
                     />
                 </vab-card>
-                <div class="icon-text" @click="handleCopyText(item.icon, $event)">
+                <div
+                    class="icon-text"
+                    @click="handleCopyText(item.icon, $event)"
+                >
                     {{ item.icon }}
                 </div>
             </el-col>
@@ -111,7 +136,14 @@
                 clip(`<vab-icon icon="${item}" />`, event)
             }
             const randomHexColor = () => {
-                return _.shuffle(['#1890FF', '#36CBCB', '#4ECB73', '#FBD437', '#F2637B', '#975FE5'])
+                return _.shuffle([
+                    '#1890FF',
+                    '#36CBCB',
+                    '#4ECB73',
+                    '#FBD437',
+                    '#F2637B',
+                    '#975FE5',
+                ])
             }
             onMounted(() => {
                 fetchData()

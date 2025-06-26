@@ -18,7 +18,9 @@
             </el-form-item>
         </el-form>
         <div class="pay-button-group">
-            <el-button :loading="loading" type="primary" @click="handleSubmit">提交</el-button>
+            <el-button :loading="loading" type="primary" @click="handleSubmit">
+                提交
+            </el-button>
             <el-button @click="handlePrev">上一步</el-button>
         </div>
     </div>
@@ -43,7 +45,13 @@
                     password: '123456',
                 },
                 rules: {
-                    password: [{ required: true, message: '请输入支付密码', trigger: 'blur' }],
+                    password: [
+                        {
+                            required: true,
+                            message: '请输入支付密码',
+                            trigger: 'blur',
+                        },
+                    ],
                 },
                 loading: false,
             })

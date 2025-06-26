@@ -8,7 +8,12 @@ import VabProgress from 'nprogress'
 import 'nprogress/nprogress.css'
 import getPageTitle from '@/utils/pageTitle'
 import { toLoginRoute } from '@/utils/routes'
-import { authentication, loginInterception, routesWhiteList, supportVisit } from '@/config'
+import {
+    authentication,
+    loginInterception,
+    routesWhiteList,
+    supportVisit,
+} from '@/config'
 import type { Router } from 'vue-router'
 
 export function setupPermissions(router: Router) {

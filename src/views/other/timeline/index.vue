@@ -57,7 +57,12 @@
                                     <span></span>
                                 </span>
                             </template>
-                            <div class="vab-info-card" :class="{ ['vab-info-card-' + item.cardType]: true }">
+                            <div
+                                class="vab-info-card"
+                                :class="{
+                                    ['vab-info-card-' + item.cardType]: true,
+                                }"
+                            >
                                 {{ item.content }}
                             </div>
                         </el-timeline-item>
@@ -176,7 +181,8 @@
                 background: var(--el-color-success);
 
                 &::after {
-                    border-color: var(--el-color-success) transparent transparent;
+                    border-color: var(--el-color-success) transparent
+                        transparent;
                 }
             }
 
@@ -194,7 +200,8 @@
                 background: var(--el-color-warning);
 
                 &::after {
-                    border-color: var(--el-color-warning) transparent transparent;
+                    border-color: var(--el-color-warning) transparent
+                        transparent;
                 }
             }
         }

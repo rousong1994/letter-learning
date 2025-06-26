@@ -13,10 +13,17 @@ function generateArray(table: any) {
             let colspan = cell.getAttribute('colspan')
             let rowspan = cell.getAttribute('rowspan')
             let cellValue = cell.innerText
-            if (cellValue !== '' && cellValue === +cellValue) cellValue = +cellValue
+            if (cellValue !== '' && cellValue === +cellValue)
+                cellValue = +cellValue
             ranges.forEach((range) => {
-                if (R >= range.s.r && R <= range.e.r && outRow.length >= range.s.c && outRow.length <= range.e.c) {
-                    for (let i = 0; i <= range.e.c - range.s.c; ++i) outRow.push(null)
+                if (
+                    R >= range.s.r &&
+                    R <= range.e.r &&
+                    outRow.length >= range.s.c &&
+                    outRow.length <= range.e.c
+                ) {
+                    for (let i = 0; i <= range.e.c - range.s.c; ++i)
+                        outRow.push(null)
                 }
             })
             if (rowspan || colspan) {
@@ -48,7 +55,10 @@ function datenum(v: any, date1904 = null) {
         v += 1462
     }
     const epoch = Date.parse(v)
-    return (epoch - (new Date(Date.UTC(1899, 11, 30)) as any)) / (24 * 60 * 60 * 1000)
+    return (
+        (epoch - (new Date(Date.UTC(1899, 11, 30)) as any)) /
+        (24 * 60 * 60 * 1000)
+    )
 }
 
 function sheet_from_array_of_arrays(data: any) {
@@ -136,7 +146,15 @@ export function export_table_to_excel(id: any) {
 }
 
 export function export_json_to_excel(
-    { multiHeader = [], header, data, filename, merges = [], autoWidth = true, bookType = 'xlsx' } = {
+    {
+        multiHeader = [],
+        header,
+        data,
+        filename,
+        merges = [],
+        autoWidth = true,
+        bookType = 'xlsx',
+    } = {
         header: {},
         data: [] as any[],
         filename: '',

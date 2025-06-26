@@ -6,7 +6,12 @@
                 趋势
             </span>
         </template>
-        <vab-chart class="trend-echart" :init-options="initOptions" :option="option" theme="vab-echarts-theme" />
+        <vab-chart
+            class="trend-echart"
+            :init-options="initOptions"
+            :option="option"
+            theme="vab-echarts-theme"
+        />
     </vab-card>
 </template>
 
@@ -63,7 +68,10 @@
                         {
                             name: '签单',
                             type: 'line',
-                            data: [1295, 3020, 1330, 512, 4463, 2214, 3330, 2412, 1205, 820, 3330, 912],
+                            data: [
+                                1295, 3020, 1330, 512, 4463, 2214, 3330, 2412,
+                                1205, 820, 3330, 912,
+                            ],
                             symbol: 'circle',
                             smooth: true,
                             yAxisIndex: 0,
@@ -75,7 +83,10 @@
                         {
                             name: '回款',
                             type: 'line',
-                            data: [2905, 2020, 1730, 128, 963, 4614, 630, 1912, 1005, 1782, 1530, 912],
+                            data: [
+                                2905, 2020, 1730, 128, 963, 4614, 630, 1912,
+                                1005, 1782, 1530, 912,
+                            ],
                             symbol: 'circle',
                             smooth: true,
                             yAxisIndex: 0,

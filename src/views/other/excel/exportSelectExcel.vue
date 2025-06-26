@@ -4,10 +4,15 @@
             <vab-query-form-left-panel>
                 <el-form inline @submit.prevent>
                     <el-form-item>
-                        <el-input v-model="filename" placeholder="请输出要导出文件的名称" />
+                        <el-input
+                            v-model="filename"
+                            placeholder="请输出要导出文件的名称"
+                        />
                     </el-form-item>
                     <el-form-item>
-                        <el-button type="primary" @click="handleDownload">导出选中行</el-button>
+                        <el-button type="primary" @click="handleDownload">
+                            导出选中行
+                        </el-button>
                     </el-form-item>
                 </el-form>
             </vab-query-form-left-panel>
@@ -82,8 +87,20 @@
                 if (state.multipleSelection.length > 0) {
                     state.downloadLoading = true
                     import('@/utils/excel').then((excel) => {
-                        const tHeader = ['Id', 'Title', 'Author', 'Readings', 'Date']
-                        const filterVal = ['id', 'title', 'author', 'pageViews', 'datetime']
+                        const tHeader = [
+                            'Id',
+                            'Title',
+                            'Author',
+                            'Readings',
+                            'Date',
+                        ]
+                        const filterVal = [
+                            'id',
+                            'title',
+                            'author',
+                            'pageViews',
+                            'datetime',
+                        ]
                         const list = state.multipleSelection
                         const data = state.formatJson(filterVal, list)
                         excel.export_json_to_excel({
@@ -95,7 +112,11 @@
                         state.downloadLoading = false
                     })
                 } else {
-                    $baseMessage('请至少选择一行', 'error', 'vab-hey-message-error')
+                    $baseMessage(
+                        '请至少选择一行',
+                        'error',
+                        'vab-hey-message-error'
+                    )
                 }
             }
             const formatJson = (filterVal, jsonData) => {

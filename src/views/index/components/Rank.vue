@@ -6,7 +6,12 @@
                 消費排行
             </span>
         </template>
-        <vab-chart class="rank-echart" :init-options="initOptions" :option="option" theme="vab-echarts-theme" />
+        <vab-chart
+            class="rank-echart"
+            :init-options="initOptions"
+            :option="option"
+            theme="vab-echarts-theme"
+        />
     </vab-card>
 </template>
 
@@ -53,7 +58,14 @@
                             axisTick: {
                                 show: false,
                             },
-                            data: ['good luck', '曲丽丽', '付小小', '林东东', '周星星', '朱偏右'],
+                            data: [
+                                'good luck',
+                                '曲丽丽',
+                                '付小小',
+                                '林东东',
+                                '周星星',
+                                '朱偏右',
+                            ],
                         },
                     ],
                     series: [

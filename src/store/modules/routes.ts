@@ -40,8 +40,11 @@ export const useRoutesStore = defineStore('routes', {
                 ? state.routes.find((route) => route.name === state.tab.data)
                 : { meta: { title: '' }, redirect: '404' },
         getActiveMenu: (state) => state.activeMenu,
-        getRoutes: (state) => state.routes.filter((_route) => _route.meta.hidden !== true),
-        getPartialRoutes: (state) => state.routes.find((route) => route.name === state.tab.data)?.children || [],
+        getRoutes: (state) =>
+            state.routes.filter((_route) => _route.meta.hidden !== true),
+        getPartialRoutes: (state) =>
+            state.routes.find((route) => route.name === state.tab.data)
+                ?.children || [],
     },
     actions: {
         clearRoutes() {
@@ -62,7 +65,12 @@ export const useRoutesStore = defineStore('routes', {
                 const {
                     data: { list },
                 } = await getList()
-                if (!isArray(list)) gp.$baseMessage('路由格式返回有误！', 'error', 'vab-hey-message-error')
+                if (!isArray(list))
+                    gp.$baseMessage(
+                        '路由格式返回有误！',
+                        'error',
+                        'vab-hey-message-error'
+                    )
                 if (list[list.length - 1].path !== '*')
                     list.push({
                         path: '/:pathMatch(.*)*',
@@ -73,7 +81,10 @@ export const useRoutesStore = defineStore('routes', {
                 routes = convertRouter(list)
             }
             // 根据权限和rolesControl过滤路由
-            const accessRoutes = filterRoutes([...constantRoutes, ...routes], control)
+            const accessRoutes = filterRoutes(
+                [...constantRoutes, ...routes],
+                control
+            )
             // 设置菜单所需路由
             this.routes = JSON.parse(JSON.stringify(accessRoutes))
             // 根据可访问路由重置Vue Router
@@ -82,8 +93,10 @@ export const useRoutesStore = defineStore('routes', {
         changeMenuMeta(options: OptionType) {
             function handleRoutes(routes: VabRouteRecord[]) {
                 return routes.map((route) => {
-                    if (route.name === options.name) Object.assign(route.meta, options.meta)
-                    if (route.children && route.children.length > 0) route.children = handleRoutes(route.children)
+                    if (route.name === options.name)
+                        Object.assign(route.meta, options.meta)
+                    if (route.children && route.children.length > 0)
+                        route.children = handleRoutes(route.children)
                     return route
                 })
             }
