@@ -119,10 +119,10 @@
             .el-sub-menu__title {
                 height: $base-menu-item-height;
                 overflow: hidden;
-                line-height: $base-menu-item-height;
                 text-overflow: ellipsis;
-                white-space: nowrap;
+                line-height: $base-menu-item-height;
                 vertical-align: middle;
+                white-space: nowrap;
 
                 i {
                     color: inherit;
@@ -169,10 +169,10 @@ bug使用teleported=false会导致多级路由无法显示，故所有菜单必�
             .el-menu-item,
             .el-sub-menu {
                 height: $base-menu-item-height;
-                line-height: $base-menu-item-height;
                 text-overflow: ellipsis;
-                white-space: nowrap;
+                line-height: $base-menu-item-height;
                 vertical-align: middle;
+                white-space: nowrap;
                 @include menuActiveHover;
 
                 i {
@@ -181,10 +181,10 @@ bug使用teleported=false会导致多级路由无法显示，故所有菜单必�
 
                 .el-sub-menu__title {
                     height: $base-menu-item-height;
-                    line-height: $base-menu-item-height;
                     text-overflow: ellipsis;
-                    white-space: nowrap;
+                    line-height: $base-menu-item-height;
                     vertical-align: middle;
+                    white-space: nowrap;
                     @include menuActiveHover;
                 }
             }
