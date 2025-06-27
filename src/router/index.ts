@@ -105,6 +105,16 @@ export const asyncRoutes: VabRouteRecord[] = [
                     dot: true,
                 },
             },
+            {
+                path: 'friendly-tip',
+                name: 'FriendlyTip',
+                component: () => import('@/views/index/FriendlyTip.vue'),
+                meta: {
+                    title: '温馨提示',
+                    icon: 'information-line',
+                    hidden: true,
+                },
+            },
         ],
     },
     {

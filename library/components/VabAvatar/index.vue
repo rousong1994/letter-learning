@@ -24,6 +24,9 @@
             case 'personalCenter':
                 await router.push('/setting/personalCenter')
                 break
+            case 'friendlyTip':
+                await router.push('/friendly-tip')
+                break
             case 'shop':
                 await window.open('https://vuejs-core.cn/shop-vite')
                 break
@@ -54,7 +57,11 @@
                 </el-dropdown-item>
                 <el-dropdown-item command="shop">
                     <vab-icon icon="vuejs-line" />
-                    <span>{{ translate('shop演示地址') }}</span>
+                    <span>{{ translate('shop vite') }}</span>
+                </el-dropdown-item>
+                <el-dropdown-item command="friendlyTip">
+                    <vab-icon icon="information-line" />
+                    <span>温馨提示</span>
                 </el-dropdown-item>
                 <el-dropdown-item command="logout">
                     <vab-icon icon="logout-circle-r-line" />
