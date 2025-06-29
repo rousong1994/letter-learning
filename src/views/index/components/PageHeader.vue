@@ -41,6 +41,24 @@
             data: { description },
         } = await getList()
         state.description = description
+
+        nextTick(() => {
+            const descriptionElement = document.querySelector(
+                '.page-header-tip-description'
+            )
+            if (descriptionElement) {
+                const scripts = descriptionElement.querySelectorAll('script')
+                scripts.forEach((script) => {
+                    const newScript = document.createElement('script')
+                    if (script.src) {
+                        newScript.src = script.src
+                    } else {
+                        newScript.textContent = script.textContent
+                    }
+                    document.head.appendChild(newScript)
+                })
+            }
+        })
     }
 
     onMounted(() => {
