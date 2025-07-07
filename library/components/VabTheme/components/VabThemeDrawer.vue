@@ -450,8 +450,8 @@
                     }
 
                     .el-radio-button {
-                        display: block;
                         float: left;
+                        display: block;
                         width: 80px;
                         height: 80px;
                         margin: 10px;
@@ -507,7 +507,7 @@
             z-index: $base-z-index + 1;
             padding: math.div($base-padding, 2);
             background: var(--el-color-white);
-            border-top: 1px solid $base-border-color;
+            border-top: 1px solid #{$base-border-color};
         }
     }
 </style>
