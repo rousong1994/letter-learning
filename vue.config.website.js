@@ -114,7 +114,8 @@ module.exports = defineConfig({
         //为了防止忘记配置而造成项目无法打包，请保留以下提示
         if (
             process.env.NODE_ENV === 'production' &&
-            (process['env'].VUE_GITHUB_USER_NAME === 'test' || process['env'].VUE_APP_SECRET_KEY === 'preview')
+            (process['env'].VUE_GITHUB_USER_NAME === 'test' ||
+                process['env'].VUE_APP_SECRET_KEY === 'preview')
         ) {
             console.log(
                 `\n\n${pc.red(
@@ -140,7 +141,10 @@ module.exports = defineConfig({
                 sassOptions: { outputStyle: 'expanded' },
                 additionalData(content, { rootContext, resourcePath }) {
                     const relativePath = relative(rootContext, resourcePath)
-                    if (relativePath.replace(/\\/g, '/') !== 'library/styles/variables/variables.module.scss')
+                    if (
+                        relativePath.replace(/\\/g, '/') !==
+                        'library/styles/variables/variables.module.scss'
+                    )
                         return `@use "~@vab/styles/variables/variables.module.scss" as *;${content}`
                     return content
                 },
