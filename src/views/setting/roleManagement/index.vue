@@ -1,5 +1,5 @@
 <template>
-    <div class="role-management-container">
+    <div class="role-management-container auto-height-container">
         <vab-query-form>
             <vab-query-form-left-panel :span="12">
                 <el-button

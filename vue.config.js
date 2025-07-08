@@ -54,9 +54,6 @@ module.exports = defineConfig({
             },
         },
         hot: true,
-        open: {
-            target: [`http://localhost:${devPort}`],
-        },
         port: devPort,
         setupMiddlewares: require('./mock'),
         // 注释掉的地方是前端配置代理访问后端的示例，如无特别需求，不建议使用！！！

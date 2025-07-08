@@ -106,3 +106,9 @@ $base-transition:
     // 导出圆角
     vab-border-radius: $base-border-radius;
 }
+
+:root {
+    --el-container-height: #{$base-keep-alive-height};
+    --el-margin: #{$base-margin};
+    --el-padding: #{$base-padding};
+}

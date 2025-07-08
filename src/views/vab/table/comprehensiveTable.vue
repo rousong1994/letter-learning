@@ -1,11 +1,5 @@
 <template>
-    <div class="comprehensive-table-container">
-        <el-alert
-            :closable="false"
-            show-icon
-            title="三级路由【缓存路由、固定表格高度、并根据窗口大小自适应】的示例。详情页请点击操作列按钮，支持tab多开并高亮左侧菜单"
-            type="success"
-        />
+    <div class="comprehensive-table-container auto-height-container">
         <vab-query-form>
             <vab-query-form-top-panel>
                 <el-form
@@ -20,64 +14,18 @@
                             placeholder="请输入标题"
                         />
                     </el-form-item>
-                    <el-form-item label="标题">
+                    <el-form-item label="作者">
                         <el-input
-                            v-model="queryForm.title"
-                            placeholder="请输入标题"
+                            v-model="queryForm.author"
+                            placeholder="请输入作者"
                         />
                     </el-form-item>
-                    <el-form-item v-show="!fold" label="标题">
-                        <el-input
-                            v-model="queryForm.title"
-                            placeholder="请输入标题"
-                        />
-                    </el-form-item>
-                    <el-form-item v-show="!fold" label="标题">
-                        <el-input
-                            v-model="queryForm.title"
-                            placeholder="请输入标题"
-                        />
-                    </el-form-item>
-                    <el-form-item v-show="!fold" label="标题">
-                        <el-input
-                            v-model="queryForm.title"
-                            placeholder="请输入标题"
-                        />
-                    </el-form-item>
-                    <el-form-item v-show="!fold" label="标题">
-                        <el-input
-                            v-model="queryForm.title"
-                            placeholder="请输入标题"
-                        />
-                    </el-form-item>
-                    <el-form-item v-show="!fold" label="标题">
-                        <el-input
-                            v-model="queryForm.title"
-                            placeholder="请输入标题"
-                        />
-                    </el-form-item>
-                    <el-form-item v-show="!fold" label="标题">
-                        <el-input
-                            v-model="queryForm.title"
-                            placeholder="请输入标题"
-                        />
-                    </el-form-item>
-                    <el-form-item v-show="!fold" label="标题">
-                        <el-input
-                            v-model="queryForm.title"
-                            placeholder="请输入标题"
-                        />
-                    </el-form-item>
-                    <el-form-item v-show="!fold" label="标题">
-                        <el-input
-                            v-model="queryForm.title"
-                            placeholder="请输入标题"
-                        />
-                    </el-form-item>
-                    <el-form-item v-show="!fold" label="标题">
-                        <el-input
-                            v-model="queryForm.title"
-                            placeholder="请输入标题"
+                    <el-form-item v-show="!fold" label="时间">
+                        <el-date-picker
+                            v-model="queryForm.datetime"
+                            placeholder="请选择日期"
+                            style="width: 192px"
+                            type="date"
                         />
                     </el-form-item>
                     <el-form-item>
@@ -112,7 +60,7 @@
                 >
                     删除
                 </el-button>
-                <el-button type="primary" @click="handleMessage">
+                <!-- <el-button type="primary" @click="handleMessage">
                     $baseMessage
                 </el-button>
                 <el-button type="primary" @click="handleAlert">
@@ -123,7 +71,7 @@
                 </el-button>
                 <el-button type="primary" @click="handleNotify">
                     $baseNotify
-                </el-button>
+                </el-button> -->
                 <el-button type="primary" @click="handleDetailStayTable">
                     停留在本页后台打开详情页后（不常用）
                 </el-button>
@@ -144,7 +92,6 @@
             v-loading="listLoading"
             border
             :data="list"
-            :height="height"
             @selection-change="setSelectRows"
             @sort-change="tableSortChange"
         >
@@ -290,7 +237,6 @@
             const $baseMessage = inject('$baseMessage')
             const $baseAlert = inject('$baseAlert')
             const $baseNotify = inject('$baseNotify')
-            const $baseTableHeight = inject('$baseTableHeight')
 
             const routesStore = useRoutesStore()
             const { getRoutes: routes } = storeToRefs(routesStore)
@@ -301,7 +247,6 @@
                 editRef: null,
                 tableSortRef: null,
                 fold: false,
-                height: $baseTableHeight(3) - 30,
                 list: [],
                 imageList: [],
                 listLoading: true,
@@ -311,6 +256,9 @@
                 queryForm: {
                     pageNo: 1,
                     pageSize: 10,
+                    title: '',
+                    author: '',
+                    datetime: '',
                 },
             })
 
@@ -359,11 +307,6 @@
             }
             const handleFold = () => {
                 state.fold = !state.fold
-                handleHeight()
-            }
-            const handleHeight = () => {
-                if (state.fold) state.height = $baseTableHeight(2) - 47
-                else state.height = $baseTableHeight(3) - 30
             }
             const tableSortChange = () => {
                 const imageList = []
@@ -501,12 +444,6 @@
                 }
             }
 
-            onBeforeMount(() => {
-                window.addEventListener('resize', handleHeight)
-            })
-            onUnmounted(() => {
-                window.removeEventListener('resize', handleHeight)
-            })
             onMounted(() => {
                 fetchData()
             })
@@ -518,7 +455,6 @@
                 queryData,
                 statusFilter,
                 handleFold,
-                handleHeight,
                 tableSortChange,
                 setSelectRows,
                 handleAdd,

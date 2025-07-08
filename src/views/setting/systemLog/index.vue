@@ -1,5 +1,5 @@
 <template>
-    <div class="system-log-container">
+    <div class="system-log-container auto-height-container">
         <vab-query-form>
             <vab-query-form-top-panel>
                 <el-form

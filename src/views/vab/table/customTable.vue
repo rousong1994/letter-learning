@@ -1,6 +1,6 @@
 <template>
     <div
-        class="custom-table-container"
+        class="custom-table-container auto-height-container"
         :class="{ 'vab-fullscreen': isFullscreen }"
     >
         <vab-query-form>
@@ -124,7 +124,6 @@
             v-loading="listLoading"
             :border="border"
             :data="list"
-            :height="height"
             :size="lineHeight"
             :stripe="stripe"
             @selection-change="setSelectRows"
@@ -210,13 +209,11 @@
         setup() {
             const $baseConfirm = inject('$baseConfirm')
             const $baseMessage = inject('$baseMessage')
-            const $baseTableHeight = inject('$baseTableHeight')
 
             const state = reactive({
                 tableSortRef: null,
                 editRef: null,
                 border: true,
-                height: $baseTableHeight(1),
                 stripe: false,
                 lineHeight: 'small',
                 isFullscreen: false,
@@ -302,11 +299,6 @@
 
             const clickFullScreen = () => {
                 state.isFullscreen = !state.isFullscreen
-                handleHeight()
-            }
-            const handleHeight = () => {
-                if (state.isFullscreen) state.height = $baseTableHeight(1) + 210
-                else state.height = $baseTableHeight(1)
             }
 
             const setSelectRows = (val) => {
@@ -359,7 +351,6 @@
                 handleSizeChange,
                 handleCurrentChange,
                 queryData,
-                handleHeight,
                 setSelectRows,
                 clickFullScreen,
                 fetchData,
