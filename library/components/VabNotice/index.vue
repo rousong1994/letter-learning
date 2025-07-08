@@ -61,7 +61,6 @@
             placement="bottom-end"
             popper-class="notice-popover"
             :show-arrow="false"
-            trigger="click"
             :width="380"
         >
             <template #reference>
