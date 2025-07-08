@@ -59,10 +59,6 @@
                     <vab-icon icon="vuejs-line" />
                     <span>{{ translate('shop vite') }}</span>
                 </el-dropdown-item>
-                <el-dropdown-item command="friendlyTip">
-                    <vab-icon icon="information-line" />
-                    <span>温馨提示</span>
-                </el-dropdown-item>
                 <el-dropdown-item command="logout">
                     <vab-icon icon="logout-circle-r-line" />
                     <span>{{ translate('退出登录') }}</span>

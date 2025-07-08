@@ -33,103 +33,325 @@
         notices.value = []
         $baseMessage('清空消息成功', 'success', 'vab-hey-message-success')
     }
+
+    const formatTime = (time: string) => {
+        const date = new Date(time)
+        const now = new Date()
+        const diff = now.getTime() - date.getTime()
+        const minutes = Math.floor(diff / 60000)
+        const hours = Math.floor(diff / 3600000)
+        const days = Math.floor(diff / 86400000)
+
+        if (minutes < 1) return '刚刚'
+        if (minutes < 60) return `${minutes}分钟前`
+        if (hours < 24) return `${hours}小时前`
+        if (days < 7) return `${days}天前`
+        return date.toLocaleDateString()
+    }
 </script>
 
 <template>
-    <el-badge v-if="theme.showNotice" type="danger" :value="badge">
-        <el-popover placement="bottom" trigger="hover" :width="300">
+    <el-badge
+        v-if="theme.showNotice"
+        class="notice-badge"
+        type="danger"
+        :value="badge"
+    >
+        <el-popover
+            placement="bottom-end"
+            popper-class="notice-popover"
+            :show-arrow="false"
+            trigger="click"
+            :width="380"
+        >
             <template #reference>
-                <vab-icon icon="notification-line" />
+                <div class="notice-trigger">
+                    <vab-icon icon="notification-line" />
+                </div>
             </template>
-            <el-tabs v-model="activeName" @tab-click="handleClick">
-                <el-tab-pane :label="translate('通知')" name="notice">
-                    <div class="notice-list">
-                        <el-scrollbar>
-                            <ul>
-                                <li
-                                    v-for="(item, index) in notices"
-                                    :key="index"
+
+            <div class="notice-container">
+                <div class="notice-header">
+                    <h3>{{ translate('消息中心') }}</h3>
+                    <el-button
+                        class="clear-btn"
+                        size="small"
+                        text
+                        type="primary"
+                        @click="handleClearNotice"
+                    >
+                        <vab-icon icon="delete-bin-line" />
+                        {{ translate('清空') }}
+                    </el-button>
+                </div>
+
+                <el-tabs
+                    v-model="activeName"
+                    class="notice-tabs"
+                    @tab-click="handleClick"
+                >
+                    <el-tab-pane :label="translate('通知')" name="notice">
+                        <div class="notice-list">
+                            <el-scrollbar height="320px">
+                                <div
+                                    v-if="notices.length === 0"
+                                    class="empty-state"
                                 >
-                                    <el-avatar :size="45" :src="item.image" />
-                                    <span v-html="item.notice" />
-                                </li>
-                            </ul>
-                        </el-scrollbar>
-                    </div>
-                </el-tab-pane>
-                <el-tab-pane :label="translate('邮件')" name="email">
-                    <div class="notice-list">
-                        <el-scrollbar>
-                            <ul>
-                                <li
-                                    v-for="(item, index) in notices"
-                                    :key="index"
+                                    <vab-icon
+                                        class="empty-icon"
+                                        icon="notification-off-line"
+                                    />
+                                    <p>{{ translate('暂无通知') }}</p>
+                                </div>
+                                <div v-else class="notice-items">
+                                    <div
+                                        v-for="(item, index) in notices"
+                                        :key="index"
+                                        class="notice-item"
+                                    >
+                                        <div class="notice-avatar">
+                                            <el-avatar
+                                                :size="40"
+                                                :src="item.image"
+                                            />
+                                            <div
+                                                v-if="!item.read"
+                                                class="notice-status"
+                                            ></div>
+                                        </div>
+                                        <div class="notice-content">
+                                            <div
+                                                class="notice-text"
+                                                v-html="item.notice"
+                                            ></div>
+                                            <div class="notice-time">
+                                                {{
+                                                    formatTime(
+                                                        item.time || new Date()
+                                                    )
+                                                }}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </el-scrollbar>
+                        </div>
+                    </el-tab-pane>
+                    <el-tab-pane :label="translate('邮件')" name="email">
+                        <div class="notice-list">
+                            <el-scrollbar height="320px">
+                                <div
+                                    v-if="notices.length === 0"
+                                    class="empty-state"
                                 >
-                                    <el-avatar :size="45" :src="item.image" />
-                                    <span>{{ item.email }}</span>
-                                </li>
-                            </ul>
-                        </el-scrollbar>
-                    </div>
-                </el-tab-pane>
-            </el-tabs>
-            <div class="notice-clear" @click="handleClearNotice">
-                <el-button text type="primary">
-                    <vab-icon icon="close-circle-line" />
-                    <span>{{ translate('清空消息') }}</span>
-                </el-button>
+                                    <vab-icon
+                                        class="empty-icon"
+                                        icon="mail-line"
+                                    />
+                                    <p>{{ translate('暂无邮件') }}</p>
+                                </div>
+                                <div v-else class="notice-items">
+                                    <div
+                                        v-for="(item, index) in notices"
+                                        :key="index"
+                                        class="notice-item"
+                                    >
+                                        <div class="notice-avatar">
+                                            <el-avatar
+                                                :size="40"
+                                                :src="item.image"
+                                            />
+                                            <div
+                                                v-if="!item.read"
+                                                class="notice-status"
+                                            ></div>
+                                        </div>
+                                        <div class="notice-content">
+                                            <div class="notice-text">
+                                                {{ item.email }}
+                                            </div>
+                                            <div class="notice-time">
+                                                {{
+                                                    formatTime(
+                                                        item.time || new Date()
+                                                    )
+                                                }}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </el-scrollbar>
+                        </div>
+                    </el-tab-pane>
+                </el-tabs>
             </div>
         </el-popover>
     </el-badge>
 </template>
 
 <style lang="scss" scoped>
-    :deep() {
-        .el-tabs__active-bar {
-            min-width: 28px;
+    .notice-badge {
+        :deep(.el-badge__content) {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a52);
         }
     }
 
-    .notice-list {
-        height: 29vh;
+    .notice-trigger {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+    }
 
-        ul {
-            padding: 0 15px 0 0;
-            margin: 0;
+    .notice-container {
+        .notice-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 20px 12px;
+            border-bottom: 1px solid var(--el-border-color-lighter);
 
-            li {
-                display: flex;
-                align-items: center;
-                padding: 10px 0 10px 0;
+            h3 {
+                margin: 0;
+                font-size: 16px;
+                font-weight: 600;
+                color: var(--el-text-color-primary);
+            }
 
-                :deep() {
-                    .el-avatar {
-                        flex-shrink: 0;
-                        width: 50px;
-                        height: 50px;
-                        border-radius: 50%;
+            .clear-btn {
+                padding: 4px 8px;
+                font-size: 12px;
+                border-radius: 3px;
+
+                &:hover {
+                    color: var(--el-color-danger);
+                    background: var(--el-color-danger-light-9);
+                }
+            }
+        }
+
+        .notice-tabs {
+            :deep(.el-tabs__header) {
+                padding: 0 20px;
+                margin: 0;
+
+                .el-tabs__nav-wrap {
+                    &::after {
+                        display: none;
                     }
                 }
 
-                span {
-                    margin-left: 10px;
+                .el-tabs__item {
+                    padding: 12px 16px;
+                    font-size: 14px;
+                    transition: all 0.3s ease;
+
+                    &.is-active {
+                        font-weight: 500;
+                        color: var(--el-color-primary);
+                    }
+
+                    &:hover {
+                        color: var(--el-color-primary);
+                    }
+                }
+
+                .el-tabs__active-bar {
+                    min-width: 28px;
+                }
+            }
+
+            :deep(.el-tabs__content) {
+                padding: 0;
+            }
+        }
+
+        .notice-list {
+            .empty-state {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                height: 200px;
+                color: var(--el-text-color-placeholder);
+
+                .empty-icon {
+                    margin-bottom: 12px;
+                    font-size: 48px;
+                    opacity: 0.6;
+                }
+
+                p {
+                    margin: 0;
+                    font-size: 14px;
+                }
+            }
+
+            .notice-items {
+                padding: 8px 0;
+
+                .notice-item {
+                    display: flex;
+                    align-items: flex-start;
+                    padding: 12px 20px;
+                    margin: 0 8px;
+                    cursor: pointer;
+                    border-radius: 8px;
+                    transition: all 0.3s ease;
+
+                    &:hover {
+                        background: var(--el-fill-color-light);
+                    }
+
+                    .notice-avatar {
+                        position: relative;
+                        flex-shrink: 0;
+                        margin-right: 12px;
+
+                        .notice-status {
+                            position: absolute;
+                            top: -2px;
+                            right: -2px;
+                            width: 8px;
+                            height: 8px;
+                            background: var(--el-color-danger);
+                            border: 2px solid #fff;
+                            border-radius: 50%;
+                        }
+                    }
+
+                    .notice-content {
+                        flex: 1;
+                        min-width: 0;
+
+                        .notice-text {
+                            margin-bottom: 4px;
+                            font-size: 14px;
+                            line-height: 1.5;
+                            color: var(--el-text-color-primary);
+                            word-break: break-all;
+                        }
+
+                        .notice-time {
+                            font-size: 12px;
+                            color: var(--el-text-color-placeholder);
+                        }
+                    }
                 }
             }
         }
     }
+</style>
 
-    .notice-clear {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 10px 0 0 0;
-        font-size: 14px;
-        text-align: center;
-        cursor: pointer;
-        border-top: 1px solid #e8eaec;
+<style lang="scss">
+    .notice-popover {
+        padding: 0 !important;
+        border: 1px solid var(--el-border-color-lighter) !important;
+        border-radius: 12px !important;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12) !important;
 
-        i {
-            margin-right: 3px;
+        .el-popover__title {
+            display: none;
         }
     }
 </style>

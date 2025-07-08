@@ -109,10 +109,9 @@
                     color: '#b37feb',
                 },
                 {
-                    click: 'handleMore',
                     icon: 'notification-2-line',
-                    title: '公告',
-                    link: '',
+                    title: '温馨提示',
+                    link: '/friendly-tip',
                     color: '#ff85c0',
                 },
             ]
