@@ -3,10 +3,10 @@
     import { translate } from '@/i18n'
 
     const $pub: any = inject('$pub')
-    const $baseMessage: any = inject('$baseMessage')
+    //const $baseMessage: any = inject('$baseMessage')
 
     const settingsStore: any = useSettingsStore()
-    const { theme } = storeToRefs(settingsStore)
+    const { theme }: any = storeToRefs(settingsStore)
 
     const handleOpenTheme = () => {
         $pub('theme')
@@ -17,30 +17,30 @@
     const buy = () => {
         window.open('https://vuejs-core.cn/authorization')
     }
-    const getCode = () => {
-        if (process.env.NODE_ENV === 'development') $pub('get-code')
-        else
-            ElMessageBox.prompt(
-                '请输入密码(密码在购买时获得，跳转后需登录购买时绑定的github账号)',
-                '温馨提示',
-                {
-                    confirmButtonText: '确定',
-                    cancelButtonText: '取消',
-                }
-            )
-                .then(({ value }) => {
-                    if (value !== 'vabp') {
-                        $baseMessage(
-                            '密码不正确！',
-                            'error',
-                            'vab-hey-message-error'
-                        )
-                        return
-                    }
-                    $pub('get-code')
-                })
-                .catch(() => {})
-    }
+    // const getCode = () => {
+    //     if (process.env.NODE_ENV === 'development') $pub('get-code')
+    //     else
+    //         ElMessageBox.prompt(
+    //             '请输入密码(密码在购买时获得，跳转后需登录购买时绑定的github账号)',
+    //             '温馨提示',
+    //             {
+    //                 confirmButtonText: '确定',
+    //                 cancelButtonText: '取消',
+    //             }
+    //         )
+    //             .then(({ value }) => {
+    //                 if (value !== 'vabp') {
+    //                     $baseMessage(
+    //                         '密码不正确！',
+    //                         'error',
+    //                         'vab-hey-message-error'
+    //                     )
+    //                     return
+    //                 }
+    //                 $pub('get-code')
+    //             })
+    //             .catch(() => {})
+    // }
 
     const removeLocalStorage = () => {
         localStorage.clear()
@@ -68,12 +68,12 @@
                 <p>{{ translate('购买源码') }}</p>
             </a>
         </li>
-        <li @click="getCode">
+        <!-- <li @click="getCode">
             <a>
                 <vab-icon icon="file-copy-line" />
                 <p>{{ translate('拷贝源码') }}</p>
             </a>
-        </li>
+        </li> -->
         <li @click="removeLocalStorage">
             <a>
                 <vab-icon icon="delete-bin-4-line" />
@@ -96,7 +96,7 @@
         text-align: center;
         cursor: pointer;
         background: var(--el-color-white);
-        border: 1px solid $base-border-color;
+        border: 1px solid #{$base-border-color};
         border-top-left-radius: $base-border-radius + 3;
         border-bottom-left-radius: $base-border-radius + 3;
         box-shadow: 0 0 50px 0 rgb(82 63 105 / 15%);
@@ -157,9 +157,9 @@
                     padding: 0;
                     margin: 0;
                     overflow: hidden;
+                    text-overflow: ellipsis;
                     font-size: $base-font-size-small;
                     line-height: 25px;
-                    text-overflow: ellipsis;
                     white-space: nowrap;
                 }
             }
