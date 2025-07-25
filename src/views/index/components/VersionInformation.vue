@@ -71,18 +71,27 @@
                         <td>授权渠道</td>
                         <td colspan="3">
                             <a
+                                href="https://api.vuejs-core.cn/pay/alipayPageRedirect?amount=799"
+                                target="_blank"
+                            >
+                                <el-button type="primary">一键购买</el-button>
+                            </a>
+                            <a
                                 href="https://vuejs-core.cn/authorization"
                                 target="_blank"
                             >
-                                <el-button type="primary">
+                                <el-button plain type="primary">
                                     购买源码 ￥799
                                 </el-button>
                             </a>
+
                             <a
                                 href="https://github.com/zxwk1998/vue-admin-better/"
                                 target="_blank"
                             >
-                                <el-button type="warning">开源免费版</el-button>
+                                <el-button plain type="warning">
+                                    开源免费版
+                                </el-button>
                             </a>
                         </td>
                     </tr>
