@@ -91,12 +91,12 @@ module.exports = defineConfig({
     },
     configureWebpack() {
         return {
-            // cache: {
-            //     type: 'filesystem',
-            //     buildDependencies: {
-            //         config: [__filename],
-            //     },
-            // },
+            cache: {
+                type: 'filesystem',
+                buildDependencies: {
+                    config: [__filename],
+                },
+            },
             resolve: {
                 alias: {
                     '~': resolve(__dirname, '.'),
