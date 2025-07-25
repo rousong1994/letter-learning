@@ -79,8 +79,8 @@
 </template>
 
 <script lang="ts" setup>
-    import { CircleCloseFilled, SuccessFilled } from '@element-plus/icons-vue'
     import { ref } from 'vue'
+    import { CircleCloseFilled, SuccessFilled } from '@element-plus/icons-vue'
 
     defineOptions({
         name: 'PricingTemplate',

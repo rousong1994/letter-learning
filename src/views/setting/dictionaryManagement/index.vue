@@ -105,8 +105,9 @@
 </template>
 
 <script>
-    import { doDelete, getList, getTree } from '@/api/dictionaryManagement'
     import { Plus } from '@element-plus/icons-vue'
+    import { doDelete, getList, getTree } from '@/api/dictionaryManagement'
+
     export default defineComponent({
         name: 'DictionaryManagement',
         components: {

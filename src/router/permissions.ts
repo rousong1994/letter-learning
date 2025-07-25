@@ -1,10 +1,10 @@
 /**
  * @description 路由守卫，目前两种模式：all模式与intelligence模式
  */
+import VabProgress from 'nprogress'
 import { useUserStore } from '@/store/modules/user'
 import { useRoutesStore } from '@/store/modules/routes'
 import { useSettingsStore } from '@/store/modules/settings'
-import VabProgress from 'nprogress'
 import 'nprogress/nprogress.css'
 import getPageTitle from '@/utils/pageTitle'
 import { toLoginRoute } from '@/utils/routes'
@@ -14,6 +14,7 @@ import {
     routesWhiteList,
     supportVisit,
 } from '@/config'
+
 import type { Router } from 'vue-router'
 
 export function setupPermissions(router: Router) {

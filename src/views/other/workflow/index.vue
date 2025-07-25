@@ -48,7 +48,6 @@
     import Control from './components/lFComponents/Control'
     import PropertyDialog from './components/propertySetting/PropertyDialog'
     import DataDialog from './components/lFComponents/DataDialog'
-
     import {
         registerDownload,
         registerEnd,

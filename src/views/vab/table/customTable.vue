@@ -196,9 +196,9 @@
 </template>
 
 <script>
-    import { doDelete, getList } from '@/api/table'
     import VabDraggable from 'vuedraggable'
     import { Delete, Plus, Search, Setting } from '@element-plus/icons-vue'
+    import { doDelete, getList } from '@/api/table'
 
     export default defineComponent({
         name: 'CustomTable',
@@ -395,6 +395,7 @@
         }
     }
 </style>
+
 <style lang="scss">
     html body .custom-table-checkbox {
         [class*='ri'] {

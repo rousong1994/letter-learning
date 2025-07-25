@@ -2,11 +2,13 @@
 <template>
     <span>{{ displayValue }}</span>
 </template>
+
 <script>
     import {
         cancelAnimationFrame,
         requestAnimationFrame,
     } from './requestAnimationFrame'
+
     export default {
         name: 'VabCount',
         props: {

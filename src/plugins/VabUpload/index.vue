@@ -70,8 +70,8 @@
 </template>
 
 <script>
-    import { useUserStore } from '@/store/modules/user'
     import _ from 'lodash'
+    import { useUserStore } from '@/store/modules/user'
 
     export default defineComponent({
         name: 'VabUpload',

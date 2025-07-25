@@ -1,7 +1,7 @@
 import { App } from 'vue'
-import { loadingText, messageDuration } from '@/config'
 import mitt from 'mitt'
 import _ from 'lodash'
+import { loadingText, messageDuration } from '@/config'
 import { globalPropertiesType } from '/#/library'
 
 export let gp: globalPropertiesType

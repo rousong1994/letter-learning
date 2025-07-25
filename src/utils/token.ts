@@ -1,5 +1,5 @@
-import { storage, tokenTableName } from '@/config'
 import cookie from 'js-cookie'
+import { storage, tokenTableName } from '@/config'
 
 /**
  * @description 获取token

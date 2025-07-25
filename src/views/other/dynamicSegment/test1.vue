@@ -6,8 +6,8 @@
 </template>
 
 <script>
-    import { useTabsStore } from '@/store/modules/tabs'
     import VabJsonViewer from 'vue-json-viewer'
+    import { useTabsStore } from '@/store/modules/tabs'
 
     export default defineComponent({
         name: 'Test1',

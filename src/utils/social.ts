@@ -1,5 +1,5 @@
-import router from '@/router'
 import qs from 'qs'
+import router from '@/router'
 
 let _win: any
 let _winTime: any

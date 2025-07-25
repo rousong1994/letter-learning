@@ -6,12 +6,12 @@ import { useTabsStore } from './tabs'
 import { useRoutesStore } from './routes'
 import { useSettingsStore } from './settings'
 import type { UserModuleType } from '/#/store'
+import { gp } from '@gp'
 import { getUserInfo, login, logout, socialLogin } from '@/api/user'
 import { getToken, removeToken, setToken } from '@/utils/token'
 import { resetRouter } from '@/router'
 import { isArray, isString } from '@/utils/validate'
 import { tokenName } from '@/config'
-import { gp } from '@gp'
 
 export const useUserStore = defineStore('user', {
     state: (): UserModuleType => ({

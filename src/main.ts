@@ -1,18 +1,18 @@
 import { createApp } from 'vue'
 import App from './App.vue'
+import { baseURL, pwa } from './config'
 import { setupVab } from '~/library'
 import { setupI18n } from '@/i18n'
 import { setupStore } from '@/store'
 import { setupRouter } from '@/router'
 import { validateSecretKey } from '@/utils'
 
-validateSecretKey()
-
 /**
  * @description 正式环境默认使用mock，正式项目记得注释后再打包
  */
-import { baseURL, pwa } from './config'
 import { isExternal } from '@/utils/validate'
+
+validateSecretKey()
 
 const app = createApp(App)
 

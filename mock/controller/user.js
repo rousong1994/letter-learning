@@ -1,4 +1,5 @@
 const { Random } = require('mockjs')
+
 const tokens = {
     admin: `admin-token-${Random.guid()}-${Date.now()}`,
     editor: `editor-token-${Random.guid()}-${Date.now()}`,

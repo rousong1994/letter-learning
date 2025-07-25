@@ -98,8 +98,8 @@
 </template>
 
 <script>
-    import { doDelete, getList } from '@/api/departmentManagement'
     import { Delete, Plus, Search } from '@element-plus/icons-vue'
+    import { doDelete, getList } from '@/api/departmentManagement'
 
     export default defineComponent({
         name: 'DepartmentManagement',

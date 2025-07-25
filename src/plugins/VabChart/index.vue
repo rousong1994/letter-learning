@@ -278,6 +278,7 @@
         graphic: echarts.graphic,
     })
 </script>
+
 <style>
     .echarts {
         width: 600px;

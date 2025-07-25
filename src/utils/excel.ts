@@ -1,6 +1,7 @@
 import { saveAs } from 'file-saver'
-import type { BookType } from 'xlsx'
 import { SSF, utils, write } from 'xlsx'
+
+import type { BookType } from 'xlsx'
 
 function generateArray(table: any) {
     const out: any[] = []

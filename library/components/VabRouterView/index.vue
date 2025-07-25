@@ -1,10 +1,10 @@
 <script lang="ts" setup>
+    import VabProgress from 'nprogress'
     import { useSettingsStore } from '@/store/modules/settings'
     import { useTabsStore } from '@/store/modules/tabs'
     import { handleActivePath } from '@/utils/routes'
     import { keepAliveMaxNum } from '@/config'
     import { VabRouteRecord } from '/#/router'
-    import VabProgress from 'nprogress'
 
     const route = useRoute()
 

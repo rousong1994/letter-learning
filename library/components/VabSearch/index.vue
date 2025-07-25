@@ -1,8 +1,8 @@
 <script lang="ts" setup>
     import { computed, nextTick, onMounted, onUnmounted, ref } from 'vue'
     import { useRouter } from 'vue-router'
-    import { useRoutesStore } from '@/store/modules/routes'
     import { storeToRefs } from 'pinia'
+    import { useRoutesStore } from '@/store/modules/routes'
 
     const isMac = /macintosh|mac os x/i.test(navigator.userAgent)
     const MOD_KEY = isMac ? 'metaKey' : 'ctrlKey'

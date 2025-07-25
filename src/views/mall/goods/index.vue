@@ -85,8 +85,8 @@
 </template>
 
 <script>
-    import { getList } from '@/api/goods'
     import { Search } from '@element-plus/icons-vue'
+    import { getList } from '@/api/goods'
 
     export default defineComponent({
         name: 'Goods',

@@ -1,8 +1,8 @@
+import { createI18n } from 'vue-i18n'
+import en from './locales/en.json'
 import pinia from '@/store'
 import { useSettingsStore } from '@/store/modules/settings'
-import { createI18n } from 'vue-i18n'
 import type { LanguageType } from '/#/store'
-import en from './locales/en.json'
 
 const messages: Record<LanguageType, any> = {
     en: {

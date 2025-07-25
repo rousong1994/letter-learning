@@ -106,8 +106,8 @@
 </template>
 
 <script>
-    import { getList } from '@/api/table'
     import { Edit, Search } from '@element-plus/icons-vue'
+    import { getList } from '@/api/table'
 
     export default defineComponent({
         name: 'InlineEditTable',

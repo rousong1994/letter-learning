@@ -132,8 +132,8 @@
 </template>
 
 <script>
-    import { getList } from '@/api/systemLog'
     import { Search } from '@element-plus/icons-vue'
+    import { getList } from '@/api/systemLog'
 
     export default defineComponent({
         name: 'SystemLog',

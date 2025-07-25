@@ -40,8 +40,8 @@
 </template>
 
 <script>
-    import { isExternal } from '@/utils/validate'
     import { Search } from '@element-plus/icons-vue'
+    import { isExternal } from '@/utils/validate'
 
     export default defineComponent({
         name: 'IframeSearch',

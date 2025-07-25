@@ -121,8 +121,8 @@
 </template>
 
 <script>
-    import { doDelete, getList } from '@/api/userManagement'
     import { Delete, Plus, Search } from '@element-plus/icons-vue'
+    import { doDelete, getList } from '@/api/userManagement'
 
     export default defineComponent({
         name: 'UserManagement',

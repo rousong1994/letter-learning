@@ -292,6 +292,7 @@
 </template>
 
 <script>
+    import { Random } from 'mockjs'
     import { useAclStore } from '@/store/modules/acl'
     import { useUserStore } from '@/store/modules/user'
     import {
@@ -303,7 +304,6 @@
     import { getList } from '@/api/router'
     import { filterRoutes } from '@/utils/routes'
     import { expireToken } from '@/api/refreshToken'
-    import { Random } from 'mockjs'
 
     export default defineComponent({
         name: 'Permission',

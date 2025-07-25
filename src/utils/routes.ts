@@ -1,5 +1,5 @@
-import qs from 'qs'
 import { resolve } from 'path'
+import qs from 'qs'
 import type { VabRoute, VabRouteRecord } from '/#/router'
 import { hasPermission } from '@/utils/permission'
 import { isExternal } from '@/utils/validate'

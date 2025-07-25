@@ -46,6 +46,7 @@
         },
     })
 </script>
+
 <style>
     .property-dialog {
         padding: 20px;

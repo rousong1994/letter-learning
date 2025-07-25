@@ -55,6 +55,7 @@
         }
     }
 </script>
+
 <template>
     <vab-card shadow="hover">
         <template #header>

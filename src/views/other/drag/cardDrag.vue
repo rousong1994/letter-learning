@@ -30,8 +30,8 @@
 
 <script lang="ts" setup>
     import _ from 'lodash'
-    import { getIconList } from '@/api/remixIcon'
     import VabDraggable from 'vuedraggable'
+    import { getIconList } from '@/api/remixIcon'
 
     defineOptions({
         name: 'CardDrag',

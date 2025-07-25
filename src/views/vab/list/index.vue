@@ -74,8 +74,8 @@
 </template>
 
 <script>
-    import { getList } from '@/api/table'
     import { Search } from '@element-plus/icons-vue'
+    import { getList } from '@/api/table'
 
     export default defineComponent({
         name: 'List',

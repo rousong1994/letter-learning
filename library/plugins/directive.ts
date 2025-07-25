@@ -1,4 +1,5 @@
 import type { App, DirectiveBinding } from 'vue'
+
 import { hasPermission } from '@/utils/permission'
 
 export default {

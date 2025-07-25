@@ -16,8 +16,9 @@
 
 <script lang="ts">
     import '@wangeditor/editor/dist/css/style.css'
-    import type { IDomEditor } from '@wangeditor/editor'
     import { Editor, Toolbar } from '@wangeditor/editor-for-vue'
+
+    import type { IDomEditor } from '@wangeditor/editor'
 
     export default defineComponent({
         name: 'WangEditor',

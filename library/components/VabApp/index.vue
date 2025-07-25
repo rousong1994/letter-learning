@@ -1,6 +1,6 @@
 <script lang="ts" setup>
-    import { pwa } from '@/config'
     import { useHead } from '@vueuse/head'
+    import { pwa } from '@/config'
     import { enLocale, zhLocale } from '@/i18n'
 
     const route = useRoute()
@@ -29,6 +29,7 @@
         ],
     })
 </script>
+
 <template>
     <el-config-provider
         :button="{

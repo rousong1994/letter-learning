@@ -18,6 +18,7 @@ module.exports = defineConfig({
         ecmaVersion: 2020,
     },
     rules: {
+        'import-x/order': 'off',
         '@typescript-eslint/ban-ts-comment': 'off',
         '@typescript-eslint/no-empty-function': 'off',
         '@typescript-eslint/no-explicit-any': 'off',

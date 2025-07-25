@@ -1,9 +1,10 @@
+const path = require('path')
 const chokidarNext = require('chokidar')
 const bodyParser = require('body-parser')
 const chalkNext = require('chalk')
-const path = require('path')
 const { mock } = require('mockjs')
 const { baseURL } = require('../src/config')
+
 const mockDir = path.join(process.cwd(), 'mock')
 const { handleMockArray } = require('./utils')
 

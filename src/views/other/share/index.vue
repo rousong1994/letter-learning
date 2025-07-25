@@ -84,6 +84,7 @@
         },
     })
 </script>
+
 <style lang="scss" scoped>
     .share-container {
         :deep() {

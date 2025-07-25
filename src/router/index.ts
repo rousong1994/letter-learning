@@ -1,7 +1,6 @@
 /**
  * @description router全局配置，如有必要可分文件抽离，其中asyncRoutes只有在intelligence模式下才会用到，pro版只支持remixIcon图标，具体配置请查看vip群文档
  */
-import type { RouteRecordName, RouteRecordRaw } from 'vue-router'
 import type { VabRouteRecord } from '/#/router'
 import {
     createRouter,
@@ -10,6 +9,9 @@ import {
 } from 'vue-router'
 import Layout from '@vab/layouts/index.vue'
 import { setupPermissions } from './permissions'
+
+import type { RouteRecordName, RouteRecordRaw } from 'vue-router'
+
 import { authentication, isHashRouterMode, publicPath } from '@/config'
 
 export const constantRoutes: VabRouteRecord[] = [
