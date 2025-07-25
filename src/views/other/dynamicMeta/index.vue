@@ -83,7 +83,7 @@
 <script>
     import { useTabsStore } from '@/store/modules/tabs'
     import { useRoutesStore } from '@/store/modules/routes'
-    import getPageTitle from '@/utils/pageTitle'
+    import getPageTitle, { setCustomTitle } from '@/utils/pageTitle'
     import VabIconSelector from '@/plugins/VabIconSelector'
 
     export default defineComponent({
@@ -115,7 +115,11 @@
                 changeMenuMeta({ name, meta })
             }
             const handleMeta = (name, meta) => {
-                if (meta.title) document.title = getPageTitle(meta.title)
+                if (meta.title) {
+                    // 设置自定义标题并更新浏览器标题
+                    setCustomTitle(meta.title)
+                    document.title = getPageTitle(meta.title)
+                }
                 changeMenuMeta({ name, meta })
                 changeTabsMeta({ name, meta })
             }

@@ -24,9 +24,14 @@ export const useTabsStore = defineStore('tabs', {
             const target = this.visitedRoutes.find(
                 (item: VabRouteRecord) => item.path === route.path
             )
-            if (target && !route.meta.dynamicNewTab)
+            if (target && !route.meta.dynamicNewTab) {
+                // 保留之前修改过的meta信息，只更新原始的meta信息
+                const modifiedMeta = { ...target.meta }
                 Object.assign(target, route)
-            else if (!target) this.visitedRoutes.push(Object.assign({}, route))
+                // 合并保留的meta信息和新的meta信息
+                target.meta = { ...target.meta, ...modifiedMeta }
+            } else if (!target)
+                this.visitedRoutes.push(Object.assign({}, route))
 
             //应对极特殊情况：没有配置noClosable的情况，默认使当前tab不可关闭
             if (
