@@ -106,6 +106,17 @@ export const asyncRoutes: VabRouteRecord[] = [
                 },
             },
             {
+                path: 'pricing',
+                name: 'Pricing',
+                component: () => import('@/views/index/Pricing.vue'),
+                meta: {
+                    title: '授权与定价',
+                    guard: ['Admin'],
+                    icon: 'price-tag-3-line',
+                    badge: 'Hot',
+                },
+            },
+            {
                 path: 'friendly-tip',
                 name: 'FriendlyTip',
                 component: () => import('@/views/index/FriendlyTip.vue'),

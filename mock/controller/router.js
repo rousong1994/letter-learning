@@ -51,6 +51,27 @@ const List = [
                     dot: true,
                 },
             },
+            {
+                path: 'pricing',
+                name: 'Pricing',
+                component: '@/views/index/Pricing.vue',
+                meta: {
+                    title: '授权与定价',
+                    guard: ['Admin'],
+                    icon: 'price-tag-3-line',
+                    badge: 'Hot',
+                },
+            },
+            {
+                path: 'friendly-tip',
+                name: 'FriendlyTip',
+                component: '@/views/index/FriendlyTip.vue',
+                meta: {
+                    title: '温馨提示',
+                    icon: 'information-line',
+                    hidden: true,
+                },
+            },
         ],
     },
     {
