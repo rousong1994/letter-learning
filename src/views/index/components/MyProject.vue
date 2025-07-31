@@ -38,20 +38,28 @@
             const list = [
                 {
                     title: 'vue-admin-better',
-                    description: '一款绝佳的中后台前端开发管理框架',
+                    description:
+                        '一款基于rapack + element-ui开发的绝佳的中后台前端开发管理框架',
                     colorFrom: 'var(--el-color-primary)',
                     colorTo: 'var(--el-color-transition)',
                     icon: 'vuejs-line',
-                    url: 'https://github.com/zxwk1998/vue-admin-better/tree/master',
+                    url: 'https://github.com/zxwk1998/vue-admin-better',
                 },
                 {
-                    title: 'vue-admin-arco(vue3.x)',
-                    description:
-                        '一款基于vue3.x + vite + ts + arco-design-pro-vue修改的前端框架',
+                    title: 'vue-admin-arco',
+                    description: '一款基于vite + arco-design开发的前端框架',
                     colorFrom: 'var(--el-color-primary)',
                     colorTo: 'var(--el-color-transition)',
                     icon: 'dashboard-line',
                     url: 'https://github.com/zxwk1998/vue-admin-arco',
+                },
+                {
+                    title: 'vue3-admin-better',
+                    description: '一款基于rapack + element-plus开发的前端框架',
+                    colorFrom: 'var(--el-color-primary)',
+                    colorTo: 'var(--el-color-transition)',
+                    icon: 'dashboard-line',
+                    url: 'https://github.com/zxwk1998/vue3-admin-better',
                 },
             ]
 
