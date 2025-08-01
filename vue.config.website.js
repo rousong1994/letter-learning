@@ -41,6 +41,7 @@ module.exports = defineConfig({
     outputDir,
     lintOnSave,
     transpileDependencies,
+    parallel: true, // 启用多进程处理
     devServer: {
         compress: true,
         client: {
@@ -91,6 +92,13 @@ module.exports = defineConfig({
     },
     configureWebpack() {
         return {
+            cache: {
+                type: 'filesystem',
+                buildDependencies: {
+                    config: [__filename],
+                },
+                version: pkg.version, // 添加版本号，版本变更时自动刷新缓存
+            },
             resolve: {
                 alias: {
                     '~': resolve(__dirname, '.'),
@@ -124,6 +132,16 @@ module.exports = defineConfig({
             )
             process.exit()
         }
+
+        // 优化构建速度
+        config.module.rule('vue').use('thread-loader').loader('thread-loader')
+
+        // 优化构建速度，跳过node_modules中已编译的文件
+        config.module
+            .rule('js')
+            .exclude.add(/node_modules\/core-js/)
+            .end()
+
         createChainWebpack(process.env.NODE_ENV, config)
     },
     runtimeCompiler: false,

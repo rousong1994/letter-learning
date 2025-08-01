@@ -9,6 +9,21 @@ module.exports = {
             automaticNameDelimiter: '-',
             chunks: 'all',
             cacheGroups: {
+                // 默认缓存组
+                default: {
+                    minChunks: 2,
+                    priority: -20,
+                    reuseExistingChunk: true,
+                },
+                // 公共chunk
+                common: {
+                    name: 'vab-common',
+                    minChunks: 2,
+                    priority: -10,
+                    chunks: 'initial',
+                    maxInitialRequests: 5,
+                    minSize: 0,
+                },
                 chunk: {
                     name: 'vab-chunk',
                     test: /[\\/]node_modules[\\/]/,
@@ -28,6 +43,7 @@ module.exports = {
                     name: 'element-plus',
                     test: /[\\/]node_modules[\\/]_?element-plus(.*)/,
                     priority: 30,
+                    chunks: 'all',
                 },
                 extra: {
                     name: 'vab-plugins',
@@ -44,13 +60,15 @@ module.exports = {
                     test: /[\\/]node_modules[\\/]_?xlsx(.*)/,
                     priority: 60,
                 },
-                // 根据使用模块抽取公共代码
-                // echarts: {
-                //   name: 'echarts',
-                //   test: /[\\/]node_modules[\\/](echarts|zrender|tslib)[\\/]/,
-                //   priority: 50,
-                // },
+                echarts: {
+                    name: 'echarts',
+                    test: /[\\/]node_modules[\\/](echarts|zrender)[\\/]/,
+                    priority: 65,
+                    chunks: 'all',
+                },
             },
         })
+        // 配置runtimeChunk
+        config.optimization.runtimeChunk('single')
     },
 }

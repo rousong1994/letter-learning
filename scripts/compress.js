@@ -2,13 +2,8 @@ const fs = require('fs')
 const path = require('path')
 const archiver = require('archiver')
 
-// 获取当前时间戳
-const timestamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19)
-const packageJson = require('../package.json')
-const version = packageJson.version
-
 // 压缩文件名
-const zipFileName = `admin-plus-v${version}-${timestamp}.zip`
+const zipFileName = `dist.zip`
 const zipFilePath = path.join(__dirname, '..', 'dist', zipFileName)
 
 // 创建输出流
