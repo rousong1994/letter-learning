@@ -131,12 +131,12 @@
         ul {
             padding: 0;
             margin: 0;
-            list-style: none;
             outline: none;
+            list-style: none;
 
             .list-item {
                 padding: $base-padding;
-                border-bottom: 1px solid $base-border-color;
+                border-bottom: 1px solid #{$base-border-color};
 
                 &-meta {
                     display: flex;
@@ -177,8 +177,8 @@
                         height: 61px;
                         margin-left: 40px;
                         font-size: 14px;
-                        color: rgb(0 0 0 / 45%);
                         vertical-align: middle;
+                        color: rgb(0 0 0 / 45%);
 
                         > span {
                             line-height: 30px;

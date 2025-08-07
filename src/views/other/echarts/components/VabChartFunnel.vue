@@ -1,6 +1,6 @@
 <template>
     <el-col :lg="8" :md="12" :sm="24" :xl="6" :xs="24">
-        <vab-card shadow="hover" skeleton>
+        <vab-card shadow="never">
             <template #header>
                 <span>{{ title }}</span>
             </template>

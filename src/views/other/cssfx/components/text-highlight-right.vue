@@ -14,9 +14,9 @@
         z-index: -1;
         content: '';
         background-color: #1890ff;
-        transition: transform 0.2s ease-in-out;
         transform: scaleX(0);
         transform-origin: right center;
+        transition: transform 0.2s ease-in-out;
     }
 
     span:hover::before {

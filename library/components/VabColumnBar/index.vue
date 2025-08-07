@@ -260,8 +260,8 @@
             align-items: center;
             width: $base-left-menu-width-min;
             overflow: hidden;
-            text-align: center;
             text-overflow: ellipsis;
+            text-align: center;
             word-break: break-all;
             white-space: nowrap;
 
@@ -352,7 +352,7 @@
                 border: 0;
 
                 .el-divider {
-                    margin: 0 0 $base-margin 0;
+                    margin: 0 0 #{$base-margin} 0;
                     background-color: #f6f6f6;
 
                     &__text {
@@ -365,10 +365,10 @@
                     height: $base-menu-item-height;
 
                     overflow: hidden;
-                    line-height: $base-menu-item-height;
                     text-overflow: ellipsis;
-                    white-space: nowrap;
+                    line-height: $base-menu-item-height;
                     vertical-align: middle;
+                    white-space: nowrap;
 
                     @include active;
                 }

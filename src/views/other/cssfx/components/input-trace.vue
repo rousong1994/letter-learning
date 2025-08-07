@@ -66,8 +66,8 @@
 
     .right {
         right: 0;
-        transition-delay: 0.05s;
         transform-origin: top right;
+        transition-delay: 0.05s;
     }
 
     input:focus ~ .right {
@@ -77,8 +77,8 @@
 
     .top {
         top: 0;
-        transition-delay: 0.15s;
         transform-origin: top left;
+        transition-delay: 0.15s;
     }
 
     input:focus ~ .top {
@@ -88,8 +88,8 @@
 
     .left {
         left: 0;
-        transition-delay: 0.25s;
         transform-origin: bottom left;
+        transition-delay: 0.25s;
     }
 
     input:focus ~ .left {

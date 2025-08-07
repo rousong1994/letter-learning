@@ -15,9 +15,9 @@
         height: 2px;
         content: '';
         background-color: #1890ff;
-        transition: transform 0.3s ease-in-out;
         transform: translate(-50%, 0) scaleX(0);
         transform-origin: center;
+        transition: transform 0.3s ease-in-out;
     }
 
     span:hover::before {

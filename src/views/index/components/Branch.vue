@@ -1,5 +1,5 @@
 <template>
-    <vab-card class="branch" shadow="hover" skeleton>
+    <vab-card class="branch" shadow="never">
         <template #header>
             <span>
                 <vab-icon icon="donut-chart-fill" />

@@ -381,9 +381,9 @@
 
                             &.is-active {
                                 color: var(--el-color-primary);
+                                outline: none;
                                 background: var(--el-color-primary-light-9);
                                 border: 1px solid var(--el-color-primary);
-                                outline: none;
                             }
 
                             &:hover {
@@ -416,14 +416,14 @@
                             height: $base-tag-item-height;
                             margin-right: 5px;
                             line-height: $base-tag-item-height;
-                            border: 0;
                             outline: none;
+                            border: 0;
                             transition: padding 0.3s
                                 cubic-bezier(0.645, 0.045, 0.355, 1) !important;
 
                             &.is-active {
-                                background: var(--el-color-primary-light-9);
                                 outline: none;
+                                background: var(--el-color-primary-light-9);
 
                                 &:after {
                                     width: 100%;
@@ -484,8 +484,8 @@
                             margin-right: -18px;
                             line-height: $base-tag-item-height + 4;
                             text-align: center;
-                            border: 0;
                             outline: none;
+                            border: 0;
                             transition: padding 0.3s
                                 cubic-bezier(0.645, 0.045, 0.355, 1) !important;
                             &.is-closable:hover {
@@ -495,8 +495,8 @@
                             &.is-active {
                                 padding: 0 30px 0 30px;
                                 color: var(--el-color-primary);
-                                background: var(--el-color-primary-light-9);
                                 outline: none;
+                                background: var(--el-color-primary-light-9);
                                 mask: url('~@/assets/tabs_images/vab-tab.png');
                                 mask-size: 100% 100%;
 

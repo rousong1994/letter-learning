@@ -12,9 +12,9 @@
         font-size: inherit;
         color: white;
         cursor: pointer;
+        outline: none;
         background-color: hsl(236deg 32% 26%);
         border: none;
-        outline: none;
     }
 
     button::after {
@@ -29,7 +29,7 @@
     }
 
     button:hover::after {
-        transition: transform 0.45s ease-in-out;
         transform: translate3d(200%, 0, 0) rotate(35deg);
+        transition: transform 0.45s ease-in-out;
     }
 </style>

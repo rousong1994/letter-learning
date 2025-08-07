@@ -35,8 +35,8 @@
     span {
         position: absolute;
         background-color: #1890ff;
-        transition: transform 0.5s ease;
         transform-origin: center;
+        transition: transform 0.5s ease;
     }
 
     .bottom,

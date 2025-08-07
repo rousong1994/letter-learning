@@ -1,6 +1,6 @@
 <template>
     <div class="input-number-container">
-        <vab-card shadow="hover">
+        <vab-card shadow="never">
             <template #header>
                 <span>基础用法</span>
             </template>
@@ -11,19 +11,19 @@
                 :min="1"
             />
         </vab-card>
-        <vab-card shadow="hover">
+        <vab-card shadow="never">
             <template #header>
                 <span>禁用状态</span>
             </template>
             <el-input-number v-model="num2" :disabled="true" />
         </vab-card>
-        <vab-card shadow="hover">
+        <vab-card shadow="never">
             <template #header>
                 <span>步数</span>
             </template>
             <el-input-number v-model="num3" :step="2" />
         </vab-card>
-        <vab-card shadow="hover">
+        <vab-card shadow="never">
             <template #header>
                 <span>精度</span>
             </template>
@@ -34,7 +34,7 @@
                 :step="0.1"
             />
         </vab-card>
-        <vab-card shadow="hover">
+        <vab-card shadow="never">
             <template #header>
                 <span>按钮位置</span>
             </template>

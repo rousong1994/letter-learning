@@ -1,5 +1,5 @@
 <template>
-    <vab-card class="rank" shadow="hover" skeleton>
+    <vab-card class="rank" shadow="never">
         <template #header>
             <span>
                 <vab-icon icon="align-top" />

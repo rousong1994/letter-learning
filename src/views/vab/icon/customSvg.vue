@@ -3,12 +3,12 @@
         <!-- 具体如何自定义查看文档，文档搜索vab-icon可看到用法 -->
         <el-row :gutter="15">
             <el-col :lg="2" :md="3" :sm="8" :xl="2" :xs="6">
-                <vab-card shadow="hover">
+                <vab-card shadow="never">
                     <vab-icon icon="vab" is-custom-svg />
                 </vab-card>
             </el-col>
             <el-col :lg="2" :md="3" :sm="8" :xl="2" :xs="6">
-                <vab-card shadow="hover">
+                <vab-card shadow="never">
                     <vab-icon icon="vuejs-fill" is-custom-svg />
                 </vab-card>
             </el-col>

@@ -40,8 +40,8 @@
         display: inline-block;
         width: 32px;
         height: 32px;
-        color: $base-title-color;
         vertical-align: middle;
+        color: $base-title-color;
         fill: currentColor;
     }
 
@@ -49,12 +49,12 @@
         display: inline-block;
         margin-left: 5px;
         overflow: hidden;
+        text-overflow: ellipsis;
         font-size: 20px;
         line-height: 55px;
-        color: $base-title-color;
-        text-overflow: ellipsis;
-        white-space: nowrap;
         vertical-align: middle;
+        color: $base-title-color;
+        white-space: nowrap;
     }
 
     .logo-container {

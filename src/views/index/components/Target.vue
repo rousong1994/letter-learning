@@ -1,12 +1,6 @@
 <template>
     <div class="target">
-        <vab-card
-            class="target-card1"
-            shadow="hover"
-            skeleton
-            :skeleton-rows="7"
-            style="height: 380px"
-        >
+        <vab-card class="target-card1" shadow="hover" style="height: 380px">
             <template #header>
                 <vab-icon icon="body-scan-line" />
                 小目标
@@ -18,13 +12,7 @@
                 theme="vab-echarts-theme"
             />
         </vab-card>
-        <vab-card
-            class="target-card2"
-            shadow="hover"
-            skeleton
-            :skeleton-rows="5"
-            style="height: 305px"
-        >
+        <vab-card class="target-card2" shadow="hover" style="height: 305px">
             <template #header>
                 <span>
                     <vab-icon icon="money-cny-box-line" />

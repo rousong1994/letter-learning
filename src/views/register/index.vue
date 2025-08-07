@@ -261,10 +261,10 @@
 
             .title-tips {
                 margin-top: 29px;
+                text-overflow: ellipsis;
                 font-size: 26px;
                 font-weight: 400;
                 color: var(--el-color-white);
-                text-overflow: ellipsis;
                 white-space: nowrap;
             }
 

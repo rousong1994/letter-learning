@@ -36,9 +36,9 @@
         height: 1px;
         background-color: #1890ff;
         opacity: 0;
-        transition: all 0.3s ease;
         transform: translate(-50%, 0) scaleX(0);
         transform-origin: center;
+        transition: all 0.3s ease;
     }
 
     input:focus ~ span {

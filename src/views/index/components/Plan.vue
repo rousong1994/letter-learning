@@ -1,5 +1,5 @@
 <template>
-    <el-card shadow="hover">
+    <el-card shadow="never">
         <template #header>
             <vab-icon icon="send-plane-2-line" />
             计划

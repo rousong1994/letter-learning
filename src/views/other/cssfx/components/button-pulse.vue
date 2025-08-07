@@ -10,9 +10,9 @@
         font-family: inherit;
         font-size: inherit;
         color: white;
+        outline: none;
         background-color: hsl(236deg 32% 26%);
         border: none;
-        outline: none;
     }
 
     button:hover {
@@ -31,8 +31,8 @@
 
     button:hover::before {
         opacity: 0;
-        transition: all 0.75s ease-in-out;
         transform: scale(1.75);
         transform-origin: center;
+        transition: all 0.75s ease-in-out;
     }
 </style>

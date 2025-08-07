@@ -1,5 +1,5 @@
 <template>
-    <vab-card class="top-card" :class="'top-card-' + background" shadow="hover">
+    <vab-card class="top-card" :class="'top-card-' + background" shadow="never">
         <span>{{ title }}</span>
         <p>
             <vab-count
@@ -107,8 +107,8 @@
                 width: 18px;
                 height: 18px;
                 margin: 0 3px 0 2px;
-                color: var(--el-color-success);
                 vertical-align: -3px !important;
+                color: var(--el-color-success);
                 background: var(--el-color-success-light);
                 border-radius: 50%;
                 transform: scale(0.8);

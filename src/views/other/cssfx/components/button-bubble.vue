@@ -11,9 +11,9 @@
         font-family: inherit;
         font-size: inherit;
         color: white;
+        outline: none;
         background-color: hsl(236deg 32% 26%);
         border: none;
-        outline: none;
         transition: color 0.4s ease-in-out;
     }
 
@@ -27,9 +27,9 @@
         content: '';
         background-color: #1890ff;
         border-radius: 50%;
-        transition: transform 0.45s ease-in-out;
         transform: translate3d(-50%, -50%, 0) scale3d(0, 0, 0);
         transform-origin: center;
+        transition: transform 0.45s ease-in-out;
     }
 
     button:hover {

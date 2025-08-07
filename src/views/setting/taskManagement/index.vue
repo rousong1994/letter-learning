@@ -45,7 +45,7 @@
                 :xl="6"
                 :xs="24"
             >
-                <vab-card class="task-item" shadow="hover">
+                <vab-card class="task-item" shadow="never">
                     <template #header>
                         <vab-icon icon="task-line" />
                         任务编号 - {{ item.id }}

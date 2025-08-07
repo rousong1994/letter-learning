@@ -1,26 +1,139 @@
 <template>
     <div class="statistics-container">
-        <el-row :gutter="20">
+        <el-row class="stat-cards-row" :gutter="15">
             <el-col v-for="(item, index) in statCards" :key="index" :span="6">
-                <el-card class="stat-card" shadow="hover">
+                <div class="stat-card">
+                    <div
+                        class="stat-card-icon-wrapper"
+                        :style="{ backgroundColor: item.color }"
+                    >
+                        <i class="stat-card-icon" :class="item.icon"></i>
+                    </div>
                     <div class="stat-card-content">
-                        <div
-                            class="stat-card-icon"
-                            :style="{ color: item.color }"
-                        >
-                            <i :class="item.icon"></i>
+                        <div class="stat-card-value">{{ item.value }}</div>
+                        <div class="stat-card-title">{{ item.title }}</div>
+                        <div class="stat-card-footer">
+                            <span
+                                :class="
+                                    item.change > 0 ? 'increase' : 'decrease'
+                                "
+                            >
+                                <i
+                                    :class="
+                                        item.change > 0
+                                            ? 'el-icon-top'
+                                            : 'el-icon-bottom'
+                                    "
+                                ></i>
+                                {{ Math.abs(item.change) }}%
+                            </span>
+                            <span class="compare-text">较昨日</span>
                         </div>
-                        <div class="stat-card-text">
-                            <div class="stat-card-count">{{ item.value }}</div>
-                            <div class="stat-card-title">{{ item.title }}</div>
+                    </div>
+                </div>
+            </el-col>
+        </el-row>
+
+        <el-row :gutter="20">
+            <el-col :span="12">
+                <el-card class="chart-card" shadow="never">
+                    <template #header>
+                        <div class="card-header">
+                            <span>用户类型分布</span>
+                        </div>
+                    </template>
+                    <div class="chart-container">
+                        <vab-chart
+                            ref="pieChartRef"
+                            :option="pieChartOption"
+                            :style="{ height: '300px', width: '100%' }"
+                            theme="vab-echarts-theme"
+                        />
+                    </div>
+                </el-card>
+            </el-col>
+
+            <el-col :span="12">
+                <el-card class="chart-card" shadow="never">
+                    <template #header>
+                        <div class="card-header">
+                            <span>销售数据</span>
+                        </div>
+                    </template>
+                    <div class="chart-container">
+                        <vab-chart
+                            ref="barChartRef"
+                            :option="barChartOption"
+                            :style="{ height: '300px', width: '100%' }"
+                            theme="vab-echarts-theme"
+                        />
+                    </div>
+                </el-card>
+            </el-col>
+        </el-row>
+
+        <el-row :gutter="20">
+            <el-col :span="12">
+                <el-card shadow="never">
+                    <template #header>
+                        <div class="card-header">
+                            <span>最新订单</span>
+                        </div>
+                    </template>
+                    <el-table
+                        :data="recentOrders"
+                        style="width: 100%; height: 305px"
+                    >
+                        <el-table-column label="订单号" prop="id" width="100" />
+                        <el-table-column label="用户" prop="user" width="120" />
+                        <el-table-column label="金额" prop="amount" width="100">
+                            <template #default="scope">
+                                ¥{{ scope.row.amount }}
+                            </template>
+                        </el-table-column>
+                        <el-table-column label="状态" prop="status" width="100">
+                            <template #default="scope">
+                                <el-tag
+                                    :type="getOrderStatusType(scope.row.status)"
+                                >
+                                    {{ scope.row.status }}
+                                </el-tag>
+                            </template>
+                        </el-table-column>
+                        <el-table-column label="日期" prop="date" />
+                    </el-table>
+                </el-card>
+            </el-col>
+
+            <!-- 系统状态 -->
+            <el-col :span="12">
+                <el-card shadow="never">
+                    <template #header>
+                        <div class="card-header">
+                            <span>系统状态</span>
+                        </div>
+                    </template>
+                    <div class="system-status">
+                        <div
+                            v-for="(item, index) in systemStatus"
+                            :key="index"
+                            class="status-item"
+                        >
+                            <div class="status-label">{{ item.label }}</div>
+                            <div class="status-value">{{ item.value }}</div>
+                            <el-progress
+                                :percentage="item.percentage"
+                                :stroke-width="10"
+                            />
                         </div>
                     </div>
                 </el-card>
             </el-col>
         </el-row>
+
         <el-row :gutter="20">
             <el-col :span="24">
-                <el-card class="chart-card" shadow="hover">
+                <el-card class="chart-card" shadow="never">
                     <template #header>
                         <div class="card-header">
                             <span>数据趋势分析</span>
@@ -57,108 +170,12 @@
                 </el-card>
             </el-col>
         </el-row>
-
-        <el-row :gutter="20">
-            <el-col :span="12">
-                <el-card class="chart-card" shadow="hover">
-                    <template #header>
-                        <div class="card-header">
-                            <span>用户类型分布</span>
-                        </div>
-                    </template>
-                    <div class="chart-container">
-                        <vab-chart
-                            ref="pieChartRef"
-                            :option="pieChartOption"
-                            :style="{ height: '300px', width: '100%' }"
-                            theme="vab-echarts-theme"
-                        />
-                    </div>
-                </el-card>
-            </el-col>
-
-            <el-col :span="12">
-                <el-card class="chart-card" shadow="hover">
-                    <template #header>
-                        <div class="card-header">
-                            <span>销售数据</span>
-                        </div>
-                    </template>
-                    <div class="chart-container">
-                        <vab-chart
-                            ref="barChartRef"
-                            :option="barChartOption"
-                            :style="{ height: '300px', width: '100%' }"
-                            theme="vab-echarts-theme"
-                        />
-                    </div>
-                </el-card>
-            </el-col>
-        </el-row>
-
-        <el-row :gutter="20">
-            <el-col :span="12">
-                <el-card shadow="hover">
-                    <template #header>
-                        <div class="card-header">
-                            <span>最新订单</span>
-                        </div>
-                    </template>
-                    <el-table
-                        :data="recentOrders"
-                        style="width: 100%; height: 305px"
-                    >
-                        <el-table-column label="订单号" prop="id" width="100" />
-                        <el-table-column label="用户" prop="user" width="120" />
-                        <el-table-column label="金额" prop="amount" width="100">
-                            <template #default="scope">
-                                ¥{{ scope.row.amount }}
-                            </template>
-                        </el-table-column>
-                        <el-table-column label="状态" prop="status" width="100">
-                            <template #default="scope">
-                                <el-tag
-                                    :type="getOrderStatusType(scope.row.status)"
-                                >
-                                    {{ scope.row.status }}
-                                </el-tag>
-                            </template>
-                        </el-table-column>
-                        <el-table-column label="日期" prop="date" />
-                    </el-table>
-                </el-card>
-            </el-col>
-
-            <!-- 系统状态 -->
-            <el-col :span="12">
-                <el-card shadow="hover">
-                    <template #header>
-                        <div class="card-header">
-                            <span>系统状态</span>
-                        </div>
-                    </template>
-                    <div class="system-status">
-                        <div
-                            v-for="(item, index) in systemStatus"
-                            :key="index"
-                            class="status-item"
-                        >
-                            <div class="status-label">{{ item.label }}</div>
-                            <div class="status-value">{{ item.value }}</div>
-                            <el-progress
-                                :percentage="item.percentage"
-                                :stroke-width="10"
-                            />
-                        </div>
-                    </div>
-                </el-card>
-            </el-col>
-        </el-row>
     </div>
 </template>
 
 <script lang="ts" setup>
     import VabChart from '@/plugins/VabChart/index.vue'
+    import { nextTick, onMounted, reactive, ref } from 'vue'
 
     defineOptions({
         name: 'Statistics',
@@ -175,25 +192,29 @@
             title: '总用户数',
             value: '12,345',
             icon: 'ri-user-line',
-            color: '#40c9c6',
+            change: 2.5,
+            color: '#1890ff',
         },
         {
             title: '订单总数',
             value: '5,678',
             icon: 'ri-shopping-bag-line',
-            color: '#36a3f7',
+            change: -1.2,
+            color: '#13ce66',
         },
         {
             title: '总收入',
             value: '¥238,760',
             icon: 'ri-money-dollar-circle-line',
-            color: '#f4516c',
+            change: 5.7,
+            color: '#ffba00',
         },
         {
             title: '访问量',
             value: '89,654',
             icon: 'ri-eye-line',
-            color: '#34bfa3',
+            change: 3.2,
+            color: '#ff6700',
         },
     ])
 
@@ -370,11 +391,17 @@
                 type: 'bar',
                 barGap: 0,
                 data: [220, 312, 201, 334, 390, 330],
+                itemStyle: {
+                    borderRadius: [4, 4, 0, 0],
+                },
             },
             {
                 name: '利润',
                 type: 'bar',
                 data: [120, 132, 101, 134, 90, 230],
+                itemStyle: {
+                    borderRadius: [4, 4, 0, 0],
+                },
             },
         ],
     })
@@ -414,35 +441,96 @@
         padding: 0 !important;
         background: $base-color-background !important;
 
+        .stat-cards-row {
+            margin-bottom: 15px;
+        }
+
+        .stat-card {
+            --el-card-border-color: var(--el-border-color-light);
+            --el-card-border-radius: 4px;
+            --el-card-padding: 20px;
+            --el-card-bg-color: var(--el-fill-color-blank);
+            display: flex;
+            height: 130px;
+            padding: 20px;
+            background: #fff;
+            background-color: var(--el-card-bg-color);
+            border: 1px solid var(--el-card-border-color);
+            transition: all 0.3s ease;
+
+            // &:hover {
+            //     box-shadow: var(--el-box-shadow-light);
+            // }
+
+            .stat-card-icon-wrapper {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 60px;
+                height: 60px;
+                margin-right: 15px;
+                border-radius: 12px;
+
+                .stat-card-icon {
+                    font-size: 28px;
+                    color: #fff;
+                }
+            }
+
+            .stat-card-content {
+                display: flex;
+                flex: 1;
+                flex-direction: column;
+
+                .stat-card-value {
+                    margin-bottom: 5px;
+                    font-size: 24px;
+                    font-weight: bold;
+                    color: #333;
+                }
+
+                .stat-card-title {
+                    margin-bottom: 10px;
+                    font-size: 14px;
+                    color: #666;
+                }
+
+                .stat-card-footer {
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    margin-top: auto;
+
+                    .increase {
+                        font-weight: bold;
+                        color: #67c23a;
+
+                        i {
+                            margin-right: 3px;
+                        }
+                    }
+
+                    .decrease {
+                        font-weight: bold;
+                        color: #f56c6c;
+
+                        i {
+                            margin-right: 3px;
+                        }
+                    }
+
+                    .compare-text {
+                        font-size: 12px;
+                        color: #999;
+                    }
+                }
+            }
+        }
+
         .card-header {
             display: flex;
             align-items: center;
             justify-content: space-between;
-        }
-
-        .stat-card {
-            .stat-card-content {
-                display: flex;
-                align-items: center;
-
-                .stat-card-icon {
-                    margin-right: 20px;
-                    font-size: 40px;
-                }
-
-                .stat-card-text {
-                    .stat-card-count {
-                        font-size: 24px;
-                        font-weight: bold;
-                    }
-
-                    .stat-card-title {
-                        margin-top: 5px;
-                        font-size: 14px;
-                        color: #666;
-                    }
-                }
-            }
         }
 
         .chart-card {

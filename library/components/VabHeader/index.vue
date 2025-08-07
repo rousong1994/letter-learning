@@ -81,7 +81,7 @@
         background: $base-menu-background;
 
         .vab-main {
-            padding: 0 $base-padding 0 $base-padding;
+            padding: 0 #{$base-padding} 0 #{$base-padding};
 
             .right-panel {
                 display: flex;

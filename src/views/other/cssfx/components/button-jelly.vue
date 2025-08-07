@@ -9,9 +9,9 @@
         font-family: inherit;
         font-size: inherit;
         color: white;
+        outline: none;
         background-color: hsl(236deg 32% 26%);
         border: none;
-        outline: none;
     }
 
     button:hover {

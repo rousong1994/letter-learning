@@ -1,5 +1,5 @@
 <template>
-    <vab-card shadow="hover">
+    <vab-card shadow="never">
         <template #header>
             <vab-icon icon="github-line" />
             开源项目

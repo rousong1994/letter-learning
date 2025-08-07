@@ -1,5 +1,5 @@
 <template>
-    <vab-card class="trend" shadow="hover" skeleton>
+    <vab-card class="trend" shadow="never">
         <template #header>
             <span>
                 <vab-icon icon="line-chart-fill" />

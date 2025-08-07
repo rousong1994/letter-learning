@@ -32,7 +32,7 @@
                 :xl="6"
                 :xs="24"
             >
-                <vab-card :body-style="{ padding: '0px' }" shadow="hover">
+                <vab-card :body-style="{ padding: '0px' }" shadow="never">
                     <div class="goods-card-body">
                         <div class="goods-tag-group">
                             <el-tag hit>{{ item.company }}</el-tag>
@@ -189,17 +189,17 @@
             .goods-title {
                 margin: $base-margin 0 8px 0;
                 overflow: hidden;
+                text-overflow: ellipsis;
                 font-size: 16px;
                 font-weight: bold;
-                text-overflow: ellipsis;
                 white-space: nowrap;
             }
 
             .goods-price {
                 margin: 15px 0 0;
                 overflow: hidden;
-                font-size: 14px;
                 text-overflow: ellipsis;
+                font-size: 14px;
                 white-space: nowrap;
 
                 s {
@@ -212,10 +212,10 @@
                 height: 45px;
                 margin-top: $base-margin - 5px;
                 overflow: hidden;
+                text-overflow: ellipsis;
                 font-size: 12px;
                 line-height: 20px;
                 color: #767676;
-                text-overflow: ellipsis;
             }
 
             .goods-detail {

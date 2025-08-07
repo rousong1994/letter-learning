@@ -2,7 +2,7 @@
     <div class="personal-center-container">
         <el-row :gutter="20">
             <el-col :lg="8" :md="12" :sm="24" :xl="8" :xs="24">
-                <vab-card shadow="hover">
+                <vab-card shadow="never">
                     <div class="personal-center-user-info">
                         <el-avatar
                             :size="100"
@@ -64,7 +64,7 @@
                 </vab-card>
             </el-col>
             <el-col :lg="16" :md="12" :sm="24" :xl="16" :xs="24">
-                <vab-card shadow="hover">
+                <vab-card shadow="never">
                     <el-tabs v-model="activeName">
                         <el-tab-pane label="基本信息" name="first">
                             <el-col

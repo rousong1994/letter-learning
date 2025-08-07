@@ -15,8 +15,8 @@
         width: 2px;
         content: '';
         background-color: #1890ff;
-        transition: transform 0.5s ease;
         transform: scaleY(0);
+        transition: transform 0.5s ease;
     }
 
     span::before {

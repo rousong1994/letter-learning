@@ -2,7 +2,7 @@
     <div class="notice-container">
         <el-row :gutter="20">
             <el-col :lg="6" :md="12" :sm="24" :xl="6" :xs="24">
-                <vab-card shadow="hover">
+                <vab-card shadow="never">
                     <template #header>
                         <span>成功提示</span>
                     </template>
@@ -18,7 +18,7 @@
                 </vab-card>
             </el-col>
             <el-col :lg="6" :md="12" :sm="24" :xl="6" :xs="24">
-                <vab-card shadow="hover">
+                <vab-card shadow="never">
                     <template #header>
                         <span>警告提示</span>
                     </template>
@@ -34,7 +34,7 @@
                 </vab-card>
             </el-col>
             <el-col :lg="6" :md="12" :sm="24" :xl="6" :xs="24">
-                <vab-card shadow="hover">
+                <vab-card shadow="never">
                     <template #header>
                         <span>错误提示</span>
                     </template>
@@ -50,7 +50,7 @@
                 </vab-card>
             </el-col>
             <el-col :lg="6" :md="12" :sm="24" :xl="6" :xs="24">
-                <vab-card shadow="hover">
+                <vab-card shadow="never">
                     <template #header>
                         <span>信息提示</span>
                     </template>
@@ -67,7 +67,7 @@
             </el-col>
 
             <el-col :lg="6" :md="12" :sm="24" :xl="6" :xs="24">
-                <vab-card shadow="hover">
+                <vab-card shadow="never">
                     <template #header>
                         <span>Alert 警告</span>
                     </template>
@@ -78,7 +78,7 @@
                 </vab-card>
             </el-col>
             <el-col :lg="6" :md="12" :sm="24" :xl="6" :xs="24">
-                <vab-card shadow="hover">
+                <vab-card shadow="never">
                     <template #header>
                         <span>element-plus风格 Message 消息提示</span>
                     </template>
@@ -95,7 +95,7 @@
                         错误
                     </el-button>
                 </vab-card>
-                <vab-card shadow="hover">
+                <vab-card shadow="never">
                     <template #header>
                         <span>hey-ui风格 消息提示</span>
                     </template>
@@ -114,7 +114,7 @@
                 </vab-card>
             </el-col>
             <el-col :lg="6" :md="12" :sm="24" :xl="6" :xs="24">
-                <vab-card shadow="hover">
+                <vab-card shadow="never">
                     <template #header>
                         <span>Notification 消息提示</span>
                     </template>
@@ -129,7 +129,7 @@
                         错误
                     </el-button>
                 </vab-card>
-                <vab-card shadow="hover">
+                <vab-card shadow="never">
                     <template #header>
                         <span>Message Box消息提示</span>
                     </template>
@@ -143,7 +143,7 @@
             </el-col>
 
             <el-col :lg="6" :md="12" :sm="24" :xl="6" :xs="24">
-                <vab-card shadow="hover">
+                <vab-card shadow="never">
                     <template #header>
                         <span>更新提示</span>
                     </template>

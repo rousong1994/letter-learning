@@ -113,9 +113,9 @@
             font-size: var(--el-message-close-size, 16px);
             color: var(--el-color-info);
             cursor: pointer;
+            outline: none;
             background: transparent;
             border: none;
-            outline: none;
             transition: $base-transition;
 
             &:hover i {

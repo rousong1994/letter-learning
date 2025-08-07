@@ -2,7 +2,7 @@
     <div class="dictionary-management-container">
         <el-row :gutter="20">
             <el-col :lg="4" :md="8" :sm="24" :xl="4" :xs="24">
-                <vab-card shadow="hover">
+                <vab-card shadow="never">
                     <el-button
                         class="tree-button"
                         :icon="Plus"
@@ -39,7 +39,7 @@
                 </vab-card>
             </el-col>
             <el-col :lg="20" :md="16" :sm="24" :xl="20" :xs="24">
-                <vab-card shadow="hover">
+                <vab-card shadow="never">
                     <vab-query-form>
                         <vab-query-form-top-panel :span="12">
                             <el-button

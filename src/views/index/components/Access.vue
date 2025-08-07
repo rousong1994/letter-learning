@@ -1,5 +1,5 @@
 <template>
-    <vab-card class="access" shadow="hover" skeleton>
+    <vab-card class="access" shadow="never">
         <template #header>
             <vab-icon icon="line-chart-line" />
             访问量

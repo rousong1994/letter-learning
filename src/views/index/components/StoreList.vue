@@ -55,7 +55,7 @@
 </script>
 
 <template>
-    <vab-card shadow="hover">
+    <vab-card shadow="never">
         <template #header>
             <vab-icon icon="medal-line" />
             热门应用

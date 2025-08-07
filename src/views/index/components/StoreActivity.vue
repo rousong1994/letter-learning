@@ -62,7 +62,7 @@
 </script>
 
 <template>
-    <vab-card class="store-activity" shadow="hover">
+    <vab-card class="store-activity" shadow="never">
         <template #header>
             <vab-icon icon="time-line" />
             最近活动

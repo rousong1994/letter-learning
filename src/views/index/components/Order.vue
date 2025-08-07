@@ -1,6 +1,6 @@
 <template>
     <div class="order">
-        <vab-card class="order-card1" shadow="hover">
+        <vab-card class="order-card1" shadow="never">
             <template #header>
                 <vab-icon icon="shopping-bag-2-line" />
                 商品
@@ -40,12 +40,7 @@
                 </el-col>
             </el-row>
         </vab-card>
-        <vab-card
-            class="order-card2"
-            shadow="hover"
-            skeleton
-            :skeleton-rows="10"
-        >
+        <vab-card class="order-card2" shadow="never">
             <template #header>
                 <span>
                     <vab-icon icon="list-unordered" />

@@ -15,9 +15,9 @@
         height: 2px;
         content: '';
         background-color: #1890ff;
-        transition: transform 0.4s ease;
         transform: translateX(-50%) scaleX(0);
         transform-origin: center;
+        transition: transform 0.4s ease;
     }
 
     span::before {

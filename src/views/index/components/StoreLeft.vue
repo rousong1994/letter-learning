@@ -58,7 +58,7 @@
 </script>
 
 <template>
-    <vab-card class="store-left" shadow="hover">
+    <vab-card class="store-left" shadow="never">
         <template #header>
             <vab-icon icon="dashboard-line" />
             系统概览

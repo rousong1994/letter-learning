@@ -1,5 +1,5 @@
 <template>
-    <vab-card class="authorization" shadow="hover" skeleton>
+    <vab-card class="authorization" shadow="never">
         <template #header>
             <vab-icon icon="bar-chart-2-line" />
             授权数

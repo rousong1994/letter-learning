@@ -10,9 +10,9 @@
         font-family: inherit;
         font-size: inherit;
         color: white;
+        outline: none;
         background-color: hsl(236deg 32% 26%);
         border: none;
-        outline: none;
     }
 
     button::before {
@@ -21,9 +21,9 @@
         z-index: -1;
         content: '';
         background-color: #1890ff;
-        transition: transform 0.25s ease-in-out;
         transform: scaleX(0);
         transform-origin: left center;
+        transition: transform 0.25s ease-in-out;
     }
 
     button:hover {

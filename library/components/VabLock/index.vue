@@ -160,8 +160,8 @@
             color: #252a30;
             text-align: center;
             background: rgba(255, 255, 255, 0.6);
-            backdrop-filter: blur(10px);
             border-radius: 15px;
+            backdrop-filter: blur(10px);
 
             > span {
                 font-size: $base-font-size-small;

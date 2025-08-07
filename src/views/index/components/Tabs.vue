@@ -1,6 +1,6 @@
 <template>
     <div class="tabs">
-        <vab-card class="tabs-card" shadow="hover">
+        <vab-card class="tabs-card" shadow="never">
             <el-tabs v-model="activeName">
                 <el-tab-pane label="配送管理" name="first">
                     <el-table :data="tableData" height="280">

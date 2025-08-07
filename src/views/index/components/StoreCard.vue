@@ -57,7 +57,7 @@
 </script>
 
 <template>
-    <vab-card shadow="hover">
+    <vab-card shadow="never">
         <template #header>
             <vab-icon icon="anticlockwise-2-line" />
             快捷方式
