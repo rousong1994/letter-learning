@@ -71,16 +71,6 @@ const List = [
     },
     {
         uuid: '@uuid',
-        image: 'https://element.eleme.cn/2.15/favicon.ico',
-        title: 'element-plus',
-        price: '免费',
-        label: ['element', '跨平台', '组件'],
-        company: 'element-plus',
-        url: 'https://github.com/element-plus/element-plus',
-        description: '国内用户量最高的vue 前端模板',
-    },
-    {
-        uuid: '@uuid',
         title: 'form-generator',
         image: 'https://mrhj.gitee.io/form-generator/img/logo.e1bc3747.png',
         price: '免费',
@@ -98,16 +88,6 @@ const List = [
         company: 'OPSLI',
         url: 'https://www.op' + 'sli.com',
         description: 'vue-admin-better开源' + '版结合spring boot的最佳实践',
-    },
-    {
-        uuid: '@uuid',
-        title: 'WangEditor',
-        image: 'https://www.wangedi' + 'tor.com/image/logo.png',
-        price: '免费',
-        label: ['富文本编辑器'],
-        company: 'WangEditor',
-        url: 'https://www.wangeditor.com/v5/',
-        description: '绝佳' + '的富文本' + '编辑器组件，感谢巨人',
     },
 ]
 

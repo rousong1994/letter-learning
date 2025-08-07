@@ -92,11 +92,11 @@ const List = [
                 },
                 children: [
                     {
-                        path: 'remixIcon',
-                        name: 'RemixIcon',
-                        component: '@/views/vab/icon/remixIcon',
+                        path: 'defaultIcon',
+                        name: 'DefaultIcon',
+                        component: '@/views/vab/icon/defaultIcon',
                         meta: {
-                            title: '小清新图标',
+                            title: '默认图标',
                         },
                     },
                     {

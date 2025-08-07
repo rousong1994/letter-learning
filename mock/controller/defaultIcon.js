@@ -2274,7 +2274,7 @@ const List = [
 
 module.exports = [
     {
-        url: '/remixIcon/getList',
+        url: '/defaultIcon/getList',
         type: 'get',
         response(config) {
             const { title, pageNo = 1, pageSize = 72 } = config.query

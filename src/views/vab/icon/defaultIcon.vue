@@ -86,18 +86,18 @@
 
 <script>
     import { Search } from '@element-plus/icons-vue'
-    import { getIconList } from '@/api/remixIcon'
+    import { getIconList } from '@/api/defaultIcon'
     import clip from '@/utils/clipboard'
 
     export default defineComponent({
-        name: 'RemixIcon',
+        name: 'DefaultIcon',
         setup() {
             const state = reactive({
                 queryIcon: [],
                 total: 0,
                 queryForm: {
                     pageNo: 1,
-                    pageSize: 72,
+                    pageSize: 108,
                     title: '',
                     colorful: false,
                     num: 28,
@@ -222,10 +222,10 @@
             height: 30px;
             margin-top: -15px;
             overflow: hidden;
+            text-overflow: ellipsis;
             font-size: 12px;
             line-height: 30px;
             text-align: center;
-            text-overflow: ellipsis;
             white-space: nowrap;
             cursor: pointer;
         }

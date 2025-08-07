@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-    import { getIconList } from '@/api/remixIcon'
+    import { getIconList } from '@/api/defaultIcon'
 
     const emit = defineEmits(['handle-icon'])
     const state: any = reactive({
@@ -101,9 +101,9 @@
 
             i {
                 font-size: 28px;
+                vertical-align: middle;
                 color: var(--el-color-grey);
                 text-align: center;
-                vertical-align: middle;
                 pointer-events: none;
                 cursor: pointer;
             }

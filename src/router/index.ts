@@ -148,12 +148,12 @@ export const asyncRoutes: VabRouteRecord[] = [
                 },
                 children: [
                     {
-                        path: 'remixIcon',
-                        name: 'RemixIcon',
+                        path: 'defaultIcon',
+                        name: 'DefaultIcon',
                         component: () =>
-                            import('@/views/vab/icon/remixIcon.vue'),
+                            import('@/views/vab/icon/defaultIcon.vue'),
                         meta: {
-                            title: '小清新图标',
+                            title: '默认图标',
                         },
                     },
                     {
