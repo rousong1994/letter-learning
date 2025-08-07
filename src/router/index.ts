@@ -107,6 +107,36 @@ export const asyncRoutes: VabRouteRecord[] = [
                     dot: true,
                 },
             },
+
+            {
+                path: 'friendly-tip',
+                name: 'FriendlyTip',
+                component: () => import('@/views/index/FriendlyTip.vue'),
+                meta: {
+                    title: '温馨提示',
+                    icon: 'information-line',
+                    hidden: true,
+                },
+            },
+            {
+                path: 'statistics',
+                name: 'Statistics',
+                component: () => import('@/views/index/statistics.vue'),
+                meta: {
+                    title: '统计分析',
+                    icon: 'bar-chart-box-line',
+                },
+            },
+            {
+                path: 'settings',
+                name: 'Settings',
+                component: () => import('@/views/index/settings.vue'),
+                meta: {
+                    title: '系统设置',
+                    icon: 'settings-line',
+                    guard: ['Admin'],
+                },
+            },
             {
                 path: 'pricing',
                 name: 'Pricing',
@@ -116,16 +146,6 @@ export const asyncRoutes: VabRouteRecord[] = [
                     guard: ['Admin'],
                     icon: 'price-tag-3-line',
                     badge: 'Hot',
-                },
-            },
-            {
-                path: 'friendly-tip',
-                name: 'FriendlyTip',
-                component: () => import('@/views/index/FriendlyTip.vue'),
-                meta: {
-                    title: '温馨提示',
-                    icon: 'information-line',
-                    hidden: true,
                 },
             },
         ],
