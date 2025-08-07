@@ -19,7 +19,6 @@
                     :color-from="item.colorFrom"
                     :color-to="item.colorTo"
                     :icon="item.icon"
-                    shadow="hover"
                     :title="item.title"
                     @click="handleOpenWindow(item.url)"
                 >

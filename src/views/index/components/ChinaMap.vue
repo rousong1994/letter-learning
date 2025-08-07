@@ -1,5 +1,5 @@
 <template>
-    <vab-card shadow="hover" skeleton :skeleton-rows="6" style="height: 383px">
+    <vab-card style="height: 383px">
         <template #header>
             <vab-icon icon="road-map-line" />
             中国地图

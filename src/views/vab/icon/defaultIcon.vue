@@ -47,10 +47,7 @@
                 :xl="2"
                 :xs="6"
             >
-                <vab-card
-                    shadow="hover"
-                    @click="handleCopyIcon(item.icon, $event)"
-                >
+                <vab-card @click="handleCopyIcon(item.icon, $event)">
                     <vab-icon
                         :icon="item.icon"
                         :style="{

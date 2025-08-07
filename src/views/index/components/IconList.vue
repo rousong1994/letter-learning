@@ -11,7 +11,6 @@
         <vab-card
             v-if="item.click && item.click === 'changeTheme'"
             class="icon-panel"
-            shadow="hover"
             @click="changeTheme"
         >
             <vab-icon :icon="item.icon" :style="{ color: item.color }" />
@@ -20,7 +19,6 @@
         <vab-card
             v-else-if="item.click && item.click === 'randomTheme'"
             class="icon-panel"
-            shadow="hover"
             @click="randomTheme"
         >
             <el-badge value="点我">
@@ -31,7 +29,6 @@
         <vab-card
             v-else-if="item.click && item.click === 'handleUpdate'"
             class="icon-panel"
-            shadow="hover"
             @click="handleUpdate"
         >
             <vab-icon :icon="item.icon" :style="{ color: item.color }" />
@@ -40,7 +37,6 @@
         <vab-card
             v-else-if="item.click && item.click === 'handleMore'"
             class="icon-panel"
-            shadow="hover"
             @click="handleMore"
         >
             <vab-icon :icon="item.icon" :style="{ color: item.color }" />

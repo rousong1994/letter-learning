@@ -73,11 +73,7 @@
                 :xl="8"
                 :xs="12"
             >
-                <vab-card
-                    class="icon-panel"
-                    shadow="hover"
-                    @click="handleClick(item)"
-                >
+                <vab-card class="icon-panel" @click="handleClick(item)">
                     <div :style="{ background: item.color }">
                         <vab-icon :icon="item.icon" />
                     </div>
