@@ -36,15 +36,6 @@
             rating: 4.9,
             description: '跨平台移动应用框架',
         },
-        {
-            icon: 'nodejs-line',
-            color: '#339933',
-            title: 'Node.js API',
-            type: '后端服务',
-            downloads: '18.7k',
-            rating: 4.7,
-            description: '高性能Node.js后端服务',
-        },
     ])
 
     const getRatingColor = (rating: number) => {
