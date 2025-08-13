@@ -1,6 +1,6 @@
 {
     "name": "admin-plus",
-    "version": "20.7.5",
+    "version": "20.8.5",
     "private": true,
     "author": "vue-admin-better",
     "scripts": {
@@ -29,8 +29,8 @@
     },
     "dependencies": {
         "@element-plus/icons-vue": "^2.3.2",
-        "@logicflow/core": "^2.1.0",
-        "@logicflow/extension": "^2.1.1",
+        "@logicflow/core": "^2.1.1",
+        "@logicflow/extension": "^2.1.2",
         "@vueuse/core": "^13.6.0",
         "@vueuse/head": "^2.0.0",
         "@wangeditor/editor": "^5.1.23",
@@ -40,11 +40,11 @@
         "dayjs": "^1.11.13",
         "disable-devtool": "^0.3.9",
         "echarts": "^6.0.0",
-        "element-plus": "^2.10.5",
+        "element-plus": "^2.10.7",
         "file-saver": "^2.0.5",
         "image-conversion": "^2.1.1",
         "js-cookie": "^3.0.5",
-        "jsencrypt": "^3.3.2",
+        "jsencrypt": "^3.5.4",
         "lodash": "^4.17.21",
         "mitt": "^3.0.1",
         "mockjs": "^1.1.0",
@@ -70,7 +70,7 @@
         "@types/file-saver": "^2.0.7",
         "@types/js-cookie": "^3.0.6",
         "@types/lodash-es": "^4.17.12",
-        "@types/node": "^24.2.0",
+        "@types/node": "^24.2.1",
         "@types/nprogress": "^0.2.3",
         "@vue/cli-plugin-babel": "^5.0.8",
         "@vue/cli-plugin-eslint": "^5.0.8",
@@ -95,7 +95,7 @@
         "filemanager-webpack-plugin": "^9.0.1",
         "image-webpack-loader": "^8.1.0",
         "less-loader": "^12.3.0",
-        "lint-staged": "^16.1.4",
+        "lint-staged": "^16.1.5",
         "picocolors": "^1.1.1",
         "plop": "^4.0.1",
         "plop-templates": "^0.0.9",
@@ -106,8 +106,8 @@
         "sass": "1.79.5",
         "sass-loader": "16.0.1",
         "stylelint": "^16.23.1",
-        "stylelint-config-recess-order": "^7.1.0",
-        "stylelint-config-recommended-scss": "^15.0.1",
+        "stylelint-config-recess-order": "^7.2.0",
+        "stylelint-config-recommended-scss": "^16.0.0",
         "stylelint-config-recommended-vue": "^1.6.1",
         "svg-sprite-loader": "^6.0.11",
         "typescript": "^5.9.2",
@@ -118,7 +118,7 @@
         "vue-eslint-parser": "^10.2.0",
         "vue-global-api": "^0.4.1",
         "vue-unplugins": "^1.0.6",
-        "webpack": "^5.101.0",
+        "webpack": "^5.101.1",
         "webpackbar": "^7.0.0"
     },
     "gitHooks": {
@@ -132,6 +132,7 @@
             "git add"
         ]
     },
+    "files": [],
     "participants": [
         "FlowPeakFish"
     ],
