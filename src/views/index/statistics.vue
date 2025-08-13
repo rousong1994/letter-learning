@@ -1,7 +1,15 @@
 <template>
     <div class="statistics-container">
-        <el-row class="stat-cards-row" :gutter="15">
-            <el-col v-for="(item, index) in statCards" :key="index" :span="6">
+        <el-row class="stat-cards-row" :gutter="20">
+            <el-col
+                v-for="(item, index) in statCards"
+                :key="index"
+                :lg="6"
+                :md="12"
+                :sm="24"
+                :xl="6"
+                :xs="24"
+            >
                 <div class="stat-card">
                     <div
                         class="stat-card-icon-wrapper"
@@ -32,10 +40,7 @@
                     </div>
                 </div>
             </el-col>
-        </el-row>
-
-        <el-row :gutter="20">
-            <el-col :span="12">
+            <el-col :lg="8" :md="24" :sm="24" :xl="8" :xs="24">
                 <el-card class="chart-card" shadow="never">
                     <template #header>
                         <div class="card-header">
@@ -46,14 +51,36 @@
                         <vab-chart
                             ref="pieChartRef"
                             :option="pieChartOption"
-                            :style="{ height: '300px', width: '100%' }"
+                            :style="{ height: '350px', width: '100%' }"
                             theme="vab-echarts-theme"
                         />
                     </div>
                 </el-card>
             </el-col>
-
-            <el-col :span="12">
+            <el-col :lg="8" :md="24" :sm="24" :xl="8" :xs="24">
+                <el-card shadow="never">
+                    <template #header>
+                        <div class="card-header">
+                            <span>系统状态</span>
+                        </div>
+                    </template>
+                    <div class="system-status">
+                        <div
+                            v-for="(item, index) in systemStatus"
+                            :key="index"
+                            class="status-item"
+                        >
+                            <div class="status-label">{{ item.label }}</div>
+                            <div class="status-value">{{ item.value }}</div>
+                            <el-progress
+                                :percentage="item.percentage"
+                                :stroke-width="10"
+                            />
+                        </div>
+                    </div>
+                </el-card>
+            </el-col>
+            <el-col :lg="8" :md="24" :sm="24" :xl="8" :xs="24">
                 <el-card class="chart-card" shadow="never">
                     <template #header>
                         <div class="card-header">
@@ -64,16 +91,13 @@
                         <vab-chart
                             ref="barChartRef"
                             :option="barChartOption"
-                            :style="{ height: '300px', width: '100%' }"
+                            :style="{ height: '350px', width: '100%' }"
                             theme="vab-echarts-theme"
                         />
                     </div>
                 </el-card>
             </el-col>
-        </el-row>
-
-        <el-row :gutter="20">
-            <el-col :span="12">
+            <el-col :lg="12" :md="24" :sm="24" :xl="12" :xs="24">
                 <el-card shadow="never">
                     <template #header>
                         <div class="card-header">
@@ -104,35 +128,7 @@
                     </el-table>
                 </el-card>
             </el-col>
-
-            <!-- 系统状态 -->
-            <el-col :span="12">
-                <el-card shadow="never">
-                    <template #header>
-                        <div class="card-header">
-                            <span>系统状态</span>
-                        </div>
-                    </template>
-                    <div class="system-status">
-                        <div
-                            v-for="(item, index) in systemStatus"
-                            :key="index"
-                            class="status-item"
-                        >
-                            <div class="status-label">{{ item.label }}</div>
-                            <div class="status-value">{{ item.value }}</div>
-                            <el-progress
-                                :percentage="item.percentage"
-                                :stroke-width="10"
-                            />
-                        </div>
-                    </div>
-                </el-card>
-            </el-col>
-        </el-row>
-
-        <el-row :gutter="20">
-            <el-col :span="24">
+            <el-col :lg="12" :md="24" :sm="24" :xl="12" :xs="24">
                 <el-card class="chart-card" shadow="never">
                     <template #header>
                         <div class="card-header">
@@ -163,7 +159,7 @@
                         <vab-chart
                             ref="lineChartRef"
                             :option="lineChartOption"
-                            :style="{ height: '300px', width: '100%' }"
+                            :style="{ height: '350px', width: '100%' }"
                             theme="vab-echarts-theme"
                         />
                     </div>
@@ -286,12 +282,6 @@
         },
         legend: {
             data: ['用户数', '订单数', '收入'],
-        },
-        grid: {
-            left: '3%',
-            right: '4%',
-            bottom: '3%',
-            containLabel: true,
         },
         xAxis: {
             type: 'category',
@@ -441,10 +431,6 @@
         padding: 0 !important;
         background: $base-color-background !important;
 
-        .stat-cards-row {
-            margin-bottom: 15px;
-        }
-
         .stat-card {
             --el-card-border-color: var(--el-border-color-light);
             --el-card-border-radius: 4px;
@@ -525,6 +511,7 @@
                     }
                 }
             }
+            margin-bottom: #{$base-margin};
         }
 
         .card-header {
@@ -546,7 +533,7 @@
 
         .system-status {
             .status-item {
-                margin-bottom: 20px;
+                margin-bottom: 30px;
 
                 &:last-child {
                     margin-bottom: 0;
@@ -562,6 +549,12 @@
                     font-size: 14px;
                     color: #666;
                 }
+            }
+        }
+
+        :deep() {
+            .el-card {
+                height: 450px;
             }
         }
     }
