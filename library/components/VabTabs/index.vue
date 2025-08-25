@@ -352,13 +352,13 @@
             width: calc(100% - 40px);
 
             &-card {
-                height: $base-tag-item-height;
+                height: #{$base-tag-item-height};
 
                 :deep() {
                     .el-tabs__nav-next,
                     .el-tabs__nav-prev {
-                        height: $base-tag-item-height;
-                        line-height: $base-tag-item-height;
+                        height: #{$base-tag-item-height};
+                        line-height: #{$base-tag-item-height};
                     }
 
                     .el-tabs__header {
@@ -371,11 +371,12 @@
 
                         .el-tabs__item {
                             box-sizing: border-box;
-                            height: $base-tag-item-height;
+                            height: #{$base-tag-item-height};
+                            margin-top: 1px;
                             margin-right: 5px;
-                            line-height: $base-tag-item-height;
-                            border: 1px solid $base-border-color !important;
-                            border-radius: $base-border-radius;
+                            line-height: #{$base-tag-item-height};
+                            border: 1px solid #{$base-border-color} !important;
+                            border-radius: #{$base-border-radius};
                             transition: padding 0.3s
                                 cubic-bezier(0.645, 0.045, 0.355, 1) !important;
 
@@ -395,13 +396,13 @@
             }
 
             &-smart {
-                height: $base-tag-item-height;
+                height: #{$base-tag-item-height};
 
                 :deep() {
                     .el-tabs__nav-next,
                     .el-tabs__nav-prev {
-                        height: $base-tag-item-height;
-                        line-height: $base-tag-item-height;
+                        height: #{$base-tag-item-height};
+                        line-height: #{$base-tag-item-height};
                     }
 
                     .el-tabs__header {
@@ -413,9 +414,10 @@
                         }
 
                         .el-tabs__item {
-                            height: $base-tag-item-height;
+                            height: #{$base-tag-item-height};
+                            margin-top: 1px;
                             margin-right: 5px;
-                            line-height: $base-tag-item-height;
+                            line-height: #{$base-tag-item-height};
                             outline: none;
                             border: 0;
                             transition: padding 0.3s
@@ -427,7 +429,7 @@
 
                                 &:after {
                                     width: 100%;
-                                    transition: $base-transition;
+                                    transition: #{$base-transition};
                                 }
                             }
 
@@ -439,7 +441,7 @@
                                 height: 2px;
                                 content: '';
                                 background-color: var(--el-color-primary);
-                                transition: $base-transition;
+                                transition: #{$base-transition};
                             }
 
                             &:hover {
@@ -447,7 +449,7 @@
 
                                 &:after {
                                     width: 100%;
-                                    transition: $base-transition;
+                                    transition: #{$base-transition};
                                 }
                             }
                         }
@@ -456,13 +458,13 @@
             }
 
             &-smooth {
-                height: $base-tag-item-height + 4;
+                height: #{$base-tag-item-height} + 4;
 
                 :deep() {
                     .el-tabs__nav-next,
                     .el-tabs__nav-prev {
-                        height: $base-tag-item-height + 14;
-                        line-height: $base-tag-item-height + 14;
+                        height: #{$base-tag-item-height} + 14;
+                        line-height: #{$base-tag-item-height} + 14;
                     }
 
                     .el-tabs__header {
@@ -474,15 +476,14 @@
                         }
 
                         .el-tabs__item {
-                            height: $base-tag-item-height + 4;
+                            height: #{$base-tag-item-height} + 4;
                             padding: 0 30px 0 30px;
-                            margin-top: #{math.div(
-                                    $base-tabs-height - $base-tag-item-height -
-                                        4.1,
-                                    2
-                                )};
+                            margin-top: math.div(
+                                $base-tabs-height - $base-tag-item-height - 3.1,
+                                2
+                            );
                             margin-right: -18px;
-                            line-height: $base-tag-item-height + 4;
+                            line-height: #{$base-tag-item-height} + 4;
                             text-align: center;
                             outline: none;
                             border: 0;
