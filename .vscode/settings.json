@@ -68,5 +68,9 @@
     "vueuse",
     "wangeditor",
     "webpackbar"
+  ],
+  "i18n-ally.localesPaths": [
+    "src/i18n",
+    "src/i18n/locales"
   ]
 }
