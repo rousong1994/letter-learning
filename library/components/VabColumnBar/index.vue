@@ -26,8 +26,8 @@
             if (isExternal(tabMenu.value.path)) {
                 window.open(tabMenu.value.path)
                 setTimeout(() => {
-                    router.push('/')
-                }, 1000)
+                    router.push(`/direct?path=/`)
+                }, 500)
             } else if (openFirstMenu)
                 router.push(tabMenu.value.redirect || tabMenu.value)
         })

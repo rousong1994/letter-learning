@@ -40,9 +40,9 @@ export const constantRoutes: VabRouteRecord[] = [
         },
     },
     {
-        path: '/403',
-        name: '403',
-        component: () => import('@/views/403.vue'),
+        path: '/direct',
+        name: 'Direct',
+        component: () => import('@/views/direct/index.vue'),
         meta: {
             hidden: true,
         },
@@ -859,29 +859,6 @@ export const asyncRoutes: VabRouteRecord[] = [
         ],
     },
     {
-        path: '/mall',
-        name: 'Mall',
-        component: Layout,
-        meta: {
-            title: '物料源',
-            icon: 'apps-line',
-            levelHidden: true,
-            guard: ['Admin'],
-        },
-        children: [
-            {
-                path: 'goods',
-                name: 'Goods',
-                component: () => import('@/views/mall/goods/index.vue'),
-                meta: {
-                    title: '物料市场',
-                    icon: 'shopping-cart-line',
-                    badge: 'Hot',
-                },
-            },
-        ],
-    },
-    {
         path: '/noColumn',
         name: 'NoColumn',
         component: Layout,
@@ -1038,24 +1015,20 @@ export const asyncRoutes: VabRouteRecord[] = [
             guard: ['Admin'],
             target: '_blank',
             breadcrumbHidden: true,
-            noColumn: true,
         },
-        children: [
-            {
-                path: '//github.com/zxwk1998/vue-admin-better',
-                name: 'GithubExternalLink',
-                component: () =>
-                    import('@/views/github/githubExternalLink/index.vue'),
-                meta: {
-                    title: '外链',
-                    icon: 'external-link-line',
-                    noColumn: true,
-                    target: '_blank',
-                },
-            },
-        ],
     },
 
+    {
+        path: '//vuejs-core.cn/store',
+        name: 'Store',
+        component: Layout,
+        meta: {
+            title: '模板库',
+            icon: 'apps-line',
+            target: '_blank',
+            breadcrumbHidden: true,
+        },
+    },
     {
         path: '/error',
         name: 'Error',
@@ -1086,6 +1059,7 @@ export const asyncRoutes: VabRouteRecord[] = [
             },
         ],
     },
+
     {
         path: '/:pathMatch(.*)*',
         redirect: '/404',
