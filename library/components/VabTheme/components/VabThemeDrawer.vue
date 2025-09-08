@@ -413,7 +413,7 @@
 <style lang="scss">
     @use 'sass:math';
     .vab-drawer {
-        position: relative;
+        // position: relative;
         .el-drawer__header {
             padding: $base-padding $base-padding 0 $base-padding;
             margin-bottom: 0;
