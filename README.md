@@ -40,7 +40,7 @@
 - 🗃 更新日志：[Releases](https://github.com/zxwk2024/admin-plus/releases)
 - 📌 付费版及 vip 群购买地址：[购买地址](//vuejs-core.cn/authorization/)
 
-## 🌱 版本
+<!-- ## 🌱 版本
 
 - `dev`分支为开发分支，较为激进，不推荐直接使用，非专业前端请勿使用。
 
@@ -52,7 +52,7 @@
 | [main](https://github.com/zxwk2024/admin-plus/)                                  |      ❌      |      ❌      |        ✔        | 10-30 天 |   <a href="https://github.com/zxwk1998" target="_blank"><img style="border-radius:999px" src="https://avatars3.githubusercontent.com/u/26647258?s=50&u=753921fb23f418996dffd6196e89729fcb2329ed&v=4"/></a>   |
 | [release/main](https://github.com/zxwk2024/admin-plus/tree/release/main)         |      ✔      |      ❌      |        ✔        | 40-60 天 | <a href="https://github.com/FlowPeakFish" target="_blank"><img style="border-radius:999px" src="https://avatars3.githubusercontent.com/u/29328241?s=50&u=bb0977b405ccf1a101ce4e18e4fb8d958854ca60&v=4"/></a> |
 | [release/template](https://github.com/zxwk2024/admin-plus/tree/release/template) |      ✔      |      ✔      |        ✔        | 40-60 天 | <a href="https://github.com/FlowPeakFish" target="_blank"><img style="border-radius:999px" src="https://avatars3.githubusercontent.com/u/29328241?s=50&u=bb0977b405ccf1a101ce4e18e4fb8d958854ca60&v=4"/></a> |
-| [release/seed](https://github.com/zxwk2024/admin-plus/tree/release/seed)         |      ✔      |      ✔      |        ❌        | 40-60 天 | <a href="https://github.com/FlowPeakFish" target="_blank"><img style="border-radius:999px" src="https://avatars3.githubusercontent.com/u/29328241?s=50&u=bb0977b405ccf1a101ce4e18e4fb8d958854ca60&v=4"/></a> |
+| [release/seed](https://github.com/zxwk2024/admin-plus/tree/release/seed)         |      ✔      |      ✔      |        ❌        | 40-60 天 | <a href="https://github.com/FlowPeakFish" target="_blank"><img style="border-radius:999px" src="https://avatars3.githubusercontent.com/u/29328241?s=50&u=bb0977b405ccf1a101ce4e18e4fb8d958854ca60&v=4"/></a> | -->
 
 ## ✅ 版权须知
 
@@ -100,7 +100,7 @@ Vab Admin 系列产品受国家计算机软件著作权保护（证书号：软�
 
 ```txt
 
-微信客服：zxwk-hxq （备注来意）
+微信客服：zxwk-bfq （备注来意）
 
 
 邮件标题：企业一对一远程培训 - 公司名称，定制开发 -  公司名称，一对一技术支持 - 公司名称
