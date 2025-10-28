@@ -29,8 +29,8 @@
     },
     "dependencies": {
         "@element-plus/icons-vue": "^2.3.2",
-        "@logicflow/core": "^2.1.1",
-        "@logicflow/extension": "^2.1.2",
+        "@logicflow/core": "2.1.1",
+        "@logicflow/extension": "2.1.2",
         "@vueuse/core": "^13.9.0",
         "@vueuse/head": "^2.0.0",
         "@wangeditor/editor": "^5.1.23",
@@ -65,7 +65,7 @@
     },
     "devDependencies": {
         "@babel/core": "^7.28.4",
-        "@element-plus/eslint-config": "^2.9.3",
+        "@element-plus/eslint-config": "2.9.3",
         "@rushstack/eslint-patch": "^1.12.0",
         "@types/file-saver": "^2.0.7",
         "@types/js-cookie": "^3.0.6",

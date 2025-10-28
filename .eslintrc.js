@@ -7,7 +7,6 @@ module.exports = defineConfig({
         browser: true,
         'vue/setup-compiler-macros': true,
     },
-    extends: ['@element-plus/eslint-config'],
     globals: {
         defineOptions: 'writable',
     },
